@@ -1,7 +1,12 @@
 /**
  * 保活管理器 - 夜间防杀专用（含无声音乐保活 + 白名单管理 + 通知权限 + 定位保活）
  */
-import { hasAnyBoundDevice } from '../../pages/api/deviceBindingState.js';
+import {
+	hasAnyBoundDevice,
+	isWatchKeepAliveStopped
+} from '../../pages/api/deviceBindingState.js';
+// 暂停提醒主动启动/保留保活，保留设备连接原有的保活逻辑。
+// import { hasMedicationReminderKeepAlive } from '../../pages/tabBar/main/Reminders/api/reminderKeepAliveState.js';
 const keepAlive = uni.requireNativePlugin('KeepAliveModule');
 
 /** 情绪定时保活闹钟固定 15 秒（与 qxBleAlignedSchedule.QX_BLE_SLOT_ALARM_POLL_SEC 一致） */
@@ -16,6 +21,11 @@ function getQxBleKeepAliveAlarmIntervalSecFromStorage() {
 }
 
 const BLOOD_PRESSURE_TIMER_CONFIG_KEY = 'blood_pressure_timer_config'
+
+// 提醒不再单独持有前台服务，仍按原有设备绑定状态判断。
+function hasKeepAliveDemand() {
+	return hasAnyBoundDevice() // || hasMedicationReminderKeepAlive()
+}
 
 function shouldKeepAliveForAppTimersFromStorage() {
 	if (!hasAnyBoundDevice()) return false;
@@ -70,6 +80,7 @@ class KeepAliveManager {
 		this.checkTimer = null;
 		this.silentMusicEnabled = false; // 无声音乐暂时关闭
 		this._initInProgress = false;
+		this._foregroundFailureGeneration = 0;
 		this.whiteListStatus = {
 			isInWhiteList: false,
 			isIgnoringBattery: false,
@@ -164,8 +175,8 @@ class KeepAliveManager {
 	 * 应用进入后台时调用（在 App.vue onHide 中调用）
 	 */
 	onAppHide() {
-		if (!hasAnyBoundDevice()) return;
-		if (shouldKeepAliveForAppTimersFromStorage()) {
+		if (!hasKeepAliveDemand()) return;
+		if (/* hasMedicationReminderKeepAlive() || */ shouldKeepAliveForAppTimersFromStorage()) {
 			this.ensureAlarmListener();
 			this.ensureRunningForAppTimers();
 		} else if (this.isRunning && this._shouldUseNightKeepAliveNative()) {
@@ -174,7 +185,7 @@ class KeepAliveManager {
 		}
 
 		// 如果启用了定位保活，确保后台持续运行
-		if (this.locationKeepAliveEnabled) {
+		if (hasAnyBoundDevice() && this.locationKeepAliveEnabled) {
 			// console.log('[KeepAlive] 定位保活已启用，确保后台服务运行');
 			// 调用新的 ensureLocationRunning 方法
 			this.ensureLocationRunning({
@@ -291,6 +302,9 @@ class KeepAliveManager {
 		// 不再向原生传短周期 alarmInterval，避免触发系统定时器保活链
 		const alarmInterval = 0;
 		let contentText = isZh ? '设备连接服务运行中' : 'Device connection service running';
+		// if (!hasAnyBoundDevice() && hasMedicationReminderKeepAlive()) {
+		// 	contentText = isZh ? '健康提醒服务运行中' : 'Health reminder service running';
+		// }
 		if (this.locationKeepAliveEnabled) {
 			contentText += isZh ? ' · 后台连接增强' : ' · Background connection enhanced';
 		}
@@ -328,7 +342,7 @@ class KeepAliveManager {
 
 	/** 仅拉起前台服务；enableJob 固定 false，避免 JobScheduler 保活链 */
 	_startNativeDayKeepAlive(callback, enableJob = false) {
-		if (!hasAnyBoundDevice()) return;
+		if (!hasKeepAliveDemand()) return;
 		const payload = this._buildKeepAliveNotificationPayload(false);
 		keepAlive.startKeepAlive({
 			title: payload.title,
@@ -337,7 +351,7 @@ class KeepAliveManager {
 			alarmInterval: 0,
 			enableJob: false
 		}, (res) => {
-			if (!hasAnyBoundDevice()) return this.stopForNoBoundDevice();
+			if (!hasKeepAliveDemand()) return this.stopForNoBoundDevice();
 			this._nativeNightKeepAliveActive = false;
 			this._applyAlarmIntervalFromNativeRes(res, 0);
 			this.nightMode = payload.isNight;
@@ -349,12 +363,12 @@ class KeepAliveManager {
 	}
 
 	_startNativeNightKeepAlive(callback) {
-		if (!hasAnyBoundDevice()) return;
+		if (!hasKeepAliveDemand()) return;
 		const payload = this._buildKeepAliveNotificationPayload(false);
 		keepAlive.startNightKeepAlive(
 			this._buildNightKeepAliveNativeOptions(payload),
 			(res) => {
-				if (!hasAnyBoundDevice()) return this.stopForNoBoundDevice();
+				if (!hasKeepAliveDemand()) return this.stopForNoBoundDevice();
 				this._nativeNightKeepAliveActive = !!(res && res.code === 0);
 				this._applyAlarmIntervalFromNativeRes(res, payload.alarmInterval);
 				this.nightMode = true;
@@ -466,7 +480,11 @@ class KeepAliveManager {
 	 * @returns {Promise}
 	 */
 	async startLocationKeepAlive(options = {}) {
-		if (!hasAnyBoundDevice()) return { success: false, message: '未绑定设备' };
+		if (!hasAnyBoundDevice()) return {
+			success: false,
+			message: '未绑定设备'
+		};
+		const failureGeneration = this._foregroundFailureGeneration;
 		// console.log('[KeepAlive] ========== 开始启动定位保活 ==========');
 		const interval = options.interval || this.locationUpdateInterval;
 
@@ -505,11 +523,25 @@ class KeepAliveManager {
 
 		return new Promise((resolve) => {
 			// 调用原生层启动定位保活
-			if (!hasAnyBoundDevice()) return resolve({ success: false, message: '未绑定设备' });
+			if (!hasAnyBoundDevice()) return resolve({
+				success: false,
+				message: '未绑定设备'
+			});
+			if (failureGeneration !== this._foregroundFailureGeneration) return resolve({
+				success: false,
+				message: '前台服务启动失败'
+			});
 			keepAlive.startLocationKeepAlive((res) => {
+				if (failureGeneration !== this._foregroundFailureGeneration) return resolve({
+					success: false,
+					message: '前台服务启动失败'
+				});
 				if (!hasAnyBoundDevice()) {
 					this.stopLocationKeepAlive(true);
-					return resolve({ success: false, message: '未绑定设备' });
+					return resolve({
+						success: false,
+						message: '未绑定设备'
+					});
 				}
 				// console.log('[KeepAlive] 原生层返回结果:', JSON.stringify(res));
 
@@ -646,35 +678,36 @@ class KeepAliveManager {
 	 * 停止定位保活
 	 * @returns {Promise}
 	 */
-	stopLocationKeepAlive(preserveConfig = false) {
+	stopLocationKeepAlive(preserveConfig = false, stoppingService = false) {
 		if (preserveConfig) this._locationKeepAliveSuspended = true;
 		return new Promise((resolve) => {
 			console.log('[KeepAlive] 停止定位保活');
-
 			// 停止定时器
 			this._stopLocationTimer();
-
-			// 调用原生层停止定位保活
-			keepAlive.stopLocationKeepAlive((res) => {
+			const finish = (res) => {
 				console.log('[KeepAlive] 定位保活停止结果:', res);
-
 				if (!preserveConfig) {
 					this.locationKeepAliveEnabled = false;
 					this._saveLocationConfig();
 				}
-
 				// 触发事件
 				this._emitLocationEvent('locationKeepAliveStopped', {});
-
 				resolve({
 					success: true,
 					message: res.msg || '定位保活已停止'
 				});
-			});
+			};
+			// 整体停止时由 Service.onDestroy 释放定位；旧基座的 stopLocationKeepAlive
+			// 会先 startForegroundService，紧接着 stopKeepAlive 会造成启动/停止竞态。
+			if (stoppingService) {
+				finish({
+					msg: '定位保活已停止'
+				});
+			} else {
+				keepAlive.stopLocationKeepAlive(finish);
+			}
 		});
 	}
-
-
 	/**
 	 * 确保定位保活服务正在运行（智能启动，避免重复启动）
 	 * @param {Object} options 配置选项
@@ -682,14 +715,16 @@ class KeepAliveManager {
 	 * @returns {Promise}
 	 */
 	ensureLocationRunning(options = {}) {
-		if (!hasAnyBoundDevice()) return Promise.resolve({ success: false, message: '未绑定设备' });
+		if (!hasAnyBoundDevice()) return Promise.resolve({
+			success: false,
+			message: '未绑定设备'
+		});
+		const failureGeneration = this._foregroundFailureGeneration;
 		// console.log('[KeepAlive] 确保定位保活服务运行中...');
-
 		return new Promise(async (resolve) => {
 			// 如果已经在运行，直接返回
 			if (this.locationKeepAliveEnabled && !this._locationKeepAliveSuspended) {
 				// console.log('[KeepAlive] 定位保活已在运行中');
-
 				// 但仍然检查一下权限和定时器状态
 				const permResult = await this.checkLocationPermission();
 				if (!permResult.granted) {
@@ -713,8 +748,11 @@ class KeepAliveManager {
 						return;
 					}
 				}
-
 				// 仅保活：不启动 JS 定时取点
+				if (failureGeneration !== this._foregroundFailureGeneration) return resolve({
+					success: false,
+					message: '前台服务启动失败'
+				});
 				resolve({
 					success: true,
 					message: '定位保活已在运行中',
@@ -722,7 +760,6 @@ class KeepAliveManager {
 				});
 				return;
 			}
-
 			// 未运行，尝试启动
 			console.log('[KeepAlive] 定位保活未运行，尝试启动...');
 
@@ -751,11 +788,25 @@ class KeepAliveManager {
 			}
 
 			// 调用原生层启动
-			if (!hasAnyBoundDevice()) return resolve({ success: false, message: '未绑定设备' });
+			if (!hasAnyBoundDevice()) return resolve({
+				success: false,
+				message: '未绑定设备'
+			});
+			if (failureGeneration !== this._foregroundFailureGeneration) return resolve({
+				success: false,
+				message: '前台服务启动失败'
+			});
 			keepAlive.startLocationKeepAlive((res) => {
+				if (failureGeneration !== this._foregroundFailureGeneration) return resolve({
+					success: false,
+					message: '前台服务启动失败'
+				});
 				if (!hasAnyBoundDevice()) {
 					this.stopLocationKeepAlive(true);
-					return resolve({ success: false, message: '未绑定设备' });
+					return resolve({
+						success: false,
+						message: '未绑定设备'
+					});
 				}
 				console.log('[KeepAlive] ensureLocationRunning 结果:', res);
 
@@ -1829,7 +1880,9 @@ class KeepAliveManager {
 		try {
 			uni.showModal({
 				...options,
-				fail: () => { this._notificationGuidePending = false; }
+				fail: () => {
+					this._notificationGuidePending = false;
+				}
 			});
 		} catch (e) {
 			this._notificationGuidePending = false;
@@ -1916,7 +1969,7 @@ class KeepAliveManager {
 	 * 初始化保活（入口方法）
 	 */
 	init() {
-		if (!hasAnyBoundDevice()) return;
+		if (!hasKeepAliveDemand()) return;
 
 		// console.log('[KeepAlive] 初始化保活', keepAlive);
 
@@ -1930,7 +1983,7 @@ class KeepAliveManager {
 		this.ensureAlarmListener();
 
 		keepAlive.init({}, (res) => {
-			if (!hasAnyBoundDevice()) return this.stopForNoBoundDevice();
+			if (!hasKeepAliveDemand()) return this.stopForNoBoundDevice();
 			if (initGeneration !== this._initGeneration) return;
 			// console.log('【KeepAlive】 初始化结果:', res);
 			this._initInProgress = false;
@@ -1944,13 +1997,17 @@ class KeepAliveManager {
 			// 无声音乐暂时关闭
 			// this.startSilentMusic();
 			this.startNightModeCheck();
+			// 保留首次夜间检查的原有分支；同步清理回调前仍须标记运行状态。
+			this.isRunning = true;
 			// 停掉历史夜间 Job/闹钟链，仅保留前台服务（华为 2.19）
 			this._stopNativeNightKeepAlive(() => {
+				if (initGeneration !== this._initGeneration || !hasKeepAliveDemand()) return;
 				this._cancelNativeAlarmTimers();
 				this._syncNativeKeepAliveMode();
 			});
-			if (this.locationKeepAliveEnabled) {
+			if (hasAnyBoundDevice() && this.locationKeepAliveEnabled) {
 				setTimeout(() => {
+					if (initGeneration !== this._initGeneration || !hasAnyBoundDevice()) return;
 					this.ensureLocationRunning({
 						interval: this.locationUpdateInterval
 					}).then((result) => {
@@ -1960,7 +2017,6 @@ class KeepAliveManager {
 					});
 				}, 5000);
 			}
-			this.isRunning = true;
 		});
 	}
 	/**
@@ -1976,6 +2032,23 @@ class KeepAliveManager {
 
 	registerQxBleMeasuringCheck(fn) {
 		this._qxBleMeasuringFn = typeof fn === 'function' ? fn : null;
+	}
+
+	_onNativeForegroundFailure(data = {}) {
+		if (data.id && this._lastForegroundFailureId === data.id) return;
+		this._lastForegroundFailureId = data.id;
+		this._foregroundFailureGeneration++;
+		this._initGeneration = (this._initGeneration || 0) + 1;
+		this._initInProgress = false;
+		this.isRunning = false;
+		this._nativeNightKeepAliveActive = false;
+		this._locationKeepAliveSuspended = true;
+		clearInterval(this.checkTimer);
+		this.checkTimer = null;
+		clearTimeout(this._notificationPermissionTimer);
+		this._notificationPermissionTimer = null;
+		// 保留用户开关，下次前台初始化仍可恢复；失败事件本身不循环拉起服务。
+		console.warn('[KeepAlive] 原生前台服务启动失败:', data.message);
 	}
 
 	ensureAlarmListener() {
@@ -1995,11 +2068,14 @@ class KeepAliveManager {
 			this.onWakeUp(data);
 		};
 		uni.$on('onAlarmTrigger', onAlarm);
+		const onForegroundFailed = (data) => this._onNativeForegroundFailure(data);
+		uni.$on('onKeepAliveForegroundFailed', onForegroundFailed);
 		// #ifdef APP-PLUS
 		try {
 			const ge = typeof plus !== 'undefined' ? plus.globalEvent : null;
 			if (ge && typeof ge.addEventListener === 'function') {
 				ge.addEventListener('onAlarmTrigger', onAlarm);
+				ge.addEventListener('onKeepAliveForegroundFailed', onForegroundFailed);
 			}
 		} catch (e) {
 			console.warn('[KeepAlive] plus.globalEvent.onAlarmTrigger 注册失败', e);
@@ -2120,7 +2196,8 @@ class KeepAliveManager {
 
 			const generation = this._initGeneration;
 			plus.android.checkPermission('android.permission.POST_NOTIFICATIONS', (permRes) => {
-				if (generation !== this._initGeneration || !hasAnyBoundDevice() || this._isNotificationUserResponded()) return;
+				if (generation !== this._initGeneration || !hasAnyBoundDevice() || this
+					._isNotificationUserResponded()) return;
 				const runtimeGranted = permRes && permRes.checkResult === 0;
 				this.notificationEnabled = runtimeGranted && areNotificationsEnabled;
 				console.log('[KeepAlive] POST_NOTIFICATIONS:', runtimeGranted,
@@ -3177,7 +3254,7 @@ Keep-alive channel: ${this.locationKeepAliveEnabled ? 'Enabled ✅' : 'Disabled 
 	 * 启动夜间模式检测
 	 */
 	startNightModeCheck() {
-		if (!hasAnyBoundDevice()) return;
+		if (!hasKeepAliveDemand()) return;
 		this.checkNightModeTransition();
 		this.checkTimer = setInterval(() => {
 			this.checkNightModeTransition();
@@ -3188,7 +3265,7 @@ Keep-alive channel: ${this.locationKeepAliveEnabled ? 'Enabled ✅' : 'Disabled 
 	 * 检查夜间模式切换
 	 */
 	checkNightModeTransition() {
-		if (!hasAnyBoundDevice()) return;
+		if (!hasKeepAliveDemand()) return;
 		const isNight = this._isNightHour();
 		if (isNight === this.nightMode) {
 			return;
@@ -3212,7 +3289,7 @@ Keep-alive channel: ${this.locationKeepAliveEnabled ? 'Enabled ✅' : 'Disabled 
 	 * 更新通知内容
 	 */
 	updateNotification() {
-		if (!hasAnyBoundDevice()) return;
+		if (!hasKeepAliveDemand()) return;
 		const payload = this._buildKeepAliveNotificationPayload(true);
 		if (this._nativeNightKeepAliveActive) {
 			this._stopNativeNightKeepAlive(() => {
@@ -3227,7 +3304,7 @@ Keep-alive channel: ${this.locationKeepAliveEnabled ? 'Enabled ✅' : 'Disabled 
 			alarmInterval: 0,
 			enableJob: false
 		}, (res) => {
-			if (!hasAnyBoundDevice()) return this.stopForNoBoundDevice();
+			if (!hasKeepAliveDemand()) return this.stopForNoBoundDevice();
 			this._applyAlarmIntervalFromNativeRes(res, 0);
 			this._cancelNativeAlarmTimers();
 		});
@@ -3291,7 +3368,7 @@ Keep-alive channel: ${this.locationKeepAliveEnabled ? 'Enabled ✅' : 'Disabled 
 
 	/** 情绪/血压定时开启时：确保前台服务与闹钟监听已就绪（进后台前调用） */
 	ensureRunningForAppTimers() {
-		if (!hasAnyBoundDevice()) return;
+		if (!hasKeepAliveDemand()) return;
 		this.ensureAlarmListener();
 		if (!this.isRunning) {
 			this.init();
@@ -3312,10 +3389,24 @@ Keep-alive channel: ${this.locationKeepAliveEnabled ? 'Enabled ✅' : 'Disabled 
 	 * 停止保活
 	 */
 	stopForNoBoundDevice() {
-		// 暂停服务但保留用户的定位配置，重新绑定后仍按原配置恢复。
+		// 普通无设备暂停保留定位配置；最后一块手表解绑则清除定位保活配置。
 		this._stopNativeNightKeepAlive();
 		this._cancelNativeAlarmTimers();
-		this.stop(true);
+		const clearWatchConfig = isWatchKeepAliveStopped();
+		if (clearWatchConfig) {
+			this.lastLocation = null;
+			this.locationUpdateInterval = 30000;
+		}
+		// if (hasMedicationReminderKeepAlive()) {
+		// 	if (this.locationKeepAliveEnabled) this.stopLocationKeepAlive(!clearWatchConfig);
+		// 	this.ensureRunningForAppTimers();
+		// } else {
+		this.stop(!clearWatchConfig);
+		// }
+		if (clearWatchConfig) {
+			[LOCATION_KEEPALIVE_ENABLED_KEY, LOCATION_UPDATE_INTERVAL_KEY, LOCATION_LAST_KNOWN_KEY]
+				.forEach(key => uni.removeStorageSync(key));
+		}
 	}
 
 	stop(preserveLocationConfig = false) {
@@ -3330,16 +3421,18 @@ Keep-alive channel: ${this.locationKeepAliveEnabled ? 'Enabled ✅' : 'Disabled 
 			this.checkTimer = null;
 		}
 		uni.$off('onAlarmTrigger');
+		uni.$off('onKeepAliveForegroundFailed');
 		// #ifdef APP-PLUS
 		if (typeof plus !== 'undefined' && plus.globalEvent && typeof plus.globalEvent.removeEventListener ===
 			'function') {
 			try {
 				plus.globalEvent.removeEventListener('onAlarmTrigger');
+				plus.globalEvent.removeEventListener('onKeepAliveForegroundFailed');
 			} catch (e) {}
 		}
 		// #endif
 
-		this.stopLocationKeepAlive(preserveLocationConfig);
+		this.stopLocationKeepAlive(preserveLocationConfig, true);
 		this.stopSilentMusic();
 
 		keepAlive.stopKeepAlive((res) => {

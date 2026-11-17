@@ -1,0 +1,1704 @@
+Compiled from "SourceFile"
+public class com.yucheng.ycbtsdk.AITools {
+  private static com.yucheng.ycbtsdk.AITools aiTools;
+    descriptor: Lcom/yucheng/ycbtsdk/AITools;
+  private java.util.List<java.lang.Integer> hearts;
+    descriptor: Ljava/util/List;
+  private java.util.List<java.lang.Float> rris;
+    descriptor: Ljava/util/List;
+  private int hrv;
+    descriptor: I
+  private int mode;
+    descriptor: I
+  private com.yucheng.ycbtsdk.response.BleAIDiagnosisHRVNormResponse response;
+    descriptor: Lcom/yucheng/ycbtsdk/response/BleAIDiagnosisHRVNormResponse;
+  private com.yucheng.ycbtsdk.AITools();
+    descriptor: ()V
+
+  public static synchronized com.yucheng.ycbtsdk.AITools getInstance();
+    descriptor: ()Lcom/yucheng/ycbtsdk/AITools;
+
+  public com.yucheng.ycbtsdk.AITools init();
+    descriptor: ()Lcom/yucheng/ycbtsdk/AITools;
+
+  public com.yucheng.ycbtsdk.AITools setMode(int);
+    descriptor: (I)Lcom/yucheng/ycbtsdk/AITools;
+
+  public com.yucheng.ycbtsdk.AITools setInitialValue(int);
+    descriptor: (I)Lcom/yucheng/ycbtsdk/AITools;
+
+  public java.util.List<java.lang.Integer> ecgRealWaveOriginalData(byte[]);
+    descriptor: ([B)Ljava/util/List;
+
+  public java.util.List<java.lang.Integer> ecgRealWaveFiltering(byte[]);
+    descriptor: ([B)Ljava/util/List;
+
+  public java.util.HashMap<java.lang.String, java.util.List<java.lang.Integer>> ecgRealWaveFilteringMap(byte[]);
+    descriptor: ([B)Ljava/util/HashMap;
+
+  public void ecgRealWaveFiltering(java.util.List<java.lang.Integer>);
+    descriptor: (Ljava/util/List;)V
+
+  public int getHeart();
+    descriptor: ()I
+
+  public int getHRV();
+    descriptor: ()I
+
+  public void setDangerDataSize();
+    descriptor: ()V
+
+  public java.util.List<java.lang.Integer> aicheck();
+    descriptor: ()Ljava/util/List;
+
+  public com.yucheng.ycbtsdk.bean.HealthNormBean getHealthNorm();
+    descriptor: ()Lcom/yucheng/ycbtsdk/bean/HealthNormBean;
+
+  public void setAIDiagnosisHRVNormResponse(com.yucheng.ycbtsdk.response.BleAIDiagnosisHRVNormResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleAIDiagnosisHRVNormResponse;)V
+
+  public void getAIDiagnosisResult(com.yucheng.ycbtsdk.response.BleAIDiagnosisResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleAIDiagnosisResponse;)V
+
+  public int initHeart(int, boolean);
+    descriptor: (IZ)I
+
+  public int makeValue(int);
+    descriptor: (I)I
+
+  public float getRri();
+    descriptor: ()F
+
+  public float getHrv();
+    descriptor: ()F
+
+  public int initGps();
+    descriptor: ()I
+
+  public double[] makeGps(double, double);
+    descriptor: (DD)[D
+
+  public float freeGps();
+    descriptor: ()F
+
+  public void initAIData();
+    descriptor: ()V
+
+  public int parsonAIData(int);
+    descriptor: (I)I
+
+  public com.yucheng.ycbtsdk.bean.AIDataBean getAIResult();
+    descriptor: ()Lcom/yucheng/ycbtsdk/bean/AIDataBean;
+
+  public com.yucheng.ycbtsdk.bean.AIRealDataBean getAIECGResult();
+    descriptor: ()Lcom/yucheng/ycbtsdk/bean/AIRealDataBean;
+
+  public com.yucheng.ycbtsdk.bean.ImageBean getBmpSize(byte[]);
+    descriptor: ([B)Lcom/yucheng/ycbtsdk/bean/ImageBean;
+
+  public com.yucheng.ycbtsdk.bean.ImageBean getCompressionBmpSize(byte[]);
+    descriptor: ([B)Lcom/yucheng/ycbtsdk/bean/ImageBean;
+
+  public byte[] toBmp565(byte[], int, boolean);
+    descriptor: ([BIZ)[B
+
+  public byte[] toBmp565Thumb(byte[], int, boolean);
+    descriptor: ([BIZ)[B
+
+  public boolean modifyBinFile(byte[], byte[], byte[], byte[], int, int, byte, byte, byte);
+    descriptor: ([B[B[B[BIIBBB)Z
+}
+Compiled from "SourceFile"
+public class com.yucheng.ycbtsdk.YCBTClient {
+  public static final int millisFromGMT;
+    descriptor: I
+  public static final int SecFrom30Year;
+    descriptor: I
+  public static boolean OpenLogSwitch;
+    descriptor: Z
+  private static android.content.Context context;
+    descriptor: Landroid/content/Context;
+  public com.yucheng.ycbtsdk.YCBTClient();
+    descriptor: ()V
+
+  public static void initClient(android.content.Context, boolean);
+    descriptor: (Landroid/content/Context;Z)V
+
+  public static void initClient(android.content.Context, boolean, boolean);
+    descriptor: (Landroid/content/Context;ZZ)V
+
+  public static void initClient(android.content.Context, boolean, int, boolean);
+    descriptor: (Landroid/content/Context;ZIZ)V
+
+  public static void setReconnect(boolean);
+    descriptor: (Z)V
+
+  public static void registerBleStateChange(com.yucheng.ycbtsdk.response.BleConnectResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleConnectResponse;)V
+
+  public static void unRegisterBleStateChange(com.yucheng.ycbtsdk.response.BleConnectResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleConnectResponse;)V
+
+  public static int getQueueSize();
+    descriptor: ()I
+
+  public static void resetQueue();
+    descriptor: ()V
+
+  public static void startScanBle(com.yucheng.ycbtsdk.response.BleScanResponse, int);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleScanResponse;I)V
+
+  public static void startScanBle(com.yucheng.ycbtsdk.response.BleScanResponse, int, int);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleScanResponse;II)V
+
+  public static void startScanBle(com.yucheng.ycbtsdk.response.BleScanResponse, int, java.util.List<java.lang.String>);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleScanResponse;ILjava/util/List;)V
+
+  public static void stopScanBle();
+    descriptor: ()V
+
+  public static boolean connectBleDevice(android.bluetooth.BluetoothDevice, com.yucheng.ycbtsdk.response.BleConnectResponse);
+    descriptor: (Landroid/bluetooth/BluetoothDevice;Lcom/yucheng/ycbtsdk/response/BleConnectResponse;)Z
+
+  public static boolean connectBleDevice(android.bluetooth.BluetoothDevice, int, com.yucheng.ycbtsdk.response.BleConnectResponse);
+    descriptor: (Landroid/bluetooth/BluetoothDevice;ILcom/yucheng/ycbtsdk/response/BleConnectResponse;)Z
+
+  public static void reconnectDevice(java.lang.String, com.yucheng.ycbtsdk.response.BleConnectResponse);
+    descriptor: (Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleConnectResponse;)V
+
+  public static void disconnectBle();
+    descriptor: ()V
+
+  public static int connectState();
+    descriptor: ()I
+
+  public static boolean isScaning();
+    descriptor: ()Z
+
+  public static void healthHistoryData(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void deleteHealthHistoryData(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void collectEcgList(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void collectPpgList(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void collectHistoryListData(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void deleteHistoryListData(int, long, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IJLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void deleteHistoryListData(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void collectEcgDataWithIndex(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void collectEcgDataWithTimestamp(long, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (JLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void collectPpgDataWithIndex(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void collectPpgDataWithTimestamp(long, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (JLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void collectHistoryDataWithIndex(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void collectHistoryDataWithTimestamp(int, long, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IJLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void collectDeleteEcgPpg(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingTime(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingTime(long, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (JLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingGetAllAlarm(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingAddAlarm(int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingDeleteAlarm(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingModfiyAlarm(int, int, int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingGoal(int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingUserInfo(int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingUnit(int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingUnit(int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingUnit(int, int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingLongsite(int, int, int, int, int, int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIIIIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingAntiLose(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingHandWear(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingAppSystem(int, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILjava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingNotify(int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingHeartAlarm(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingHeartAlarmDuration(int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingHeartMonitor(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingBloodPressureMonitor(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingFindPhone(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingRestoreFactory(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingNotDisturb(int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingLanguage(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getDeviceScreenInfo(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingRaiseScreen(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingDisplayBrightness(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingSkin(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingBloodRange(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingDeviceName(java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingMainTheme(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingSleepRemind(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingPpgCollect(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingDataCollect(int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingStudentData(java.lang.String, java.lang.String, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingTemperatureAlarm(boolean, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ZILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void newSettingTemperatureAlarm(boolean, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ZIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingTemperatureAlarmWithDuration(boolean, int, int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ZIIIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingTemperatureMonitor(boolean, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ZILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingScreenTime(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingAmbientLight(boolean, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ZILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingWorkingMode(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingAccidentMode(boolean, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ZLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingBraceletStatusAlert(boolean, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ZILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingBloodOxygenModeMonitor(boolean, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ZILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingScheduleModification(int, int, int, int, int, java.lang.String, int, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIILjava/lang/String;ILjava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingAmbientTemperatureAndHumidity(boolean, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ZILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingScheduleSwitch(boolean, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ZLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingStepCountingStateTime(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingUploadReminder(boolean, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ZILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingBluetoothBroadcastInterval(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingBluetoothTransmittingPower(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingExerciseHeartRateZone(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingEventReminder(int, int, int, int, int, int, int, int, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIIIIILjava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingEventReminderSwitch(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingConfigInDifWorkingModes(int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingInsuranceSwitch(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingLunchDoNotDisturbMode(int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingDeviceMac(java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingAirPumpFrequency(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingSosSwitch(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingLatitudeAndLongitude(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingBloodAlarm(int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingBloodOxygenAlarm(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingBloodOxygenAlarm(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingVibration(int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingLaserTreatmentParams(int, int, int, int, int, int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIIIIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingVibrationIntensity(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingRegularReminder(int, int, int, int, int, int, int, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIIIILjava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingRespiratoryRateAlarm(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingBloodSugarAlarm(int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingAutomaticMeasurementTime(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingRingSizeAndColor(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getDeviceInfo(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getDeviceName(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getDeviceFunctionStatus(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getDeviceUserConfig(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getDeviceLog(int, com.yucheng.ycbtsdk.response.BleDataResponse, com.yucheng.ycbtsdk.response.BleRealDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;Lcom/yucheng/ycbtsdk/response/BleRealDataResponse;)V
+
+  public static void getThemeInfo(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getElectrodeLocationInfo(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getNowStep(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getHistoryOutline(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getRealTemp(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getScreenInfo(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getHeavenEarthAndFiveElement(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getRealBloodOxygen(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getCurrentAmbientLightIntensity(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getCurrentAmbientTempAndHumidity(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getScheduleInfo(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getSensorSamplingInfo(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getCurrentSystemWorkingMode(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getInsuranceRelatedInfo(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getUploadConfigurationInfoOfReminder(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getStatusOfManualMode(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getEventReminderInfo(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getChipScheme(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getDeviceRemindInfo(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getLaserTreatmentParams(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getALiIOTActivationState(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getScreenParameters(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getAllRealDataFromDevice(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getWitState(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appFindDevice(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appSengMessageToDevice(int, java.lang.String, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILjava/lang/String;Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appRealAllDataFromDevice(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appRealSportFromDevice(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appRealDataFromDevice(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appRealDataReport(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appRunModeStart(int, com.yucheng.ycbtsdk.response.BleDataResponse, com.yucheng.ycbtsdk.response.BleRealDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;Lcom/yucheng/ycbtsdk/response/BleRealDataResponse;)V
+
+  public static void appRunModeEnd(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appRunMode(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appRegisterRealDataCallBack(com.yucheng.ycbtsdk.response.BleRealDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleRealDataResponse;)V
+
+  public static void deviceToApp(com.yucheng.ycbtsdk.response.BleDeviceToAppDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDeviceToAppDataResponse;)V
+
+  public static void appQuerySampleRate(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appControlWave(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appEcgTestStart(com.yucheng.ycbtsdk.response.BleDataResponse, com.yucheng.ycbtsdk.response.BleRealDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;Lcom/yucheng/ycbtsdk/response/BleRealDataResponse;)V
+
+  public static void appEcgTestStart(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appEcgTestEnd(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appBloodCalibration(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void specificInformationPush(int, java.lang.String, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILjava/lang/String;Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appBloodSugarCalibration(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appSendPDNumber(java.lang.String, java.lang.String, int, java.util.List<java.util.HashMap<java.lang.String, java.lang.Integer>>, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;ILjava/util/List;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appSendLocationNumber(int, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILjava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appSendCardNumber(int, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILjava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appSendToken(java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appSendTokenStatus(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getCardInfo(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getPowerStatistics(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appSendMeasureNumber(int, long, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IJIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appSendMeasureNumber(int, long, int, int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IJIIIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appSendProductInfo(int, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILjava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appUricAcidCalibration(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appLipidCalibration(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appSendUUID(java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appHealthArg(int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appTodayWeather(java.lang.String, java.lang.String, java.lang.String, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appTomorrowWeather(java.lang.String, java.lang.String, java.lang.String, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appDayAfterTomorrowWeather(java.lang.String, java.lang.String, java.lang.String, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appTodayWeather(java.lang.String, java.lang.String, java.lang.String, int, java.lang.String, java.lang.String, java.lang.String, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appTomorrowWeather(java.lang.String, java.lang.String, java.lang.String, int, java.lang.String, java.lang.String, java.lang.String, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appDayAfterTomorrowWeather(java.lang.String, java.lang.String, java.lang.String, int, java.lang.String, java.lang.String, java.lang.String, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appShutDown(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appEmoticonIndex(int, int, int, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILjava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  private static java.lang.String getData(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Ljava/lang/String;
+
+  public static void appHealthWriteBack(int, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILjava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appSleepWriteBack(int, int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appUserInfoWriteBack(int, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILjava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appUpgradeReminder(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appAmbientLightMeasurementControl(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appAmbientTempHumidityMeasurementControl(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appInsuranceNews(int, int, int, int, int, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIILjava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appSensorSwitchControl(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appMobileModel(java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appEffectiveStep(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appEffectiveHeart(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appEarlyWarning(int, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILjava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appPushMessage(int, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILjava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appTemperatureCorrect(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appTemperatureMeasure(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appTemperatureCode(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appPushContactsSwitch(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appPushContacts(java.lang.String, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appNewPushContacts(android.content.Context, java.util.List<com.yucheng.ycbtsdk.bean.ContactsBean>, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Landroid/content/Context;Ljava/util/List;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getDeviceContacts(android.content.Context, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Landroid/content/Context;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appPushTempAndHumidCalibration(int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appPushFemalePhysiological(long, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (JIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appPushCallState(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appWritebackData(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appStartBloodMeasurement(int, int, int, int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appStartMeasurement(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appControlTakePhoto(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void watchDialDownload(int, byte[], int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (I[BIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void jlWatchDialDownload(java.lang.String, boolean, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;ZLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void watchUiUpgrade(java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void watchDialInfo(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void watchDialDelete(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void watchDialSetCurrent(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void jlWatchDialDelete(java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void jlWatchDialSetCurrent(java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void jlSaveCustomizeDialBg(java.lang.String, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void jlInstallCustomizeDial(java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void setDialCustomize(android.content.Context, java.lang.String, java.lang.String, int, java.lang.String, int, int, int, int, boolean, com.yucheng.ycbtsdk.utils.DialUtils$DialProgressListener);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIIIZLcom/yucheng/ycbtsdk/utils/DialUtils$DialProgressListener;)V
+
+  public static int[] getJlScreenSize();
+    descriptor: ()[I
+
+  public static void otaUIGetBreakInfo(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void otaUIFileInfo(int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getFileCount(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getFileList(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getFileData(java.lang.String, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void startCustomizeDataSync(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void deleteCustomizeData(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getCustomizeCGM(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void otaUIBlock(byte[], com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: ([BLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void otaUIBlockCheck(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static boolean isSupportFunction(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+
+  public static java.lang.Object readDeviceInfo(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/Object;
+
+  public static java.lang.String getBindDeviceMac();
+    descriptor: ()Ljava/lang/String;
+
+  public static java.lang.String getLastBindDeviceMac();
+    descriptor: ()Ljava/lang/String;
+
+  public static java.lang.String getBindDeviceName();
+    descriptor: ()Ljava/lang/String;
+
+  public static java.lang.String getBindDeviceVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public static int getChipScheme();
+    descriptor: ()I
+
+  public static java.lang.String getBloodSugarVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public static int getDeviceBatteryState();
+    descriptor: ()I
+
+  public static int getDeviceBatteryValue();
+    descriptor: ()I
+
+  public static void upgradeFirmware(android.content.Context, java.lang.String, java.lang.String, java.lang.String, com.yucheng.ycbtsdk.upgrade.DfuCallBack);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/yucheng/ycbtsdk/upgrade/DfuCallBack;)V
+
+  public static void sendJLDataToDevice(byte[], boolean);
+    descriptor: ([BZ)V
+
+  public static void sendALIDataToDevice(byte[], com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: ([BLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static int getAlarmCount();
+    descriptor: ()I
+
+  public static android.bluetooth.BluetoothGatt getGatt();
+    descriptor: ()Landroid/bluetooth/BluetoothGatt;
+
+  public static android.bluetooth.BluetoothDevice getConnectedDevice();
+    descriptor: ()Landroid/bluetooth/BluetoothDevice;
+
+  public static int getMtu();
+    descriptor: ()I
+
+  public static void setMtu(int);
+    descriptor: (I)V
+
+  public static int getLastConnectErrorCode();
+    descriptor: ()I
+
+  public static boolean isUnsupportedDevice();
+    descriptor: ()Z
+
+  public static boolean getAuthPass();
+    descriptor: ()Z
+
+  public static boolean isWatchManagerInit();
+    descriptor: ()Z
+
+  public static void setAuthPass(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void setOta(boolean);
+    descriptor: (Z)V
+
+  public static boolean isOta();
+    descriptor: ()Z
+
+  public static boolean isForceOta();
+    descriptor: ()Z
+
+  public static void createBond();
+    descriptor: ()V
+
+  public static boolean isBond();
+    descriptor: ()Z
+
+  public static void resetBond();
+    descriptor: ()V
+
+  public static void disconnectBT();
+    descriptor: ()V
+
+  public static void setBonding(boolean);
+    descriptor: (Z)V
+
+  public static void oneKeyBackground(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void dataSetting(int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void gsensor(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void electricGuantityMonitoring(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void powerMonitoringDataUploadFormat(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void vibrationMotor(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void vibrationMotorControl(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void selfInspection(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void selfInspectionIndicator(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void setWitOnOff(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void jieliSetDialText(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static boolean isJieLi();
+    descriptor: ()Z
+
+  public static void openFactory(boolean, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ZLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void factoryTest(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getJLLog(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void otaDownload(int, int, byte[], com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (II[BLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getSleepStatus(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getEcgMode(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getTerminalConf(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getSunGoldConf(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getRingProductionTestHostConfig(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getIdentificationCode(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void setBleConnectResponse(com.yucheng.ycbtsdk.response.BleConnectResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleConnectResponse;)V
+
+  public static void startCollection(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void setTheBenchmarkDeviceValue(int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void setTheBenchmarkDeviceValueStep(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void exitScanDevice();
+    descriptor: ()V
+
+  public static java.lang.String getDeviceType();
+    descriptor: ()Ljava/lang/String;
+
+  public static void notifyDevice(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appEmotionalMeasurementStart(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appEmotionalMeasurementEnd(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingTimeZone(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void sendDomain(java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingHRVMonitor(int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void sendWarningBackgroundLine(int, byte[], com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (I[BLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingSportHeartAlarm(int, int, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IIIIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingEmergencyContacts(java.util.List<java.lang.String>, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/util/List;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getMeasurementFunction(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getAlgorithmicLicense(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getBloodPressureCalibrationValue(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getRingSizeAndColor(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getVibrationSettings(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void sendAlgorithmicLicenseKey(int, byte[], com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (I[BLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appPrayerControl(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void sendIdentificationCode(java.lang.String, java.lang.String, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appConfigureSampleRate(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appConfigureRealTimeAcquisitionOfPpg(java.util.List<java.lang.Integer>, int, java.util.List<java.lang.Integer>, java.util.List<java.lang.Integer>, java.util.List<java.lang.Integer>, java.util.List<java.lang.Integer>, java.util.List<java.lang.Integer>, java.util.List<java.lang.Integer>, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/util/List;ILjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appQueryMemsConfigure(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appMemsSwitch(int, java.util.ArrayList<java.lang.Integer>, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILjava/util/ArrayList;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void sendIssuedPressureData(java.util.List<com.yucheng.ycbtsdk.bean.IssuedPressureBean>, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/util/List;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void sendIssuedBloodPressureData(java.util.List<com.yucheng.ycbtsdk.bean.IssuedBloodPressureBean>, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Ljava/util/List;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void appSendInteractiveEvents(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void setMeasurementFunction(byte[], com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: ([BLcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void getDeviceSupportFunction(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingModifyDeviceName(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingSelfCheck(int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (ILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingClearUserCache(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingRingProductionTestHost(int, int, java.lang.String, java.lang.String, int, int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILjava/lang/String;Ljava/lang/String;IIILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void settingFallOverSwitch(int, int, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (IILcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public static void sendControlCmd(byte[]);
+    descriptor: ([B)V
+
+  public static void forceStopCollectEcg();
+    descriptor: ()V
+
+  public static void updateCallAlerts(boolean);
+    descriptor: (Z)V
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "SourceFile"
+public class com.yucheng.ycbtsdk.bean.ContactsBean implements java.io.Serializable {
+  public short id;
+    descriptor: S
+  public java.lang.String name;
+    descriptor: Ljava/lang/String;
+  public java.lang.String number;
+    descriptor: Ljava/lang/String;
+  public com.yucheng.ycbtsdk.bean.ContactsBean();
+    descriptor: ()V
+
+  public com.yucheng.ycbtsdk.bean.ContactsBean(short, java.lang.String, java.lang.String);
+    descriptor: (SLjava/lang/String;Ljava/lang/String;)V
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+}
+Compiled from "SourceFile"
+public class com.yucheng.ycbtsdk.bean.ScanDeviceBean implements java.lang.Comparable<com.yucheng.ycbtsdk.bean.ScanDeviceBean> {
+  private java.lang.String deviceMac;
+    descriptor: Ljava/lang/String;
+  private java.lang.String advMac;
+    descriptor: Ljava/lang/String;
+  private java.lang.String deviceName;
+    descriptor: Ljava/lang/String;
+  private int deviceRssi;
+    descriptor: I
+  public android.bluetooth.BluetoothDevice device;
+    descriptor: Landroid/bluetooth/BluetoothDevice;
+  public int battery;
+    descriptor: I
+  private int dbp;
+    descriptor: I
+  private int sbp;
+    descriptor: I
+  public int step;
+    descriptor: I
+  public int heart;
+    descriptor: I
+  public int bloodOxygen;
+    descriptor: I
+  public int calorie;
+    descriptor: I
+  public int bloodGlucose;
+    descriptor: I
+  public int uricAcid;
+    descriptor: I
+  public java.lang.String bloodLipid;
+    descriptor: Ljava/lang/String;
+  public java.lang.String temp;
+    descriptor: Ljava/lang/String;
+  public float sleepTime;
+    descriptor: F
+  public int distance;
+    descriptor: I
+  public int ringNumber;
+    descriptor: I
+  public int ringColor;
+    descriptor: I
+  public int broadcastProtocol;
+    descriptor: I
+  public java.lang.String version;
+    descriptor: Ljava/lang/String;
+  public int imageId;
+    descriptor: I
+  public java.lang.String sleepTimeStr;
+    descriptor: Ljava/lang/String;
+  public int bingState;
+    descriptor: I
+  public com.yucheng.ycbtsdk.bean.ScanDeviceBean();
+    descriptor: ()V
+
+  public int getImageId();
+    descriptor: ()I
+
+  public void setImageId(int);
+    descriptor: (I)V
+
+  public java.lang.String getVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public void setVersion(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public int getBroadcastProtocol();
+    descriptor: ()I
+
+  public void setBroadcastProtocol(int);
+    descriptor: (I)V
+
+  public float getSleepTime();
+    descriptor: ()F
+
+  public void setSleepTime(float);
+    descriptor: (F)V
+
+  public int getDistance();
+    descriptor: ()I
+
+  public void setDistance(int);
+    descriptor: (I)V
+
+  public int getDbp();
+    descriptor: ()I
+
+  public void setDbp(int);
+    descriptor: (I)V
+
+  public int getSbp();
+    descriptor: ()I
+
+  public void setSbp(int);
+    descriptor: (I)V
+
+  public int getStep();
+    descriptor: ()I
+
+  public void setStep(int);
+    descriptor: (I)V
+
+  public int getHeart();
+    descriptor: ()I
+
+  public void setHeart(int);
+    descriptor: (I)V
+
+  public int getBloodOxygen();
+    descriptor: ()I
+
+  public void setBloodOxygen(int);
+    descriptor: (I)V
+
+  public int getCalorie();
+    descriptor: ()I
+
+  public void setCalorie(int);
+    descriptor: (I)V
+
+  public java.lang.String getTemp();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getSleepTimeStr();
+    descriptor: ()Ljava/lang/String;
+
+  public void setSleepTimeStr(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public void setTemp(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public int getBattery();
+    descriptor: ()I
+
+  public void setBattery(int);
+    descriptor: (I)V
+
+  public java.lang.String getDeviceMac();
+    descriptor: ()Ljava/lang/String;
+
+  public void setDeviceMac(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public java.lang.String getAdvMac();
+    descriptor: ()Ljava/lang/String;
+
+  public void setAdvMac(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public java.lang.String getDeviceName();
+    descriptor: ()Ljava/lang/String;
+
+  public void setDeviceName(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public int getDeviceRssi();
+    descriptor: ()I
+
+  public void setDeviceRssi(int);
+    descriptor: (I)V
+
+  public int getRingNumber();
+    descriptor: ()I
+
+  public void setRingNumber(int);
+    descriptor: (I)V
+
+  public void setBindState(int);
+    descriptor: (I)V
+
+  public int getBindState();
+    descriptor: ()I
+
+  public boolean isBond();
+    descriptor: ()Z
+
+  public int getRingColor();
+    descriptor: ()I
+
+  public void setRingColor(int);
+    descriptor: (I)V
+
+  public int getBloodGlucose();
+    descriptor: ()I
+
+  public void setBloodGlucose(int);
+    descriptor: (I)V
+
+  public int getUricAcid();
+    descriptor: ()I
+
+  public void setUricAcid(int);
+    descriptor: (I)V
+
+  public java.lang.String getBloodLipid();
+    descriptor: ()Ljava/lang/String;
+
+  public void setBloodLipid(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public int compareTo(com.yucheng.ycbtsdk.bean.ScanDeviceBean);
+    descriptor: (Lcom/yucheng/ycbtsdk/bean/ScanDeviceBean;)I
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public int compareTo(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)I
+}
+Compiled from "SourceFile"
+public class com.yucheng.ycbtsdk.gatt.Reconnect {
+  private static com.yucheng.ycbtsdk.gatt.Reconnect gReconnect;
+    descriptor: Lcom/yucheng/ycbtsdk/gatt/Reconnect;
+  private static final int BACKOFF_INITIAL_DELAY;
+    descriptor: I
+  private static final int BACKOFF_STEP;
+    descriptor: I
+  private static final int BACKOFF_MAX_DELAY;
+    descriptor: I
+  private boolean isStartThread;
+    descriptor: Z
+  private boolean isReconnect;
+    descriptor: Z
+  private android.content.Context mContext;
+    descriptor: Landroid/content/Context;
+  private java.util.List<com.yucheng.ycbtsdk.gatt.Reconnect$ReconnectResponse> reconnectResponseList;
+    descriptor: Ljava/util/List;
+  private int reConnectCount;
+    descriptor: I
+  private final int maxCount;
+    descriptor: I
+  private final java.lang.Object lock;
+    descriptor: Ljava/lang/Object;
+  public boolean connectManyTimesFailed;
+    descriptor: Z
+  android.bluetooth.BluetoothAdapter mBluetoothAdapter;
+    descriptor: Landroid/bluetooth/BluetoothAdapter;
+  final int WAKE_DELAY;
+    descriptor: I
+  final int TIME1;
+    descriptor: I
+  final int TIME2;
+    descriptor: I
+  final int TIME3;
+    descriptor: I
+  private boolean useBackoffStrategy;
+    descriptor: Z
+  private boolean hasPendingDelayWakeUp;
+    descriptor: Z
+  int reconnectTime;
+    descriptor: I
+  int firstConnectCount;
+    descriptor: I
+  boolean hasSearched;
+    descriptor: Z
+  boolean isDirectConnection;
+    descriptor: Z
+  private android.os.Handler handler;
+    descriptor: Landroid/os/Handler;
+  private final java.lang.Runnable delayWakeUpRunnable;
+    descriptor: Ljava/lang/Runnable;
+  private com.yucheng.ycbtsdk.response.BleConnectResponse connectResponse;
+    descriptor: Lcom/yucheng/ycbtsdk/response/BleConnectResponse;
+  final java.lang.Thread thread;
+    descriptor: Ljava/lang/Thread;
+  private android.content.BroadcastReceiver mReceiver;
+    descriptor: Landroid/content/BroadcastReceiver;
+  public static com.yucheng.ycbtsdk.gatt.Reconnect getInstance();
+    descriptor: ()Lcom/yucheng/ycbtsdk/gatt/Reconnect;
+
+  public com.yucheng.ycbtsdk.gatt.Reconnect();
+    descriptor: ()V
+
+  private void checkDelayWakeUp();
+    descriptor: ()V
+
+  private void postDelayWakeUp();
+    descriptor: ()V
+
+  private void directConnect(android.bluetooth.BluetoothDevice);
+    descriptor: (Landroid/bluetooth/BluetoothDevice;)V
+
+  private void searchConnect(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  private android.content.IntentFilter makeFilter();
+    descriptor: ()Landroid/content/IntentFilter;
+
+  static java.lang.Object access$000(com.yucheng.ycbtsdk.gatt.Reconnect);
+    descriptor: (Lcom/yucheng/ycbtsdk/gatt/Reconnect;)Ljava/lang/Object;
+
+  static boolean access$102(com.yucheng.ycbtsdk.gatt.Reconnect, boolean);
+    descriptor: (Lcom/yucheng/ycbtsdk/gatt/Reconnect;Z)Z
+
+  static void access$200(com.yucheng.ycbtsdk.gatt.Reconnect);
+    descriptor: (Lcom/yucheng/ycbtsdk/gatt/Reconnect;)V
+
+  static boolean access$300(com.yucheng.ycbtsdk.gatt.Reconnect);
+    descriptor: (Lcom/yucheng/ycbtsdk/gatt/Reconnect;)Z
+
+  static boolean access$400(com.yucheng.ycbtsdk.gatt.Reconnect);
+    descriptor: (Lcom/yucheng/ycbtsdk/gatt/Reconnect;)Z
+
+  static void access$500(com.yucheng.ycbtsdk.gatt.Reconnect, android.bluetooth.BluetoothDevice);
+    descriptor: (Lcom/yucheng/ycbtsdk/gatt/Reconnect;Landroid/bluetooth/BluetoothDevice;)V
+
+  static void access$600(com.yucheng.ycbtsdk.gatt.Reconnect, java.lang.String);
+    descriptor: (Lcom/yucheng/ycbtsdk/gatt/Reconnect;Ljava/lang/String;)V
+
+  public void resetReconnectTime();
+    descriptor: ()V
+
+  public void setUseBackoffStrategy(boolean);
+    descriptor: (Z)V
+
+  public boolean isUseBackoffStrategy();
+    descriptor: ()Z
+
+  public void registerReconnectResponse(com.yucheng.ycbtsdk.gatt.Reconnect$ReconnectResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/gatt/Reconnect$ReconnectResponse;)V
+
+  public void unRegisterReconnectResponse(com.yucheng.ycbtsdk.gatt.Reconnect$ReconnectResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/gatt/Reconnect$ReconnectResponse;)V
+
+  public void wakeUp();
+    descriptor: ()V
+
+  public void resetFailedCount();
+    descriptor: ()V
+
+  public void setReconnect(boolean);
+    descriptor: (Z)V
+
+  public void init(android.content.Context, boolean);
+    descriptor: (Landroid/content/Context;Z)V
+}
+Compiled from "SourceFile"
+public class com.yucheng.ycbtsdk.jl.WatchManager extends com.jieli.jl_rcsp.impl.WatchOpImpl {
+  private static com.yucheng.ycbtsdk.jl.WatchManager watchManager;
+    descriptor: Lcom/yucheng/ycbtsdk/jl/WatchManager;
+  private static com.yucheng.ycbtsdk.jl.WatchManager$BleConnectResponseImpl bleConnectResponse;
+    descriptor: Lcom/yucheng/ycbtsdk/jl/WatchManager$BleConnectResponseImpl;
+  private android.bluetooth.BluetoothDevice mTargetDevice;
+    descriptor: Landroid/bluetooth/BluetoothDevice;
+  private boolean isAuthPass;
+    descriptor: Z
+  private boolean isInit;
+    descriptor: Z
+  private boolean isRcspInit;
+    descriptor: Z
+  private com.jieli.jl_rcsp.impl.RcspAuth mRcspAuth;
+    descriptor: Lcom/jieli/jl_rcsp/impl/RcspAuth;
+  private android.content.Context context;
+    descriptor: Landroid/content/Context;
+  private com.yucheng.ycbtsdk.response.BleDataResponse bleDataResponse;
+    descriptor: Lcom/yucheng/ycbtsdk/response/BleDataResponse;
+  public java.lang.String tag;
+    descriptor: Ljava/lang/String;
+  private final com.jieli.jl_rcsp.interfaces.watch.OnWatchCallback mOnWatchCallback;
+    descriptor: Lcom/jieli/jl_rcsp/interfaces/watch/OnWatchCallback;
+  private com.yucheng.ycbtsdk.jl.WatchManager(int);
+    descriptor: (I)V
+
+  public static com.yucheng.ycbtsdk.jl.WatchManager getInstance();
+    descriptor: ()Lcom/yucheng/ycbtsdk/jl/WatchManager;
+
+  private boolean lambda$initWatchManager$0(android.bluetooth.BluetoothDevice, byte[]);
+    descriptor: (Landroid/bluetooth/BluetoothDevice;[B)Z
+
+  static android.content.Context access$200(com.yucheng.ycbtsdk.jl.WatchManager);
+    descriptor: (Lcom/yucheng/ycbtsdk/jl/WatchManager;)Landroid/content/Context;
+
+  static com.yucheng.ycbtsdk.response.BleDataResponse access$300(com.yucheng.ycbtsdk.jl.WatchManager);
+    descriptor: (Lcom/yucheng/ycbtsdk/jl/WatchManager;)Lcom/yucheng/ycbtsdk/response/BleDataResponse;
+
+  static com.yucheng.ycbtsdk.response.BleDataResponse access$302(com.yucheng.ycbtsdk.jl.WatchManager, com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/jl/WatchManager;Lcom/yucheng/ycbtsdk/response/BleDataResponse;)Lcom/yucheng/ycbtsdk/response/BleDataResponse;
+
+  static com.jieli.jl_rcsp.interfaces.watch.OnWatchCallback access$400(com.yucheng.ycbtsdk.jl.WatchManager);
+    descriptor: (Lcom/yucheng/ycbtsdk/jl/WatchManager;)Lcom/jieli/jl_rcsp/interfaces/watch/OnWatchCallback;
+
+  public void initWatchManager(android.content.Context);
+    descriptor: (Landroid/content/Context;)V
+
+  public android.bluetooth.BluetoothDevice getConnectedDevice();
+    descriptor: ()Landroid/bluetooth/BluetoothDevice;
+
+  public boolean sendDataToDevice(android.bluetooth.BluetoothDevice, byte[]);
+    descriptor: (Landroid/bluetooth/BluetoothDevice;[B)Z
+
+  public void release();
+    descriptor: ()V
+
+  public boolean isAuthPass();
+    descriptor: ()Z
+
+  public boolean isInit();
+    descriptor: ()Z
+
+  public boolean isRcspInit();
+    descriptor: ()Z
+
+  public void setReAuthPass(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+
+  public void setAuthPass(boolean);
+    descriptor: (Z)V
+
+  public void setInit(boolean);
+    descriptor: (Z)V
+
+  public void setRespInit(boolean);
+    descriptor: (Z)V
+
+  public void onReceiveData(android.bluetooth.BluetoothDevice, byte[]);
+    descriptor: (Landroid/bluetooth/BluetoothDevice;[B)V
+
+  public void getLog(com.yucheng.ycbtsdk.response.BleDataResponse);
+    descriptor: (Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+}
+Compiled from "SourceFile"
+public class com.yucheng.ycbtsdk.utils.ByteUtil {
+  public com.yucheng.ycbtsdk.utils.ByteUtil();
+    descriptor: ()V
+
+  public static java.lang.String byteToString(byte[]);
+    descriptor: ([B)Ljava/lang/String;
+
+  public static byte[] reverseArray(byte[]);
+    descriptor: ([B)[B
+
+  public static byte[] hexStringToByteArray(java.lang.String);
+    descriptor: (Ljava/lang/String;)[B
+
+  public static long parseLongLittle(byte[]);
+    descriptor: ([B)J
+
+  public static int parseSigned16BitLittleEndian(byte[], int);
+    descriptor: ([BI)I
+
+  public static java.lang.String ecgByteToString(byte[]);
+    descriptor: ([B)Ljava/lang/String;
+
+  public static java.lang.String byteToStringSpace(byte[]);
+    descriptor: ([B)Ljava/lang/String;
+
+  public static java.lang.String boolByteToString(byte[]);
+    descriptor: ([B)Ljava/lang/String;
+
+  public static java.lang.String threeByteToString(byte[]);
+    descriptor: ([B)Ljava/lang/String;
+
+  public static java.lang.String boolIntToString(int[]);
+    descriptor: ([I)Ljava/lang/String;
+
+  public static boolean isEmpty(byte[]);
+    descriptor: ([B)Z
+
+  public static byte[] fromShort(short);
+    descriptor: (S)[B
+
+  public static byte[] fromInt(int);
+    descriptor: (I)[B
+
+  public static byte[] fromLong(long);
+    descriptor: (J)[B
+
+  public static int ubyteToInt(byte);
+    descriptor: (B)I
+
+  public static int crc16_compute(byte[], int);
+    descriptor: ([BI)I
+
+  public static int crc16_compute(byte[], int, int);
+    descriptor: ([BII)I
+
+  public static byte[] stringToByte(java.lang.String, java.lang.String, int, int);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;II)[B
+
+  public static byte[] byteMerger(byte[], byte[]);
+    descriptor: ([B[B)[B
+
+  public static java.lang.String getData(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Ljava/lang/String;
+
+  public static byte[] pdNumberToByte(java.lang.String, int, java.lang.String, int, java.util.List<java.util.HashMap<java.lang.String, java.lang.Integer>>, int);
+    descriptor: (Ljava/lang/String;ILjava/lang/String;ILjava/util/List;I)[B
+
+  public static java.lang.String byteToStr(byte[]);
+    descriptor: ([B)Ljava/lang/String;
+
+  public static void writeBytesToFile(java.io.File, byte[]);
+    descriptor: (Ljava/io/File;[B)V
+
+  public static byte[] HexCommandtoByte(byte[]);
+    descriptor: ([B)[B
+
+  public static int setValueAsBits(int, int, int);
+    descriptor: (III)I
+
+  public static byte[] getSubArray(byte[], int);
+    descriptor: ([BI)[B
+
+  public static byte[] getSubArray(byte[], int, int);
+    descriptor: ([BII)[B
+
+  private static boolean rejectParamsForSubArray(byte[], int, int);
+    descriptor: ([BII)Z
+
+  public static java.util.List<java.lang.Integer> removeDuplicates(java.util.List<java.lang.Integer>);
+    descriptor: (Ljava/util/List;)Ljava/util/List;
+
+  public static int bitListCombination(java.util.List<java.lang.Integer>);
+    descriptor: (Ljava/util/List;)I
+
+  public static java.util.List<java.lang.Integer> toBitList(int);
+    descriptor: (I)Ljava/util/List;
+}
+Compiled from "SourceFile"
+public class com.yucheng.ycbtsdk.utils.LogToFileUtils {
+  private static android.content.Context mContext;
+    descriptor: Landroid/content/Context;
+  private static com.yucheng.ycbtsdk.utils.LogToFileUtils instance;
+    descriptor: Lcom/yucheng/ycbtsdk/utils/LogToFileUtils;
+  private static java.io.File logFile;
+    descriptor: Ljava/io/File;
+  private static java.text.SimpleDateFormat logSDF;
+    descriptor: Ljava/text/SimpleDateFormat;
+  private static final int LOG_MAX_SIZE;
+    descriptor: I
+  private static java.lang.String tag;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String MY_TAG;
+    descriptor: Ljava/lang/String;
+  static java.text.SimpleDateFormat formatter;
+    descriptor: Ljava/text/SimpleDateFormat;
+  public com.yucheng.ycbtsdk.utils.LogToFileUtils();
+    descriptor: ()V
+
+  public static void init(android.content.Context);
+    descriptor: (Landroid/content/Context;)V
+
+  public static void write(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)V
+
+  public static void writeToFile(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  private static void resetLogFile();
+    descriptor: ()V
+
+  public static long getFileSize(java.io.File);
+    descriptor: (Ljava/io/File;)J
+
+  public static java.io.File getLogFile(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/io/File;
+
+  public static boolean deleteLogFile(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+
+  private static java.lang.String getFunctionInfo();
+    descriptor: ()Ljava/lang/String;
+
+  public static void write(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+
+  public static void write(java.lang.String, java.lang.String, boolean);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Z)V
+
+  public static void write(java.lang.String, java.lang.String, boolean, boolean);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;ZZ)V
+
+  public static java.lang.String getYCFilePath();
+    descriptor: ()Ljava/lang/String;
+
+  public static java.lang.String getSDPath(android.content.Context);
+    descriptor: (Landroid/content/Context;)Ljava/lang/String;
+
+  public static void clearLog();
+    descriptor: ()V
+
+  public static java.lang.String writeJLLog(byte[]);
+    descriptor: ([B)Ljava/lang/String;
+
+  public static java.lang.String writeJLLog(java.lang.String, byte[]);
+    descriptor: (Ljava/lang/String;[B)Ljava/lang/String;
+
+  public static void writeCollectionData(java.lang.String, java.util.List<byte[]>);
+    descriptor: (Ljava/lang/String;Ljava/util/List;)V
+
+  public static java.lang.String currentDayDetail();
+    descriptor: ()Ljava/lang/String;
+
+  static java.io.File access$002(java.io.File);
+    descriptor: (Ljava/io/File;)Ljava/io/File;
+
+  static java.io.File access$000();
+    descriptor: ()Ljava/io/File;
+
+  static void access$100();
+    descriptor: ()V
+
+  static {};
+    descriptor: ()V
+}

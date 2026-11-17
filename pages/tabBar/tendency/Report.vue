@@ -5,12 +5,16 @@
 			<view style="background: black; height: 2px; width: auto;margin-top: 10px;"></view>
 			<view class="txtetitlestyle">
 				<view style="font-size: 14px;font-weight: 600;color: #3298F7;">{{$t("血压分析和建议")}}</view>
+				<button class="weight-bp-toggle" :disabled="!hasWeightBpAnalysis" @click="toggleWeightBpAnalysis">
+					{{showWeightBpAnalysis ? $t("收起") : $t("体重血压交叉分析")}}
+				</button>
 			</view>
 			<view style="border: 1px solid black;margin-top: 20px; padding: 10px;"
 				v-if="gaoya!==0&&fenxi===''&&fenxi1===''&&fenxi2===''&&fenxi3===''&&fenxi4===''&&fenxi5===''&&fenxi6===''&&fenxi7===''&&fenxi8===''&&fenxi9===''&&fenxi10===''&&fenxi11===''&&fenxi12===''&&fenxi13===''&&fenxi14===''&&fenxi15===''&&shebei===null&&tizhongBMI===''">
 				{{$t("您的身体健康暂无分析数据")}}
 			</view>
 			<view v-else style="border: 1px solid black;margin-top: 20px;">
+				<template v-if="!showWeightBpAnalysis">
 				<view style="padding:10px;font-size: 14px;font-weight: 600;color: #3298F7;">{{$t("分析")}}</view>
 				<view style="padding-left: 10px;padding-right: 10px; font-size: 10px; color: #040000;">
 					<view class="analysis-container">
@@ -148,7 +152,8 @@
 						</text>
 					</view>
 				</view>
-				<view v-show="tizhongBMI!==''"
+				</template>
+				<view v-show="hasWeightBpAnalysis"
 					style="padding:10px;font-size: 14px;font-weight: 600;color: #3298F7;margin-bottom: 20px;">
 					{{$t("体脂血压交叉分析")}}:
 					<view style="color: #3298F7;font-weight: 600;font-size: 10px;">
@@ -746,6 +751,7 @@
 </template>
 
 <script>
+	import { excludeBPReaderDevices } from '@/pages/api/bpReaderDevice.js';
 	import {
 		base64ToPath
 	} from '../../../common/imageTool.js';
@@ -759,6 +765,9 @@
 	export default {
 		computed: {
 			...mapState(['BloodPressureLevel']),
+			hasWeightBpAnalysis() {
+				return typeof this.tizhongBMI === 'string' && this.tizhongBMI.trim() !== '';
+			},
 			/* 核心：一句话拿到当前场景要展示的 key 列表 */
 			/** 明细展示用：强制按日期+时间正序（不依赖 Date 解析，避免真机乱序） */
 			listallSorted() {
@@ -772,6 +781,7 @@
 		},
 		data() {
 			return {
+				showWeightBpAnalysis: false,
 				isExpanded: false, // 控制是否展开
 				isExpanded1: false, // 控制是否展开
 				isExpanded2: false, // 控制是否展开
@@ -1121,6 +1131,10 @@
 		},
 		methods: {
 			...mapMutations(['setBloodPressureLevel']),
+			toggleWeightBpAnalysis() {
+				if (!this.hasWeightBpAnalysis) return;
+				this.showWeightBpAnalysis = !this.showWeightBpAnalysis;
+			},
 			toggleExpand() {
 				this.isExpanded = !this.isExpanded;
 			},
@@ -1228,6 +1242,7 @@
 					},
 					success(res) {
 						if (res.data.code == 200) {
+							res.data.rows = excludeBPReaderDevices(res.data.rows);
 							let deviceSnlist = []
 							if (res.data.rows.length > 0) {
 								deviceSnlist.push(uni.getStorageSync("userid"))
@@ -1814,6 +1829,10 @@
 				}
 			},
 			query_log_v22(deviceSn) {
+				this.showWeightBpAnalysis = false
+				this.tizhongBMI = ''
+				this.tizhongBMIa = ''
+				this.tizhongBMIjianyi = ''
 				let endTime = this.pacitime.slice(0, 10) + " 23:59:59"
 				const initialDate = new Date(endTime);
 				let startTime = ""
@@ -1886,7 +1905,9 @@
 					'content-type': 'application/json'
 				}).then(res => {
 					if (res.code === 200) {
-						const last = res.data[res.data.length - 1]
+						const last = Array.isArray(res.data) && res.data[res.data.length - 1]
+						const summary = last && last.object && last.object.summary
+						if (!summary || !Number.isFinite(Number(summary.bmiAvg)) || Number(summary.bmiAvg) <= 0) return
 						if (last.object.summary.bmiAvg <= 24.00 && this.BloodPressureLevel === 0) {
 							this.tizhongBMIa = "BMI:" + last.object.summary.bmiAvg + "<=24.00"
 							this.tizhongBMI = this.$t("正常体重") + ":" + this.$t("高血压风险增幅1")
@@ -2113,6 +2134,29 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
+	}
+
+	.weight-bp-toggle {
+		flex-shrink: 0;
+		max-width: 50%;
+		margin: 0 0 0 10px;
+		padding: 6px 10px;
+		font-size: 12px;
+		line-height: 1.5;
+		color: #3298F7;
+		background: #EDF6FF;
+		border: 1px solid #C5E2FF;
+		border-radius: 6px;
+	}
+
+	.weight-bp-toggle::after {
+		border: none;
+	}
+
+	.weight-bp-toggle[disabled] {
+		color: #AAAAAA;
+		background: #F2F2F2;
+		border-color: #DDDDDD;
 	}
 
 	.txtetitlestyle1sd {

@@ -290,7 +290,7 @@ export function resolveChinaReportReadyYmd(now = new Date()) {
 }
 
 /** 国内监测报告于 07:00 切换日期；24 小时为 06:00–06:00，7 天保留 08:00–21:05。 */
-export function resolveChinaMonitorReportRange(days = 1, now = new Date()) {
+export function resolveChinaMonitorReportRange(days = 1, now = new Date(), endOnReadyDay = false) {
 	// 同为 UTC+8 的其他国家保持原规则；固定 GMT/UTC 或无地区 ID 时沿用偏移判断。
 	const zone = String(getDeviceTimeZone() || '').toLowerCase()
 	const chinaZones = ['asia/shanghai', 'asia/chongqing', 'asia/chungking', 'asia/harbin', 'asia/urumqi', 'prc']
@@ -299,8 +299,8 @@ export function resolveChinaMonitorReportRange(days = 1, now = new Date()) {
 	const chinaNow = getChinaTimeAllJSON(now)
 	const profYmd = Number(chinaNow.YMDHMS.slice(11, 13)) < 7 ?
 		shiftCalendarDay(chinaNow.YMD, -1) : chinaNow.YMD
-	// 监测截止日为报告日期的前一天；接口仍使用报告日期，避免再回退一天。
-	const endYmd = shiftCalendarDay(profYmd, -1)
+	// 24 小时/7 天报告截止到就绪日；其他调用保留截止到前一天的原规则，接口日期不变。
+	const endYmd = endOnReadyDay ? profYmd : shiftCalendarDay(profYmd, -1)
 	const isWeek = days === 7
 	return {
 		startTime: `${shiftCalendarDay(endYmd, isWeek ? -6 : -1)} ${isWeek ? '08:00:00' : '06:00:00'}`,

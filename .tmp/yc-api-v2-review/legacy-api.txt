@@ -1,0 +1,1596 @@
+=== PAGE 1 ===
+1 / 45
+sdk ⽂档
+引⼊插件
+const ble = uni.requireNativePlugin('bluetooth-ycSdkPlugin');
+ 
+返回值 res 的 code 为 0 表示成功， 1 表示失败， data 表示返回的数据 .
+1
+ 搜索、连接、断开、回连设备
+1.1
+ 初始化设置 
+初始化  YCBTClient
+参数：⽆
+返回： res.code: 为 0 表示操作成功
+           res.data: ⽆
+示例代码 复制代码
+1.2
+ 搜索附近设备
+参数： time: 扫描次数
+返回： res.code: 为 0 表示操作成功
+           res.data: ⽆
+示例代码 复制代码
+ble.initPlugin((res) => {
+console.log(res.message);
+});
+plus.android.requestPermissions(["android.permission.BLUETOOTH", 
+"android.permission.BLUETOOTH_SCAN",
+"android.permission.BLUETOOTH_CONNECT"
+], function(e) {
+uni.showLoading({
+title: ' 加载中 '
+});
+ble.scanDevice(2, (res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+
+=== PAGE 2 ===
+2 / 45
+1.3
+ 连接设备
+参数： address: 设备的 mac 地址
+返回： res.code: 为 0 表示操作成功
+           res.data: ⽆
+示例代码 复制代码
+1.4
+ 获取蓝⽛状态
+参数：⽆
+返回： res.code: 为 0 表示操作成功
+           res.data: ⽆
+复制代码
+1.5
+ 断开蓝⽛设备连接 
+参数：⽆
+返回： res.code: 为 0 表示操作成功
+           res.data: ⽆
+复制代码
+});
+});
+toConnect(address) {
+uni.showLoading({
+title: ' 加载中 '
+});
+ble.connectDevice(address, (res) => {
+uni.hideLoading();
+});
+}
+ble.getBluetoothState((res) => {
+uni.hideLoading();
+});
+uni.showLoading({title: ' 加载中 '});
+ble.disconnectDevice((res) => {
+uni.hideLoading();
+console.log(" 断连成功 ");
+
+=== PAGE 3 ===
+3 / 45
+1.6
+ 清除队列
+参数：⽆
+返回： res.code: 为 0 表示操作成功
+           res.data: ⽆
+复制代码
+1.6
+ 设置回连
+参数：⽆
+返回： res.code: 为 0 表示操作成功
+           res.data: ⽆
+复制代码
+1.7
+ 重置配对过程
+参数：⽆
+返回： res.code: 为 0 表示操作成功
+           res.data: ⽆
+复制代码
+1.8
+ 设置蓝⽛状态
+参数： state 状态
+返回： res.code: 为 0 表示操作成功
+});
+ble.clearQueue((res) => {
+uni.hideLoading();
+});
+ble.setReconnectEnabled((res) => {
+uni.hideLoading();
+});
+ble.resetBond((res) => {
+uni.hideLoading();
+});
+
+=== PAGE 4 ===
+4 / 45
+           res.data: ⽆
+复制代码
+1.9
+ 停⽌扫描
+参数：⽆
+返回： res.code: 为 0 表示操作成功
+           res.data: ⽆
+复制代码
+2
+OTA
+ 升级 
+参数： ﬁlePath 固件路径
+返回： res.code: 为 0 表示操作成功
+           res.data: ⽆
+复制代码
+3
+ 同步、删除健康历史数据
+3.1
+ 获取数据
+参数：参数 type 类型 :
+    public class HealthDataType {
+ble.setupBlutetoothState(0,(res) => {
+uni.hideLoading();
+});
+ble.stopScanDevice((res) => {
+uni.hideLoading();
+});
+ble.deviceUpgrade("",(res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+
+=== PAGE 5 ===
+5 / 45
+        public static ﬁnal int step = 0;                          // 步数 ( 步数、距离、卡咱⾥ )
+        public static ﬁnal int sleep = 1;                         // 睡眠
+        public static ﬁnal int heartRate = 2;                     // ⼼率
+        public static ﬁnal int bloodPressure = 3;                 // ⾎压
+        public static ﬁnal int combinedData = 4;                  // 组合数据 ( 体温、⾎氧、呼吸率、⾎糖等 )
+        public static ﬁnal int invasiveComprehensiveData = 5;     // 有创数据  ( ⾎脂和尿酸 )
+        public static ﬁnal int sportHistoryData = 6;       // 运动历史记录
+       public static ﬁnal int bodyIndexData = 7;                      // 压⼒，最⼤报氧量
+    }
+返回： res.code: 为 0 表示操作成功
+           res.data:
+calories
+step
+endTimeStamp
+distance
+heartRate
+startTimeStamp
+bloodGlucose
+bloodOxygen
+hrv
+systolicBloodPressure
+fat
+diastolicBloodPressure
+respirationRate
+temperature
+cvrr
+复制代码
+ble.queryDeviceHealthData(type,(res) => {
+console.log(res.data);
+});
+
+=== PAGE 6 ===
+6 / 45
+3.2
+ 删除数据
+参数： type
+类型 : 
+运动， Constants.DATATYPE.Health_DeleteSport 
+睡眠， Constants.DATATYPE.Health_DeleteSleep 
+⼼率， Constants.DATATYPE.Health_DeleteHeart 
+⾎压， Constants.DATATYPE.Health_DeleteBlood 
+组合数据 ,  Constants.DATATYPE.Health_DeleteAll 
+⾎脂、尿酸 ,  Constants.DATATYPE.Health_DeleteComprehensiveMeasureData
+返回： res.code: 为 0 表示操作成功
+           res.data: ⽆
+复制代码
+4
+ 表盘
+4.1
+ 查询设备表盘信息
+参数：⽆
+返回： res.code: 为 0 表示操作成功
+           res.data:
+dialID
+blockCount
+isSupportDelete
+version
+limitCount
+localCount
+ble.deleteDeviceHealthData(1, (res) => {
+    uni.hideLoading();
+    console.log(res.data);
+});
+
+=== PAGE 7 ===
+7 / 45
+复制代码
+4.2
+ 删除表盘
+复制代码
+4.3
+ 切换表盘
+复制代码
+ble.queryWatchFaceInfo((res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+if (YCBTClient.getChipScheme() == Constants.Platform.JieLi) { 
+// 杰理平台 , 根据表盘文件名进行删除  String fileName =datas.get(position).fileName; 
+// 截取表盘名称，示例： /watch0 
+YCBTClient.jlWatchDialDelete(fileName.substring(fileName.lastIndexOf("/")), new 
+BleDataResponse() {
+@Override public void onDataResponse(int i, float v, HashMap hashMap) {
+if (i == 0) { 
+// 删除成功
+}else{ 
+// 删除失败
+}
+} 
+}); 
+} else {
+// 非杰理平台，根据表盘  dialplateId 进行删除
+ble.deleteWatchFace(306, (res) => {
+    uni.hideLoading();
+    console.log(res.data);
+});
+// 判断平台  
+if (YCBTClient.getChipScheme() == Constants.Platform.JieLi) { 
+// 杰理平台 , 根据表盘文件名进行删除
+String fileName = datas.get(position).fileName; 
+// 截取表盘名称  
+YCBTClient.jlWatchDialSetCurrent(fileName.substring(fileName.lastIndexOf("/")), new 
+BleDataResponse() {
+@Override public void onDataResponse(int code, float v, HashMap hashMap) { 
+if (code == 0) { 
+// 设置成功  
+}else{ 
+// 设置失败  
+}
+
+=== PAGE 8 ===
+8 / 45
+4.4
+ 下载表盘
+杰⾥平台下载
+参数：
+watchName
+ﬁlePath
+返回： res.code: 为 0 表示操作成功
+复制代码
+⾮杰⾥平台下载
+参数：
+isEnable
+dialID
+blockCount
+dialVersion
+ﬁlePath
+返回： res.code: 为 0 表示操作成功
+} 
+}); 
+} else {
+// 非杰理平台，根据表盘  dialplateId 进行删除  
+YCBTClient.watchDialSetCurrent(datas.get(position).dialplateId, new BleDataResponse() { 
+@Override public void onDataResponse(int code, float v, HashMap hashMap) { 
+if (code == 0) {
+// 设置成功  
+}else{ // 设置失败  } 
+} 
+});
+}
+ble.installJieLiWatchFace(["",""](res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+
+=== PAGE 9 ===
+9 / 45
+复制代码
+4.5
+ 下载⾃定义表盘
+杰⾥平台
+复制代码
+⾮杰⾥平台
+复制代码
+4.6
+ 切换表盘
+参数：
+watchName
+返回： res.code: 为 0 表示操作成功
+           res.data: ⽆
+复制代码
+4.7
+ 安装⾃定义表盘
+杰⾥平台
+ble.installWatchFace([true,0,0,0,""](res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+ble.downloadCustomJieLiDial((res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+ble.downloadCustomDial((res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+ble.changeJieLiWatchFace("",(res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+
+=== PAGE 10 ===
+10 / 45
+参数：
+watchName
+backgroundPath
+thumbnailPath
+timeLocation
+timeTextColor
+返回： res.code: 为 0 表示操作成功
+           res.data: ⽆
+复制代码
+⾮杰⾥平台
+参数：
+dialID
+ﬁlePath
+backgroundPath
+thumbnailPath
+timeX
+timeY
+redColor
+greenColor
+blueColor
+返回： res.code: 为 0 表示操作成功
+           res.data: ⽆
+复制代码
+ble.installJieLiCustomWatchFace([watchName, backgroundPath, thumbnailPath, 
+     timeLocation,timeTextColor],(res) => {
+     uni.hideLoading();
+     console.log(res.data);
+});
+ble.installCustomWatchFace([dialID, destinationPath, bgImageDestinationPath, 
+     thumbnailImageDestinationPath, timeX, timeY, 255, 0, 0],(res) => {
+     uni.hideLoading();
+     console.log(res.data);
+
+=== PAGE 11 ===
+11 / 45
+5
+ 拍照 
+5.1
+ 控制拍照
+参数： isEnable
+返回： res.code: 为 0 表示操作成功
+复制代码
+5.2
+ 设备开启与关闭拍照模式
+参数：⽆
+返回： res.code: 为 0 表示操作成功
+复制代码
+6
+ 通讯录
+6.1
+ 获取通讯录
+参数：⽆
+返回： res.code: 为 0 表示操作成功
+复制代码
+6.2
+ 同步通讯录
+});
+参数
+ble.appControlTakePhoto(true, (res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+ble.deviceToApp((res) => {
+  uni.hideLoading();
+  console.log(res.data);
+  });
+ble.queryJieLiDeviceContacts((res) => {
+  uni.hideLoading();
+  console.log(res.data);
+  });
+
+=== PAGE 12 ===
+12 / 45
+参数：数组⾥的每个元素包含
+name 姓名
+phone 电话
+返回： res.code: 为 0 表示操作成功
+复制代码
+6.3
+ 发送通讯录数据 
+杰⾥平台
+参数：数组⾥的每个元素包含
+name 姓名
+phone 电话
+返回： res.code: 为 0 表示操作成功
+复制代码
+⾮杰⾥平台
+复制代码
+ble.updateDeviceContacts([
+                            DeviceContactInfo("jack", "13800138000"),
+                            DeviceContactInfo(" 聪明的一休哥！ ", "9553395587"),
+                          ],(res) => {
+  uni.hideLoading();
+  console.log(res.data);
+  });
+ble.updateJieLiDeviceContacts([
+                            DeviceContactInfo("jack", "13800138000"),
+                            DeviceContactInfo(" 聪明的一休哥！ ", "9553395587"),
+                          ],(res) => {
+  uni.hideLoading();
+  console.log(res.data);
+  });
+  ble.appPushContacts((res) => {
+  uni.hideLoading();
+  console.log(res.data);
+  });
+  ble.appNewPushContacts((res) => {
+  uni.hideLoading();
+  console.log(res.data);
+
+=== PAGE 13 ===
+13 / 45
+6.3
+ 上传数据
+参数：
+state
+ﬂag
+返回： res.code: 为 0 表示操作成功
+复制代码
+7
+ECG
+ 检测
+7.1
+ 设置穿戴位置 
+复制代码
+7.2
+ 开启与结束 
+ECG
+ 测量
+复制代码
+7.3
+ 获取 
+ECG
+ 结果
+  });
+ ble.realTimeDataUpload(true,(res) => {
+  uni.hideLoading();
+  console.log(res.data);
+  });
+ ble.settingHandWear((res) => {
+  uni.hideLoading();
+  console.log(res.data);
+  });
+ ble.appEcgTestStart((res) => {
+  uni.hideLoading();
+  console.log(res.data);
+  });
+
+=== PAGE 14 ===
+14 / 45
+复制代码
+7.4
+ 同步 
+ecg
+ 数据和 
+PPG
+ 数据
+复制代码
+7.5
+ 删除设备历史数据
+参数： dataType
+          index
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+8
+ 运动
+8.1
+ 运动控制
+参数:
+/// 运动状态
+enum DeviceSportState {
+  stop,             // 停⽌  
+  start,            // 开始
+  pause,            // 暂停
+ ble.getAIDiagnosisResult((res) => {
+  uni.hideLoading();
+  console.log(res.data);
+  });
+ ble.collectEcgList((res) => {
+  uni.hideLoading();
+  console.log(res.data);
+  });
+ ble.deleteHistoryListData([0, 0],(res) => {
+  uni.hideLoading();
+  console.log(res.data);
+  });
+
+=== PAGE 15 ===
+15 / 45
+  continueSport,    // 继续
+}
+/// 运动类型定义
+class DeviceSportType {
+  static const int none = 0; // 保留
+  static const int run = 0x01; // 跑步  ( 户外 )
+  static const int swimming = 0x02; // 游泳
+  static const int riding = 0x03; // 户外骑⾏
+  static const int ﬁtness = 0x04; // 健身
+  static const int ropeskipping = 0x06; // 跳绳
+  static const int playball = 0x07; // 篮球 ( 打球 )
+  static const int walk = 0x08; // 健⾛
+  static const int badminton = 0x09; // ⽻⽑球
+  static const int football = 0x0A; // ⾜球
+  static const int mountaineering = 0x0B; // 登⼭
+  static const int pingPang = 0x0C; // 乒乓球
+  static const int freeMode = 0x0D; // ⾃由模式
+  static const int indoorRunning = 0x0E; // 室内跑步
+  static const int outdoorRunning = 0x0F; // 户外跑步
+  static const int outdoorWalking = 0x10; // 户外步⾏
+  static const int indoorWalking = 0x11; // 室内步⾏
+  static const int runMode = 0x12; // ⾛跑模式
+  static const int indoorRiding = 0x13; // 室内骑⾏
+  static const int stepper = 0x14; // 踏步机
+  static const int rowingMachine = 0x15; // 划船机
+  static const int realTimeMonitoring = 0x16; // 实时监护
+  static const int situps = 0x17; // 仰卧起坐
+  static const int jumping = 0x18; // 跳跃运动
+  static const int weightTraining = 0x19; // 重量训练
+  static const int yoga = 0x1A; // 瑜伽
+
+=== PAGE 16 ===
+16 / 45
+  static const int onfoot = 0x1B; // 徒步
+  static const int volleyball = 0x1C; // 排球
+  static const int kayak = 0x1D; // ⽪划艇
+  static const int rollerSkating = 0x1E; // 轮滑
+  static const int tennis = 0x1F; // ⽹球
+  static const int golf = 0x20; // ⾼尔夫
+  static const int ellipticalMachine = 0x21; // 椭圆机
+  static const int dance = 0x22; // 舞蹈
+  static const int rockClimbing = 0x23; // 攀岩
+  static const int aerobics = 0x24; // 健身操
+  static const int otherSports = 0x25; // 其它运动
+}
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+8.2
+ 运动历史数据
+参数： dataType
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+ble.appControlSport([DeviceSportState.start, DeviceSportType.run], (res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+ble.queryDeviceHealthData(1,(res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+
+=== PAGE 17 ===
+17 / 45
+9
+ 设置
+9.1
+设置时间 ( 同步⼿机时间 )
+参数：⽆
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.2
+设置运动步数⽬标
+参数： target ⽬标值
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.3
+设置睡眠⽬标
+参数：
+sleepHour 睡眠⽬标 : 时
+sleepMinute 睡眠⽬标 : 分
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+ble.setDeviceSyncPhoneTime((res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceStepGoal(10000, (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceSleepGoal([8, 30], (res) => {
+uni.hideLoading();
+
+=== PAGE 18 ===
+18 / 45
+9.4
+设置⽤户信息
+参数 :
+height 身⾼  cm 50 ~ 255
+weight 体重 (kg) 
+sex 性别  0 男  1 ⼥
+age 年龄  1~150 
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.5
+肤⾊设置
+参数 :
+skinColor 0x00: ⽩  0x01: ⽩间⻩  * 0x02: ⻩  0x03: 棕⾊  0x04: 褐⾊  0x05: ⿊  0x07: 其它
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceUserInfo([170, 65, 18, 0], (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceSkinColor(0, (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+
+=== PAGE 19 ===
+19 / 45
+9.6
+设置单位
+参数 :
+uricAcidUnit( 不需要的设置项置为 0) 
+distanceUnit 0x00:km 0x01:mile 距离
+weightUnit 0x00:kg 0x01:lb 0x02:st 体重
+temperatureUnit 0x00: °C 0x01: °F 温度  
+timeFormat 0x00:24 ⼩时  0x01:12 ⼩时  时间制式  
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.7
+防丢设置
+参数 :
+type 0x00: 不防丢  0x01: 近距离防丢  0x02: 中距离防丢 ( 默认 ) 0x03: 远距离防丢
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.8
+设置勿扰
+参数 :
+isEnable 0x00: 关  0x01: 开
+ble.setDeviceUnit([1,0,0,0,0,0],(res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+参数
+ble.setDeviceAntiLost(0, (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+
+=== PAGE 20 ===
+20 / 45
+startTimeHour 开始时间：时  
+startTimeMin 开始时间：分  
+endTimeHour 结束时间：时  
+endTimeMin 结束时间：分
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.9
+设置语⾔
+参数 :
+langType 0x00: 英语  0x01: 中⽂  0x02: 俄语  0x03: 德语  0x04: 法语  * 0x05: ⽇语  0x06: ⻄班⽛语  0x07: 意⼤利语  0x08: 葡萄⽛⽂  * 
+0x09: 韩⽂  0x0A: 波兰⽂  0x0B: ⻢来⽂  0x0C: 繁体中⽂  0xFF: 其它
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.10
+久坐提醒
+参数 :
+time1StartHour 时间段  1 开始⼩时  
+time1StartMin 时间段  1 开始分  
+time1EndHour 时间段  1 结束⼩时  
+ble.setDeviceNotDisturb([0, 9, 30, 12, 0], (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceLanguage(0, (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+
+=== PAGE 21 ===
+21 / 45
+time1EndMin 时间段  1 结束分
+time2StartHour 时间段  2 开始⼩时  
+time2StartMin 时间段  2 开始分  
+time2EndHour 时间段  2 结束⼩时  
+time2EndMin 时间段  2 结束分  
+intervalTime 间隔时间 ( 分钟 ) 
+repeat 周重复  
+bit7 bit6 bit5 bit4 bit3 bit2 bit1
+周⽇  周六  周五  周四  周三  周⼆  周⼀
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.11
+左右⼿设置
+参数 :
+position 0x00: 左⼿  0x01: 右⼿
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.12
+⼿机系统设置
+复制代码
+ble.setDeviceSedentary([9, 30, 12, 0, 14, 0, 18, 30, 30], (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceWearingPosition(0, (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+
+=== PAGE 22 ===
+22 / 45
+9.13
+通知开关 (ANCS)
+参数 :
+on 通知提醒总开关  0x00: 关  0x01: 开
+sub1 提醒项⼦开关  Bit7: 来电  Bit6: 信短  Bit5: 邮件  Bit4: 微信  Bit3:QQ Bit2: 新浪微博  Bit1:facebook Bit0:twitter 0: 关  1 ：开  
+sub2 提醒项⼦开关  Bit7:Messenger Bit6:WhatsAPP Bit5:Linked in Bit4:Instagram Bit3:Skype Bit2:Line Bit1:Snapchat 
+Bit0:Telegram 0: 关  1 ：开  
+sub3 提醒项⼦开关  Bit7: 预留  Bit6: 预留  Bit5: 预留  Bit4: 预留  Bit3: 预留  Bit2: 预留  Bit1:Viber Bit0: 其他  0: 关  1 ：开
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.14
+健康监测 ( ⼼率监测 )
+参数 :
+mode 模式  0x00: ⼿动模式  0x01: ⾃动模式
+intervalTime ⾃动模式下⼼率监测间隔 (1-60 分 )
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+ble.setPhoneSystemInfo((res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceInfoPush([0,0,0,0], (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceHealthMonitoringMode([0,0],(res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+
+=== PAGE 23 ===
+23 / 45
+9.15
+温度监测
+参数 :
+on_oﬀ 温度监测开关  
+interval 间隔时间  分钟
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.16
+⼼率报警
+参数 :
+on 报警开关  0x00: 关
+highHeart 最⾼⼼率告警阈值  100 – 240
+lowHeart 最低⼼率告警阈值  30 - 60
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.17
+⾎压报警
+参数 :
+on_oﬀ 报警开关  0x00: 关  0x01: 开
+ble.setDeviceTemperatureMonitoringMode([0,0],(res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceHeartRateAlarm([0,0,0],(res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+
+=== PAGE 24 ===
+24 / 45
+maxSBP 最⾼收缩压报警阈值  140 – 250 mmHg 
+axDBP 最⾼舒张压报警阈值  90 - 160 mmHg 
+minSBP 最低收缩压报警阈值  50-90 mmHg 
+minDBP 最低舒张压报警阈值  40-60 mmHg
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.18
+⾎氧报警
+参数 :
+on_oﬀ 0x00 ：关闭  0x01: 打开  
+minBloodOxygen 最低⾎氧报警阈值  80- 95
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.19
+呼吸率报警
+参数 :
+onOﬀ 类型  0x00 ：关  0x01 ：开  
+high 最⾼呼吸率报警阀值  
+low 最低呼吸率报警阀值
+返回： res.code 为 0 表示操作成功
+ble.setDeviceBloodPressureAlarm([160, 120, 80, 60], (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceBloodOxygenAlarm([0,0],(res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+
+=== PAGE 25 ===
+25 / 45
+           res.data ⽆
+复制代码
+9.20
+温度报警
+参数 :
+ﬂag
+highTemperatureIntegerValue
+highTemperatureDecimalValue
+lowTemperatureIntegerValue
+lowTemperatureDecimalValue
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.21
+获取主题
+参数 : ⽆
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+参数
+ble.setDeviceRespirationRateAlarm([30,6,10], (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceTemperatureAlarm([0,10,10,6,6], (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.queryDeviceTheme((res) => {
+uni.hideLoading();
+console.log(res.data);
+
+=== PAGE 26 ===
+26 / 45
+9.22
+ 设置主题
+参数 :
+index
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.14
+设置睡眠提醒时间
+参数 :
+startHour 时  
+startMin 分  
+repeat 周重复   bit7 bit6 bit5 bit4 bit3 bit2 bit1
+周⽇  周六  周五  周四  周三  周⼆  周⼀
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.15
+抬腕亮屏
+_this.message = res.data;
+});
+ble.setDeviceTheme((res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceSleepReminder([22, 30], (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+
+=== PAGE 27 ===
+27 / 45
+参数 :
+isEnable true: 关闭  false: 打开
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.17
+设置久坐提醒
+参数 :
+reminderType
+startHourstartMinute
+endHour,endMinute
+nterval
+repeatValue
+content
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.16
+ 亮度设置
+参数 :
+level 0x00: 低  0x01: 中  0x02: ⾼  0x03 ：⾃动  0x04: 较低  0x05 ：较⾼
+返回： res.code 为 0 表示操作成功
+ble.setDeviceWristBrightScreen(true, (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDevicePeriodicReminderTask([1,30,18,0,0,0,0,""], (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+
+=== PAGE 28 ===
+28 / 45
+           res.data ⽆
+复制代码
+9.17
+ 设备名称设置
+参数 : ⽆
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.19
+ 恢复出⼚设置
+参数 : ⽆
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.20
+查询基本信息
+参数 : ⽆
+返回： res.code 为 0 表示操作成功
+           res.data:
+deviceID
+ble.setDeviceDisplayBrightness(0, (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+YCBTClient.settingDeviceName(replace,dataResponse);
+ble.restoreFactorySettings((res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+
+=== PAGE 29 ===
+29 / 45
+deviceType
+batteryStatus
+batteryPower
+ﬁrmwareMajorVersion
+ﬁrmwareSubVersion
+复制代码
+9.20.1
+查询 mac 地址
+参数 : ⽆
+返回： res.code 为 0 表示操作成功
+           res.data: 设备的 mac 地址
+复制代码
+9.20.2
+查询设备型号
+参数 :
+on 报警开关  0x00: 关
+highHeart 最⾼⼼率告警阈值  100 – 240
+lowHeart 最低⼼率告警阈值  30 - 60
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+ble.queryDeviceBasicInfo((res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.queryDeviceMacAddress((res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.queryDeviceModel((res) => {
+uni.hideLoading();
+
+=== PAGE 30 ===
+30 / 45
+9.20.3
+查询设备主控平台
+参数 : ⽆
+返回： res.code 为 0 表示操作成功
+           res.data ⽆
+复制代码
+9.21
+获取功能列表
+参数：⽆
+返回： res.code: 为 0 表示操作成功
+           res.data:
+isSupportBloodPressure  // 是否⽀持⾎压
+isSupportLanguageSettings
+isSupportInformationPush
+isSupportHeartRate
+isSupportOta
+isSupportRealTimeDataUpload
+isSupportSleep
+isSupportStep
+isSupportSport
+isSupportHRV
+isSupportRespirationRate
+isSupportBloodOxygen
+isSupportHistoricalECG
+isSupportRealTimeECG
+console.log(res.data);
+_this.message = res.data;
+});
+ble.queryDeviceMCU((res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+
+=== PAGE 31 ===
+31 / 45
+isSupportBloodPressureAlarm
+isSupportHeartRateAlarm
+isSupportAlarm
+isSupportAlarmTypeWakeUp
+isSupportAlarmTypeSleep
+isSupportAlarmTypeExercise
+isSupportAlarmTypeMedicine
+isSupportAlarmTypeAppointment
+isSupportAlarmTypeParty
+isSupportAlarmTypeMeeting
+isSupportAlarmTypeCustom
+isSupportInformationTypeTwitter
+isSupportInformationTypeFacebook
+isSupportInformationTypeWeiBo
+isSupportInformationTypeQQ
+isSupportInformationTypeWeChat
+isSupportInformationTypeEmail
+isSupportInformationTypeSMS
+isSupportInformationTypeCall
+isSupportInformationTypeTelegram
+isSupportInformationTypeSkype
+isSupportInformationTypeSnapchat
+isSupportInformationTypeLine
+isSupportInformationTypeLinkedIn
+isSupportInformationTypeInstagram
+isSupportInformationTypeMessenger
+isSupportInformationTypeWhatsApp
+isSupportWristBrightScreen
+isSupportDoNotDisturbMode
+isSupportBloodPressureLevelSetting
+isSupportFactorySettings
+isSupportFindDevice
+
+=== PAGE 32 ===
+32 / 45
+isSupportAntiLostReminder
+isSupportSedentaryReminder
+isSupportUploadDataEncryption
+isSupportCall
+isSupportECGDiagnosis
+isSupportTomorrowWeather
+isSupportTodayWeather
+isSupportSearchAround
+isSupportWeChatSports
+isSupportSkinColorSettings
+isSupportTemperature
+isSupportPressure
+isSupportVo2max
+isSupportMusicControl
+isSupportElectrodePosition
+isSupportBloodPressureCalibration
+isSupportCVRR
+isSupportAxillaryTemperatureMeasurement
+isSupportTemperatureAlarm
+isSupportTemperatureCalibration
+isSupportHostInfomationEdit
+isSupportManualPhotographing
+isSupportShakePhotographing
+isSupportFemalePhysiologicalCycle
+isSupportWatchFace
+isSupportAddressBook
+isECGResultsAccurate
+isSupportMountaineering
+isSupportFootball
+isSupportPingPang
+isSupportOutdoorRunning
+isSupportIndoorRunning
+
+=== PAGE 33 ===
+33 / 45
+isSupportOutdoorWalking
+isSupportIndoorWalking
+isSupportRealTimeMonitoring
+isSupportBadminton
+isSupportWalk
+isSupportSwimming
+isSupportPlayBall
+isSupportRopeSkipping
+isSupportRiding
+isSupportFitness
+isSupportRun
+isSupportIndoorRiding
+isSupportStepper
+isSupportRowingMachine
+isSupportSitUps
+isSupportJumping
+isSupportWeightTraining
+isSupportYoga
+isSupportOnFoot
+isSupportSyncRealSportData
+isSupportStartHeartRateMeasurement
+isSupportStartBloodPressureMeasurement
+isSupportStartBloodOxygenMeasurement
+isSupportStartBodyTemperatureMeasurement
+isSupportStartPressureMeasurement
+isSupportStartRespirationRateMeasurement
+isSupportCustomWatchface
+isSupportAccurateBloodPressureMeasurement
+isSupportSOS
+isSupportBloodOxygenAlarm
+isSupportAccurateBloodPressureRealTimeDataUpload
+isSupportInformationTypeViber
+
+=== PAGE 34 ===
+34 / 45
+isSupportInformationTypeOther
+isFlipCustomDialColor
+isSupportFiveSpeedBrightness
+isSupportVibrationIntensitySetting
+isSupportScreenTimeSetting
+isSupportScreenBrightnessAdjust
+isSupportBloodGlucose
+isSupportSportPause
+isSupportMotionDelayDisconnect
+isSupportDrinkWaterReminder
+isSupportBusinessCard
+isSupportUricAcid
+isSupportVolleyball
+isSupportKayak
+isSupportRollerSkating
+isSupportTennis
+isSupportGolf
+isSupportEllipticalMachine
+isSupportDance
+isSupportRockClimbing
+isSupportAerobics
+isSupportOtherSports
+isSupportBloodKetone
+isSupportAliPay
+isSupportAndroidBind
+isSupportRespirationRateAlarm
+isSupportBloodFat
+isSupportIndependentMonitoringTime
+isSupportLocalRecordingFileUpload
+isSupportPhysiotherapyRecords
+isSupportInformationTypeZoom
+isSupportInformationTypeTikTok
+
+=== PAGE 35 ===
+35 / 45
+isSupportInformationTypeKaKaoTalk
+isSupportSleepReminder
+isSupportDeviceSpeciﬁcationsSetting
+isSupportLocalSportDataUpload
+复制代码
+9.28
+ 查询设备收集信息
+参数：
+type 0x00: ⼼电图数据（ ECG ）  0x01: PPG 数据  0x02: 三轴加速度数据  0x03: 六轴传感器数据（ 3 轴加速度 +3 轴陀螺仪）   
+0x04: 九轴传感器数据（ 3 轴加速度 +3 轴陀螺仪 +3 轴磁⼒计）  0x05: 三轴磁⼒计数据  0x06: 充⽓⾎压数据  
+index
+返回： res.code: 为 0 表示操作成功
+复制代码
+9.29
+ 删除设备信息
+参数：
+type 0x00: ⼼电图数据（ ECG ）  0x01: PPG 数据  0x02: 三轴加速度数据  0x03: 六轴传感器数据（ 3 轴加速度 +3 轴陀螺仪）   
+0x04: 九轴传感器数据（ 3 轴加速度 +3 轴陀螺仪 +3 轴磁⼒计）  0x05: 三轴磁⼒计数据  0x06: 充⽓⾎压数据  
+index
+返回： res.code: 为 0 表示操作成功
+复制代码
+ble.getDeviceFeature((res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.queryCollectDataInfo([0,1],(res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.deleteCollectData([0,1], (res) => {
+uni.hideLoading();
+
+=== PAGE 36 ===
+36 / 45
+9.30
+获取 AppSdk 的⽇志路径
+复制代码
+9.30.1
+获取杰理设备的⽇志路径
+复制代码
+9.30.2
+获取设备的⽇志内容
+复制代码
+10
+ 获取设备数据
+10.1
+ 获取基本信息
+复制代码
+console.log(res.data);
+_this.message = res.data;
+});
+ble.getLogFilePath(1, (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.getLogFilePath(2, (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.getLogFilePath("", (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+参数 dataType
+ble.queryCollectDataBasicInfo(0,(res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+
+=== PAGE 37 ===
+37 / 45
+10.2
+监听设备操作
+复制代码
+10.2.1
+ 添加闹钟
+复制代码
+10.2.2
+ 修改闹钟
+复制代码
+10.2.3
+ 删除闹钟
+复制代码
+10.3
+发送⼿机唯⼀识别码给设备
+});
+ble.setupDeviceControlObserver((res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceHeartRateAlarm((res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceBloodPressureAlarm((res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.setDeviceBloodOxygenAlarm((res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+
+=== PAGE 38 ===
+38 / 45
+复制代码
+10.4
+⼀键测量
+参数：
+state
+dataType
+返回： res.code: 为 0 表示操作成功
+复制代码
+11
+ 发送⽣理周期
+参数：
+time
+duration
+cycle
+返回： res.code: 为 0 表示操作成功
+复制代码
+参数 content
+ble.sendPhoneUUIDToDevice("", (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.appControlMeasureHealthData([0,1], (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+ble.sendDeviceMenstrualCycle([0,0,1], (res) => {
+uni.hideLoading();
+console.log(res.data);
+_this.message = res.data;
+});
+
+=== PAGE 39 ===
+39 / 45
+12
+ 控制设备
+12.1
+ 找设备
+参数：
+remindNum
+remindInterval
+返回： res.code: 为 0 表示操作成功
+复制代码
+12.2
+ ⾎压校准
+参数：
+sbp
+dbp
+返回： res.code: 为 0 表示操作成功
+复制代码
+12.3
+ 温度校准
+复制代码
+参数
+ble.findDevice([0, 1], (res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+参数
+ble.bloodPressureCalibration([120, 80], (res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+ble.temperatureCalibration((res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+
+=== PAGE 40 ===
+40 / 45
+12.4
+ 设备重启
+参数：
+mode
+返回： res.code: 为 0 表示操作成功
+复制代码
+12.5.1
+ 今⽇天⽓
+
+参数：
+type
+lowestTemperature
+highestTemperature
+realTimeTemperature
+返回： res.code: 为 0 表示操作成功
+复制代码
+12.5.2
+ 明⽇天⽓ 
+
+参数：
+type
+lowestTemperature
+highestTemperature
+realTimeTemperature
+ble.deviceSystemOperator(0,(res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+ble.sendTodayWeather([1, 20, 18, 12], (res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+
+=== PAGE 41 ===
+41 / 45
+返回： res.code: 为 0 表示操作成功
+复制代码
+12.6
+ 获取实时数据
+复制代码
+12.16
+ ⾎糖标定
+复制代码
+12.17
+ 发送测量值
+复制代码
+12.18
+ ⾎脂标定
+
+参数：
+intValue
+返回： res.code: 为 0 表示操作成功
+复制代码
+ble.sendTomorrowWeather([1, 20, 18, 12], (res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+ble.sendTomorrowWeather([1, 20, 18, 12], (res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+ble.bloodGlucoseCalibration([1,"7.2"], (res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+
+=== PAGE 42 ===
+42 / 45
+12.19
+ 尿酸标定
+参数：
+uricAcid
+返回： res.code: 为 0 表示操作成功
+复制代码
+12.20
+ 发送通知
+参数：
+type
+title
+contents
+返回： res.code: 为 0 表示操作成功
+复制代码
+13
+ 运动
+复制代码
+ble.bloodFatCalibration("5.6", (res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+ble.uricAcidCalibration(800, (res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+ble.appPushNotifications([0," 你好 ," 吃了吗 "], (res) => {
+uni.hideLoading();
+console.log(res.data);
+});
+/// 运动状态
+enum DeviceSportState {
+
+=== PAGE 43 ===
+43 / 45
+  stop,             // 停止  
+  start,            // 开始
+  pause,            // 暂停
+  continueSport,    // 继续
+}
+/// 运动类型定义
+class DeviceSportType {
+  static const int none = 0; // 保留
+  static const int run = 0x01; // 跑步  ( 户外 )
+  static const int swimming = 0x02; // 游泳
+  static const int riding = 0x03; // 户外骑行
+  static const int fitness = 0x04; // 健身
+  static const int ropeskipping = 0x06; // 跳绳
+  static const int playball = 0x07; // 篮球 ( 打球 )
+  static const int walk = 0x08; // 健走
+  static const int badminton = 0x09; // 羽毛球
+  static const int football = 0x0A; // 足球
+  static const int mountaineering = 0x0B; // 登山
+  static const int pingPang = 0x0C; // 乒乓球
+  static const int freeMode = 0x0D; // 自由模式
+  static const int indoorRunning = 0x0E; // 室内跑步
+  static const int outdoorRunning = 0x0F; // 户外跑步
+  static const int outdoorWalking = 0x10; // 户外步行
+  static const int indoorWalking = 0x11; // 室内步行
+  static const int runMode = 0x12; // 走跑模式
+  static const int indoorRiding = 0x13; // 室内骑行
+  static const int stepper = 0x14; // 踏步机
+  static const int rowingMachine = 0x15; // 划船机
+  static const int realTimeMonitoring = 0x16; // 实时监护
+  static const int situps = 0x17; // 仰卧起坐
+  static const int jumping = 0x18; // 跳跃运动
+  static const int weightTraining = 0x19; // 重量训练
+  static const int yoga = 0x1A; // 瑜伽
+  static const int onfoot = 0x1B; // 徒步
+  static const int volleyball = 0x1C; // 排球
+  static const int kayak = 0x1D; // 皮划艇
+  static const int rollerSkating = 0x1E; // 轮滑
+  static const int tennis = 0x1F; // 网球
+  static const int golf = 0x20; // 高尔夫
+  static const int ellipticalMachine = 0x21; // 椭圆机
+  static const int dance = 0x22; // 舞蹈
+  static const int rockClimbing = 0x23; // 攀岩
+  static const int aerobics = 0x24; // 健身操
+  static const int otherSports = 0x25; // 其它运动
+}
+ble.appControlSport([DeviceSportState.start, DeviceSportType.run], (res) => {
+
+=== PAGE 44 ===
+44 / 45
+14
+ 定制相关
+14.1
+ 获取 
+CGM
+ 设备信息
+复制代码
+14.2
+ 查询与删除设备历史数据
+复制代码
+14.2.1
+ 查询设备数据
+复制代码
+14.2.2
+ 删除设备数据
+复制代码
+15
+ 名⽚
+15.1
+ 查询名⽚
+复制代码
+uni.hideLoading();
+console.log(res.data);
+});
+参数
+cardType
+ble.queryBusinessCard(3, (res) => {
+
+=== PAGE 45 ===
+45 / 45
+15.2
+ 设置名⽚
+复制代码
+uni.hideLoading();
+console.log(res.data);
+});
+参数
+type
+content
+ble.sendBusinessCard([3,"https://me.wechat/xxxx"], (res) => {
+uni.hideLoading();
+console.log(res.data);
+});

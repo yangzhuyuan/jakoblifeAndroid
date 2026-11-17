@@ -1,0 +1,755 @@
+=== PAGE 1 ===
+Uniapp SDK API V2 接⼝⽂档
+本⽂档仅描述由  demo/yc_uniapp_plugin/sdk/index.js 导出的接⼝：⼊参、回调返回值、相关枚举及
+说明。
+统⼀约定：凡经  invokeBle 调⽤的业务接⼝，成功 / 失败回调形态经  normalizeResult 规范为对象  {
+code: number, data: any, message: string }。
+code 含义（桥接层）
+code 说明
+0 成功
+-1 原⽣异常或调⽤失败
+-2 原⽣插件上不存在该⽅法：message 为  method not found: < ⽅法名 >
+原⽣业务内另常⻅  PLUGIN_STATE： 0 成功、 1 失败、 2 设备不⽀持（与上表  -1/-2 不同体系，以实际  res 为
+准）。
+调⽤形式：标准写法为  fn( 参数 , callback)；末位为  function 时⼀律视为回调。兼容  fn(callback)、
+fn(a, callback) 等（parseLegacyArgs）。
+事件类接⼝（on* / off* / addUniversalEventListener）：不使⽤上述  { code, data, message }，
+回调参数为  globalEvent 下发的  原⽣  payload（结构依事件类型⽽定）。
+⼀、枚举与常量对象
+PLUGIN_STATE
+键 值 说明
+SUCCEED 0成功
+FAILED 1失败
+UNAVAILABLE2设备不⽀持该能⼒
+HEALTH_DATA_TYPE （ queryDeviceHealthData / deleteDeviceHealthData 的  type ）
+键 值 说明
+STEP 0步数、距离、卡路⾥
+SLEEP 1睡眠
+HEART_RATE 2⼼率
+BLOOD_PRESSURE 3⾎压
+COMBINED 4综合数据
+API V2 接⼜⽂档 .md 2026-11-04
+1 / 21
+
+=== PAGE 2 ===
+键 值 说明
+INVASIVE_COMPREHENSIVE5有创综合数据
+SPORT_MODE 6运动模式记录
+BODY_INDEX 7体征指数数据
+SPORT_STATE （ appControlSport 参数数组第⼀项）
+键 值
+STOP 0
+START 1
+PAUSE 2
+CONTINUE3
+SPORT_TYPE （ appControlSport 参数数组第⼆项，⼗六进制）
+键 值 键 值
+NONE 0x00FREE_MODE 0x0D
+RUN 0x01INDOOR_RUNNING 0x0E
+SWIMMING 0x02OUTDOOR_RUNNING 0x0F
+RIDING 0x03OUTDOOR_WALKING 0x10
+FITNESS 0x04INDOOR_WALKING 0x11
+ROPE_SKIPPING 0x06RUN_MODE 0x12
+PLAY_BALL 0x07INDOOR_RIDING 0x13
+WALK 0x08STEPPER 0x14
+BADMINTON 0x09ROWING_MACHINE 0x15
+FOOTBALL 0x0A REAL_TIME_MONITORING0x16
+MOUNTAINEERING 0x0B SITUPS 0x17
+PING_PANG 0x0C JUMPING 0x18
+WEIGHT_TRAINING0x19YOGA 0x1A
+ON_FOOT 0x1B VOLLEYBALL 0x1C
+KAYAK 0x1D ROLLER_SKATING 0x1E
+TENNIS 0x1F GOLF 0x20
+ELLIPTICAL_MACHINE0x21DANCE 0x22
+API V2 接⼜⽂档 .md 2026-11-04
+2 / 21
+
+=== PAGE 3 ===
+键 值 键 值
+ROCK_CLIMBING 0x23AEROBICS 0x24
+OTHER 0x25
+MEASURE_TYPE （ appControlMeasureHealthData 参数数组第⼆项）
+键 值 说明
+HEART_RATE 0⼼率
+BLOOD_OXYGEN2⾎氧
+TEMPERATURE4体温
+BLOOD_GLUCOSE5⾎糖
+HRV 10HRV
+PRESSURE 12压⼒
+LANGUAGE （ setDeviceLanguage ）
+键 值
+ENGLISH0
+CHINESE1
+WEARING_POSITION （ setDeviceWearingPosition ）
+键 值
+LEFT 0
+RIGHT1
+SYSTEM_OPERATOR （ deviceSystemOperator 的  mode ）
+键 值 说明
+SHUTDOWN 1关机
+TRANSPORTATION2运输模式
+RESET_RESTART 3复位重启
+ACTIVE_DISCONNECT4仅  Android ：设备主动断连； iOS 勿⽤
+SKIN_COLOR （ setDeviceSkinColor ）
+键 值
+LEVEL_0 ~ LEVEL_30 ~ 3
+API V2 接⼜⽂档 .md 2026-11-04
+3 / 21
+
+=== PAGE 4 ===
+GENDER （ setDeviceUserInfo 第三项为性别时）
+键 值
+MALE 0
+FEMALE1
+DEVICE_MCU （ deviceUpgrade 的  mcuType ）
+键 值 说明
+NRF528320Nordic nRF52832
+RTK8762C1Realtek 8762C
+RTK8762D2Realtek 8762D
+JL701N 3杰理  701n
+JL632N 4杰理  632n
+DEVICE_INFO_PUSH_TYPE （ setDeviceInfoPushByTypes / buildDeviceInfoPushWire ）
+键 值 键 值
+CALL 0SMS 1
+EMAIL 2WECHAT 3
+QQ 4WEIBO 5
+FACEBOOK6TWITTER 7
+MESSENGER8WHATSAPP9
+LINKEDIN10INSTAGRAM11
+SKYPE 12LINE 13
+SNAPCHAT14TELEGRAM15
+OTHER 16VIBER 17
+ZOOM 18TIKTOK 19
+KAKAOTALK20
+⼆、核⼼层
+getBle()
+⼊参：⽆
+返回值：object — 当前平台原⽣插件实例（ Android ：bluetooth-ycSdkPlugin； iOS ：
+DCTestUniPlugin），单例缓存。
+说明：⾸次调⽤时  requireNativePlugin 并缓存；⾮  App 环境⾏为依赖条件编译。
+API V2 接⼜⽂档 .md 2026-11-04
+4 / 21
+
+=== PAGE 5 ===
+getPlatform()
+⼊参：⽆
+返回值：'android' | 'ios' | 'other'
+说明：基于  uni.getSystemInfoSync().platform 缓存结果。
+isAndroid() / isIOS()
+⼊参：⽆
+返回值：boolean
+说明：是否对应平台。
+resetPlugin()
+⼊参：⽆
+返回值：⽆
+说明：清空插件单例与平台缓存，⽤于测试或强制重新加载插件。
+ensureCallback(cb)
+⼊参：cb — 任意值
+返回值：function — 若  cb 为函数则返回  cb，否则返回空函数。
+说明：防⽌空回调导致异常。
+normalizeResult(res, fallbackMessage?)
+⼊参：res — 原⽣回调对象或任意值；fallbackMessage — 可选字符串
+返回值：{ code, data, message }
+说明：将⾮标准返回整理为统⼀结构。
+normalizeError(err, fallbackMessage?)
+⼊参：err；fallbackMessage 默认  'native call failed'
+返回值：{ code: -1, data: null, message }
+说明：构造错误结果对象。
+parseLegacyArgs(rawArgs, defaultParams?)
+⼊参：rawArgs — 类数组（通常为  arguments）；defaultParams — ⽆参时的默认第⼀参
+返回值：{ params, callback }
+说明：从可变参数中解析「最后⼀项回调」与「前⾯合并为  params」。
+invokeSafely(callNative, callback, fallbackMessage?)
+⼊参：callNative(done) — done 为单次回调；callback；fallbackMessage
+返回值：⽆（通过  callback 异步返回）
+说明： try/catch 包裹，保证只调⽤⼀次  done。
+invokeBle(ble, methodName, nativeArgs, callback, fallbackMessage?)
+API V2 接⼜⽂档 .md 2026-11-04
+5 / 21
+
+=== PAGE 6 ===
+⼊参：ble — 原⽣实例；methodName — ⽅法名字符串；nativeArgs — 传给原⽣的参数数组；
+callback；fallbackMessage
+返回值：⽆；callback 收到  { code, data, message } 或  code:-2
+说明：若⽅法不存在则同步回调  code:-2，不调⽤原⽣。
+invokeBleRepeatable(ble, methodName, nativeArgs, callback, fallbackMessage?)
+⼊参：同  invokeBle
+返回值：⽆；允许原⽣多次回调  callback（每次均  normalizeResult）。
+说明：⽤于分段传输类接⼝（如  collectEcgDataWithIndex、queryCollectDataInfo）。禁⽌⽤
+于应只触发⼀次的副作⽤接⼝。
+normalizePluginCode(raw)
+⼊参：raw — number 或可解析为整数的  string
+返回值：number
+说明：与  normalizeResult 内  code 规范化逻辑⼀致。
+getPluginActionToastOptions(code, actionLabel?)
+⼊参：code — 多为  PLUGIN_STATE ⻛格数值；actionLabel 默认  ' 操作 '
+返回值：{ title: string, icon: 'success' | 'error' }
+说明：根据业务  code ⽣成简短  Toast ⽂案（成功⽤  actionLabel 作  title）。
+三、设备连接（ modules/device.js ）
+initPlugin(callback)
+⼊参：callback(res)
+回调：{ code, data, message }；原⽣⽅法  initPlugin([])
+说明：初始化蓝⽛插件，应在扫描 / 连接前调⽤。
+scanDevice(timeout, callback) / scanDevice(callback)
+⼊参：timeout — 扫描超时秒数，number，默认  5 ；callback
+回调：{ code, data, message }；data 常为设备数组（含  name、macAddress、
+identifier、rssiValue 等，以原⽣为准）。
+说明： Android 内会先请求定位与蓝⽛相关系统权限再扫描。
+connectDevice(address | { address }, callback) / connectDevice(callback)
+⼊参：字符串  MAC/ 标识，或对象含  address；callback
+回调：{ code, data, message }
+说明：连接指定  BLE 设备。
+disconnectDevice(identifier | { identifier }, callback)
+⼊参：字符串  identifier 或  { identifier } ；callback
+回调：{ code, data, message }
+API V2 接⼜⽂档 .md 2026-11-04
+6 / 21
+
+=== PAGE 7 ===
+说明： Android 侧原⽣调⽤⽆参  disconnectDevice，忽略  identifier； iOS 调⽤
+disConnectDevice([identifier])，需传⼊有效标识。
+getBluetoothState(callback)
+⼊参：callback
+回调：{ code, data, message }
+说明：查询系统蓝⽛开关等状态。
+stopScanDevice(callback)
+⼊参：callback
+回调：{ code, data, message }
+说明：停⽌当前扫描。
+clearQueue(callback)
+⼊参：callback
+回调：{ code, data, message }
+说明：清空原⽣指令队列。
+setReconnectEnabled(enabled?, callback)
+⼊参：enabled — boolean，默认  true；或仅  callback
+回调：{ code, data, message }
+说明：是否允许  SDK ⾃动重连。
+resetBond(callback)
+⼊参：callback
+回调：{ code, data, message }
+说明：重置配对相关状态（依原⽣实现）。
+setupBlutetoothState(state, callback)
+⼊参：state — number，默认  0 ；callback
+回调：{ code, data, message }
+说明：蓝⽛状态相关设置（⽅法名保留拼写  Blutetooth ）。
+settingHandWear(callback)
+⼊参：callback
+回调：{ code, data, message }
+说明：佩戴⼿等设置（依原⽣）。
+四、健康数据（ modules/health.js ）
+queryDeviceHealthData(type, callback)
+⼊参：type — 0~7，⻅  HEALTH_DATA_TYPE；callback
+回调：{ code, data, message }
+API V2 接⼜⽂档 .md 2026-11-04
+7 / 21
+
+=== PAGE 8 ===
+说明：从设备同步指定类型健康数据。
+deleteDeviceHealthData(type, callback)
+⼊参：type — 与查询相同  0~7；callback
+回调：{ code, data, message }
+说明：删除设备上对应类型数据。
+queryStep / querySleep / queryHeartRate / queryBloodPressure / queryCombinedData /
+queryInvasiveComprehensiveData / querySportModeRecord /
+queryBodyIndexData(callback)
+⼊参：仅  callback
+回调：同  queryDeviceHealthData
+说明：分别等价于  queryDeviceHealthData(0..7, callback) 。
+deleteStep / deleteSleep / deleteHeartRate / deleteBloodPressure / deleteCombinedData /
+deleteInvasiveComprehensiveData / deleteSportModeRecord /
+deleteBodyIndexData(callback)
+⼊参：仅  callback
+回调：同  deleteDeviceHealthData
+说明：分别等价于  deleteDeviceHealthData(0..7, callback) 。
+五、设备信息查询（ modules/query.js ）
+以下接⼝均⽆业务⼊参（除回调外），原⽣参数为  []。
+queryDeviceBasicInfo(callback) / queryDeviceMacAddress(callback) /
+queryDeviceModel(callback) / queryDeviceMCU(callback)
+回调：{ code, data, message }；data 多为字符串（依原⽣）。
+说明：查询基本信息、 MAC 、型号、 MCU 平台描述。
+getDeviceFeature(callback)
+回调：{ code, data, message }；data 为设备能⼒结构（双端对⻬，以原⽣为准）。
+说明：查询设备⽀持的功能列表。
+queryDeviceModelStatus(callback)
+回调：{ code, data, message }
+说明：查询设备功能开关类状态。
+六、设备设置（ modules/setting.js ）
+setDeviceSyncPhoneTime(callback)
+⼊参：callback
+回调：{ code, data, message }
+API V2 接⼜⽂档 .md 2026-11-04
+8 / 21
+
+=== PAGE 9 ===
+说明：将⼿机时间同步到设备。
+setDeviceStepGoal(steps, callback)
+⼊参：steps — number；callback
+回调：{ code, data, message }
+说明：设置⽇步数⽬标。
+setDeviceSleepGoal([hour, minute], callback)
+⼊参： [ ⼩时 , 分钟 ] ；callback
+回调：{ code, data, message }
+说明：设置睡眠时⻓⽬标。
+setDeviceUserInfo([heightCm, weightKg, gender, age], callback)
+⼊参：身⾼、体重、性别（ GENDER ）、年龄；callback
+回调：{ code, data, message }
+说明：写⼊⽤户档案到设备。
+setDeviceSkinColor(level, callback)
+⼊参：level — SKIN_COLOR；callback
+回调：{ code, data, message }
+说明：⽪肤颜⾊等级，影响部分传感器算法。
+setDeviceUnit([d1,d2,d3,d4,d5,d6], callback)
+⼊参： 6 元数组：距离、体重、体温、时间 (0=12h/1=24h) 、⾎糖、尿酸等单位开关；callback
+回调：{ code, data, message }
+说明：0/1 表示国际 / 英制等（⻅源码注释）。
+setDeviceNotDisturb([on, sh, sm, eh, em], callback)
+⼊参：on 可为  boolean 或  0/1；后四项为起⽌时分；内部规范为五元  number 数组。
+回调：{ code, data, message }
+说明：勿扰时段。
+setDeviceLanguage(lang, callback)
+⼊参： LANGUAGE ；callback
+回调：{ code, data, message }
+说明：设备界⾯语⾔。
+setDeviceSedentary(number[], callback)
+⼊参：久坐参数数组（⾄少  9 个数字：两段时段起⽌  + 间隔分钟，⻅源码注释示例）。
+回调：{ code, data, message }
+说明：久坐提醒。
+setDeviceWearingPosition(position, callback)
+API V2 接⼜⽂档 .md 2026-11-04
+9 / 21
+
+=== PAGE 10 ===
+⼊参：WEARING_POSITION；callback
+回调：{ code, data, message }
+说明：左 / 右⼿佩戴。
+setPhoneSystemInfo([type, versionStr] | null, callback)
+⼊参： iOS 可传  [ 系统类型 , 版本 ] 或  null ⽤默认； Android 忽略  params，内部⽆参调原⽣。
+回调：{ code, data, message }
+说明：下发⼿机系统信息给设备。
+setDeviceAntiLost(enabled, callback)
+⼊参：boolean；callback
+回调：{ code, data, message }
+说明：防丢开关。
+setDeviceInfoPush([on, sub1, sub2, sub3], callback)
+⼊参：⻓度  4 的整数数组（总开关  + 三组⼦开关位掩码）；callback
+回调：{ code, data, message }
+说明：消息推送位掩码； iOS 原⽣侧可能仅保留兼容所需字段，与  Android 完整参数⾏为可能不⼀致。
+setDeviceInfoPushByTypes({ enabled?, types }, callback)
+⼊参： options.enabled 默认  true； options.types 为  DEVICE_INFO_PUSH_TYPE 数值数组；
+callback
+回调：同  setDeviceInfoPush
+说明：内部  buildDeviceInfoPushWire 转成四元组再调⽤  setDeviceInfoPush。
+buildDeviceInfoPushWire(enabled, types)
+⼊参：enabled — boolean；types — number[]
+返回值：[number, number, number, number] — [on, sub1, sub2, sub3]
+说明：纯函数，⽆回调；⽤于⾃定义拼接后与  setDeviceInfoPush 组合。
+setDeviceHealthMonitoringMode([mode, intervalMin], callback)
+⼊参：mode 0 关  / 1 开；间隔分钟；callback
+回调：{ code, data, message }
+说明：⼼率⾃动监测类健康监测模式。
+setDeviceTemperatureMonitoringMode([mode, interval], callback)
+⼊参：⼆元数组；callback
+回调：{ code, data, message }
+说明：已标记废弃，仅兼容保留。
+setDeviceHeartRateAlarm([on, max, min], callback)
+setDeviceBloodPressureAlarm([on, sbpMax, dbpMax, sbpMin, dbpMin], callback)
+API V2 接⼜⽂档 .md 2026-11-04
+10 / 21
+
+=== PAGE 11 ===
+setDeviceBloodOxygenAlarm([on, minSpO2], callback)
+setDeviceRespirationRateAlarm([on, max, min], callback)
+setDeviceTemperatureAlarm([on, hiInt, hiDec, loInt, loDec], callback)
+⼊参：各数组含义⻅源码注释；callback
+回调：{ code, data, message }
+说明：各类⽣理报警阈值。
+queryDeviceTheme(callback)
+⼊参：callback
+回调：{ code, data, message }
+说明：查询当前主题信息。
+setDeviceTheme(index, callback)
+⼊参：主题索引  number；callback
+回调：{ code, data, message }
+说明：切换主题。
+setDeviceWristBrightScreen(enabled, callback)
+⼊参：boolean；callback
+回调：{ code, data, message }
+说明：抬腕亮屏。
+setDeviceSleepReminder([hour, minute, weekMask], callback)
+⼊参：第三项为星期位掩码（周⼀ =1 … 周⽇ =64 ，启⽤ =128 ）；callback
+回调：{ code, data, message }
+说明：睡眠提醒时间。
+setDevicePeriodicReminderTask([type, sh, sm, eh, em, interval, repeat, content], callback)
+⼊参： 8 元数组，⻅源码注释（喝⽔ / 吃药、时段、间隔、星期掩码、⽂案）；callback
+回调：{ code, data, message }
+说明：定时提醒任务。
+settingFindPhone([count, intervalSec], callback)
+⼊参：提醒次数、间隔秒；callback
+回调：{ code, data, message }
+说明：让⼿表振动 / 响铃找⼿机；内部调⽤原⽣  findDevice。
+setDeviceDisplayBrightness(level, callback)
+⼊参：0x00~0x05 等亮度档位（⻅源码注释）；callback
+回调：{ code, data, message }
+说明：屏幕亮度。
+API V2 接⼜⽂档 .md 2026-11-04
+11 / 21
+
+=== PAGE 12 ===
+restoreFactorySettings(callback)
+⼊参：callback
+回调：{ code, data, message }
+说明：恢复出⼚设置。
+七、 App 侧控制（ modules/appController.js ）
+appControlTakePhoto(enabled, callback)
+⼊参：enabled — boolean，true 进⼊拍照遥控；callback
+回调：{ code, data, message }
+说明： App 控制设备侧拍照快⻔相关⾏为。
+appControlSport([sportState, sportType], callback)
+⼊参：SPORT_STATE、SPORT_TYPE；callback
+回调：{ code, data, message }
+说明：开始 / 暂停 / 停⽌ / 继续运动。
+appControlMeasureHealthData([start, measureType], callback)
+⼊参：start — boolean；measureType — MEASURE_TYPE；callback
+回调：{ code, data, message }
+说明：开始 / 停⽌某项健康测量；实时数据多通过事件上报。
+appStartBloodMeasurement([flag], callback)
+⼊参： [1] 开始充⽓⾎压、 [0] 停⽌；callback
+回调：{ code, data, message }
+说明：充⽓式⾎压测量控制。
+startMeasureHeartRate / stopMeasureHeartRate(callback)
+startMeasureBloodOxygen / stopMeasureBloodOxygen(callback)
+startMeasureTemperature / stopMeasureTemperature(callback)
+startMeasureBloodGlucose / stopMeasureBloodGlucose(callback)
+startMeasureHRV / stopMeasureHRV(callback)
+startMeasurePressure / stopMeasurePressure(callback)
+startBloodPressureMeasurement / stopBloodPressureMeasurement(callback)
+⼊参：仅  callback
+回调：同  appControlMeasureHealthData 或  appStartBloodMeasurement
+说明：对  appControlMeasureHealthData / appStartBloodMeasurement 的固定参数封装。
+deviceToApp(callback)
+API V2 接⼜⽂档 .md 2026-11-04
+12 / 21
+
+=== PAGE 13 ===
+⼊参：callback
+回调：{ code, data, message }
+说明：设备通知  App 进⼊ / 退出拍照模式⽅向，与  appControlTakePhoto 相对。
+⼋、设备控制（ modules/deviceController.js ）
+findDevice([vibrateType, ringType], callback)
+⼊参：振动类型、响铃类型，示例  [0, 1]；callback
+回调：{ code, data, message }
+说明：查找设备（振动 / 响铃）。
+deviceSystemOperator(mode, callback)
+⼊参：mode — SYSTEM_OPERATOR，合法范围  Android 1~4、 iOS 1~3；传⼊  0 时  SDK 会警告并映射
+为  3 。
+回调：{ code, data, message }
+说明：关机、运输模式、复位重启等。
+bloodPressureCalibration([sbp, dbp], callback)
+⼊参：收缩压、舒张压；callback
+回调：{ code, data, message }
+说明：⾎压校准。
+temperatureCalibration(callback)
+⼊参：callback
+回调：{ code, data, message }
+说明：体温校准流程（⽆  JS 侧业务参数）。
+bloodGlucoseCalibration([mode, intPart, tenth, inputUnit?], callback)
+⼊参：mode 为场景（ 0 空腹等）；⾎糖值为  intPart + tenth/10 ；inputUnit 可选  0 mmol/L 、 1
+mg/dL；callback
+回调：{ code, data, message }
+说明：⾎糖校准，单位规则⻅源码注释。
+sendTodayWeather / sendTomorrowWeather([type, cur, high, low], callback)
+⼊参：天⽓类型、当前温、最⾼、最低；callback
+回调：{ code, data, message }
+说明：同步今⽇ / 明⽇天⽓到设备。
+uricAcidCalibration(value, callback)
+⼊参：尿酸  µmol/L 数值；callback
+回调：{ code, data, message }
+说明：尿酸校准。
+API V2 接⼜⽂档 .md 2026-11-04
+13 / 21
+
+=== PAGE 14 ===
+bloodFatCalibration(valueStr, callback)
+⼊参：⾎脂  mmol/L 字符串；callback
+回调：{ code, data, message }
+说明：⾎脂校准。
+appPushNotifications([type, title, content], callback)
+⼊参：通知类型、标题、正⽂；callback
+回调：{ code, data, message }
+说明：仅  Android 有效（依注释）。
+sendBusinessCard([cardType, url], callback)
+queryBusinessCard(type, callback)
+⼊参：名⽚类型、 URL 或类型；callback
+回调：{ code, data, message }
+说明：名⽚下发与查询。
+updateJieLiDeviceContacts(contacts[], callback)
+queryJieLiDeviceContacts(callback)
+⼊参：{ name, phone }[] 或仅回调
+回调：{ code, data, message }
+说明：杰理设备通讯录读写。
+realTimeDataUpload([switch, dataType], callback)
+⼊参：0/1 开关、数据类型；callback
+回调：{ code, data, message }
+说明：实时数据上传开关。
+sendDeviceMenstrualCycle([year, cycleDays, durationDays], callback)
+⼊参：示例⻅源码；callback
+回调：{ code, data, message }
+说明：⽉经周期下发（参数语义以设备协议为准）。
+sendPhoneUUIDToDevice(uuid, callback)
+⼊参： UUID 字符串；callback
+回调：{ code, data, message }
+说明：绑定校验⽤⼿机  UUID 。
+updateDeviceContacts(contacts[], callback)
+⼊参：{ name, phone }[]；callback
+回调：{ code, data, message }
+说明：⾮杰理  YC 设备通讯录更新。
+API V2 接⼜⽂档 .md 2026-11-04
+14 / 21
+
+=== PAGE 15 ===
+appPushContacts(callback) / appNewPushContacts(callback)
+⼊参：callback
+回调：{ code, data, message }
+说明：旧版  / 新版通讯录全量推送协议。
+setupDeviceControlObserver(callback)
+⼊参：callback
+回调：{ code, data, message }，可能多次（依原⽣）
+说明：设备侧操作观察者（闹钟等）；需在适当时机取消（由业务与原⽣约定）。
+九、 ECG （ modules/ecg.js ）
+startECGMeasurement(callback) / stopECGMeasurement(callback)
+⼊参：callback
+回调：{ code, data, message }；停⽌时  data 可能含  nativeState、
+stopAckTreatedAsSuccess 等（⻅源码注释）。
+说明：开始 / 结束实时  ECG ；波形经  globalEventdeviceRealECG 推送。
+getECGResult(params, callback)
+⼊参：number | number[] — 设备⼼率占位或  [deviceHeartRate, deviceHRV]，默认  0 ；
+callback
+回调：{ code, data, message }
+说明：拉取当前会话算法结果。
+collectEcgList(callback)
+⼊参：callback
+回调：{ code, data, message }
+说明： ECG 历史列表，等价原⽣  collectEcgList。
+collectEcgDataWithIndex([dataType, index] | [index], callback)
+⼊参：推荐  [0, index]；仅  [index] 时原⽣按  ECG 兼容；callback
+回调：可多次；{ code, data, message }（分段同步进度等）。
+说明：按索引拉取单条  ECG 存储数据。
+appEcgTestStart(callback) / getAIDiagnosisResult(callback)
+⼊参：callback
+回调：{ code, data, message }
+说明： ECG 测试启动、 AI 诊断结果拉取（依原⽣能⼒）。
+deleteHistoryListData(params, callback)
+⼊参：params — 原⽣约定数组或结构（⻅设备协议）；callback
+回调：{ code, data, message }
+API V2 接⼜⽂档 .md 2026-11-04
+15 / 21
+
+=== PAGE 16 ===
+说明：删除历史列表类数据。
+⼗、 PPG （ modules/ppg.js ）
+实时  PPG 数据不⾛这⾥的回调，⾛原⽣全局事件  deviceMultiChannelPPGData（⽤  onPPG / offPPG 监
+听，⻅「⼗五、事件」）；这⾥的回调只表示指令下发结果。
+测量 PPG 通过 appControlWave 即可启动测量， PPG 参数与实时蔡采样率使⽤默认即可。
+开启流程：  1.appControlWave 开启 PPG 上报，需要连续发送两次，参数不同：[1, 0x04]、[1, 0x08]，
+SDK demo 中已封装成  startPpgUpload
+关闭流程：  1.appControlWave 关闭 PPG 上报，需要连续发送两次，参数不同：[0, 0x04]、[0, 0x08]，
+SDK demo 中已封装成  stopPpgUpload
+appConfigureRealTimePpg(params, callback)
+⼊参：params — 固定  8 项数组，顺序与原⽣形参⼀⼀对应，⻅下表；callback
+回调：{ code, data, message }；code 为  PLUGIN_STATE（ 0 下发成功、 1 失败、 2 设备不⽀
+持），data 为  SDK 返回的  hashMap
+说明：配置实时采集  PPG 参数，对应原⽣
+YCBTClient.appConfigureRealTimeAcquisitionOfPpg。 SDK 送出的是「⼀个数组参数」，原
+⽣按  JSONArray 取  8 个元素。组合数组的每个元素是单个位值⽽不是整字节，如  pd0~pd3 要写
+[0x01, 0x02, 0x04, 0x08]，不能写  [0x0F], 使⽤下⽅ toBitList 去转换。
+参数顺序与取值：
+下
+标 名称 形态 取值
+0ledCombination 整数数
+组
+使⽤的  LED 组合：0x01 绿光  / 0x02 红光  /
+0x04 红外光
+1proximityLed 整数 接近检测  LED 单值：0x01 绿光  / 0x02 红光  /
+0x04 红外光
+2redLightPdCombination 整数数
+组 红光通道  PD 组合：0x01 pd0 ~ 0x80 pd7
+3infraredLightPdCombination整数数
+组 红外通道  PD 组合，取值同上
+4greenLightPdCombination整数数
+组 绿光通道  PD 组合，取值同上
+5redLightLedCombination整数数
+组 红光通道  LED 通道组合，取值同  PD
+6infraredLightLedCombination整数数
+组 红外光通道  LED 通道组合，取值同  PD
+7greenLightLedCombination整数数
+组 绿光通道  LED 通道组合，取值同  PD
+API V2 接⼜⽂档 .md 2026-11-04
+16 / 21
+
+=== PAGE 17 ===
+appConfigureSampleRate([type, sampleRate], callback)
+⼊参：[type, sampleRate] 两个整数；callback
+回调：{ code, data, message }；code 为  PLUGIN_STATE，data 为  SDK 返回的  hashMap
+说明：配置实时采样率。type 为采样率所属类型，可⽤取值以设备 /SDK ⽂档为准，原⽣只校验个数与
+类型；个数不⾜或不是整数时由  JS 回调  code: -1。
+appQuerySampleRate(type, callback)
+⼊参：type — 整数，与  appConfigureSampleRate 的  type 对应；callback
+回调：{ code, data, message }；查询结果在  data（原⽣把  SDK 的  hashMap 放在  data ⾥）
+说明：查询实时采样率。原⽣按  int 取参，必须传裸整数，传数组会直接  ClassCastException；为
+兼容  [type] 这种写法，⻓度为  1 的数组会被⾃动取⾸元素。
+appControlWave([enable, type], callback)
+⼊参：[enable, type] 两个整数，enable 为  1 开  / 0 关；callback
+回调：{ code, data, message }；code 为  PLUGIN_STATE，data 为  SDK 返回的  hashMap
+说明：波形上传控制。type 的取值语义以设备 /SDK ⽂档为准，原⽣只校验个数与类型。
+startPpgUpload(onStep) / stopPpgUpload(onStep)
+⼊参：onStep(res, meta) — 每条指令的回调各触发⼀次；meta 为  { index, total, enable,
+channel }
+回调：res 即  appControlWave 的  { code, data, message }，共触发两次
+说明：开启时依次下发  [1, 0x04]、[1, 0x08]，关闭时依次下发  [0, 0x04]、[0, 0x08]。两条
+指令串⾏下发（第⼀条回调后才发第⼆条）：并发进同⼀条  BLE 队列没有顺序保证，且原⽣
+UniJSCallback ⾛  invoke() ⼀次性回调。meta.index === meta.total 即最后⼀条，可⽤于启
+动⾃动关闭倒计时。
+toBitList(value)
+⼊参：value — number，要转换的  byte 值
+返回值：number[] — 命中的位值列表，按位值降序；value 为  0 时返回空数组，属合法结果
+说明：纯函数，⽆回调。与原⽣  com.yucheng.ycbtsdk.utils.ByteUtil.toBitList(int) 等
+价（已⽤  JVM 直接调⽤  SDK 原版逐值⽐对），如  0x06 → [4, 2]、0x0F → [8, 4, 2, 1]、0xFF
+→ [128, 64, 32, 16, 8, 4, 2, 1]。
+⼗⼀、 OTA （ modules/ota.js ）
+deviceUpgrade({ mcuType, firmwareUrl }, callback)
+⼊参：mcuType — DEVICE_MCU；firmwareUrl — http(s) 的  .zip 或本机绝对路径（ / 开头）；
+callback
+回调：{ code, data, message }
+说明：双端统⼀传  [[mcuType, firmwareUrl]] 给原⽣。
+⼗⼆、表盘（ modules/watchFace.js ）
+queryWatchFaceInfo(callback) / queryDeviceDisplayParametersInfo(callback)
+API V2 接⼜⽂档 .md 2026-11-04
+17 / 21
+
+=== PAGE 18 ===
+⼊参：callback
+回调：{ code, data, message }
+说明： YC 表盘信息、显示参数（ JL/ 屏幕相关）。
+changeWatchFace(watchFaceId, callback) / deleteWatchFace(watchFaceId, callback)
+⼊参：表盘  ID number；callback
+回调：{ code, data, message }
+说明：切换 / 删除  YC 表盘。
+installWatchFace([install, id, t1, t2, url], callback)
+⼊参：是否安装、表盘  ID 、类型占位、 URL ；callback
+回调：{ code, data, message }
+说明：安装或卸载表盘资源。
+queryDeviceCustomWatchFaceInfo(binFilePath, callback)
+⼊参：本地  .bin 路径字符串；callback
+回调：{ code, data, message }
+说明： YC ⾃定义表盘信息查询。
+changeJieLiWatchFace(name, callback) / deleteJieLiWatchFace(name, callback)
+⼊参：表盘名称字符串；callback
+回调：{ code, data, message }
+说明：杰理表盘切换 / 删除。
+installJieLiWatchFace([name, localPath], callback)
+⼊参：名称与本地资源路径；callback
+回调：{ code, data, message }
+说明：从本地安装杰理表盘。
+installJieLiCustomWatchFace([name, bg, thumb, timePos, color], callback)
+⼊参： 5 字符串项（时间位置如  "100,50"，颜⾊如  "#FFFFFF"）； iOS 可扩展  11 项数值（⻅源码注
+释）；callback
+回调：{ code, data, message }
+说明：杰理⾃定义表盘安装。
+downloadCustomJieLiDial(callback) / downloadCustomDial(callback)
+⼊参：callback
+回调：{ code, data, message }
+说明：下载⾃定义表盘资源（ JL / ⾮  JL ）。
+installCustomWatchFace([id, dest, bg, thumb, tx, ty, r, g, b], callback)
+⼊参： 9 元数组，⻅源码注释；callback
+API V2 接⼜⽂档 .md 2026-11-04
+18 / 21
+
+=== PAGE 19 ===
+回调：{ code, data, message }
+说明：⾮杰理⾃定义表盘完整参数安装。
+⼗三、采集数据（ modules/collection.js ）
+queryCollectDataBasicInfo(type, callback)
+⼊参：type — 0 表示  ECG 采集数据；callback
+回调：{ code, data, message }
+说明：查询采集条数与索引范围等元信息。
+queryCollectDataInfo([type, index], callback)
+⼊参：[0, index] 等；callback
+回调：可多次；{ code, data, message }
+说明：按索引拉取采集详情（分段传输）。
+deleteCollectData([type, index], callback)
+⼊参： [ 数据类型 , 索引 ] ；callback
+回调：{ code, data, message }
+说明：删除指定采集条⽬。
+⼗四、⽇志（ modules/log.js ）
+getLogFilePath(type, callback)
+⼊参：type — 保留，传  ''；callback
+回调：{ code, data, message }；data 为路径字符串。
+说明： App/SDK ⽇志路径。
+getAppSdkLogPath(callback)
+⼊参：callback
+回调：同  getLogFilePath('', …)
+说明：等价于  getLogFilePath('', callback)。
+getJieLiLogPath(callback)
+⼊参：callback
+回调：{ code, data, message }
+说明：杰理设备⽇志；原⽣⽅法  getJLDeviceLogFilePath([false])。
+getDeviceLogFilePath(type, callback)
+⼊参：type 保留传  ''；callback
+回调：{ code, data, message }；data 为临时⽂件绝对路径。
+说明：设备通信⽇志落盘路径。
+⼗五、事件（ core/event.js ）
+API V2 接⼜⽂档 .md 2026-11-04
+19 / 21
+
+=== PAGE 20 ===
+以下⽆{ code, data, message }；on*(cb) 注册后由  globalEvent 触发  cb(payload)。
+统⼀事件  key 与底层  globalEvent 名
+统⼀  key Android / iOS 原⽣事件名（temperature 另含
+deviceRealBloodGlucose）
+bleStateChange bluetoothStateChange
+realtimeStep deviceRealStep
+sportData deviceRealSport
+deviceStateChange deviceInfo
+measurementResult deviceHealthDataMeasureStateChange
+heartRate deviceRealHeartRate
+bloodOxygen deviceRealBloodOxygen
+bloodPressure deviceRealBloodPressure
+temperature deviceRealTemperature + deviceRealBloodGlucose
+inflatableBloodPressurebloodData
+sportActivity deviceSportStateChange
+ecg deviceRealECG
+multiChannelPPG deviceMultiChannelPPGData
+onBleStateChange(cb) / offBleStateChange()
+onRealtimeStep(cb) / offRealtimeStep()
+onSportData(cb) / offSportData()
+onDeviceStateChange(cb) / offDeviceStateChange()
+onMeasurementResult(cb) / offMeasurementResult()
+onHeartRate(cb) / offHeartRate()
+onBloodOxygen(cb) / offBloodOxygen()
+onBloodPressure(cb) / offBloodPressure()
+onTemperature(cb) / offTemperature()
+onInflatableBloodPressure(cb) / offInflatableBloodPressure()
+onSportActivity(cb) / offSportActivity()
+onECG(cb) / offECG()
+API V2 接⼜⽂档 .md 2026-11-04
+20 / 21
+
+=== PAGE 21 ===
+onPPG(cb) / offPPG()
+⼊参：cb(payload)；off* ⽆参数，移除该  key 下通过  SDK 注册的全部监听（实现为对
+globalEvent.removeEventListener(eventName) ⽆区分回调）。
+说明：temperature 同时监听体温与⾎糖两路；offTemperature 会移除两路。 iOS ⾸次订阅前  SDK
+内会调⽤原⽣  addEventListener 做⼀次预热。multiChannelPPG 在映射表⾥虽登记了同名  iOS 事
+件，但  iOS 框架未实现第⼗节的四个  PPG ⽅法，实际仅  Android 有数据上报。
+addUniversalEventListener(eventKey, callback)
+⼊参：eventKey — 上表之⼀；callback(payload)
+说明：与对应  on* 使⽤同⼀套  EVENT_MAP。
+removeUniversalEventListener(eventKey)
+⼊参：eventKey
+说明：移除该  key 映射到的所有原⽣事件名上的监听（与  off* 同类）。
+getSupportedEvents()
+⼊参：⽆
+返回值：string[] — 所有⽀持的统⼀  eventKey 列表。
+说明：⽆回调，同步返回。
+API V2 接⼜⽂档 .md 2026-11-04
+21 / 21

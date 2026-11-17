@@ -80,10 +80,27 @@
 	const STORAGE_KEY = 'blood_pressure_timer_config';
 	/** 设备验证成功后 otaBP 的合法取值 */
 	const OTA_BP_VERIFY_OK_IDS = new Set([
+		'6986AF9F0656352E382E350741423536313043',
+		'69C0EB890656352E382E370741423536313043',
+		'6AB4877D0A56352E382E382D4F47530741423536313043',
 		'69D616630656352E382E380741423536313043',
 		'69E5814C0656352E382E390741423536313043',
 		'69E587830656352E382E380741423536313043'
 	]);
+
+	// 设备信息：4 字节构建标识 + 版本长度/版本 + 芯片名称长度/名称。
+	function readOtaFirmwareVersion(value) {
+		const hex = String(value || '').trim().toUpperCase();
+		if (!/^(?:[0-9A-F]{2})+$/.test(hex) || hex.length < 12) return '';
+		const versionLength = parseInt(hex.slice(8, 10), 16);
+		const versionEnd = 10 + versionLength * 2;
+		if (!versionLength || versionEnd + 2 > hex.length) return '';
+		const chipLength = parseInt(hex.slice(versionEnd, versionEnd + 2), 16);
+		if (!chipLength || versionEnd + 2 + chipLength * 2 !== hex.length) return '';
+		let version = '';
+		for (let i = 10; i < versionEnd; i += 2) version += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16));
+		return /^V\d+\.\d+(?:\.\d+)*$/.test(version) ? version : '';
+	}
 
 	export default {
 		data() {
@@ -330,7 +347,8 @@
 						let candidate = "";
 						if (OTA_BP_VERIFY_OK_IDS.has(otaBP)) {
 							candidate = otaBP;
-						} else if (Date.now() - started >= OTA_RES_FALLBACK_MS && OTA_BP_VERIFY_OK_IDS.has(
+						} else if (!otaBP && Date.now() - started >= OTA_RES_FALLBACK_MS &&
+							OTA_BP_VERIFY_OK_IDS.has(
 								otaRes)) {
 							candidate = otaRes;
 						}
@@ -388,16 +406,24 @@
 							console.log("【BPW1】otaBP:", uni.getStorageSync("otaBP"),
 								"verified:", verifiedId);
 							if (!OTA_BP_VERIFY_OK_IDS.has(verifiedId)) {
+								const version = readOtaFirmwareVersion(uni.getStorageSync(
+								'otaBP'));
+								const message = version ? that.$t(
+										'当前手表固件 {version} 未通过定时监测兼容性校验，请升级固件后重试。', {
+											version
+										}) :
+									that.$t('未收到有效的手表设备信息，请检查连接后重试。');
 								that.sending = false;
 								that.restoreStateOnFailure();
-								uni.showToast({
-									title: that.$t("请检查手表设备"),
-									icon: 'none',
-									duration: 2000
+								uni.showModal({
+									title: that.$t('提示'),
+									content: message,
+									showCancel: false,
+									confirmText: that.$t('确定')
 								});
 								uni.hideLoading();
 								uni.removeStorageSync("otaBP");
-								reject(new Error("设备验证失败"));
+								reject(new Error(message));
 								return;
 							}
 							const usedCachedOtaRes = !OTA_BP_VERIFY_OK_IDS.has(

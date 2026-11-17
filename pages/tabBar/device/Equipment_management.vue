@@ -64,19 +64,20 @@
 							:class="{ active: act === index }" @click="checkClick(index, item)">
 							<view class="item-content">
 								<image lazy-load class="imagesd" mode="aspectFit"
-									:src="getDeviceImage(item.deviceModelId)">
+									:class="{ 'virtual-device-image': isBPReaderDevice(item) }"
+									:src="getDeviceImage(item.deviceModelId, item.deviceSn)">
 								</image>
 								<view class="xinghao">
-									{{$t('型号') + (item.name==="BPW6"?"U19M/U16H":item.name)}}
+									{{isBPReaderDevice(item) ? $t('虚拟设备') : $t('型号') + (item.name==="BPW6"?"U19M/U16H":item.name)}}
 								</view>
 								<view class="device-sn">SN:{{item.deviceSn}}</view>
-								<view v-if="item.name==='JL-S260'||item.name==='JL-S100'||item.name==='ZK-B872B'">
+								<view v-if="isBPReaderDevice(item)||item.name==='JL-S260'||item.name==='JL-S100'||item.name==='ZK-B872B'">
 								</view>
 								<view v-else class="device-ble-status-badge"
 									:class="isDeviceBleConnected(item.mac) ? 'is-on' : 'is-off'">
 									{{ isDeviceBleConnected(item.mac) ? $t('设备已连接') : $t('设备未连接') }}
 								</view>
-								<view v-if="isWifiSettableDevice(item)" class="device-set-wifi-btn"
+								<view v-if="!isBPReaderDevice(item) && isWifiSettableDevice(item)" class="device-set-wifi-btn"
 									@click.stop="onSetWifiClick(item)">
 									{{ $t('设置wifi') }}
 								</view>
@@ -96,6 +97,7 @@
 </template>
 
 <script>
+	import { isBPReaderDeviceSn } from '@/pages/api/bpReaderDevice.js';
 	import { getDeviceBindingContext, recordBoundDevices, recordDeviceUnbound } from '@/pages/api/deviceBindingState.js';
 	import {
 		mapState,
@@ -144,6 +146,17 @@
 			this.unregisterBleConnectionListener();
 		},
 		methods: {
+			isBPReaderDevice(item) {
+				return !!item && isBPReaderDeviceSn(item.deviceSn);
+			},
+			showBPReaderDeviceNotice() {
+				uni.showModal({
+					title: this.$t('提示'),
+					content: this.$t('此设备为虚拟设备，无需解绑'),
+					showCancel: false,
+					confirmText: this.$t('确定')
+				});
+			},
 			...mapMutations(['setacktypes', 'setacktypes6']),
 
 			normalizeBleDeviceId(id) {
@@ -261,6 +274,7 @@
 				return !!(key && this.connectedBleMacSet[key]);
 			},
 			isWifiSettableDevice(item) {
+				if (this.isBPReaderDevice(item)) return false;
 				if (!item || !item.name) return false;
 				const name = item.name;
 				return name === 'JL-BP68W' || name === 'JL-BP67W' || name === 'ZK-B872' || name === 'ZK-B872B';
@@ -297,6 +311,15 @@
 				this.clearHeartbeatInterval();
 			},
 			checkClick(index, item) {
+				if (this.isBPReaderDevice(item)) {
+					this.act = -1;
+					this.deviceSn = '';
+					this.mac = '';
+					this.deviceModelId = '';
+					Vue.prototype.$globalTimers.isUnbinding = null;
+					this.showBPReaderDeviceNotice();
+					return;
+				}
 				this.act = index;
 				this.deviceModelConnectType = item.deviceModelConnectType;
 				this.deviceSn = item.deviceSn;
@@ -306,7 +329,8 @@
 				Vue.prototype.$globalTimers.isUnbinding = this.mac
 				this.refreshBleConnectionState();
 			},
-			getDeviceImage(deviceModelId) {
+			getDeviceImage(deviceModelId, deviceSn) {
+				if (isBPReaderDeviceSn(deviceSn)) return '/static/image/virtual-device.jpg';
 				const devicePictures = {
 					'30000': this.getLocaleImage('BPW1', '/static/image/BPW1.png', '/static/image/shoubiao1.png'),
 					'30001': this.getLocaleImage('BPW6', '/static/image/BPW6.jpg', '/static/image/BPW6.jpg'),
@@ -326,6 +350,7 @@
 				return lan === 'zh-Hans' || lan == 'zh-Hant' ? zhImage : enImage;
 			},
 			deleteDevice() {
+				if (isBPReaderDeviceSn(this.deviceSn)) return this.showBPReaderDeviceNotice();
 				if (this.act === -1) {
 					uni.showToast({
 						title: this.$t('请选择一个设备'),
@@ -346,6 +371,7 @@
 				});
 			},
 			handleDeleteConfirm(showModalRes) {
+				if (isBPReaderDeviceSn(this.deviceSn)) return this.showBPReaderDeviceNotice();
 				if (showModalRes.confirm) {
 					this.clearHeartbeatInterval();
 					if (this.deviceModelId === '10005' || this.deviceModelId === '10001' || this.deviceModelId ===
@@ -486,6 +512,7 @@
 			},
 			formatDeviceList(rows) {
 				return rows.map(item => {
+					if (this.isBPReaderDevice(item)) return { ...item, name: this.$t('虚拟设备') };
 					switch (item.deviceModelId) {
 						case '30000':
 							return {
@@ -552,6 +579,7 @@
 
 			},
 			getunbind(deviceSn, mac, deviceModelId) {
+				if (isBPReaderDeviceSn(deviceSn)) return this.showBPReaderDeviceNotice();
 				uni.request({
 					url: this.$url_APP_IP + this.$url_getunbind,
 					method: 'POST',
@@ -796,6 +824,11 @@
 		width: 70%;
 		height: 160rpx;
 		margin-top: 8rpx;
+	}
+
+	.bound-card .imagesd.virtual-device-image {
+		/* 补偿图片四周留白，使图标主体与手表图片接近等高。 */
+		transform: scale(1.15);
 	}
 
 	.bound-card .xinghao {

@@ -34,7 +34,7 @@
 		},
 
 		onLoad(opt) {
-			markDeviceBound();
+			markDeviceBound(opt.modelId);
 			const modelIdMap = {
 				"20000": "体脂秤",
 				"20001": "体脂秤",

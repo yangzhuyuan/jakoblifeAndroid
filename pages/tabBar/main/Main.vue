@@ -13,7 +13,7 @@
 							:armCuffHomeBp="armCuffHomeBp" :watchHomeBp="watchHomeBp" :lowPressure="lowPressure"
 							:pulse="pulse" :pulsetime="pulsetime" :xueyang="xueyang" :xueyangtimes="xueyangtimes"
 							:list="list" @update:list="list = $event" :binaji="binaji" :disabledsaaa="disabledsaaa"
-							:animation="animation" :tabActive="currentIndex === 0" :delate_icon="delate_icon"
+							:animation="animation" :tabActive="QX_HIDE && currentIndex === 0" :delate_icon="delate_icon"
 							:button_show="button_show" @measure-link="xueyaclicklink" @xueya-tap="xueya_tap"
 							@xueya-click="xueyaclick" @edit-cards="tiaozhen" @AI-note="clicknote"
 							@update:disabled="handleUpdateDisabled1" @card-click="listclisck" @bmi-tap="BMI_tap"
@@ -36,8 +36,15 @@
 			</swiper-item> -->
 			<!-- ECG end-->
 			<!-- 情绪（首页固定显示情绪页；绑 BPW6 时可点立即测量做 PPG） -->
-			<swiper-item>
-				<scroll-view scroll-y="true" :style="{height: screenHeight + 'px'}" class="scroll-view">
+			<swiper-item style="background: white;">
+				<scroll-view scroll-y="true" :style="{height: (screenHeight - 60) + 'px'}"
+					class="scroll-view home-pull-scroll"
+					:refresher-enabled="currentIndex === 1 && (homePullAllowed[1] || emotionRefreshing)"
+					:refresher-threshold="80" @scroll="onHomePullScroll(1, $event)"
+					@touchstart="onHomePullTouchStart(1, $event)" @touchmove="onHomePullTouchMove(1, $event)"
+					@touchend="onHomePullTouchEnd(1)" @touchcancel="onHomePullTouchEnd(1)"
+					:refresher-triggered="emotionRefreshing" @refresherrefresh="onHomePullRefresh(1)"
+					@refresherrestore="stopHomePullRefresh(1)" @refresherabort="stopHomePullRefresh(1)">
 					<view style="background: white;">
 						<view class="title_zs_ppg"></view>
 						<EmotionSwiperItem :sleep_alertdisabled="sleep_alertdisabled" :ppgnewpoint="ppgnewpoint"
@@ -55,17 +62,25 @@
 				</scroll-view>
 			</swiper-item>
 			<!--体重 -->
-			<swiper-item>
-				<scroll-view scroll-y="true" :style="{height: screenHeight + 'px'}" class="scroll-view">
+			<swiper-item style="background: #f4f7fb;">
+				<scroll-view scroll-y="true" :style="{height: (screenHeight - 60) + 'px'}"
+					class="scroll-view home-pull-scroll"
+					:refresher-enabled="currentIndex === 2 && !disabletouch && (homePullAllowed[2] || weightRefreshing)"
+					:refresher-threshold="80" @scroll="onHomePullScroll(2, $event)"
+					@touchstart="onHomePullTouchStart(2, $event)" @touchmove="onHomePullTouchMove(2, $event)"
+					@touchend="onHomePullTouchEnd(2)" @touchcancel="onHomePullTouchEnd(2)"
+					:refresher-triggered="weightRefreshing" refresher-background="#f4f7fb"
+					@refresherrefresh="onHomePullRefresh(2)" @refresherrestore="stopHomePullRefresh(2)"
+					@refresherabort="stopHomePullRefresh(2)">
 					<view style="background: #f4f7fb;">
 						<view class="title_zs_yundong"></view>
-						<BodyFatSwiperItem :Latest_weight="Latest_weight" :newweightKG="newweightKG"
-							:Latest_date="Latest_date" :Initial_weight="Initial_weight" :chuhsikg="chuhsikg"
-							:Target_weight="Target_weight" :list2="list2" @update:list2="list2 = $event"
-							:binaji2="binaji2" :disabledsaaa2="disabledsaaa2" :animation2="animation2"
-							:delate_icon2="delate_icon2" :button_show2="button_show2"
-							:Chest_circumference="Chest_circumference" :waistline="waistline"
-							:Hip_circumference="Hip_circumference"
+						<BodyFatSwiperItem ref="bodyFatSwiperItem" :refreshing="weightRefreshing"
+							:Latest_weight="Latest_weight" :newweightKG="newweightKG" :Latest_date="Latest_date"
+							:Initial_weight="Initial_weight" :chuhsikg="chuhsikg" :Target_weight="Target_weight"
+							:list2="list2" @update:list2="list2 = $event" :binaji2="binaji2"
+							:disabledsaaa2="disabledsaaa2" :animation2="animation2" :delate_icon2="delate_icon2"
+							:button_show2="button_show2" :Chest_circumference="Chest_circumference"
+							:waistline="waistline" :Hip_circumference="Hip_circumference"
 							:Upper_Chest_circumference="Upper_Chest_circumference"
 							:Thigh_circumference="Thigh_circumference" :Calf_circumference="Calf_circumference"
 							:tabActive="currentIndex === 2" @new-latest="new_latest" @initial="Initial" @target="Target"
@@ -336,7 +351,7 @@
 							</view>
 							<view style="width: 90vw;margin-top: 10px;" v-if="tihziRulerReady >= 1">
 								<select-ruler :min="0" :max="1500" :disable="false" :multiple="10" :point="1"
-									:defaultValue="1000" @change="xw_handleChange"></select-ruler>
+									:defaultValue="1000" @change="xw_value = $event"></select-ruler>
 							</view>
 							<view style="display: flex;justify-content: space-between;margin-top: 20px;">
 								<view class="title_select_ruler">{{$t('腰围')}}</view>
@@ -348,7 +363,7 @@
 							</view>
 							<view style="width: 90vw;padding: 10px;" v-if="tihziRulerReady >= 2">
 								<select-ruler :min="0" :max="1500" :disable="false" :multiple="10" :point="1"
-									:defaultValue="1000" @change="yw_handleChange"></select-ruler>
+									:defaultValue="1000" @change="yw_value = $event"></select-ruler>
 							</view>
 							<view style="display: flex;justify-content: space-between;margin-top: 20px;">
 								<view class="title_select_ruler">{{$t('臀围')}}</view>
@@ -360,7 +375,7 @@
 							</view>
 							<view style="width: 90vw;padding: 10px;" v-if="tihziRulerReady >= 3">
 								<select-ruler :min="0" :max="1500" :disable="false" :multiple="10" :point="1"
-									:defaultValue="1000" @change="tw_handleChange"></select-ruler>
+									:defaultValue="1000" @change="tw_value = $event"></select-ruler>
 							</view>
 							<view style="display: flex;justify-content: space-between;margin-top: 20px;">
 								<view class="title_select_ruler">{{$t('上臂围')}}</view>
@@ -372,7 +387,7 @@
 							</view>
 							<view style="width: 90vw;padding: 10px;" v-if="tihziRulerReady >= 4">
 								<select-ruler :min="0" :max="1500" :disable="false" :multiple="10" :point="1"
-									:defaultValue="1000" @change="stw_handleChange"></select-ruler>
+									:defaultValue="1000" @change="stw_value = $event"></select-ruler>
 							</view>
 							<view style="display: flex;justify-content: space-between;margin-top: 20px;">
 								<view class="title_select_ruler">{{$t('大腿围')}}</view>
@@ -384,7 +399,7 @@
 							</view>
 							<view style="width: 90vw;padding: 10px;" v-if="tihziRulerReady >= 5">
 								<select-ruler :min="0" :max="1500" :disable="false" :multiple="10" :point="1"
-									:defaultValue="1000" @change="dtw_handleChange"></select-ruler>
+									:defaultValue="1000" @change="dtw_value = $event"></select-ruler>
 							</view>
 							<view style="display: flex;justify-content: space-between;margin-top: 20px;">
 								<view class="title_select_ruler">{{$t('小腿围')}}</view>
@@ -396,7 +411,7 @@
 							</view>
 							<view style="width: 90vw;padding: 10px;" v-if="tihziRulerReady >= 6">
 								<select-ruler :min="0" :max="1500" :disable="false" :multiple="10" :point="1"
-									:defaultValue="1000" @change="xtw_handleChange"></select-ruler>
+									:defaultValue="1000" @change="xtw_value = $event"></select-ruler>
 							</view>
 						</view>
 						<button @tap="select_ruler()"
@@ -668,6 +683,11 @@
 </template>
 <script>
 	import {
+		isBPReaderDeviceSn,
+		excludeBPReaderDevices,
+		clearBPReaderHardwareCache
+	} from '@/pages/api/bpReaderDevice.js';
+	import {
 		hasAnyBoundDevice,
 		getDeviceBindingContext,
 		recordBoundDevices,
@@ -678,6 +698,10 @@
 		mapMutations
 	} from 'vuex'; //全局挂载
 	import CryptoJS from 'crypto-js';
+	import {
+		setBPReminderMeasurementHost,
+		clearBPReminderMeasurementHost
+	} from '@/pages/tabBar/main/Reminders/api/bpReminderMeasurement.js';
 	import BasicDrag from '@/components/basic-drag/index.vue'; //卡片
 	import BluetoothManager from '../../api/BluetoothManager.js'; //低功耗蓝牙连接
 	import ytDateTimePicker from '@/uni_modules/yt-dateTimePicker/components/yt-dateTimePicker/yt-dateTimePicker.vue';
@@ -705,6 +729,8 @@
 	} from "../../api/unitls/permission.js";
 	import {
 		getLocalTimeAllJSON,
+		getDeviceTimeZone,
+		getDeviceTimezoneOffsetMinutes,
 		isChinaTimezone,
 		checkTimezoneChanged,
 		startTimezoneWatch,
@@ -717,6 +743,7 @@
 	const OTA_DATA_RES_WATCH_CMD_IDS = new Set([
 		'6986AF9F0656352E382E350741423536313043',
 		'69C0EB890656352E382E370741423536313043',
+		'6AB4877D0A56352E382E382D4F47530741423536313043',
 		'69D616630656352E382E380741423536313043',
 		'69E5814C0656352E382E390741423536313043',
 		'69E587830656352E382E380741423536313043'
@@ -869,9 +896,14 @@
 					icon: '/static/page_icon/dingshiBP.png',
 					text: this.$t("监测"),
 					handler: () => {
+						const snapshot = uni.getStorageSync('qx_emotion_bind_snapshot')
+						const watchFlags = snapshot ?
+							'&hasBpw1=' + !!snapshot.hasBpw1 + '&hasAny=' + !!(snapshot.hasBpw1 || snapshot
+								.hasBpw6) : ''
 						uni.navigateTo({
 							url: "/pages/tabBar/main/globalweather/Monitoring?devicetype=" + this
-								.devicetype + "&devicetypelist=" + this.devicetypelist.length
+								.devicetype + "&devicetypelist=" + this.devicetypelist.length +
+								watchFlags
 						})
 					}
 				}, ]
@@ -1016,6 +1048,16 @@
 				timertwslist: null,
 				screenHeight: windowHeight,
 				currentIndex: 0, // swiper索引
+				emotionRefreshing: false,
+				weightRefreshing: false,
+				homePullScrollTop: {
+					1: 0,
+					2: 0
+				},
+				homePullAllowed: {
+					1: true,
+					2: true
+				},
 				disabletouch: false,
 				msg: true,
 				connectedDevices: {}, // 存储已连接设备的信息
@@ -1744,6 +1786,7 @@
 			this.xueyehuilian = false
 		},
 		onHide() {
+			this.stopHomePullRefresh()
 			this.xueyehuilian = false
 			this.QX_HIDE = false
 			this.syncAfterBpAiTrainLoading()
@@ -1798,12 +1841,11 @@
 				}
 			}
 			stopTimezoneWatch()
-			if (this.timsdpad) {
-				clearInterval(this.timsdpad);
-				this.timsdpad = null;
-			}
+			this.stopHomeOverviewPoll()
 		},
 		onLoad() {
+			setBPReminderMeasurementHost(this)
+			clearBPReaderHardwareCache(uni)
 			uni.$on(DEVICE_BINDING_STATE_CHANGED, this.onDeviceBindingStateChanged)
 			// 监听全局事件
 			uni.$on('SHOW_GLOBAL_POPUP', opts => {
@@ -1826,6 +1868,11 @@
 			uni.$on('APP_SCREEN_AWAKE', this.onAppScreenAwake)
 		},
 		onUnload() {
+			clearBPReminderMeasurementHost(this)
+			this.stopHomePullRefresh()
+			this.QX_HIDE = false
+			this.stopHomeOverviewPoll()
+			this._environmentSnapshotDisposed = true
 			uni.$off(DEVICE_BINDING_STATE_CHANGED, this.onDeviceBindingStateChanged)
 			this.markBpw6BgNeedGattReconnect(false)
 			this.stopBpw6BgPresenceWatchdog()
@@ -1858,7 +1905,10 @@
 			this.xueyehuilian = false
 		},
 		onShow() {
+			this._environmentSnapshotDisposed = false
+			clearBPReaderHardwareCache(uni)
 			let that = this
+			// console.log('token', uni.getStorageSync('token'))
 			// 回前台：停止后台静默回连，交还现有前台回连逻辑
 			// 若熄屏超距曾待回连：保留信号并清假「已连」，避免跳过 create 导致回连不上
 			const needGattRecover = that.hasBpw6BgNeedGattReconnect() && !that.hasBpw6RecentDataLink()
@@ -1914,6 +1964,8 @@
 			}
 			that.refreshOnTimezoneChange()
 			startTimezoneWatch(() => {
+				// 先取得当前用户 ID，再由 getUserInfo 的成功分支同步环境。
+				if (uni.getStorageSync('token')) that.getUserInfo()
 				that.refreshOnTimezoneChange()
 			})
 			// 在数据操作前检查清除
@@ -2098,11 +2150,14 @@
 			uni.getNetworkType({
 				success: function(res) {
 					if (res.networkType === 'none') {
-						that.Latest_weight = (that.newweightKG === "KG" || that.newweightKG === "千克") ? uni
+						that.Latest_weight = (that.newweightKG === "KG" || that.newweightKG ===
+								"千克") ? uni
 							.getStorageSync("weightkg") : uni.getStorageSync("weightlb")
-						that.lowPressure = that.Blood === "mmHg" ? uni.getStorageSync("lowPressure") :
+						that.lowPressure = that.Blood === "mmHg" ? uni.getStorageSync(
+								"lowPressure") :
 							(Number(uni.getStorageSync("lowPressure")) * 0.133).toFixed(1);
-						that.highPressure = that.Blood === "mmHg" ? uni.getStorageSync("highPressure") : (
+						that.highPressure = that.Blood === "mmHg" ? uni.getStorageSync(
+							"highPressure") : (
 							Number(uni.getStorageSync("lowPressure")) * 0.133).toFixed(1);
 						that.pulse = uni.getStorageSync("pulse")
 						that.updateBloodPressureStatus(uni.getStorageSync("lowPressure"), uni
@@ -2115,9 +2170,10 @@
 						let tizhidatavalue = uni.getStorageSync("tizhidata")
 						if (xueyadatatypeid && xueyadatavalue) {
 							if (xueyadatatypeid === "1") {
-								that.$post(that.$url_APP_IP + that.$url_jakoblife_fat_scale, xueyadatavalue, {
-									'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
-								}).then(res => {
+								that.$post(that.$url_APP_IP + that.$url_jakoblife_fat_scale,
+									xueyadatavalue, {
+										'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
+									}).then(res => {
 									if (res.code === 200) {
 										that.setbanhua(1)
 										let deviceSnlixin = xueyadatavalue.deviceSn
@@ -2133,9 +2189,10 @@
 									console.log("errro", errro)
 								})
 							} else if (xueyadatatypeid === "0") {
-								that.$post(that.$url_APP_IP + that.$url_jakoblife_fat_scale, xueyadatavalue, {
-									'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
-								}).then(resaa => {
+								that.$post(that.$url_APP_IP + that.$url_jakoblife_fat_scale,
+									xueyadatavalue, {
+										'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
+									}).then(resaa => {
 									if (resaa.code === 200) {
 										that.setbanhua(1)
 										let deviceSnlixin = xueyadatavalue.deviceSn
@@ -2151,9 +2208,10 @@
 							}
 						}
 						if (tizhidatavalue) {
-							that.$post(that.$url_APP_IP + that.$url_jakoblife_fat_scale, tizhidatavalue, {
-								'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
-							}).then(res => {
+							that.$post(that.$url_APP_IP + that.$url_jakoblife_fat_scale,
+								tizhidatavalue, {
+									'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
+								}).then(res => {
 								if (res.code === 500) {
 									uni.showToast({
 										title: that.$t("失败"),
@@ -2179,6 +2237,294 @@
 			});
 		},
 		methods: {
+			onHomePullScroll(index, event) {
+				const top = Number(event.detail.scrollTop)
+				if (!Number.isFinite(top)) return
+				this.homePullScrollTop[index] = Math.max(0, top)
+				// 回到顶部也不在本次滑动中重新启用，必须松手后从顶部开始新手势。
+				if (top > 0) this.homePullAllowed[index] = false
+			},
+			onHomePullTouchStart(index, event) {
+				const touches = event.touches || []
+				const allowed = touches.length === 1 && this.currentIndex === index &&
+					this.homePullScrollTop[index] === 0 && !(index === 2 && this.disabletouch)
+				this.homePullAllowed[index] = allowed
+				const gestures = this._homePullGestures || (this._homePullGestures = {})
+				gestures[index] = allowed ? {
+					x: touches[0].pageX,
+					y: touches[0].pageY
+				} : null
+			},
+			onHomePullTouchMove(index, event) {
+				const gesture = this._homePullGestures && this._homePullGestures[index]
+				if (!gesture || !this.homePullAllowed[index]) return
+				const touches = event.touches || []
+				if (touches.length !== 1) {
+					this.homePullAllowed[index] = false
+					return
+				}
+				const dx = touches[0].pageX - gesture.x
+				const dy = touches[0].pageY - gesture.y
+				// 忽略手指轻微抖动；上滑、横滑一旦确立，本次手势不再转成刷新。
+				if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return
+				if (dy <= 0 || Math.abs(dx) >= dy) this.homePullAllowed[index] = false
+			},
+			onHomePullTouchEnd(index) {
+				if (this._homePullGestures) delete this._homePullGestures[index]
+			},
+			onHomePullRefresh(index) {
+				// 切页时迟到的下拉事件也要复位控件，只有当前页可以发请求。
+				if (![1, 2].includes(index)) return
+				const tasks = this._homePullRefreshTasks || (this._homePullRefreshTasks = {})
+				if (tasks[index]) return tasks[index].promise
+				const stateKey = index === 1 ? 'emotionRefreshing' : 'weightRefreshing'
+				const token = uni.getStorageSync('token')
+				const userId = uni.getStorageSync('userid')
+				const baseUrl = this.$url_APP_IP
+				const allowed = this.homePullAllowed[index] && !(index === 2 && this.disabletouch)
+				const task = {}
+				tasks[index] = task
+				this[stateKey] = true
+				const isCurrent = () => tasks[index] === task && !task.finished && this.currentIndex ===
+					index &&
+					token === uni.getStorageSync('token') && userId === uni.getStorageSync('userid') &&
+					baseUrl === this.$url_APP_IP
+				task.promise = new Promise(resolve => {
+					task.finish = () => {
+						if (tasks[index] !== task || task.finished) return
+						task.finished = true
+						clearTimeout(task.timer)
+						// 让 true 先送到视图再复位，避免快速失败时被合并成 false，留下转圈。
+						this.$nextTick(() => {
+							this[stateKey] = false
+							this.$nextTick(() => {
+								if (tasks[index] === task) delete tasks[index]
+								resolve()
+							})
+						})
+					}
+				})
+				// 只结束本次下拉状态，超时回包不得覆盖下一次刷新或其他账号。
+				task.timer = setTimeout(task.finish, 10000)
+				Promise.resolve().then(() => {
+					if (!allowed || !token || !userId || !isCurrent()) return
+					if (index === 1) {
+						return Promise.all([
+							this.ppgresultslist(this.types_index, isCurrent),
+							this.ppgresultslist2(this.types_index, isCurrent),
+							this.ppgresultslist3(this.types_index, isCurrent)
+						])
+					}
+					return this.refreshHomeWeightData(isCurrent)
+				}).catch(error => {
+					console.warn('[Home] 下拉刷新失败', index, error)
+				}).finally(task.finish)
+				return task.promise
+			},
+			stopHomePullRefresh(index) {
+				const tasks = this._homePullRefreshTasks || {}
+				const indexes = index === undefined ? Object.keys(tasks) : [index]
+				indexes.forEach(key => {
+					if (tasks[key]) tasks[key].finish()
+				})
+			},
+			refreshHomeWeightData(isCurrent) {
+				const headers = {
+					'Authorization': 'Bearer ' + uni.getStorageSync('token')
+				}
+				const bodyFat = this.$refs.bodyFatSwiperItem
+				return Promise.all([
+					this.$get(this.$url_APP_IP + this.$url_getInfo, {}, headers).then(res => {
+						if (!isCurrent() || res.code != 200 || !res.data) return
+						this.Initial_weight = (this.chuhsikg === 'kg' || this.chuhsikg === '千克') ?
+							res.data.weight : WeightConverter.kgToLb(res.data.weight)
+					}),
+					this.cardlist2('WeightData', isCurrent).then(() => {
+						if (!isCurrent()) return
+						return this.$post(this.$url_APP_IP + this.$url_list_recipe, {
+							userId: uni.getStorageSync('userid')
+						}, {
+							...headers,
+							'content-type': 'application/x-www-form-urlencoded;'
+						}).then(res => {
+							if (!isCurrent() || res.code != 200 || !Array.isArray(res
+									.data) || !res
+								.data.length) return
+							// 保留原有未上报称重的保护；同步显示优先读取的体重缓存。
+							const weight = this.findValue(res.data, 'register', 'weight')
+							if (this.lastWeightbishi === '' && !uni.getStorageSync(
+									'tizhidata') &&
+								weight &&
+								Number.isFinite(Number(weight.registerVal)) && Number(
+									weight
+									.registerVal) > 0) {
+								uni.setStorageSync('weightkg', Number(weight.registerVal))
+								uni.setStorageSync('weightlb', WeightConverter.kgToLb(
+									weight
+									.registerVal))
+							}
+							this.processWeightData(res.data)
+						})
+					}),
+					bodyFat ? bodyFat.fetchTodayTrend(isCurrent) : Promise.resolve()
+				])
+			},
+			async syncEnvironmentSnapshot() {
+				const context = {
+					token: uni.getStorageSync('token'),
+					userId: uni.getStorageSync('userid'),
+					baseUrl: this.$url_APP_IP
+				}
+				if (!context.token || !context.userId || !context.baseUrl || this
+					._environmentSnapshotDisposed) return
+				const active = this._environmentSnapshotTask
+				if (active && active.context.token === context.token && active.context.userId === context
+					.userId &&
+					active.context.baseUrl === context.baseUrl) {
+					active.recheck = true
+					return active.promise
+				}
+				const task = {
+					context,
+					recheck: false
+				}
+				this._environmentSnapshotTask = task
+				task.promise = (async () => {
+					do {
+						task.recheck = false
+						await this.reportEnvironmentSnapshot(context)
+					} while (task.recheck && !this._environmentSnapshotDisposed)
+				})().finally(() => {
+					if (this._environmentSnapshotTask === task) this._environmentSnapshotTask =
+						null
+				})
+				return task.promise
+			},
+			async reportEnvironmentSnapshot(context) {
+				const {
+					token,
+					userId,
+					baseUrl
+				} = context
+				const isCurrent = () => !this._environmentSnapshotDisposed &&
+					token === uni.getStorageSync('token') && userId === uni.getStorageSync('userid') &&
+					baseUrl === this.$url_APP_IP
+				if (!isCurrent()) return
+				const currentResponse = await this.$get(baseUrl +
+					'/prod-api/device_app/base_info/query', {}, {
+						'Authorization': 'Bearer ' + token
+					})
+				if (!isCurrent()) return
+				if (!currentResponse || Number(currentResponse.code) !== 200) {
+					throw new Error(currentResponse && currentResponse.msg || '查询当前环境失败')
+				}
+				// console.log("currentResponse", currentResponse)
+				// 查询成功但没有快照（含后端省略 data）时，首次上报完整的已采集环境。
+				const value = currentResponse.data
+				const current = value == null || value === '' || (Array.isArray(value) && !value.length) ?
+					null : value
+				if (current !== null && (typeof current !== 'object' || Array.isArray(current))) {
+					throw new Error('当前环境返回格式无效')
+				}
+				const observed = new Date()
+				const ianaTimezoneId = getDeviceTimeZone()
+				if (!ianaTimezoneId || ianaTimezoneId.length > 64) throw new Error('未获取到有效的设备时区')
+				const uuid = () => 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, char => {
+					const random = Math.floor(Math.random() * 16)
+					return (char === 'x' ? random : (random & 3) | 8).toString(16)
+				})
+				const key = 'app_environment_client_instance_id'
+				let readId = () => uni.getStorageSync(key)
+				let saveId = value => uni.setStorageSync(key, value)
+				// 安装实例 ID 独立于账号缓存，退出登录清空 uni 缓存后仍复用。
+				// #ifdef APP-PLUS
+				if (plus.os.name === 'Android') {
+					const preferences = plus.android.runtimeMainActivity().getSharedPreferences(
+						'app_environment', 0)
+					plus.android.importClass(preferences)
+					readId = () => String(preferences.getString(key, '') || '')
+					saveId = value => {
+						const editor = preferences.edit()
+						plus.android.importClass(editor)
+						editor.putString(key, value)
+						editor.apply()
+					}
+				} else if (plus.os.name === 'iOS') {
+					const defaults = plus.ios.importClass('NSUserDefaults').standardUserDefaults()
+					readId = () => String(plus.ios.invoke(defaults, 'stringForKey:', key) || '')
+					saveId = value => plus.ios.invoke(defaults, 'setObject:forKey:', value, key)
+				}
+				// #endif
+				let clientInstanceId = readId()
+				if (!clientInstanceId) {
+					clientInstanceId = uuid()
+					saveId(clientInstanceId)
+				}
+				const info = uni.getSystemInfoSync()
+				const locale = String(info.osLanguage || '').replace(/_/g, '-')
+				const data = {
+					sourceEventId: uuid(),
+					observedTime: observed.toISOString().replace(/\.\d{3}Z$/, 'Z'),
+					ianaTimezoneId,
+					clientInstanceId
+				}
+				const offset = getDeviceTimezoneOffsetMinutes(observed)
+				if (Number.isInteger(offset) && Math.abs(offset) <= 840) data.utcOffsetMinutes = offset
+				// PATCH 只携带已采集的字段，不以空值覆盖服务端现有地区信息。
+				const fields = [
+					['mobilePlatform', ['android', 'ios'].includes(info.platform) ? info.platform : '',
+						16
+					],
+					['mobileManufacturer', info.deviceBrand || info.brand, 64],
+					['mobileModel', info.deviceModel || info.model, 128],
+					['osVersion', info.osVersion, 64],
+					['appVersion', info.appVersion, 64],
+					['appBuildNumber', info.appVersionCode, 32],
+					['systemLanguage', locale.split('-')[0], 32],
+					['systemLocale', locale, 32]
+				]
+				fields.forEach(([name, value, maxLength]) => {
+					if (value !== undefined && value !== null && String(value).trim()) {
+						data[name] = String(value).trim().slice(0, maxLength)
+					}
+				})
+				// 仅比较时统一简体中文写法，上报仍保留采集值；繁体和其他语言不合并。
+				const compareLocale = value => String(value || '').trim().replace(/_/g, '-').toLowerCase()
+					.replace(/^zh-(?:hans(?:-.*)?|cn|sg)$/, 'zh-hans')
+				// systemLanguage 按接口定义比较主语言，脚本和地区由 systemLocale 判断。
+				const compareLanguage = value => compareLocale(value).split('-')[0]
+				const previous = current || {}
+				const differences = [
+					['ianaTimezoneId', previous.ianaTimezoneId !== data.ianaTimezoneId],
+					['utcOffsetMinutes', data.utcOffsetMinutes !== undefined && (previous
+						.utcOffsetMinutes ==
+						null ||
+						Number(previous.utcOffsetMinutes) !== data.utcOffsetMinutes)],
+					['systemLanguage', data.systemLanguage && compareLanguage(previous
+							.systemLanguage) !==
+						compareLanguage(data.systemLanguage)
+					],
+					['systemLocale', data.systemLocale && compareLocale(previous.systemLocale) !==
+						compareLocale(data.systemLocale)
+					]
+				].filter(([, changed]) => changed).map(([field]) => ({
+					field,
+					previous: previous[field],
+					current: data[field]
+				}))
+				if (!differences.length || !isCurrent()) return
+				console.log('[Environment] reportEnvironmentSnapshot', data)
+				const response = await this.$myRequest(baseUrl + '/prod-api/device_app/base_info/add',
+					'PATCH', data, {
+						'Authorization': 'Bearer ' + token,
+						'content-type': 'application/json'
+					})
+				if (!isCurrent()) return
+				if (!response || Number(response.code) !== 200) {
+					throw new Error(response && response.msg || '环境快照上报失败')
+				}
+				console.log('[Environment] 环境快照上报成功', response)
+			},
 			onDeviceBindingStateChanged(hasDevices) {
 				if (hasDevices) return
 				this.stopBpw6BgPresenceWatchdog()
@@ -2228,10 +2574,13 @@
 					return true
 				}
 				const bpw1AfterBpPending = !!(this.bpw1PendingLiveBp && this.bpw1PendingLiveBp.startPpgAfterBp)
-				const bpw1AfterBpLaunch = !!this._bpw1AfterBpPpgTimer || this._bpw1AfterBpLaunching === true || this
-					.yalixueyatype === true || !!(this._bpw1AfterBpCmdAt && Date.now() - this._bpw1AfterBpCmdAt < 120000)
+				const bpw1AfterBpLaunch = !!this._bpw1AfterBpPpgTimer || this._bpw1AfterBpLaunching === true ||
+					this
+					.yalixueyatype === true || !!(this._bpw1AfterBpCmdAt && Date.now() - this
+						._bpw1AfterBpCmdAt < 120000)
 				return !!(this.bpw6PendingPpgAfterBp || this.bpw6PpgMeasuring || this.bpw6PpgFinishing ||
-					this.ppgUploadInProgress || this.bpw6EmotionPpgActive || this.immediateEmotionMeasure ||
+					this.ppgUploadInProgress || this.bpw6EmotionPpgActive || this
+					.immediateEmotionMeasure ||
 					this.sleep_alertid === 1 || this.bpw6PpgStartInProgress || !!this.watchtimer2 ||
 					// BPW1 立即测量：历史同步等待中尚未置 sleep_alertid，也算忙碌
 					this.bpw1ImmediatePpgLaunchLock || this.bpw1ImmediateCmdStarted || !!this
@@ -2241,7 +2590,8 @@
 					// 传输/阶段仅在立即测量会话仍存活时算忙碌
 					((this.bpw6PpgTransferStarted || this.bpw6EmotionPpgPhase === 'measuring' || this
 						.bpw6EmotionPpgPhase === 'transferring' || this.bpw6PpgLoadingActive) && (this
-						.bpw6EmotionPpgActive || this.immediateEmotionMeasure || this.sleep_alertid === 1)))
+						.bpw6EmotionPpgActive || this.immediateEmotionMeasure || this.sleep_alertid ===
+						1)))
 			},
 			/** 是否存在真实进行中的 BPW6「立即测量」会话（严格：仅 bpw6EmotionPpgActive，避免误伤 BPW1） */
 			hasLiveBpw6EmotionSession() {
@@ -2249,20 +2599,23 @@
 			},
 			/** 定时 PPG / 血压后 PPG / 设备侧传输是否进行中（静默，不弹立即测量 loading） */
 			hasSilentBpw6PpgWork() {
-				return !!(this.bpw6PendingPpgAfterBp || this._bpw6AfterBpAwaitConfirm || this.bpw6PpgMeasuring ||
+				return !!(this.bpw6PendingPpgAfterBp || this._bpw6AfterBpAwaitConfirm || this
+					.bpw6PpgMeasuring ||
 					this.bpw6PpgFinishing || this.ppgUploadInProgress || this.bpw6PpgStartInProgress)
 			},
 			/** BPW1 情绪立即测量/传输会话（与 BPW6 立即测量互斥） */
-			hasLiveBpw1EmotionSession() {
+			hasLiveBpw1EmotionSession(includeStoredSchedule = true) {
 				if (this.bpw6EmotionPpgActive) return false
-				return !!(this.immediateEmotionMeasure || this.bpw1CloudWaitActive || this.sleep_alertid === 1 ||
+				return !!(this.immediateEmotionMeasure || this.bpw1CloudWaitActive || this.sleep_alertid ===
+					1 ||
 					this.bpw1ImmediatePpgLaunchLock || this.bpw1ImmediateCmdStarted ||
-					this.bpw1PendingEmotionMeasure || this.yalixueyatype || this.bpw1PpgTransferActive || !!this
+					this.bpw1PendingEmotionMeasure || this.yalixueyatype || this.bpw1PpgTransferActive || !
+					!this
 					.watchtimer2 || !!this._bpw1AfterBpPpgTimer || this._bpw1AfterBpLaunching === true ||
 					!!(this.bpw1PendingLiveBp && this.bpw1PendingLiveBp.startPpgAfterBp) ||
 					!!(this._bpw1AfterBpCmdAt && Date.now() - this._bpw1AfterBpCmdAt < 120000) ||
 					!!(this._bpw1ImmediateCmdAt && Date.now() - this._bpw1ImmediateCmdAt < 120000) ||
-					uni.getStorageSync('sendwatch') === 1)
+					(includeStoredSchedule && uni.getStorageSync('sendwatch') === 1))
 			},
 			/**
 			 * BPW1 PPG 测量失败/中断：统一恢复「立即测量」按钮。
@@ -2323,8 +2676,10 @@
 			 * - 强清（进程冷启动一次）：无内存会话时清掉 storage 死标记，恢复可点
 			 */
 			clearOrphanBpw6EmotionBusyMarks(reason) {
+				const aggressive = !emotionDeadBusyColdStartResetDone
+				// 冷启动只按内存会话保护；残留 sendwatch 交给下方清理，真实定时由 qxLive 保护。
 				if (this.hasLiveBpw6EmotionSession() || this.hasSilentBpw6PpgWork() ||
-					this.hasLiveBpw1EmotionSession()) {
+					this.hasLiveBpw1EmotionSession(!aggressive)) {
 					return false
 				}
 				let qxLive = false
@@ -2335,7 +2690,6 @@
 				if (qxLive) {
 					return false
 				}
-				const aggressive = !emotionDeadBusyColdStartResetDone
 				let hadOrphan = false
 				try {
 					const busy = uni.getStorageSync('bpw6_ppg_busy')
@@ -2347,6 +2701,17 @@
 						const sendwatch = uni.getStorageSync('sendwatch')
 						const scheduled = uni.getStorageSync('qx_ble_scheduled_measure')
 						const sleepDis = uni.getStorageSync('sleep_alertdisabled')
+						// 只保留短期待接收凭据；不据此置灰或阻止重连，等同一手表的 Status01 再接回原流程。
+						const deviceId = uni.getStorageSync('deviceIdwatch')
+						const scheduledDevice = uni.getStorageSync('qx_ble_scheduled_device')
+						if (deviceId && (sendwatch === 1 || sendwatch === '1') &&
+							(scheduled === 1 || scheduled === '1') &&
+							(scheduledDevice === 'bpw1' || (!scheduledDevice && !uni.getStorageSync('BPW6devicemac')))) {
+							this._bpw1ColdStartPpgResume = {
+								deviceId,
+								until: Date.now() + 5 * 60 * 1000
+							}
+						}
 						if (afterBp === 1 || afterBp === '1') hadOrphan = true
 						if (sendwatch === 1 || sendwatch === '1') hadOrphan = true
 						if (scheduled === 1 || scheduled === '1') hadOrphan = true
@@ -2458,7 +2823,16 @@
 				} catch (e) {}
 			},
 			/** 定时调度写 storage 后同步页面按钮灰态（不弹窗） */
-			onEmotionMeasureBusy(busy) {
+			onEmotionMeasureBusy(busy, endedDevice = '') {
+				// 仅清已结束的 BPW6 定时测量残留；手动、血压后和传输会话仍由原流程收尾。
+				if (busy === false && endedDevice === 'bpw6' &&
+					!this.hasLiveBpw6EmotionSession() && !this.isBpw6AfterBpPpgSession() &&
+					!this.isAfterBpAiTrainSessionActive() && !this.bpw6PpgStartInProgress &&
+					!this.bpw6PpgFinishing && !this.ppgUploadInProgress && !this.bpw6PpgTransferStarted &&
+					!(u16proBLE.isPpgManagedRead && u16proBLE.isPpgManagedRead())) {
+					this.bpw6PpgMeasuring = false
+					u16proBLE.state.ppgMeasuring = false
+				}
 				if (busy) {
 					this.markBpw6PpgSessionBusy('EMOTION_MEASURE_BUSY')
 					this.syncEmotionMeasureBusyFromStorage()
@@ -2571,7 +2945,8 @@
 					}
 					// 其它 reason：保持等待，由 upload/deviceppgdatalist 收尾
 					if (!keepAfterBpCloudUi && this.isAfterBpAiTrainSessionActive()) {
-						keepAfterBpCloudUi = !!(this.afterBpAiTrainCloudActive || this.afterBpAiTrainAwaitResult)
+						keepAfterBpCloudUi = !!(this.afterBpAiTrainCloudActive || this
+							.afterBpAiTrainAwaitResult)
 					}
 				} else {
 					this.endAfterBpAiTrainLoading()
@@ -2658,7 +3033,8 @@
 			 */
 			clearStaleBpw1PpgSessionMarks(reason) {
 				const realTransfer = !!(this.immediateEmotionMeasure || this.bpw1PpgTransferActive ||
-					this.bpw1ImmediatePpgLaunchLock || this.bpw1ImmediateCmdStarted || !!this.watchtimer2 ||
+					this.bpw1ImmediatePpgLaunchLock || this.bpw1ImmediateCmdStarted || !!this
+					.watchtimer2 ||
 					!!this._bpw1AfterBpPpgTimer || this._bpw1AfterBpLaunching === true ||
 					uni.getStorageSync('sendwatch') === 1 ||
 					(this._bpw1ImmediateCmdAt && Date.now() - this._bpw1ImmediateCmdAt < 120000) ||
@@ -3426,7 +3802,8 @@
 					'content-type': 'application/json'
 				}).then((res) => {
 					let unitData = null
-					if (res && res.code === 200 && res.rows && res.rows.length > 0 && res.rows[0].data) {
+					if (res && res.code === 200 && res.rows && res.rows.length > 0 && res.rows[0]
+						.data) {
 						const parsed = this.robustParseData(res.rows[0].data)
 						if (parsed && parsed.length) {
 							unitData = parsed[0]
@@ -3921,7 +4298,8 @@
 				const finishing = !!this.bpw6PpgFinishing
 				const transferring = !!this.bpw6PpgTransferStarted || finishing || uploading ||
 					this.bpw6EmotionPpgPhase === 'transferring'
-				const readingPpg = !!(u16proBLE && u16proBLE.isPpgManagedRead && u16proBLE.isPpgManagedRead()) ||
+				const readingPpg = !!(u16proBLE && u16proBLE.isPpgManagedRead && u16proBLE
+						.isPpgManagedRead()) ||
 					!!(u16proBLE && u16proBLE.isPpgOperationInProgress && u16proBLE.isPpgOperationInProgress())
 				const pendingAfterBp = !!this.bpw6PendingPpgAfterBp || !!this.bpw6PpgStartInProgress
 				const phaseBusy = liveImmediate && (this.bpw6EmotionPpgPhase === 'measuring' ||
@@ -4012,8 +4390,15 @@
 					const afterBp = uni.getStorageSync('bpw6_after_bp_ppg')
 					if (afterBp === 1 || afterBp === '1') {
 						this.restoreEmotionPageButtons(reason || 'BPW6血压后PPG结束')
+						return
 					}
 				} catch (e) {}
+				// 重启后定时标记已清：回包拉数结束仍需恢复按钮，不清其它正在进行的会话。
+				if (!this.isEmotionMeasureBusySession() && !this.bpw6PpgTransferStarted &&
+					!(u16proBLE.isPpgManagedRead && u16proBLE.isPpgManagedRead())) {
+					this.clearBpw6PpgSessionBusyMark()
+					this.applyEmotionButtonIdleByBind(reason || 'BPW6恢复会话结束')
+				}
 			},
 			isPermissionTipShown() {
 				const v = uni.getStorageSync("appQXTipShown")
@@ -4082,7 +4467,8 @@
 				that.chuhsikg = uni.getStorageSync("danwei2") === 1 ? that.$t("英镑") : that.$t("千克");
 				that.newweightKG = uni.getStorageSync("danwei2") === 1 ? that.$t("英镑") : that.$t("千克1");
 				that.xueyehuilian = true
-				that.Blood = uni.getStorageSync("Blood") === 0 || uni.getStorageSync("Blood") === "" ? "mmHg" : "kPa"
+				that.Blood = uni.getStorageSync("Blood") === 0 || uni.getStorageSync("Blood") === "" ? "mmHg" :
+					"kPa"
 				that.tryShowPermissionTip()
 				// PPG 传数中：禁止重置 queryDevicesDone / 拉设备列表重连，避免打断 BLE
 				if (that.shouldDeferBleReconnectForPpg()) {
@@ -4154,6 +4540,7 @@
 			},
 			// 调用蓝牙连接js
 			async initBluetooth(row) {
+				if (!row || isBPReaderDeviceSn(row.deviceSn)) return;
 				this.bluetoothManager = new BluetoothManager();
 				this.openBluetoothAdapter(row)
 			},
@@ -4534,7 +4921,8 @@
 									return;
 								}
 								self.acquireBpw6BgReconnectWakeLock();
-								if (self.hasBpw6BgNeedGattReconnect() || self.isBpw6BgReconnectArmed()) {
+								if (self.hasBpw6BgNeedGattReconnect() || self
+									.isBpw6BgReconnectArmed()) {
 									if (!self.isBpw6BgReconnectArmed()) {
 										self.startBpw6BgOutOfRangeReconnect('doze-alarm');
 									} else {
@@ -4823,8 +5211,10 @@
 							try {
 								plus.android.importClass(intent);
 								const action = intent.getAction();
-								if (action !== 'android.bluetooth.adapter.action.STATE_CHANGED') return;
-								const state = intent.getIntExtra('android.bluetooth.adapter.extra.STATE', -1);
+								if (action !== 'android.bluetooth.adapter.action.STATE_CHANGED')
+									return;
+								const state = intent.getIntExtra(
+									'android.bluetooth.adapter.extra.STATE', -1);
 								// 10 OFF, 11 TURNING_ON, 12 ON, 13 TURNING_OFF
 								// 禁止 setTimeout：后台 JS 定时器常冻，广播里必须同步驱动
 								if (state === 10 || state === 13) {
@@ -5023,7 +5413,8 @@
 						return;
 					}
 					// 超距/写特征过期/明确 full：走全量恢复（校时+历史+notify），勿只补通道
-					const wantFull = reason.indexOf('full') >= 0 || this.shouldForceBpw6FullPostReconnectSync();
+					const wantFull = reason.indexOf('full') >= 0 || this
+						.shouldForceBpw6FullPostReconnectSync();
 					// 新一轮 gatt-ok：允许同步（若仍在断链窗则 force/schedule 内会再判断）
 					if (wantFull || !this._bpw6ReconnectChannelDeadAt ||
 						Date.now() - this._bpw6ReconnectChannelDeadAt > 3000) {
@@ -5325,15 +5716,18 @@
 							} catch (e) {}
 							that.stopBpw6BgOutOfRangeReconnect();
 							// 后台仍绑 BPW6：必须续挂 presence，否则首次探测成功后清闹钟，超距回来永不回连
-							if (!isQxBleAppInForeground() && uni.getStorageSync('BPW6devicemac')) {
+							if (!isQxBleAppInForeground() && uni.getStorageSync(
+									'BPW6devicemac')) {
 								that.armBpw6BgPresenceWatchdog();
 							} else {
 								that.clearBpw6BgReconnectDozeAlarm();
 								that.releaseBpw6BgReconnectCpuWakeLock();
 							}
 							// App 未就绪 / 超距久置：全量恢复（校时+历史+notify），勿只 getCharacteristics 后停摆
-							if (that.acktypes6 !== 1 || that.shouldForceBpw6FullPostReconnectSync()) {
-								that.forceBpw6FullPostReconnectSync(mac, sn, 'qxBle-bg-create-full');
+							if (that.acktypes6 !== 1 || that
+								.shouldForceBpw6FullPostReconnectSync()) {
+								that.forceBpw6FullPostReconnectSync(mac, sn,
+									'qxBle-bg-create-full');
 								return;
 							}
 							// 已初始化且写特征仍新鲜：短断仅补通道
@@ -5350,24 +5744,29 @@
 								const forceCloseAlready = that.bpw6BgFromBtToggleReconnect ||
 									that.hasBpw6BgNeedGattReconnect();
 								if (forceCloseAlready) {
-									that.bpw6BgFakeAlreadyRetries = (that.bpw6BgFakeAlreadyRetries || 0) +
+									that.bpw6BgFakeAlreadyRetries = (that
+											.bpw6BgFakeAlreadyRetries || 0) +
 										1;
 									if (that.bpw6BgFakeAlreadyRetries <= 4) {
 										let done = false;
 										const retry = () => {
 											if (done) return;
 											done = true;
-											that.clearBpw6NativeDelayed('alreadyRetryFallback');
-											that.postBpw6NativeDelayed('alreadyRetry', () => {
-												that.tryBpw6BgOutOfRangeReconnectOnce();
-											}, 300);
+											that.clearBpw6NativeDelayed(
+												'alreadyRetryFallback');
+											that.postBpw6NativeDelayed('alreadyRetry',
+												() => {
+													that
+														.tryBpw6BgOutOfRangeReconnectOnce();
+												}, 300);
 										};
 										if (typeof uni.closeBLEConnection === 'function') {
 											uni.closeBLEConnection({
 												deviceId: mac,
 												complete: retry
 											});
-											that.postBpw6NativeDelayed('alreadyRetryFallback', retry,
+											that.postBpw6NativeDelayed('alreadyRetryFallback',
+												retry,
 												500);
 										} else {
 											retry();
@@ -5377,7 +5776,8 @@
 									that.bpw6BgFakeAlreadyRetries = 0;
 									// 假 already 关不开：探活后全量补通道，避免表连着、App 未通且空等 Doze
 									that.probeBpw6GattAlive(mac, (alive) => {
-										if (!uni.getStorageSync('BPW6devicemac')) return;
+										if (!uni.getStorageSync('BPW6devicemac'))
+											return;
 										if (alive) {
 											that.settleBpw6AlreadyConnected(mac, sn);
 											return;
@@ -5406,17 +5806,20 @@
 												done = true;
 												that.clearBpw6NativeDelayed(
 													'alreadyRetryFallback');
-												that.postBpw6NativeDelayed('alreadyRetry', () => {
-													that
-														.tryBpw6BgOutOfRangeReconnectOnce();
-												}, 300);
+												that.postBpw6NativeDelayed(
+													'alreadyRetry', () => {
+														that
+															.tryBpw6BgOutOfRangeReconnectOnce();
+													}, 300);
 											};
-											if (typeof uni.closeBLEConnection === 'function') {
+											if (typeof uni.closeBLEConnection ===
+												'function') {
 												uni.closeBLEConnection({
 													deviceId: mac,
 													complete: retry
 												});
-												that.postBpw6NativeDelayed('alreadyRetryFallback',
+												that.postBpw6NativeDelayed(
+													'alreadyRetryFallback',
 													retry, 500);
 											} else {
 												retry();
@@ -5432,19 +5835,22 @@
 											notifyQxBleWatchConnectionState(true, mac);
 										} catch (eAlive) {}
 										that.stopBpw6BgOutOfRangeReconnect();
-										if (!isQxBleAppInForeground() && uni.getStorageSync(
+										if (!isQxBleAppInForeground() && uni
+											.getStorageSync(
 												'BPW6devicemac')) {
 											that.armBpw6BgPresenceWatchdog();
 										}
 									};
 									that.probeBpw6GattAlive(mac, (alive) => {
-										if (!uni.getStorageSync('BPW6devicemac')) return;
+										if (!uni.getStorageSync('BPW6devicemac'))
+											return;
 										if (!alive) {
 											closeAndRetryAlready();
 											return;
 										}
 										// 长时间超距时 getServices 仍可能有缓存。写得通才算还连着
-										if (!(u16proBLE && typeof u16proBLE.readBattery ===
+										if (!(u16proBLE && typeof u16proBLE
+												.readBattery ===
 												'function')) {
 											keepAliveAlready();
 											return;
@@ -5455,17 +5861,18 @@
 											settled = true;
 											closeAndRetryAlready();
 										}, 4000);
-										Promise.resolve(u16proBLE.readBattery(mac)).then(() => {
-											if (settled) return;
-											settled = true;
-											clearTimeout(timer);
-											keepAliveAlready();
-										}).catch(() => {
-											if (settled) return;
-											settled = true;
-											clearTimeout(timer);
-											closeAndRetryAlready();
-										});
+										Promise.resolve(u16proBLE.readBattery(mac))
+											.then(() => {
+												if (settled) return;
+												settled = true;
+												clearTimeout(timer);
+												keepAliveAlready();
+											}).catch(() => {
+												if (settled) return;
+												settled = true;
+												clearTimeout(timer);
+												closeAndRetryAlready();
+											});
 									});
 									return;
 								}
@@ -5476,12 +5883,14 @@
 								} catch (e2) {}
 								that.stopBpw6BgOutOfRangeReconnect();
 								// 真 already：后台续挂 presence，避免后续超距巡检断链
-								if (!isQxBleAppInForeground() && uni.getStorageSync('BPW6devicemac')) {
+								if (!isQxBleAppInForeground() && uni.getStorageSync(
+										'BPW6devicemac')) {
 									that.armBpw6BgPresenceWatchdog();
 								}
 								// 超距/写特征过期：强制全量恢复，勿只补通道/只读电量
 								if (that.shouldForceBpw6FullPostReconnectSync()) {
-									that.forceBpw6FullPostReconnectSync(mac, sn, '后台already-full');
+									that.forceBpw6FullPostReconnectSync(mac, sn,
+										'后台already-full');
 									return;
 								}
 								// 真 already（无超距待回连）：已初始化则补通道
@@ -5497,17 +5906,20 @@
 									that.forceBpw6FullPostReconnectSync(mac, sn,
 										'后台already-app-not-ready');
 								} else {
-									that.ensureBpw6ReconnectChannelsReady(mac, '后台already-defer')
+									that.ensureBpw6ReconnectChannelsReady(mac,
+										'后台already-defer')
 									that.resumeBpw6AfterBpPpgIfPending(mac, '后台already-defer')
 								}
 								return;
 							}
 							// 超时/失败：累计后短扫再连（久置超距回来直连常失败）
 							// 待回连时每 2 次失败扫一次，缩短黑屏远距回来空窗（不影响其它机型）
-							that._bpw6BgCreateFailStreak = (that._bpw6BgCreateFailStreak || 0) + 1;
+							that._bpw6BgCreateFailStreak = (that._bpw6BgCreateFailStreak ||
+								0) + 1;
 							const failStreak = that._bpw6BgCreateFailStreak;
 							const scanEvery = that.hasBpw6BgNeedGattReconnect() ? 2 : 3;
-							if ((code === 10012 || code === 10001 || failStreak >= scanEvery) &&
+							if ((code === 10012 || code === 10001 || failStreak >=
+									scanEvery) &&
 								failStreak >= scanEvery && failStreak % scanEvery === 0) {
 								assistBpw6ReconnectByScan(mac, 3500).then((found) => {
 									if (!that._bpw6BgNativeLoopActive) return;
@@ -5641,8 +6053,10 @@
 							},
 							fail: (err) => {
 								const msg = String((err && err.errMsg) || '')
-								const code = err && (err.errCode != null ? err.errCode : err.code)
-								const already = code === -1 || msg.indexOf('already') >= 0
+								const code = err && (err.errCode != null ? err
+									.errCode : err.code)
+								const already = code === -1 || msg.indexOf(
+									'already') >= 0
 								if (already) {
 									this.finishBpw6ZombieCreate(mac, gen, n)
 									return
@@ -6014,13 +6428,16 @@
 						// 即将拉特征值并做连接后初始化，提前占住窗口，避免用户抢先点 PPG
 						// 已初始化完成的回连：不要反复延长 14s，否则 waitBpw6MainSyncIdleForPpg 会卡住
 						if (that.acktypes6 !== 1) {
-							that.bpw6PostConnectSetupUntil = Math.max(that.bpw6PostConnectSetupUntil || 0,
+							that.bpw6PostConnectSetupUntil = Math.max(that
+								.bpw6PostConnectSetupUntil || 0,
 								Date.now() + 14000)
-							that.scheduleBpw6GetCharacteristics(deviceId, deviceSn, recovering ? 400 :
+							that.scheduleBpw6GetCharacteristics(deviceId, deviceSn,
+								recovering ? 400 :
 								800);
 						} else if (that.shouldForceBpw6FullPostReconnectSync()) {
 							// 超距/写过期：全量恢复（校时+历史+notify），勿只补通道
-							that.forceBpw6FullPostReconnectSync(deviceId, deviceSn, '前台回连成功-full')
+							that.forceBpw6FullPostReconnectSync(deviceId, deviceSn,
+								'前台回连成功-full')
 						} else {
 							// 真 create 成功且链路可信：发同步并补通道
 							that.sendBpw6ReconnectTimeSync(deviceId, {
@@ -6028,7 +6445,8 @@
 							})
 							that.ensureBpw6ReconnectChannelsReady(deviceId, '前台回连成功')
 							that.resumeBpw6AfterBpPpgIfPending(deviceId, '前台回连成功')
-							that.scheduleBpw6GetCharacteristics(deviceId, deviceSn, recovering ? 300 :
+							that.scheduleBpw6GetCharacteristics(deviceId, deviceSn,
+								recovering ? 300 :
 								500);
 						}
 					},
@@ -6057,16 +6475,20 @@
 									}
 									const settleAlive = () => {
 										that._bpw6ReconnectChannelDeadAt = 0;
-										that.settleBpw6AlreadyConnected(deviceId, deviceSn);
+										that.settleBpw6AlreadyConnected(deviceId,
+											deviceSn);
 									};
-									if (u16proBLE && typeof u16proBLE.readBattery === 'function') {
+									if (u16proBLE && typeof u16proBLE.readBattery ===
+										'function') {
 										let settled = false
 										const timer = setTimeout(() => {
 											if (settled) return
 											settled = true
-											that.armBpw6ReconnectAfterDeadLink(deviceId)
+											that.armBpw6ReconnectAfterDeadLink(
+												deviceId)
 										}, 4000)
-										Promise.resolve(u16proBLE.readBattery(deviceId)).then(
+										Promise.resolve(u16proBLE.readBattery(
+											deviceId)).then(
 											() => {
 												if (settled) return
 												settled = true
@@ -6076,7 +6498,8 @@
 											if (settled) return
 											settled = true
 											clearTimeout(timer)
-											that.armBpw6ReconnectAfterDeadLink(deviceId);
+											that.armBpw6ReconnectAfterDeadLink(
+												deviceId);
 										});
 									} else {
 										settleAlive();
@@ -6089,13 +6512,15 @@
 							that.probeBpw6GattAlive(deviceId, (alive) => {
 								if (!uni.getStorageSync('BPW6devicemac')) return;
 								if (alive && !that.hasBpw6BgNeedGattReconnect()) {
-									that.settleBpw6AlreadyConnected(deviceId, deviceSn);
+									that.settleBpw6AlreadyConnected(deviceId,
+										deviceSn);
 									return;
 								}
 								that.armBpw6ReconnectAfterDeadLink(deviceId);
 							});
 						} else if (err.errCode === 10012) {
-							that._bpw6FgCreateFailStreak = (that._bpw6FgCreateFailStreak || 0) + 1;
+							that._bpw6FgCreateFailStreak = (that._bpw6FgCreateFailStreak ||
+								0) + 1;
 							// 超时：恢复期快重试（勿空等 interval + 下次 3s create）
 							if (isQxBleAppInForeground()) {
 								const fgStreak = that._bpw6FgCreateFailStreak;
@@ -6107,15 +6532,18 @@
 										if (found) {
 											that.bpw6BleConnecting = false;
 											that.bpw6BleLastConnectAt = 0;
-											that.startBpw6ForegroundDirectReconnect('scan-assist');
+											that.startBpw6ForegroundDirectReconnect(
+												'scan-assist');
 										}
 									}).catch(() => {});
 								}
 								if (recovering) {
 									that.postBpw6NativeDelayed('fgAdapterOnRetry', () => {
 										if (!isQxBleAppInForeground()) return;
-										if (that.isAndroidBluetoothEnabled() === false) return;
-										that.startBpw6ForegroundDirectReconnect('adapter-on');
+										if (that.isAndroidBluetoothEnabled() === false)
+											return;
+										that.startBpw6ForegroundDirectReconnect(
+											'adapter-on');
 									}, 350);
 								} else {
 									that.startBpw6ForegroundDirectReconnect('10012');
@@ -6124,13 +6552,16 @@
 								that.startBpw6BgOutOfRangeReconnect('bg-disconnect');
 							}
 						} else {
-							that._bpw6FgCreateFailStreak = (that._bpw6FgCreateFailStreak || 0) + 1;
-							if (isQxBleAppInForeground() && uni.getStorageSync('BPW6devicemac') &&
+							that._bpw6FgCreateFailStreak = (that._bpw6FgCreateFailStreak ||
+								0) + 1;
+							if (isQxBleAppInForeground() && uni.getStorageSync(
+									'BPW6devicemac') &&
 								!that.shouldDeferBleReconnectForPpg()) {
 								if (recovering) {
 									that.postBpw6NativeDelayed('fgAdapterOnRetry', () => {
 										if (!isQxBleAppInForeground()) return;
-										that.startBpw6ForegroundDirectReconnect('adapter-on');
+										that.startBpw6ForegroundDirectReconnect(
+											'adapter-on');
 									}, 400);
 								} else {
 									that.startBpw6ForegroundDirectReconnect('create-fail');
@@ -6193,8 +6624,10 @@
 							switch (key) {
 								case 'yaliswitchHER':
 									// 必须能同步 false；仅 truthy 写入会导致开关关不掉、血压后 PPG 过频
-									if (value !== undefined && value !== null && value !== '') {
-										uni.setStorageSync(key, value === true || value === 'true');
+									if (value !== undefined && value !== null && value !==
+										'') {
+										uni.setStorageSync(key, value === true || value ===
+											'true');
 									}
 									break;
 								case 'Blood':
@@ -6236,7 +6669,8 @@
 						if (res.networkType === 'none') {
 							// 检查 deviceList 是否为数组
 							const deviceList = uni.getStorageSync("deviceList");
-							let uniqueArr = Array.isArray(deviceList) ? deviceList.filter((item,
+							let uniqueArr = Array.isArray(deviceList) ? deviceList.filter((
+								item,
 								index) => deviceList.indexOf(item) === index) : [];
 							// 检查 devicdsdmac 是否为数组
 							const devicdsdmac = uni.getStorageSync("devicdsdmac");
@@ -6255,18 +6689,26 @@
 								}
 							}, 2000)
 						} else {
-							const deviceListOnline = Array.isArray(that.deviceList) ? that.deviceList : uni
+							const deviceListOnline = Array.isArray(that.deviceList) ? that
+								.deviceList : uni
 								.getStorageSync("deviceList");
-							const devicdsdmacOnline = Array.isArray(that.devicdsdmac) ? that.devicdsdmac :
+							const devicdsdmacOnline = Array.isArray(that.devicdsdmac) ? that
+								.devicdsdmac :
 								uni.getStorageSync("devicdsdmac");
 							const devicdsdmac1Online = Array.isArray(that.devicdsdmac1) ? that
 								.devicdsdmac1 : uni.getStorageSync("devicdsdmac1");
-							let uniqueArr = Array.isArray(deviceListOnline) ? deviceListOnline.filter((
-								item, index) => deviceListOnline.indexOf(item) === index) : [];
-							let uniqueArr1 = Array.isArray(devicdsdmacOnline) ? devicdsdmacOnline.filter((
-								item, index) => devicdsdmacOnline.indexOf(item) === index) : [];
-							let uniqueArr2 = Array.isArray(devicdsdmac1Online) ? devicdsdmac1Online.filter(
-								(item, index) => devicdsdmac1Online.indexOf(item) === index) : [];
+							let uniqueArr = Array.isArray(deviceListOnline) ? deviceListOnline
+								.filter((
+										item, index) => deviceListOnline.indexOf(item) ===
+									index) : [];
+							let uniqueArr1 = Array.isArray(devicdsdmacOnline) ?
+								devicdsdmacOnline.filter((
+										item, index) => devicdsdmacOnline.indexOf(item) ===
+									index) : [];
+							let uniqueArr2 = Array.isArray(devicdsdmac1Online) ?
+								devicdsdmac1Online.filter(
+									(item, index) => devicdsdmac1Online.indexOf(item) === index
+								) : [];
 							if (uniqueArr1) {
 								that.connectMultipleDevices(uniqueArr1)
 							}
@@ -6305,7 +6747,8 @@
 				}
 				this.bpw1ConnectBusy = true
 				try {
-					let deviceIds = (uniqueArr || []).filter((deviceId) => !this.isBleReconnectBlocked(deviceId));
+					let deviceIds = (uniqueArr || []).filter((deviceId) => !this.isBleReconnectBlocked(
+						deviceId));
 					const needRecover = this.hasBpw1NeedGattRecover()
 					if (!this.bluetoothManager) {
 						this.bluetoothManager = new BluetoothManager()
@@ -6476,7 +6919,8 @@
 						if (!isBpw6Main) {
 							return;
 						}
-						if (u16proBLE.isPpgOperationInProgress && u16proBLE.isPpgOperationInProgress()) {
+						if (u16proBLE.isPpgOperationInProgress && u16proBLE
+							.isPpgOperationInProgress()) {
 							return;
 						}
 						try {
@@ -6571,9 +7015,11 @@
 					} catch (e) {}
 					this.bpw6BleLastConnected = true;
 					// 非测量中清掉 BC 粘性态，避免回连后 isBcNotifying 假就绪导致 PPG 不起；不清 acktypes6
-					const ppgBusy = !!(this.bpw6PpgMeasuring || this.bpw6PpgFinishing || this.bpw6EmotionPpgActive ||
+					const ppgBusy = !!(this.bpw6PpgMeasuring || this.bpw6PpgFinishing || this
+						.bpw6EmotionPpgActive ||
 						this.bpw6PpgTransferStarted ||
-						(u16proBLE && u16proBLE.isPpgOperationInProgress && u16proBLE.isPpgOperationInProgress()));
+						(u16proBLE && u16proBLE.isPpgOperationInProgress && u16proBLE
+							.isPpgOperationInProgress()));
 					if (!ppgBusy && u16proBLE && typeof u16proBLE.resetBcServiceState === 'function') {
 						try {
 							u16proBLE.resetBcServiceState();
@@ -6753,7 +7199,8 @@
 								if (that.bpw6BleMissCount < 3) {
 									return;
 								}
-								that.handleBpw6BleDisconnected(mac, reason || 'getConnected-fail');
+								that.handleBpw6BleDisconnected(mac, reason ||
+									'getConnected-fail');
 							} else {
 								that.bpw6BleLastConnected = false;
 							}
@@ -6826,7 +7273,8 @@
 									self.startBpw6BgOutOfRangeReconnect('onBLEConnectionStateChange-bg');
 									return;
 								}
-								self.handleBpw6BleDisconnected(change.deviceId, 'onBLEConnectionStateChange');
+								self.handleBpw6BleDisconnected(change.deviceId,
+									'onBLEConnectionStateChange');
 							}
 						};
 						uni.onBLEConnectionStateChange(this.bpw6BleConnectionHandler);
@@ -6869,7 +7317,8 @@
 									return;
 								}
 								// 前台关蓝牙：清连接态，但不立刻 create（等 available:true）
-								self.handleBpw6BleDisconnected(self.getBpw6MonitorDeviceId(), 'adapter-off');
+								self.handleBpw6BleDisconnected(self.getBpw6MonitorDeviceId(),
+									'adapter-off');
 							} else {
 								self.refreshBpw6BleConnectionState('adapter-on');
 								if (!isQxBleAppInForeground()) {
@@ -6927,7 +7376,8 @@
 					} catch (e) {}
 					this.bpw6BleConnectionHandler = null;
 				}
-				if (this.bpw6BleAdapterStateHandler && typeof uni.offBluetoothAdapterStateChange === 'function') {
+				if (this.bpw6BleAdapterStateHandler && typeof uni.offBluetoothAdapterStateChange ===
+					'function') {
 					try {
 						uni.offBluetoothAdapterStateChange(this.bpw6BleAdapterStateHandler);
 					} catch (e) {}
@@ -6955,11 +7405,9 @@
 			},
 			/** 当前绑定手表的步数归属键（SN 优先，否则 MAC） */
 			getCurrentWatchStepsSourceKey() {
-				return uni.getStorageSync('BPW6deviceSn') ||
-					uni.getStorageSync('BPW1deviceSn') ||
-					uni.getStorageSync('deviceSn') ||
-					uni.getStorageSync('BPW6devicemac') ||
-					uni.getStorageSync('deviceIdwatch') || '';
+				return ['BPW6deviceSn', 'BPW1deviceSn', 'deviceSn', 'BPW6devicemac', 'deviceIdwatch']
+					.map(key => uni.getStorageSync(key)).find(value => value && !isBPReaderDeviceSn(value)) ||
+					'';
 			},
 			isStepsPendingNewDevice() {
 				try {
@@ -7309,10 +7757,12 @@
 					success: (netRes) => {
 						if (netRes.networkType === 'none') return;
 						const pad = (n) => this.padMdPart(n);
-						const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d
-							.getDate());
+						const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' +
+							pad(d
+								.getDate());
 						const now = new Date();
-						const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+						const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() -
+							6);
 						const header = {
 							'Authorization': 'Bearer ' + uni.getStorageSync('token'),
 							'content-type': 'application/json;charset=UTF-8'
@@ -7361,7 +7811,8 @@
 							// 当天柱保持与卡片一致（get_device_info），不被趋势覆盖
 							const bushuDay = this.normalizeStepDateKey(this.bushu_time);
 							const bushuVal = parseInt(this.bushu, 10);
-							if (bushuDay === todayKey && Number.isFinite(bushuVal) && bushuVal >= 0) {
+							if (bushuDay === todayKey && Number.isFinite(bushuVal) &&
+								bushuVal >= 0) {
 								weekly[todayKey] = bushuVal;
 							} else if (weekly[todayKey] == null) {
 								weekly[todayKey] = 0;
@@ -7464,6 +7915,7 @@
 				}
 			},
 			swtichSwiper(index) {
+				if (this.currentIndex !== index) this.stopHomePullRefresh()
 				this.currentIndex = index
 				this.queryDevicesDone = false; // 立刻上锁
 				// 在数据操作前检查清除
@@ -7473,7 +7925,8 @@
 			setting() {
 				const isBpw6 = this.shouldUseBpw6ForEmotionImmediate()
 				uni.navigateTo({
-					url: '/pages/tabBar/main/sleep_report/Reports_Alerts_new?mode=emotion&devicetype=' + isBpw6
+					url: '/pages/tabBar/main/sleep_report/Reports_Alerts_new?mode=emotion&devicetype=' +
+						isBpw6
 				})
 			},
 			// 问答按钮
@@ -7770,7 +8223,8 @@
 				}
 				this._bpw6ImmediateLoadingKickTimer = setTimeout(() => {
 					this._bpw6ImmediateLoadingKickTimer = null
-					if (!this.bpw6EmotionPpgActive || this.bpw6EmotionPpgPhase === 'transferring') {
+					if (!this.bpw6EmotionPpgActive || this.bpw6EmotionPpgPhase ===
+						'transferring') {
 						return
 					}
 					this.showBpw6PpgLoading('测量中', {
@@ -7982,6 +8436,7 @@
 			},
 			swipeIndex(index) {
 				let that = this
+				if (that.currentIndex !== index.detail.current) that.stopHomePullRefresh()
 				that.currentIndex = index.detail.current;
 				that.queryDevicesDone = false; // 立刻上锁
 				that.resetStates();
@@ -8043,7 +8498,8 @@
 										return
 									} else if (res.code === 200) {
 										that.setbanhua(1)
-										let deviceSntzlx = uni.getStorageSync("tizhidata").deviceSn
+										let deviceSntzlx = uni.getStorageSync("tizhidata")
+											.deviceSn
 										uni.removeStorageSync("tizhidata")
 										setTimeout(() => {
 											that.get_device_info(deviceSntzlx)
@@ -8108,6 +8564,7 @@
 					'content-type': 'application/json;charset=UTF-8'
 				}).then(res => {
 					if (res.code === 200) {
+						res.rows = excludeBPReaderDevices(res.rows)
 						recordBoundDevices(res.rows, bindingContext)
 						res.rows = that.resolveZk872BleRows(res.rows)
 						for (let rowIndex = 0; rowIndex < res.rows.length; rowIndex++) {
@@ -8170,7 +8627,8 @@
 										if (row.deviceModelId === "10006") {
 											uni.setStorageSync("ECGdeviceSn", row.deviceSn)
 											that.deviceIdECG = device.deviceId
-											that.getBLEDeviceCharacteristicsECG(device.deviceId, SERVICE_ID,
+											that.getBLEDeviceCharacteristicsECG(device.deviceId,
+												SERVICE_ID,
 												row.deviceSn)
 										}
 										break;
@@ -8178,7 +8636,8 @@
 										if (row.deviceModelId === "10006") {
 											uni.setStorageSync("ECGdeviceSn", row.deviceSn)
 											that.deviceIdECG = device.deviceId
-											that.getBLEDeviceCharacteristicsECG(device.deviceId, SERVICE_ID,
+											that.getBLEDeviceCharacteristicsECG(device.deviceId,
+												SERVICE_ID,
 												row
 												.deviceSn)
 										}
@@ -8247,7 +8706,8 @@
 									if (row.deviceModelId === "10006") {
 										that.deviceIdECG = device.deviceId
 										uni.setStorageSync("ECGdeviceSn", row.deviceSn)
-										that.getBLEDeviceCharacteristicsECG(device.deviceId, SERVICE_ID, row
+										that.getBLEDeviceCharacteristicsECG(device.deviceId,
+											SERVICE_ID, row
 											.deviceSn)
 									}
 									break;
@@ -8255,7 +8715,8 @@
 									if (row.deviceModelId === "10006") {
 										that.deviceIdECG = device.deviceId
 										uni.setStorageSync("ECGdeviceSn", row.deviceSn)
-										that.getBLEDeviceCharacteristicsECG(device.deviceId, SERVICE_ID, row
+										that.getBLEDeviceCharacteristicsECG(device.deviceId,
+											SERVICE_ID, row
 											.deviceSn)
 									}
 									// that.getBLEDeviceCharacteristics2(device.deviceId,
@@ -8469,7 +8930,7 @@
 			/** 占位 id：data 默认 shoubiaosn/mac 为 '0'，不能当真实 SN/MAC */
 			isPlaceholderBpw1Id(v) {
 				const s = String(v == null ? '' : v).trim()
-				return !s || s === '0' || s === 'null' || s === 'undefined'
+				return !s || s === '0' || s === 'null' || s === 'undefined' || isBPReaderDeviceSn(s)
 			},
 			/** 冷启动直连时 shoubiaosn 可能仍是 '0'，从缓存/离线列表补真实 SN */
 			resolveBpw1DeviceSn() {
@@ -8504,7 +8965,8 @@
 						}
 						if (hit) {
 							this.shoubiaosn = String(hit.deviceSn).trim()
-							if (!this.isPlaceholderBpw1Id(hit.mac) && this.isPlaceholderBpw1Id(this.shoubiaomac)) {
+							if (!this.isPlaceholderBpw1Id(hit.mac) && this.isPlaceholderBpw1Id(this
+									.shoubiaomac)) {
 								this.shoubiaomac = hit.mac
 							}
 							try {
@@ -8705,7 +9167,8 @@
 				}
 				// busy 卡住（create/close 无回调）时解锁，避免永久跳过
 				if (this.bpw1FgDirectBusy) {
-					const busyAge = this.bpw1FgDirectBusyAt ? (Date.now() - this.bpw1FgDirectBusyAt) : 99999
+					const busyAge = this.bpw1FgDirectBusyAt ? (Date.now() - this.bpw1FgDirectBusyAt) :
+						99999
 					const connectHung = this.bpw1FgDirectPhase !== 'init' && busyAge > 10000
 					if (busyAge < 20000 && !connectHung) {
 						console.log('【BPW1】前台直连进行中，跳过', reason || '', busyAge)
@@ -8773,7 +9236,8 @@
 							})
 						},
 						fail: (err) => {
-							const code = err && (err.errCode != null ? err.errCode : err.code)
+							const code = err && (err.errCode != null ? err.errCode :
+								err.code)
 							const msg = String((err && err.errMsg) || '')
 							if (code === -1 || msg.indexOf('already') >= 0) {
 								console.log('【连接成功】', mac, '(already)')
@@ -8937,7 +9401,8 @@
 					// 久置超距回来直连常失败：累计后短扫再连（仅 BPW1；待回连每 2 次）
 					// 257 是本地 close/并发 create 打出来的，马上再扫再连会把协议栈越打越死
 					const every = that.hasBpw1NeedGattRecover() ? 2 : 3
-					if (!is257 && failStreak >= every && failStreak % every === 0 && !otherPathTookLink()) {
+					if (!is257 && failStreak >= every && failStreak % every === 0 && !
+						otherPathTookLink()) {
 						that.assistBpw1ReconnectByScan(mac, 4500).then((found) => {
 							if (aborted() || !found || otherPathTookLink()) return
 							const scanReason = (reason || '') + '-scan'
@@ -8949,7 +9414,8 @@
 							that.tryBpw1ForegroundReconnectOnce(scanReason)
 						}).catch(() => {})
 					}
-					const isTimeout = code === 10012 || code === 10001 || errMsg.indexOf('time out') >= 0 ||
+					const isTimeout = code === 10012 || code === 10001 || errMsg.indexOf('time out') >=
+						0 ||
 						errMsg.indexOf('timeout') >= 0
 					const isNoConn = code === 10004 || errMsg.indexOf('10004') >= 0 ||
 						errMsg.indexOf('no connection') >= 0
@@ -8958,7 +9424,8 @@
 					if (isTimeout || isNoConn || isAdapterOnRecover || isLongRangeRecover) {
 						const retryN = (that._bpw1FgCreateRetryN || 0) + 1
 						that._bpw1FgCreateRetryN = retryN
-						const maxRetry = is257 ? 4 : (isAdapterOnRecover ? 10 : (isLongRangeRecover ? 8 : 5))
+						const maxRetry = is257 ? 4 : (isAdapterOnRecover ? 10 : (isLongRangeRecover ? 8 :
+							5))
 						if (retryN <= maxRetry) {
 							const delay = is257 ? (2800 + retryN * 500) :
 								(isAdapterOnRecover ? (500 + retryN * 350) :
@@ -9046,7 +9513,8 @@
 					}
 					// 前台直连未结束：勿再补拉经典 BLE（会清 ack 并 close 正在进行的 create）
 					if (that.bpw1FgDirectBusy) {
-						const busyAge = that.bpw1FgDirectBusyAt ? (Date.now() - that.bpw1FgDirectBusyAt) : 0
+						const busyAge = that.bpw1FgDirectBusyAt ? (Date.now() - that
+							.bpw1FgDirectBusyAt) : 0
 						if (busyAge < 20000) return
 					}
 					// 257 冷却中不要再走 Manager create，避免和直连重试对撞
@@ -9069,7 +9537,8 @@
 						if (!change || change.connected) return
 						const changeId = self.normalizeBleMac(change.deviceId)
 						const bpw1Mac = self.normalizeBleMac(
-							self.deviceIdwatch || uni.getStorageSync('deviceIdwatch') || watchId || ''
+							self.deviceIdwatch || uni.getStorageSync('deviceIdwatch') || watchId ||
+							''
 						)
 						if (bpw1Mac && changeId === bpw1Mac) {
 							self.handleBpw1BleConnectionLost(change.deviceId)
@@ -9368,7 +9837,8 @@
 						uni.startBluetoothDevicesDiscovery({
 							allowDuplicatesKey: true,
 							success: () => {
-								setTimeout(() => finish(false), Math.max(2000, Number(timeoutMs) ||
+								setTimeout(() => finish(false), Math.max(2000, Number(
+										timeoutMs) ||
 									4000))
 							},
 							fail: () => finish(false)
@@ -9405,7 +9875,8 @@
 									self.stopBpw1BgPresenceWatchdog()
 									return
 								}
-								const mac = self.deviceIdwatch || uni.getStorageSync('deviceIdwatch') || ''
+								const mac = self.deviceIdwatch || uni.getStorageSync(
+									'deviceIdwatch') || ''
 								if (!mac) {
 									self.clearBpw1BgReconnectDozeAlarm()
 									return
@@ -9456,10 +9927,12 @@
 						onReceive: function() {
 							try {
 								if (isQxBleAppInForeground()) return
-								const mac = self.deviceIdwatch || uni.getStorageSync('deviceIdwatch') || ''
+								const mac = self.deviceIdwatch || uni.getStorageSync(
+									'deviceIdwatch') || ''
 								if (!mac) return
 								const now = Date.now()
-								const need = self.hasBpw1NeedGattRecover() || self.bpw1BgReconnectArmed
+								const need = self.hasBpw1NeedGattRecover() || self
+									.bpw1BgReconnectArmed
 								const fresh = self.isBpw1BleLinkFresh(120000)
 								// SCREEN_ON + USER_PRESENT 常连发；待回连时 8s，否则 90s
 								const screenGap = (need || !fresh) ? 8000 : 90000
@@ -10002,7 +10475,8 @@
 						}
 						that.clearBpw6NativeDelayed('bpw1CreateGuard')
 						// 黑屏协议栈慢：2.5s 几乎必超时，连接要等打开 App 走前台更长 create 才成功
-						const createTimeout = (that.bpw1AdapterWasOff || that.hasBpw1NeedGattRecover()) ?
+						const createTimeout = (that.bpw1AdapterWasOff || that
+								.hasBpw1NeedGattRecover()) ?
 							8000 : 6000
 						that.postBpw6NativeDelayed('bpw1CreateGuard', () => {
 							if ((that._bpw1BleOpGen || 0) !== opGen) return
@@ -10031,7 +10505,8 @@
 									finishBusy()
 									return
 								}
-								const code = err && (err.errCode != null ? err.errCode : err.code)
+								const code = err && (err.errCode != null ? err.errCode :
+									err.code)
 								const msg = String((err && err.errMsg) || '')
 								const already = code === -1 || msg.indexOf('already') >= 0
 								if (!already) {
@@ -10049,29 +10524,36 @@
 									const forceCloseAlready = that.bpw1AdapterWasOff ||
 										that.hasBpw1NeedGattRecover()
 									if (forceCloseAlready) {
-										that.bpw1FakeAlreadyRetries = (that.bpw1FakeAlreadyRetries ||
+										that.bpw1FakeAlreadyRetries = (that
+											.bpw1FakeAlreadyRetries ||
 											0) + 1
 										if (that.bpw1FakeAlreadyRetries <= 4) {
 											let closeDone = false
 											const afterClose = () => {
 												if (closeDone) return
 												closeDone = true
-												that.clearBpw6NativeDelayed('bpw1CloseFallback')
+												that.clearBpw6NativeDelayed(
+													'bpw1CloseFallback')
 												finishBusy()
-												that.postBpw6NativeDelayed('bpw1AlreadyRetry',
+												that.postBpw6NativeDelayed(
+													'bpw1AlreadyRetry',
 													() => {
-														if (!that.bpw1BgNativeLoopActive)
+														if (!that
+															.bpw1BgNativeLoopActive
+														)
 															return
 														that.tryBpw1BgSilentReconnectOnce()
 													}, 300)
 											}
-											if (typeof uni.closeBLEConnection === 'function') {
+											if (typeof uni.closeBLEConnection ===
+												'function') {
 												uni.closeBLEConnection({
 													deviceId: mac,
 													complete: afterClose
 												})
 												// Doze 下 complete 常丢失：勿空占 busy 到 8s unlock
-												that.postBpw6NativeDelayed('bpw1CloseFallback',
+												that.postBpw6NativeDelayed(
+													'bpw1CloseFallback',
 													afterClose, 500)
 											} else {
 												afterClose()
@@ -10085,7 +10567,8 @@
 									const onAlreadyProbe = (ok) => {
 										if (probeSettled) return
 										probeSettled = true
-										that.clearBpw6NativeDelayed('bpw1BgAlreadyProbe')
+										that.clearBpw6NativeDelayed(
+											'bpw1BgAlreadyProbe')
 										if (ok) {
 											that.bpw1FakeAlreadyRetries = 0
 											afterConnected()
@@ -10093,21 +10576,24 @@
 										}
 										finishBusy()
 									}
-									that.postBpw6NativeDelayed('bpw1BgAlreadyProbe', () => {
-										console.warn('【BPW1】静默already探活超时，按死链处理')
-										onAlreadyProbe(false)
-									}, 2500)
+									that.postBpw6NativeDelayed('bpw1BgAlreadyProbe',
+										() => {
+											console.warn('【BPW1】静默already探活超时，按死链处理')
+											onAlreadyProbe(false)
+										}, 2500)
 									that.probeBpw1AppChannelAlive(mac, onAlreadyProbe)
 									return
 								}
 								// 超时/失败：累计后短扫再连（久置超距回来直连常失败）
-								that._bpw1BgCreateFailStreak = (that._bpw1BgCreateFailStreak || 0) + 1
+								that._bpw1BgCreateFailStreak = (that
+									._bpw1BgCreateFailStreak || 0) + 1
 								const failStreak = that._bpw1BgCreateFailStreak
 								// 待回连每 2 次扫，常态每 3 次（对齐 BPW6，仅 BPW1）
 								const every = that.hasBpw1NeedGattRecover() ? 2 : 3
 								if (failStreak >= every && failStreak % every === 0) {
 									// 超距回来广播弱：扫稍久一点再 create
-									that.assistBpw1ReconnectByScan(mac, 4500).then((found) => {
+									that.assistBpw1ReconnectByScan(mac, 4500).then((
+										found) => {
 										if (!that.bpw1BgNativeLoopActive) return
 										if (found) {
 											that.bpw1BgReconnectBusy = false
@@ -10118,20 +10604,24 @@
 								finishBusy()
 								// 超时后再留一会，避免立刻 close/create 把还在收尾的连接打成 257。
 								// 257 已在上面冷却返回。
-								if ((code === 10012 || code === 10001) && msg.indexOf('status:257') <
+								if ((code === 10012 || code === 10001) && msg.indexOf(
+										'status:257') <
 									0) {
-									that.postBpw6NativeDelayed('bpw1ReconnectQuick', () => {
-										if (!that.bpw1BgNativeLoopActive) return
-										if ((that._bpw1BleOpGen || 0) !== opGen) return
-										that.tryBpw1BgSilentReconnectOnce()
-									}, 1500)
+									that.postBpw6NativeDelayed('bpw1ReconnectQuick',
+										() => {
+											if (!that.bpw1BgNativeLoopActive) return
+											if ((that._bpw1BleOpGen || 0) !== opGen)
+												return
+											that.tryBpw1BgSilentReconnectOnce()
+										}, 1500)
 								}
 							}
 						})
 					}
 					// 死链先拆一次脏 GATT 再 create（与前台直连一致）。257 后不再 close。
 					const recent257 = !!(that._bpw1Last257At && Date.now() - that._bpw1Last257At < 8000)
-					const needClose = !recent257 && (that.hasBpw1NeedGattRecover() || that.bpw1AdapterWasOff)
+					const needClose = !recent257 && (that.hasBpw1NeedGattRecover() || that
+						.bpw1AdapterWasOff)
 					if (!needClose || typeof uni.closeBLEConnection !== 'function') {
 						issueCreate()
 						return
@@ -10283,7 +10773,8 @@
 			},
 			/** 初始化/天气/ACK 写忙：写探测失败属常态，不可据此强制断连 */
 			isBpw1SetupWriteBusy() {
-				const ackBusy = !!(this._bpw1AckFlushing || (this._bpw1AckQueue && this._bpw1AckQueue.length > 0))
+				const ackBusy = !!(this._bpw1AckFlushing || (this._bpw1AckQueue && this._bpw1AckQueue.length >
+					0))
 				return !!(this.bpw1SetupCmdBusy || this.bpw1FgDirectBusy || this.bpw1SportTimer ||
 					this.bpw1SyncTimer || this.bpw1TimeDelayTimer || this.bpw1InitChain ||
 					this.bpw1HistorySyncDeferTimer || this.isBpw1HistorySyncing() ||
@@ -10331,7 +10822,7 @@
 				this.onBLECharacteristicValueChange3(
 					this.shoubiaomac || deviceId,
 					BPW1serviceId,
-					this.shoubiaosn || uni.getStorageSync('deviceSn')
+					this.resolveBpw1DeviceSn()
 				)
 			},
 			/** 初始化/测量结束后再补 notify+写探活（单飞，避免写忙时探测刷屏） */
@@ -10392,7 +10883,8 @@
 							return
 						}
 						this.probeBpw1WriteAlive(deviceId, (writable) => {
-							if (this.isBpw1SetupWriteBusy() || this.shouldDeferBleReconnectForPpg() ||
+							if (this.isBpw1SetupWriteBusy() || this
+								.shouldDeferBleReconnectForPpg() ||
 								!this.isBpw1HomePageVisible()) {
 								this.deferBpw1NotifySoftWriteProbe(deviceId,
 									'busy-or-hidden-after-probe')
@@ -10401,19 +10893,22 @@
 							if (!writable) {
 								// 近期仍有收包：链路活着，视为已连通并停止探测（勿 link-fresh 空转刷屏）
 								if (this.isBpw1BleLinkFresh(90000)) {
-									this.acceptBpw1NotifySoftAsAlive(deviceId, 'link-fresh')
+									this.acceptBpw1NotifySoftAsAlive(deviceId,
+										'link-fresh')
 									return
 								}
 								const fails = (this._bpw1NotifySoftWriteFailCount || 0) + 1
 								this._bpw1NotifySoftWriteFailCount = fails
 								if (fails < 3) {
-									this.deferBpw1NotifySoftWriteProbe(deviceId, 'retry-' + fails)
+									this.deferBpw1NotifySoftWriteProbe(deviceId, 'retry-' +
+										fails)
 									return
 								}
 								console.warn('【BPW1】补 notify 后写不通，强制恢复')
 								this._bpw1NotifySoftWriteFailCount = 0
 								this.bpw1BgInitInFlight = false
-								this.forceBpw1FullPostReconnectSync(deviceId, 'notify-soft-write-fail')
+								this.forceBpw1FullPostReconnectSync(deviceId,
+									'notify-soft-write-fail')
 								if (this.shouldDeferBleReconnectForPpg()) return
 								this.kickBpw1ReconnectAfterForce('notify-soft-write-fail')
 								return
@@ -10423,7 +10918,8 @@
 					},
 					fail: (notifyerr) => {
 						if (this.isBpw1BleLinkFresh(90000)) {
-							this.acceptBpw1NotifySoftAsAlive(deviceId, 'notify-fail-but-link-fresh')
+							this.acceptBpw1NotifySoftAsAlive(deviceId,
+								'notify-fail-but-link-fresh')
 							return
 						}
 						if (this.isBpw1SetupWriteBusy() || this.shouldDeferBleReconnectForPpg() ||
@@ -10469,7 +10965,8 @@
 									setTimeout(() => {
 										// 初始化链（查询/校时/运动）进行中时勿抢先同步，否则与 ACK/命令撞写时好时坏
 										if (that.bpw1SetupCmdBusy || that.bpw1SportTimer ||
-											that.bpw1SyncTimer || that.bpw1TimeDelayTimer) {
+											that.bpw1SyncTimer || that.bpw1TimeDelayTimer
+										) {
 											return
 										}
 										that.Sync_historical_data(deviceId)
@@ -10517,14 +11014,17 @@
 										value: buffer,
 										success: (writeres) => {
 											console.log(
-												"【BPW1】发送初始化命令成功：e00006e7000000000100");
+												"【BPW1】发送初始化命令成功：e00006e7000000000100"
+											);
 											that.deviceIdwatch = deviceId
 											that.serviceIdwatch = BPW1serviceId
 											that.writeuuid = writeCharId
-											uni.setStorageSync("deviceIdwatch", deviceId)
+											uni.setStorageSync("deviceIdwatch",
+												deviceId)
 											uni.setStorageSync("serviceIdwatch",
 												BPW1serviceId)
-											uni.setStorageSync("writeuuid", writeCharId)
+											uni.setStorageSync("writeuuid",
+												writeCharId)
 											// 调度延后到历史同步命令之后，避免与运动/同步写撞车
 											that.bpw1PendingResumeSchedule = true
 											// 对齐参考工程：查询成功后立刻校时（勿再等 2.5s，易撞 notify/ACK）
@@ -10532,23 +11032,27 @@
 											that.bpw1SetupCmdBusy = true
 											const setupGen = that.bpw1SetupGen
 											that.calculateChecksumsss2(
-												deviceId, BPW1serviceId, writeCharId,
+												deviceId, BPW1serviceId,
+												writeCharId,
 												deviceSn,
 												setupGen)
 										},
 										fail: (writeerr) => {
 											console.log("【BPW1】发送命令失败：", writeerr);
 											that.writeuuid = writeCharId
-											uni.setStorageSync("deviceIdwatch", deviceId)
+											uni.setStorageSync("deviceIdwatch",
+												deviceId)
 											uni.setStorageSync("serviceIdwatch",
 												BPW1serviceId)
-											uni.setStorageSync("writeuuid", writeCharId)
+											uni.setStorageSync("writeuuid",
+												writeCharId)
 											that.bpw1PendingResumeSchedule = true
 											that.clearBpw1SetupTimers()
 											that.bpw1SetupCmdBusy = true
 											const setupGen = that.bpw1SetupGen
 											that.calculateChecksumsss2(
-												deviceId, BPW1serviceId, writeCharId,
+												deviceId, BPW1serviceId,
+												writeCharId,
 												deviceSn,
 												setupGen)
 										}
@@ -10573,11 +11077,15 @@
 										success: (notifyres) => {
 											that.markBpw1NeedGattRecover(false)
 											that.bpw1AdapterWasOff = false
-											that.bpw1PendingHardRecoverReason = ''
-											if (that.bpw1PendingHardRecoverTimer) {
+											that.bpw1PendingHardRecoverReason =
+												''
+											if (that
+												.bpw1PendingHardRecoverTimer) {
 												clearTimeout(that
-													.bpw1PendingHardRecoverTimer)
-												that.bpw1PendingHardRecoverTimer = null
+													.bpw1PendingHardRecoverTimer
+												)
+												that.bpw1PendingHardRecoverTimer =
+													null
 											}
 											that.bpw1BgInitInFlight = false
 											that.bpw1FgDirectBusy = false
@@ -10589,14 +11097,17 @@
 											// 回连成功：清过期 PPG 粘性标记，保证实测血压能再启 after_bp
 											try {
 												if (!that
-													.hasHardBlePpgTransferInFlight()) {
+													.hasHardBlePpgTransferInFlight()
+												) {
 													that.clearStaleBpw1PpgSessionMarks(
-														'post-reconnect-notify')
+														'post-reconnect-notify'
+													)
 												}
 											} catch (eStale) {}
 											try {
-												notifyQxBleWatchConnectionState(true,
-													deviceId)
+												notifyQxBleWatchConnectionState
+													(true,
+														deviceId)
 											} catch (eOn) {}
 											that.onBLECharacteristicValueChange3(
 												deviceId,
@@ -10604,13 +11115,16 @@
 												deviceSn);
 										},
 										fail: (notifyerr) => {
-											console.warn('【BPW1】开启 notify 失败', notifyerr)
+											console.warn('【BPW1】开启 notify 失败',
+												notifyerr)
 											that.bpw1BgInitInFlight = false
 											that.markBpw1NeedGattRecover(true)
 											that.setacktypes(0)
-											that.characteristicsCache.delete(deviceId)
+											that.characteristicsCache.delete(
+												deviceId)
 											// 必须再拉回连，否则心跳已停会永久假未连
-											if (that.shouldDeferBpw1ForceRecover(
+											if (that
+												.shouldDeferBpw1ForceRecover(
 													'notify-fail')) {
 												that.armBpw1PendingHardRecover(
 													'notify-fail')
@@ -10765,7 +11279,8 @@
 									return
 								}
 								this._bpw6ReconnectChannelAt = 0
-								this.ensureBpw6ReconnectChannelsReady(mac, 'qxBle-bg-gatt-ok-full')
+								this.ensureBpw6ReconnectChannelsReady(mac,
+									'qxBle-bg-gatt-ok-full')
 								this.resumeBpw6AfterBpPpgIfPending(mac, '全量恢复后')
 							}, 2000)
 							return
@@ -10926,7 +11441,8 @@
 						const code = err && (err.errCode != null ? err.errCode : err.code)
 						// 回连瞬间写特征常未就绪：多试两次（10007/瞬时失败），避免只剩后续电量成功
 						if (retry < 2) {
-							that.postBpw6NativeDelayed('reSyncTimeRetry', () => writeTime(retry + 1), 800 +
+							that.postBpw6NativeDelayed('reSyncTimeRetry', () => writeTime(retry +
+									1), 800 +
 								retry * 400)
 						} else {
 							console.warn('【BPW6】回连校时失败', code, err)
@@ -11031,7 +11547,8 @@
 						// 探测确认活着：清断链窗，允许本轮校时
 						this._bpw6ReconnectChannelDeadAt = 0
 						if (this.shouldDeferBleReconnectForPpg()) {
-							this.ensureBpw6ReconnectChannelsReady(mac, r.indexOf('ppg') >= 0 ? r :
+							this.ensureBpw6ReconnectChannelsReady(mac, r.indexOf('ppg') >= 0 ?
+								r :
 								'qxBle-bg-gatt-ok-ppg');
 							return;
 						}
@@ -11138,7 +11655,8 @@
 								this._bpw6ReconnectChannelDeadAt = 0
 							}
 							this._bpw6ReconnectChannelAt = 0
-							this.ensureBpw6ReconnectChannelsReady(mac, 'qxBle-bg-gatt-ok-retry')
+							this.ensureBpw6ReconnectChannelsReady(mac,
+								'qxBle-bg-gatt-ok-retry')
 						})
 					}, 1800)
 					return
@@ -11146,7 +11664,8 @@
 				// 硬重武装：加长节流，避免日志里那种 close/create 连打
 				// 探活已排队时不要清掉它（心率 10004 后 1 秒的血氧 10004 会把探活掐掉，然后谁也不再回连）
 				if (this._bpw6ReconnectChannelDeadAt && now - this._bpw6ReconnectChannelDeadAt < 8000) {
-					if (!(this._bpw6GattOkChannelSoftRetryAt && now - this._bpw6GattOkChannelSoftRetryAt < 10000)) {
+					if (!(this._bpw6GattOkChannelSoftRetryAt && now - this._bpw6GattOkChannelSoftRetryAt <
+							10000)) {
 						this.cancelBpw6ReconnectTimeSync('channel-10004-throttle')
 					}
 					return
@@ -11187,9 +11706,11 @@
 				if (this._bpw6ReconnectChannelAt && now - this._bpw6ReconnectChannelAt < 2500) return
 				this._bpw6ReconnectChannelAt = now
 				const sn = uni.getStorageSync('BPW6deviceSn') || this.shoubiaosn || ''
-				const ppgBusy = !!(this.bpw6PpgMeasuring || this.bpw6PpgFinishing || this.bpw6EmotionPpgActive ||
+				const ppgBusy = !!(this.bpw6PpgMeasuring || this.bpw6PpgFinishing || this
+					.bpw6EmotionPpgActive ||
 					this.bpw6PpgStartInProgress ||
-					(u16proBLE && u16proBLE.isPpgOperationInProgress && u16proBLE.isPpgOperationInProgress()))
+					(u16proBLE && u16proBLE.isPpgOperationInProgress && u16proBLE
+						.isPpgOperationInProgress()))
 				const fromGattOk = String(reason || '').indexOf('qxBle-bg-gatt-ok') >= 0
 				try {
 					this.registerBpw6BleNotifyListener(mac, sn)
@@ -11290,7 +11811,8 @@
 							that.sendBpw6ReconnectTimeSync(deviceId, {
 								force: cacheForceSync
 							})
-							that.ensureBpw6ReconnectChannelsReady(deviceId, 'characteristics-cache')
+							that.ensureBpw6ReconnectChannelsReady(deviceId,
+								'characteristics-cache')
 						},
 						fail: (err) => {
 							console.error('蓝牙适配器初始化失败', err);
@@ -11330,36 +11852,49 @@
 											that.bpw6PostConnectSetupUntil = Date.now() + 12000
 											// 连接成功后同步时间（失败重试，避免只剩后续电量成功）
 											const writeFirstTime = (retry) => {
-												if (that.shouldDeferBleReconnectForPpg()) return
-												Promise.resolve(u16proBLE.setTime(new Date(), 0, deviceId))
+												if (that.shouldDeferBleReconnectForPpg())
+													return
+												Promise.resolve(u16proBLE.setTime(new Date(),
+														0, deviceId))
 													.catch((err) => {
-														if (that.isBpw6BleNoConnectionError(err)) {
+														if (that
+															.isBpw6BleNoConnectionError(
+																err)) {
 															that.onBpw6ReconnectChannelNoConnection(
 																deviceId, '首次校时', err)
 															return
 														}
 														if (retry < 2) {
-															setTimeout(() => writeFirstTime(retry + 1),
+															setTimeout(() =>
+																writeFirstTime(retry +
+																	1),
 																800 + retry * 400)
 														} else {
-															console.warn('【BPW6】首次校时失败', err)
+															console.warn('【BPW6】首次校时失败',
+																err)
 														}
 													})
 											}
 											writeFirstTime(0)
 											that.armBpw6SetupWriteTimer(() => {
-												if (that.shouldDeferBleReconnectForPpg()) return
-												Promise.resolve(u16proBLE.readBattery(deviceId)).catch(
+												if (that.shouldDeferBleReconnectForPpg())
+													return
+												Promise.resolve(u16proBLE.readBattery(
+													deviceId)).catch(
 													() => {})
 											}, 1200)
 											that.armBpw6SetupWriteTimer(() => {
-												if (that.shouldDeferBleReconnectForPpg()) return
-												Promise.resolve(u16proBLE.setHRAuto(false, deviceId))
+												if (that.shouldDeferBleReconnectForPpg())
+													return
+												Promise.resolve(u16proBLE.setHRAuto(false,
+														deviceId))
 													.catch(() => {})
 											}, 2200)
 											that.armBpw6SetupWriteTimer(() => {
-												if (that.shouldDeferBleReconnectForPpg()) return
-												Promise.resolve(u16proBLE.setSpO2Auto(false, deviceId))
+												if (that.shouldDeferBleReconnectForPpg())
+													return
+												Promise.resolve(u16proBLE.setSpO2Auto(
+														false, deviceId))
 													.catch(() => {})
 											}, 3200)
 										} else {
@@ -11375,16 +11910,23 @@
 													.bpw6PendingPpgAfterBp ||
 													(that.hasSilentBpw6PpgWork && that
 														.hasSilentBpw6PpgWork()) ||
-													(u16proBLE.isPpgOperationInProgress &&
-														u16proBLE.isPpgOperationInProgress())) &&
+													(u16proBLE
+														.isPpgOperationInProgress &&
+														u16proBLE
+														.isPpgOperationInProgress())
+												) &&
 												Date.now() - deferStart < 90000) {
-												if (that._bpw6WriteDeadAt && Date.now() - that
+												if (that._bpw6WriteDeadAt && Date
+													.now() - that
 													._bpw6WriteDeadAt < 15000) return
-												await new Promise(r => setTimeout(r, 2000))
+												await new Promise(r => setTimeout(r,
+													2000))
 											}
-											if (that._bpw6WriteDeadAt && Date.now() - that
+											if (that._bpw6WriteDeadAt && Date.now() -
+												that
 												._bpw6WriteDeadAt < 15000) return
-											await that.Sync_historical_data6(deviceId, deviceSn)
+											await that.Sync_historical_data6(deviceId,
+												deviceSn)
 										}, 4000);
 									} catch (err) {
 										console.error('同步失败:', err);
@@ -11406,7 +11948,8 @@
 								} catch (eClrGatt) {}
 							}
 							if ((that.devicetype === 30001 && that.devicetypelist.length === 1)) {
-								const bpTimerConfig = uni.getStorageSync('blood_pressure_timer_config') || {}
+								const bpTimerConfig = uni.getStorageSync(
+									'blood_pressure_timer_config') || {}
 								const activeMode = bpTimerConfig.currentMode || 'custom'
 								const now = new Date()
 								const todayKey =
@@ -11415,11 +11958,14 @@
 								const currentMinute = now.getMinutes()
 								const currentSecond = now.getSeconds()
 								const targetHour = activeMode === '7d' ? 8 : 6
-								const lastSend = uni.getStorageSync('bpw6_bp_dynamic_params_daily_send') || {}
-								const alreadySentToday = lastSend.date === todayKey && lastSend.hour ===
+								const lastSend = uni.getStorageSync(
+									'bpw6_bp_dynamic_params_daily_send') || {}
+								const alreadySentToday = lastSend.date === todayKey && lastSend
+									.hour ===
 									targetHour
 								const elapsedInHour = currentMinute * 60 + currentSecond
-								const inSendWindow = currentHour === targetHour && elapsedInHour <= 60
+								const inSendWindow = currentHour === targetHour && elapsedInHour <=
+									60
 								if (inSendWindow && !alreadySentToday) {
 									if (activeMode === '24h') {
 										u16proBLE.setBPDynamicParams({
@@ -11466,7 +12012,8 @@
 							Vue.prototype.$globalTimers.heartbeatInterval = null;
 						}
 						that.disconnectAll(deviceId)
-						that.handleBpw6BleDisconnected(deviceId, 'getBLEDeviceCharacteristics-fail');
+						that.handleBpw6BleDisconnected(deviceId,
+							'getBLEDeviceCharacteristics-fail');
 						that.getUserInfo()
 						uni.getNetworkType({
 							success: function(getNetworkTyperes) {
@@ -11714,7 +12261,8 @@
 						u16proBLE.readLatestBPHistory(1, mac).catch(err2 => {
 							console.warn('【BPW6】测量后拉最新血压重试失败', err2)
 							// 测量后待确认却始终拉不到：按失败取消，立即恢复「立即测量」
-							if (that._bpw6AfterBpAwaitConfirm && !that._bpw6AfterBpMeasureOk) {
+							if (that._bpw6AfterBpAwaitConfirm && !that
+								._bpw6AfterBpMeasureOk) {
 								that.cancelBpw6PpgAfterBpForFailedMeasure('测量后拉血压重试失败')
 							}
 						})
@@ -11743,7 +12291,8 @@
 					}
 					if (isBusy()) {
 						console.log('【BPW6】立即测量等待主链路空闲', {
-							setupLeftMs: Math.max(0, (this.bpw6PostConnectSetupUntil || 0) - Date
+							setupLeftMs: Math.max(0, (this.bpw6PostConnectSetupUntil ||
+									0) - Date
 								.now()),
 							bp: !!this.bpw6BpSyncing,
 							hr: !!this.bpw6HrSyncing,
@@ -12134,7 +12683,8 @@
 							lastResult = await u16proBLE.startPPGMeasurementWithDuration(60,
 								targetDeviceId, true, {
 									// 仅通道未就绪/notify过期时 force；热通道勿 rediscover
-									forceNotify: (fromEmotionImmediate || fromAfterBp) && attempt === 1 &&
+									forceNotify: (fromEmotionImmediate || fromAfterBp) && attempt ===
+										1 &&
 										!notifyReady,
 									skip49: skip49Now,
 									// 立即测量：缩短内部空等；血压后保持默认等待
@@ -12226,6 +12776,8 @@
 				const emotionImmediate = this.isBpw6EmotionImmediateUi()
 				const ppgStartBusy = !!(this.bpw6PpgStartInProgress ||
 					(u16proBLE.isPpgOperationInProgress && u16proBLE.isPpgOperationInProgress()))
+				const scheduledBpw6 = uni.getStorageSync('qx_ble_scheduled_device') === 'bpw6' &&
+					this.isQxScheduledPpgSession()
 				const keepCloudUi = () => {
 					// 血压后 PPG：绝不弹云端提示
 					if (this.isBpw6AfterBpPpgSession()) {
@@ -12299,9 +12851,9 @@
 							keepCloudUi()
 							return
 						}
-						// 测量中 / 立即测量会话中：无 0x58 时只靠 0x4B 结束
+						// 定时启动应答可能丢失/被拒：会话仍在时，也须接住真正的 0x4B 完成帧。
 						if (inMeasuring || this.bpw6EmotionPpgActive || this.immediateEmotionMeasure ||
-							this.sleep_alertid === 1 || this.bpw6PpgLoadingActive) {
+							this.sleep_alertid === 1 || this.bpw6PpgLoadingActive || scheduledBpw6) {
 							treatStopAsComplete()
 							return
 						}
@@ -12322,6 +12874,11 @@
 						this.bpw6PpgDataSize = 0
 						// 三种路径都置灰；传输结束前 storage 会话标记不丢
 						this.markBpw6PpgSessionBusy('BPW6 PPG测量开始')
+						// 重启后孤立启动应答：复用完成等待/超时，正常启动与定时仍走原有收尾。
+						if (!ppgStartBusy && !emotionImmediate && !this.isBpw6AfterBpPpgSession() &&
+							!this.isQxScheduledPpgSession() && !hasQxBleLiveMeasureRuntime()) {
+							this.armBpw6PpgCompleteWatch(deviceId)
+						}
 						// 立即测量才弹「测量中」；血压后/定时仅置灰、无任何提示
 						if (emotionImmediate) {
 							this.setBpw6EmotionPpgPhase('measuring')
@@ -12348,7 +12905,7 @@
 					}
 					// 测量已进行中 / 立即测量会话中的 0x4B（部分固件结束帧 success=false）：仍按完成拉数
 					if (cmd === 0x4B && (inMeasuring || this.bpw6EmotionPpgActive ||
-							(emotionImmediate && phase === 'measuring'))) {
+							(emotionImmediate && phase === 'measuring') || scheduledBpw6)) {
 						const silentGuardUntil2 = u16proBLE._ppgSilentStopGuardUntil || 0
 						if (silentGuardUntil2 && Date.now() < silentGuardUntil2) {
 							console.warn('【BPW6】忽略启动预停止迟到的0x4B失败帧(保持测量中)', data)
@@ -12414,7 +12971,8 @@
 					if (this._bpw6PpgCompleteWatchToken !== watchToken) return
 					this._bpw6PpgCompleteWatchArmed = false
 					// phase 为空时仍须进完成（兼容机常见）；勿因标记不全一直停在「测量中」
-					const afterBpSession = this.isBpw6AfterBpPpgSession && this.isBpw6AfterBpPpgSession()
+					const afterBpSession = this.isBpw6AfterBpPpgSession && this
+						.isBpw6AfterBpPpgSession()
 					const canComplete = !!(this.bpw6EmotionPpgActive || this
 						.immediateEmotionMeasure ||
 						this.bpw6PpgMeasuring || this.bpw6PpgLoadingActive ||
@@ -12422,7 +12980,8 @@
 						this.bpw6EmotionPpgPhase === 'transferring' ||
 						this.sleep_alertid === 1 ||
 						afterBpSession ||
-						(this.bpw6EmotionPpgStartedAt > 0 && Date.now() - this.bpw6EmotionPpgStartedAt < 10 *
+						(this.bpw6EmotionPpgStartedAt > 0 && Date.now() - this
+							.bpw6EmotionPpgStartedAt < 10 *
 							60 * 1000))
 					if (!canComplete) {
 						console.warn('【BPW6】watch完成但会话已结束，忽略', payload)
@@ -12887,9 +13446,10 @@
 									};
 									return;
 								}
-								that.syncBpw6HeartRateHomeUi(deviceId, deviceSn, latestHr, heartRateDatatime, {
-									skipUpload: skipHrUpload
-								});
+								that.syncBpw6HeartRateHomeUi(deviceId, deviceSn, latestHr,
+									heartRateDatatime, {
+										skipUpload: skipHrUpload
+									});
 							},
 							fail: function(err) {
 								console.error('获取网络类型失败：', err);
@@ -12925,7 +13485,8 @@
 						break;
 					case 'dataupdate':
 						// 对齐苹果：dataType 变更后兜底拉最新；BLE 内 _handleDataChanged 已调度，此处再补一次防丢
-						if (Number(data.dataType) === DATA_TYPE.BLOOD_PRESSURE || Number(data.dataType) === 2) {
+						if (Number(data.dataType) === DATA_TYPE.BLOOD_PRESSURE || Number(data.dataType) ===
+							2) {
 							that.pullBpw6LatestBpAfterMeasure(deviceId)
 						}
 						if (Number(data.dataType) === DATA_TYPE.HEART_RATE || Number(data.dataType) === 1) {
@@ -12986,7 +13547,8 @@
 						// 展示/去重键与上报 time 均以设备 timestamp 为准（东八区格式化）
 						// 勿用 date.formatted：本地时区墙钟会与 timestamp 不一致
 						const bpTs = that.normalizeUnixTimestamp(data.timestamp);
-						const recordTimeKey = bpTs != null ? that.formatTimestampKey(bpTs) : (data.date && data.date
+						const recordTimeKey = bpTs != null ? that.formatTimestampKey(bpTs) : (data.date && data
+							.date
 							.formatted ? data.date.formatted : that.getTimeAllJSON().YMDHMS);
 						const isNewestRecord = that.bpw6BpBuffer.length === 0;
 						const liveUpload = that.isBpw6LiveBpUploadWindow();
@@ -13008,22 +13570,26 @@
 						const shouldRefreshAndUpload = isNewestRecord || !that.bpw6BpSyncing || liveUpload;
 						// 设备按新→旧推送，首页只展示最新一条；历史须比接口新；实时测量(liveUpload)强制刷
 						if (shouldRefreshAndUpload) {
-							let BPW6hexDataupdatewatchtime = bpTs != null ? bpTs : that.datatime(recordTimeKey);
-							that.runHomeVitalRefreshIfAllowed(BPW6hexDataupdatewatchtime, 'parseBloodDatatime', () => {
-								uni.setStorageSync("parseBloodDatatime", BPW6hexDataupdatewatchtime)
-								that.lowPressure = that.Blood === "mmHg" ? data.diastolic : (Number(data
-									.diastolic) * 0.133).toFixed(1);
-								that.highPressure = that.Blood === "mmHg" ? data.systolic : (Number(data
-									.systolic) * 0.133).toFixed(1);
-								that.pulse = data.pulse
-								uni.setStorageSync("lowPressure", data.diastolic)
-								uni.setStorageSync("highPressure", data.systolic)
-								uni.setStorageSync("pulse", data.pulse)
-								that.updateBloodPressureStatus(data.diastolic, data.systolic);
-							}, {
-								forceLiveRefresh: !!liveUpload,
-								watchBp: true
-							});
+							let BPW6hexDataupdatewatchtime = bpTs != null ? bpTs : that.datatime(
+								recordTimeKey);
+							that.runHomeVitalRefreshIfAllowed(BPW6hexDataupdatewatchtime, 'parseBloodDatatime',
+								() => {
+									uni.setStorageSync("parseBloodDatatime", BPW6hexDataupdatewatchtime)
+									that.lowPressure = that.Blood === "mmHg" ? data.diastolic : (Number(
+										data
+										.diastolic) * 0.133).toFixed(1);
+									that.highPressure = that.Blood === "mmHg" ? data.systolic : (Number(
+										data
+										.systolic) * 0.133).toFixed(1);
+									that.pulse = data.pulse
+									uni.setStorageSync("lowPressure", data.diastolic)
+									uni.setStorageSync("highPressure", data.systolic)
+									uni.setStorageSync("pulse", data.pulse)
+									that.updateBloodPressureStatus(data.diastolic, data.systolic);
+								}, {
+									forceLiveRefresh: !!liveUpload,
+									watchBp: true
+								});
 							// 实时血压：查服务该槽位没有则上报（不要求比首页基线更新）
 							// 去重按 timestamp 派生的东八区键；勿再传 timestamp 做分钟槽（易误伤）
 							// 超距回连历史同步中刚测完：liveUpload 仍走实时上报
@@ -13036,18 +13602,23 @@
 										that.ensureBpw6ServerHistoryLoaded(deviceSn).then(() => {
 											const existingTimes = that
 												.getExistingBloodPressureTimeSet();
-											if (that.isBpw6BpSlotUploaded(recordTimeKey, bpTs) ||
+											if (that.isBpw6BpSlotUploaded(recordTimeKey,
+													bpTs) ||
 												that.isBpw6SlotInServerSet(existingTimes,
 													recordTimeKey, null)) {
-												that.markBpw6BpSlotUploaded(recordTimeKey, bpTs);
+												that.markBpw6BpSlotUploaded(recordTimeKey,
+													bpTs);
 												// 库中已有该血压槽：心率多半已随血压上报，占位防独立心率通道重报
-												that.markBpw6HrSlotUploaded(recordTimeKey, bpTs, data
+												that.markBpw6HrSlotUploaded(recordTimeKey,
+													bpTs, data
 													.pulse);
 												return;
 											}
-											that.markBpw6BpSlotUploaded(recordTimeKey, bpTs);
+											that.markBpw6BpSlotUploaded(recordTimeKey,
+												bpTs);
 											// 血压包含脉搏：先占心率会话槽，避免随后 heartRate 通道同槽同值再报
-											that.markBpw6HrSlotUploaded(recordTimeKey, bpTs, data
+											that.markBpw6HrSlotUploaded(recordTimeKey,
+												bpTs, data
 												.pulse);
 											that.jakoblife_fat_scale22(
 												deviceId,
@@ -13057,11 +13628,14 @@
 												deviceSn,
 												BPW6hexDataupdatewatchtime);
 										}).catch(() => {
-											if (that.isBpw6BpSlotUploaded(recordTimeKey, bpTs)) {
+											if (that.isBpw6BpSlotUploaded(recordTimeKey,
+													bpTs)) {
 												return;
 											}
-											that.markBpw6BpSlotUploaded(recordTimeKey, bpTs);
-											that.markBpw6HrSlotUploaded(recordTimeKey, bpTs, data
+											that.markBpw6BpSlotUploaded(recordTimeKey,
+												bpTs);
+											that.markBpw6HrSlotUploaded(recordTimeKey,
+												bpTs, data
 												.pulse);
 											that.jakoblife_fat_scale22(
 												deviceId,
@@ -13096,9 +13670,11 @@
 							success: function(res) {
 								if (res.networkType !== 'none') {
 									that.ensureBpw6ServerHistoryLoaded(deviceSn).then(() => {
-										that.uploadBPW6BpHistoryWithDeduplication(deviceId, deviceSn);
+										that.uploadBPW6BpHistoryWithDeduplication(deviceId,
+											deviceSn);
 									}).catch(() => {
-										that.uploadBPW6BpHistoryWithDeduplication(deviceId, deviceSn);
+										that.uploadBPW6BpHistoryWithDeduplication(deviceId,
+											deviceSn);
 									});
 								}
 							},
@@ -13167,7 +13743,8 @@
 									return
 								}
 								that.bpw6SpO2Buffer = [{
-									dateTimeKey: that.buildOxygenTimeKey(latestSpO2.timestamp),
+									dateTimeKey: that.buildOxygenTimeKey(latestSpO2
+										.timestamp),
 									timestamp: latestSpO2.timestamp,
 									spO2: latestSpO2.spO2
 								}]
@@ -13228,9 +13805,12 @@
 						}, 1000)
 						break;
 					case 'sleep':
-						const BPW6totalAll = `${Math.floor(data.sleepTotal / 60)}${"H"}${data.sleepTotal % 60}${"M"}`
-						const BPW6sleepLight = `${Math.floor(data.sleepLight / 60)}${"H"}${data.sleepLight % 60}${"M"}`
-						const BPW6sleepDeep = `${Math.floor(data.sleepDeep / 60)}${"H"}${data.sleepDeep % 60}${"M"}`
+						const BPW6totalAll =
+							`${Math.floor(data.sleepTotal / 60)}${"H"}${data.sleepTotal % 60}${"M"}`
+						const BPW6sleepLight =
+							`${Math.floor(data.sleepLight / 60)}${"H"}${data.sleepLight % 60}${"M"}`
+						const BPW6sleepDeep =
+							`${Math.floor(data.sleepDeep / 60)}${"H"}${data.sleepDeep % 60}${"M"}`
 						uni.setStorageSync("sleep", BPW6totalAll)
 						uni.setStorageSync("totalLight", BPW6sleepLight)
 						uni.setStorageSync("totalDeep", BPW6sleepDeep)
@@ -13244,14 +13824,16 @@
 						const BPW6deepMin = (that.timeStrToMinutes(BPW6sleepDeep) / 60).toFixed(1);
 						const BPW6remMin = 0;
 						const BPW6lightMin = (that.timeStrToMinutes(BPW6sleepLight) / 60).toFixed(1);
-						that.sleep_point = that.overallSleepScore(BPW6totalAll, BPW6totalH, BPW6deepMin, BPW6remMin,
+						that.sleep_point = that.overallSleepScore(BPW6totalAll, BPW6totalH, BPW6deepMin,
+							BPW6remMin,
 							BPW6lightMin)
 						if (BPW6totalAll === uni.getStorageSync("totalAll2") &&
 							BPW6totalH === uni.getStorageSync("totalH2") &&
 							BPW6deepMin === uni.getStorageSync("deepMin2") &&
 							BPW6remMin === uni.getStorageSync("remMin2") &&
 							BPW6lightMin === uni.getStorageSync("lightMin2")) {
-							if (uni.getStorageSync("sleep_time") && that.getTimeAllJSON().MD !== that.sleep_time) {
+							if (uni.getStorageSync("sleep_time") && that.getTimeAllJSON().MD !== that
+								.sleep_time) {
 								that.jakoblife_fat_scale3(deviceId, BPW6totalAll, deviceSn, "睡眠", "");
 							}
 						} else {
@@ -13471,7 +14053,8 @@
 						} catch (eAudio) {}
 					}
 					// 经典配对/回连成功不等于 BLE 已通，显式补拉 GATT
-					that.ensureBpw1BleWhenClassicConnected(skipAudio ? 'classic-pair-only' : 'classic-pair-audio')
+					that.ensureBpw1BleWhenClassicConnected(skipAudio ? 'classic-pair-only' :
+						'classic-pair-audio')
 				}
 				try {
 					const plugin = uni.requireNativePlugin('ThirdSdkPlugin-ThirdSdkModule');
@@ -13503,7 +14086,8 @@
 									afterClassic()
 								} else {
 									// 配对回调失败也可能系统已经典回连，仍探测补 BLE
-									that.ensureBpw1BleWhenClassicConnected('classic-pair-fail-probe')
+									that.ensureBpw1BleWhenClassicConnected(
+										'classic-pair-fail-probe')
 								}
 							})
 						})
@@ -13550,7 +14134,8 @@
 			notifyHistorySyncDone(ok, messageKey) {
 				uni.$emit('REQUEST_DEVICE_HISTORY_SYNC_DONE', {
 					ok: !!ok,
-					message: messageKey ? this.$t(messageKey) : (ok ? this.$t('已发送同步命令') : this.$t('数据同步失败'))
+					message: messageKey ? this.$t(messageKey) : (ok ? this.$t('已发送同步命令') : this.$t(
+						'数据同步失败'))
 				})
 			},
 			hasBoundBpw1Device() {
@@ -13559,7 +14144,8 @@
 				}
 				try {
 					const list = uni.getStorageSync('lixianlist')
-					if (Array.isArray(list) && list.some((row) => String(row && row.deviceModelId) === '30000')) {
+					if (Array.isArray(list) && list.some((row) => String(row && row.deviceModelId) ===
+							'30000')) {
 						return true
 					}
 				} catch (e) {}
@@ -13773,7 +14359,8 @@
 								console.log("请求同步所有数据失败：e00006ea010100000101", err);
 								if (retryLeft > 0) {
 									setTimeout(() => {
-										that.Sync_historical_data(deviceId, retryLeft - 1);
+										that.Sync_historical_data(deviceId,
+											retryLeft - 1);
 									}, 1200);
 									return;
 								}
@@ -13832,16 +14419,18 @@
 			 * @param {number} delayMs 延迟；初始化链已等过查询 ACK 时传 0
 			 */
 			sendBindCommand(deviceId, serviceId, charId, sn, delayMs = 0) {
-				const snRaw = String(sn || this.shoubiaosn || uni.getStorageSync('deviceSn') || '').replace(/^SN:/i, '')
+				const snRaw = String(sn || this.shoubiaosn || uni.getStorageSync('deviceSn') || '').replace(
+						/^SN:/i, '')
 					.trim();
-				if (!snRaw || snRaw.length < 16) {
+				if (!snRaw || snRaw.length < 16 || isBPReaderDeviceSn(snRaw)) {
 					console.warn('【BPW1】绑定命令跳过，SN无效', snRaw);
 					return;
 				}
 				const snBytes = this.snToBytes(snRaw);
 				const command = this.buildBpw1Command(0x08, 0x00, snBytes, 0x00);
 				const run = () => {
-					this.writeBpw1Command(deviceId, serviceId || BPW1serviceId, charId || BPW1write, command);
+					this.writeBpw1Command(deviceId, serviceId || BPW1serviceId, charId || BPW1write,
+						command);
 				};
 				if (delayMs > 0) {
 					setTimeout(run, delayMs);
@@ -13912,9 +14501,10 @@
 
 					// 1) 绑定（可失败，失败也继续校时）
 					chain.stage = 'binding';
-					const snRaw = String(deviceSn || that.shoubiaosn || uni.getStorageSync('deviceSn') || '').replace(
+					const snRaw = String(deviceSn || that.shoubiaosn || uni.getStorageSync('deviceSn') ||
+						'').replace(
 						/^SN:/i, '').trim();
-					if (snRaw && snRaw.length >= 16) {
+					if (snRaw && snRaw.length >= 16 && !isBPReaderDeviceSn(snRaw)) {
 						const snBytes = that.snToBytes(snRaw);
 						const bindCmd = that.buildBpw1Command(0x08, 0x00, snBytes, 0x00);
 						let sum = 0;
@@ -13926,9 +14516,11 @@
 						finalBind.set(bindCmd.subarray(0, 3), 0);
 						finalBind[3] = checksum;
 						finalBind.set(bindCmd.subarray(3), 4);
-						const bindHex = Array.from(finalBind).map(b => b.toString(16).padStart(2, '0')).join('');
-						const bindOk = await that.writeBpw1InitOnce(deviceId, serviceId, writeuuid, that.toArrayBuffer(
-							bindHex), '绑定命令', 1);
+						const bindHex = Array.from(finalBind).map(b => b.toString(16).padStart(2, '0'))
+							.join('');
+						const bindOk = await that.writeBpw1InitOnce(deviceId, serviceId, writeuuid, that
+							.toArrayBuffer(
+								bindHex), '绑定命令', 1);
 						console.log('【BPW1】绑定结束', bindOk ? 'ok' : 'fail');
 					} else {
 						console.warn('【BPW1】绑定跳过，SN无效', snRaw);
@@ -14063,7 +14655,8 @@
 				finalCmd[3] = checksum;
 				finalCmd.set(command.subarray(3), 4);
 				const hexStr = Array.from(finalCmd).map(b => b.toString(16).padStart(2, '0')).join('');
-				return this.writeBpw1InitOnce(deviceId, serviceId, charId, this.toArrayBuffer(hexStr), '绑定命令', 0);
+				return this.writeBpw1InitOnce(deviceId, serviceId, charId, this.toArrayBuffer(hexStr), '绑定命令',
+					0);
 			},
 			// 定义一个函数来计算校验和（先校时；配对延后，避免与运动/同步写撞 10007）
 			calculateChecksumsss2(deviceId, serviceId, writeuuid, deviceSn, setupGen) {
@@ -14114,9 +14707,11 @@
 				command[6] = (dataLen >> 8) & 0xFF;
 				command[7] = dataLen & 0xFF;
 				command.set(bytes1, 8);
-				const hexCommand2 = Array.from(command).map(byte => byte.toString(16).padStart(2, '0')).join('');
+				const hexCommand2 = Array.from(command).map(byte => byte.toString(16).padStart(2, '0')).join(
+					'');
 				const bytesnew2 = new Uint8Array(hexCommand2.match(/../g).map(byte => parseInt(byte, 16)));
-				const formattedBytes2 = Array.from(bytesnew2).map(byte => `0x${byte.toString(16).padStart(2, '0')}`);
+				const formattedBytes2 = Array.from(bytesnew2).map(byte =>
+					`0x${byte.toString(16).padStart(2, '0')}`);
 				const bytes3332 = formattedBytes2.map(byte => parseInt(byte, 16));
 				let sum2 = 0;
 				for (let i = 0; i < bytes3332.length; i++) {
@@ -14127,7 +14722,8 @@
 				modifiedCommand2.set(command.subarray(0, 3), 0);
 				modifiedCommand2[3] = sum2;
 				modifiedCommand2.set(command.subarray(3), 4);
-				const hexCommand22 = Array.from(modifiedCommand2).map(byte => byte.toString(16).padStart(2, '0')).join('');
+				const hexCommand22 = Array.from(modifiedCommand2).map(byte => byte.toString(16).padStart(2,
+					'0')).join('');
 				const buffer = that.toArrayBuffer(hexCommand22); // 转换为 ArrayBuffer获取设备信息
 				if (that.bpw1SetupGen !== gen) {
 					return;
@@ -14184,7 +14780,8 @@
 								}, 2000);
 								return;
 							}
-							that.getsetp(deviceId, serviceId, writeuuid, BleDeviceConfig.PROTOCOL_VERSION,
+							that.getsetp(deviceId, serviceId, writeuuid, BleDeviceConfig
+								.PROTOCOL_VERSION,
 								gen);
 						}
 					})
@@ -14261,7 +14858,8 @@
 					ackConfigByte[7] = 0x01;
 					ackConfigByte[8] = code;
 					let ackConfigBytesum = 0;
-					for (let i = 0; i < ackConfigByte.length - 1; i++) { // 遍历 command 数组的前 command.length - 1 个元素
+					for (let i = 0; i < ackConfigByte.length -
+						1; i++) { // 遍历 command 数组的前 command.length - 1 个元素
 						ackConfigBytesum += ackConfigByte[i]; // 累加每个元素的值
 					}
 					ackConfigBytesum = ackConfigBytesum % 256; // 取模 256，得到低 8 位的和
@@ -14270,7 +14868,8 @@
 					modifiedCommand.set(ackConfigByte.subarray(0, 3), 0);
 					modifiedCommand[3] = ackConfigBytesum;
 					modifiedCommand.set(ackConfigByte.subarray(3), 4);
-					const hexCommand = Array.from(modifiedCommand).map(byte => byte.toString(16).padStart(2, '0')).join(
+					const hexCommand = Array.from(modifiedCommand).map(byte => byte.toString(16).padStart(2,
+						'0')).join(
 						'');
 					const buffer = that.toArrayBuffer(hexCommand); // 转换为 ArrayBuffer获取设备信息
 					// 与 sendack2 共用串行队列，避免历史同步密集包时直写撞 10007
@@ -14326,7 +14925,8 @@
 					ackConfigByte[7] = 0x01;
 					ackConfigByte[8] = code;
 					let ackConfigBytesum = 0;
-					for (let i = 0; i < ackConfigByte.length - 1; i++) { // 遍历 command 数组的前 command.length - 1 个元素
+					for (let i = 0; i < ackConfigByte.length -
+						1; i++) { // 遍历 command 数组的前 command.length - 1 个元素
 						ackConfigBytesum += ackConfigByte[i]; // 累加每个元素的值
 					}
 					ackConfigBytesum = ackConfigBytesum % 256; // 取模 256，得到低 8 位的和
@@ -14335,7 +14935,8 @@
 					modifiedCommand.set(ackConfigByte.subarray(0, 3), 0);
 					modifiedCommand[3] = ackConfigBytesum;
 					modifiedCommand.set(ackConfigByte.subarray(3), 4);
-					const hexCommand = Array.from(modifiedCommand).map(byte => byte.toString(16).padStart(2, '0')).join(
+					const hexCommand = Array.from(modifiedCommand).map(byte => byte.toString(16).padStart(2,
+						'0')).join(
 						'');
 					const buffer = that.toArrayBuffer(hexCommand); // 转换为 ArrayBuffer获取设备信息
 					// 运动数据与紧随的 0e 状态包会连续触发 ACK，并行写易 10007；排队串行写出
@@ -14568,7 +15169,8 @@
 				modifiedCommand2.set(ackConfigByteset.subarray(0, 3), 0);
 				modifiedCommand2[3] = ackConfigBytesum2;
 				modifiedCommand2.set(ackConfigByteset.subarray(3), 4);
-				const hexCommand2 = Array.from(modifiedCommand2).map(byte => byte.toString(16).padStart(2, '0')).join('');
+				const hexCommand2 = Array.from(modifiedCommand2).map(byte => byte.toString(16).padStart(2,
+					'0')).join('');
 				const buffer2 = that.toArrayBuffer(hexCommand2);
 				const writeCharId = writeuuid || BPW1write;
 				const scheduleSync = () => {
@@ -14601,7 +15203,8 @@
 						writeType: "writeNoResponse",
 						value: buffer2,
 						success(res) {
-							console.log("【BPW1运动数据回复成功】" + hexCommand2, uni.getStorageSync("deviceIdwatch"));
+							console.log("【BPW1运动数据回复成功】" + hexCommand2, uni.getStorageSync(
+								"deviceIdwatch"));
 							scheduleSync();
 						},
 						fail(err) {
@@ -14835,7 +15438,8 @@
 				modifiedCommand2.set(ackConfigByteset.subarray(0, 3), 0);
 				modifiedCommand2[3] = ackConfigBytesum2;
 				modifiedCommand2.set(ackConfigByteset.subarray(3), 4);
-				const hexCommand2 = Array.from(modifiedCommand2).map(byte => byte.toString(16).padStart(2, '0')).join('');
+				const hexCommand2 = Array.from(modifiedCommand2).map(byte => byte.toString(16).padStart(2,
+					'0')).join('');
 				const buffer2 = this.toArrayBuffer(hexCommand2);
 				setTimeout(() => {
 					uni.writeBLECharacteristicValue({
@@ -14887,7 +15491,8 @@
 								fail() {}
 							})
 							that.disconnectAll(deviceId)
-							that.deviceList = that.deviceList.filter(item => item.mac !== deviceId);
+							that.deviceList = that.deviceList.filter(item => item.mac !==
+								deviceId);
 							that.getUserInfo()
 							uni.getNetworkType({
 								success: function(getNetworkTyperes) {
@@ -14907,27 +15512,36 @@
 							that.xeuyejisn !== "0" &&
 							that.xeuyejimac !== "0") {
 							let parsedData = that.parseQueryString(asciiString);
-							const measureTs = that.resolveUploadTime(parsedData && (parsedData.time ||
+							const measureTs = that.resolveUploadTime(parsedData && (parsedData
+								.time ||
 								parsedData.tim || parsedData.date));
-							that.runHomeVitalRefreshIfAllowed(measureTs, 'parseBloodDatatime', () => {
-								that.lowPressure = that.Blood === "mmHg" ? parsedData.dia.trim() :
-									(Number(parsedData.dia.trim()) * 0.133).toFixed(1);
-								that.highPressure = that.Blood === "mmHg" ? parsedData.sys.trim() :
-									(Number(parsedData.sys.trim()) * 0.133).toFixed(1);
-								that.pulse = parsedData.pul.trim();
-								uni.setStorageSync("lowPressure", parsedData.dia.trim())
-								uni.setStorageSync("highPressure", parsedData.sys.trim())
-								uni.setStorageSync("pulse", parsedData.pul.trim())
-								uni.setStorageSync("parseBloodDatatime", measureTs)
-								if (that.QX_HIDE) {
-									that.bgaaa(parsedData.dia.trim(), parsedData.sys.trim())
-								}
-								that.updateBloodPressureStatus(parsedData.dia.trim(), parsedData
-									.sys.trim());
-							}, {
-								forceLiveRefresh: true
-							});
-							that.jakoblife_fat_scale(deviceId, parsedData, deviceSn) //app上报臂式血压计数据
+							that.runHomeVitalRefreshIfAllowed(measureTs, 'parseBloodDatatime',
+								() => {
+									that.lowPressure = that.Blood === "mmHg" ? parsedData
+										.dia.trim() :
+										(Number(parsedData.dia.trim()) * 0.133).toFixed(1);
+									that.highPressure = that.Blood === "mmHg" ? parsedData
+										.sys.trim() :
+										(Number(parsedData.sys.trim()) * 0.133).toFixed(1);
+									that.pulse = parsedData.pul.trim();
+									uni.setStorageSync("lowPressure", parsedData.dia
+										.trim())
+									uni.setStorageSync("highPressure", parsedData.sys
+										.trim())
+									uni.setStorageSync("pulse", parsedData.pul.trim())
+									uni.setStorageSync("parseBloodDatatime", measureTs)
+									if (that.QX_HIDE) {
+										that.bgaaa(parsedData.dia.trim(), parsedData.sys
+											.trim())
+									}
+									that.updateBloodPressureStatus(parsedData.dia.trim(),
+										parsedData
+										.sys.trim());
+								}, {
+									forceLiveRefresh: true
+								});
+							that.jakoblife_fat_scale(deviceId, parsedData,
+								deviceSn) //app上报臂式血压计数据
 							// that.PCjakoblife(parsedData, deviceSn) //上报到PC显示
 							uni.getNetworkType({
 								success: function(res) {
@@ -14970,7 +15584,8 @@
 					uni.setStorageSync("totalLight", stats.totalLight)
 					uni.setStorageSync("totalDeep", stats.totalDeep)
 					uni.setStorageSync("totalRem", stats.totalRem)
-					uni.setStorageSync("sleep_time", sleepObj.date.slice(5, sleepObj.date.length).replace("-", "/"))
+					uni.setStorageSync("sleep_time", sleepObj.date.slice(5, sleepObj.date.length).replace("-",
+						"/"))
 					that.sleep = stats.formalReadable
 					that.totalLight = stats.totalLight
 					that.totalDeep = stats.totalDeep
@@ -14987,8 +15602,10 @@
 						deepMin === uni.getStorageSync("deepMin2") &&
 						remMin === uni.getStorageSync("remMin2") &&
 						lightMin === uni.getStorageSync("lightMin2")) {
-						if (uni.getStorageSync("sleep_time") === "00/00" && that.getTimeAllJSON().MD !== that.sleep_time) {
-							that.jakoblife_fat_scale3(that.shoubiaomac, stats.formalReadable, that.shoubiaosn, "睡眠", "");
+						if (uni.getStorageSync("sleep_time") === "00/00" && that.getTimeAllJSON().MD !== that
+							.sleep_time) {
+							that.jakoblife_fat_scale3(that.shoubiaomac, stats.formalReadable, that.shoubiaosn,
+								"睡眠", "");
 						}
 					} else {
 						uni.setStorageSync("totalAll2", totalAll)
@@ -14996,7 +15613,8 @@
 						uni.setStorageSync("deepMin2", deepMin)
 						uni.setStorageSync("remMin2", remMin)
 						uni.setStorageSync("lightMin2", lightMin)
-						that.jakoblife_fat_scale3(that.shoubiaomac, stats.formalReadable, that.shoubiaosn, "睡眠", "");
+						that.jakoblife_fat_scale3(that.shoubiaomac, stats.formalReadable, that.shoubiaosn,
+							"睡眠", "");
 					}
 					that.sendack2(dataList, BPW1DeviceId, BPW1serviceId, BPW1write)
 					// 历史同步中勿提前结束标记，否则后续血压包会走实时路径弹窗
@@ -15093,7 +15711,8 @@
 							that.sleep_alertid = 1;
 							that.sleep_alertdisabled = true;
 							uni.setStorageSync('sleep_alertdisabled', true);
-						} else if (that.yalixueyatype || (that._bpw1AfterBpCmdAt && Date.now() - that._bpw1AfterBpCmdAt <
+						} else if (that.yalixueyatype || (that._bpw1AfterBpCmdAt && Date.now() - that
+								._bpw1AfterBpCmdAt <
 								120000) || !!that._bpw1AfterBpPpgTimer) {
 							that.yalixueyatype = true;
 							that.sleep_alertid = 1;
@@ -15122,7 +15741,8 @@
 						}
 					}
 					// 仅情绪/PPG/定时采集期间置灰「立即测量」；普通血压、首页卡片测心率不置灰，避免测完一直灰
-					if ((isEmotionPpgCmd || isPpgSession) && !isCardHr) {
+					// 重启后无会话的迟到 ACK 不单独置灰；真实测量/传输沿用原流程。
+					if ((isPpgSession || (isEmotionPpgCmd && that.isBpw1ActivePpgSession())) && !isCardHr) {
 						that.sleep_alertdisabled = true;
 						uni.setStorageSync("sleep_alertdisabled", true);
 					}
@@ -15254,14 +15874,17 @@
 				const remMin = (that.timeStrToMinutes(that.totalRem) / 60).toFixed(1);
 				const lightMin = (that.timeStrToMinutes(that.totalLight) / 60).toFixed(1)
 				that.sleep_point = that.overallSleepScore(totalAll, totalH, deepMin, remMin, lightMin)
-				uni.setStorageSync("sleep_time", sleepObj.date.slice(5, sleepObj.date.length).replace("-", "/"))
+				uni.setStorageSync("sleep_time", sleepObj.date.slice(5, sleepObj.date.length).replace("-",
+					"/"))
 				if (totalAll === uni.getStorageSync("totalAll2") &&
 					totalH === uni.getStorageSync("totalH2") &&
 					deepMin === uni.getStorageSync("deepMin2") &&
 					remMin === uni.getStorageSync("remMin2") &&
 					lightMin === uni.getStorageSync("lightMin2")) {
-					if (uni.getStorageSync("sleep_time") === "00/00" && that.getTimeAllJSON().MD !== that.sleep_time) {
-						that.jakoblife_fat_scale3(that.shoubiaomac, stats.formalReadable, that.shoubiaosn, "睡眠", "");
+					if (uni.getStorageSync("sleep_time") === "00/00" && that.getTimeAllJSON().MD !== that
+						.sleep_time) {
+						that.jakoblife_fat_scale3(that.shoubiaomac, stats.formalReadable, that.shoubiaosn,
+							"睡眠", "");
 					}
 				} else {
 					uni.setStorageSync("totalAll2", totalAll)
@@ -15269,7 +15892,8 @@
 					uni.setStorageSync("deepMin2", deepMin)
 					uni.setStorageSync("remMin2", remMin)
 					uni.setStorageSync("lightMin2", lightMin)
-					that.jakoblife_fat_scale3(that.shoubiaomac, stats.formalReadable, that.shoubiaosn, "睡眠", "");
+					that.jakoblife_fat_scale3(that.shoubiaomac, stats.formalReadable, that.shoubiaosn, "睡眠",
+						"");
 				}
 				that.sendack2(formattedData, BPW1DeviceId, BPW1serviceId, BPW1write);
 				// 历史同步中勿提前结束标记
@@ -15337,7 +15961,8 @@
 				const keepHistoryHr = that.isBpw1HistorySyncing() ? [...(that.hrResult || [])] : [];
 				that.hrResult = []
 				const hrResultdata = Healthparser.parseProtocolData(protocolData);
-				const hrRecords = (hrResultdata && hrResultdata.data && hrResultdata.data.records) ? hrResultdata.data
+				const hrRecords = (hrResultdata && hrResultdata.data && hrResultdata.data.records) ?
+					hrResultdata.data
 					.records : [];
 				for (let i = 0; i < hrRecords.length; i++) {
 					that.hrResult.push(hrRecords[i])
@@ -15361,7 +15986,8 @@
 					day,
 					datealltime
 				} = that.parseBinaryTime(heartTime);
-				const hexData = protocolData.Covmamlueand.slice(protocolData.Covmamlueand.length - 16, protocolData
+				const hexData = protocolData.Covmamlueand.slice(protocolData.Covmamlueand.length - 16,
+					protocolData
 					.Covmamlueand.length);
 				const heartRateData = that.parseHeartRateData(hexData);
 				let heartRateDatatime = that.datatime(datealltime + " " + heartRateData.time)
@@ -15388,7 +16014,8 @@
 					case "00":
 						// 首页展示：比接口更新时刷新（无网也展示测量值与时间）
 						that.runHomeVitalRefreshIfAllowed(heartRateDatatime, 'heartRateDatatime', () => {
-							const pulsetimes = `${String(month).padStart(2, '0')}/${String(day).padStart(2, '0')}`;
+							const pulsetimes =
+								`${String(month).padStart(2, '0')}/${String(day).padStart(2, '0')}`;
 							that.pulse = heartRateData.diastolic
 							that.pulsetime = pulsetimes
 							uni.setStorageSync("heartRateDatatime", heartRateDatatime)
@@ -15413,7 +16040,8 @@
 								uni.getStorageSync('sendwatch') === 1;
 							// PPG/卡片心率不进伴生回捞缓存，避免测完后被并进血压
 							if (!isPpgOrCardHr && that.isValidBpw1HeartRate(hrRecord.heartRate) && (!that
-									.isBpw1HistorySyncing() || that.isBpw1LikelyLiveVitalTs(heartRateDatatime))) {
+									.isBpw1HistorySyncing() || that.isBpw1LikelyLiveVitalTs(heartRateDatatime)
+								)) {
 								that.bpw1RecentLiveHr = {
 									...hrRecord,
 									ts: heartRateDatatime,
@@ -15423,8 +16051,10 @@
 							// PPG/卡片心率永不进入血压配对；有待合并血压时仅近时心率进入配对分支
 							// 历史同步中：勿仅凭 xueya_xinlv 把任意心率当伴生并提前结束同步（否则旧血压会抢跑 PPG）
 							const nearPendingBp = that.shouldHoldBpw1HrForBpPair(heartRateDatatime);
-							const holdForLiveBp = !isPpgOrCardHr && (nearPendingBp || (!that.bpw1PendingLiveBp && !that
-								.isBpw1HistorySyncing() && (that.xueya_xinlv || that.bpw1AwaitingBpHrPair)));
+							const holdForLiveBp = !isPpgOrCardHr && (nearPendingBp || (!that
+								.bpw1PendingLiveBp && !that
+								.isBpw1HistorySyncing() && (that.xueya_xinlv || that
+									.bpw1AwaitingBpHrPair)));
 							if (holdForLiveBp && that.isBpw1HistorySyncing() && nearPendingBp) {
 								that.endBpw1HistorySync('live_hr_for_bp')
 							}
@@ -15439,7 +16069,8 @@
 								const existingCompanion = that.bpw1PendingBpCompanionHr;
 								const newSkew = (pendingBp && heartRateDatatime != null) ? Math.abs(Number(
 									heartRateDatatime) - Number(pendingBp.ts)) : 0;
-								const oldSkew = (existingCompanion && pendingBp && existingCompanion.ts != null) ?
+								const oldSkew = (existingCompanion && pendingBp && existingCompanion.ts !=
+										null) ?
 									Math.abs(Number(existingCompanion.ts) - Number(pendingBp.ts)) : Infinity;
 								if (!pendingBp) {
 									// 心率先到：先缓存，等血压
@@ -15461,7 +16092,8 @@
 											if (res.networkType === 'none') {
 												return;
 											}
-											that.uploadBpw1HeartRateMissingInDb(that.shoubiaomac, that
+											that.uploadBpw1HeartRateMissingInDb(that.shoubiaomac,
+												that
 												.shoubiaosn, [hrRecord]
 											);
 										}
@@ -15475,8 +16107,9 @@
 											return;
 										}
 										const rawList = that.hrResult.length > 0 ? that.hrResult : [hrRecord];
-										const uploadList = rawList.filter(hr => !that.isBpw1HrCoveredByBpPair(
-											hr));
+										const uploadList = rawList.filter(hr => !that
+											.isBpw1HrCoveredByBpPair(
+												hr));
 										if (uploadList.length === 0) {
 											console.log('【BPW1】心率已随血压合并，跳过单独上报');
 											return;
@@ -15501,25 +16134,30 @@
 						that.resetDataState()
 						break;
 					case "19": {
-						const canUpload19 = that.isDeviceNewerThanApiBaseline(heartRateDatatime, 'parseBloodDatatime') ||
+						const canUpload19 = that.isDeviceNewerThanApiBaseline(heartRateDatatime,
+								'parseBloodDatatime') ||
 							that.isDeviceNewerThanApiBaseline(heartRateDatatime, 'heartRateDatatime');
 						const isHistorySync19 = that.isBpw1HistorySyncing();
 						const forceLive19 = !isHistorySync19 && that.isBpw1BpPacketEligibleForLiveMeasure(
 							heartRateDatatime);
 						that.runHomeVitalRefreshIfAllowed(heartRateDatatime, 'parseBloodDatatime', () => {
-							that.lowPressure = that.Blood === "mmHg" ? heartRateData.diastolic : (Number(
-								heartRateData.diastolic) * 0.133).toFixed(1);
-							that.highPressure = that.Blood === "mmHg" ? heartRateData.systolic : (Number(
-								heartRateData.systolic) * 0.133).toFixed(1);
+							that.lowPressure = that.Blood === "mmHg" ? heartRateData.diastolic : (
+								Number(
+									heartRateData.diastolic) * 0.133).toFixed(1);
+							that.highPressure = that.Blood === "mmHg" ? heartRateData.systolic : (
+								Number(
+									heartRateData.systolic) * 0.133).toFixed(1);
 							that.pulse = heartRateData.bloodPressureType;
 							uni.setStorageSync("lowPressure", heartRateData.diastolic)
 							uni.setStorageSync("highPressure", heartRateData.systolic)
 							uni.setStorageSync("pulse", heartRateData.bloodPressureType)
 							uni.setStorageSync("parseBloodDatatime", heartRateDatatime)
-							if (that.isDeviceNewerThanApiBaseline(heartRateDatatime, 'heartRateDatatime')) {
+							if (that.isDeviceNewerThanApiBaseline(heartRateDatatime,
+									'heartRateDatatime')) {
 								uni.setStorageSync("heartRateDatatime", heartRateDatatime)
 							}
-							that.updateBloodPressureStatus(heartRateData.diastolic, heartRateData.systolic);
+							that.updateBloodPressureStatus(heartRateData.diastolic, heartRateData
+								.systolic);
 						}, {
 							forceLiveRefresh: !!forceLive19,
 							watchBp: true
@@ -15528,10 +16166,12 @@
 							success: function(res) {
 								if (res.networkType === 'none') {
 									// 历史同步离线不弹血压高提示
-									if (!isHistorySync19 && uni.getStorageSync("time19") !== heartRateData
+									if (!isHistorySync19 && uni.getStorageSync("time19") !==
+										heartRateData
 										.time) {
 										if (that.QX_HIDE) {
-											that.bgaaa(heartRateData.diastolic, heartRateData.systolic)
+											that.bgaaa(heartRateData.diastolic, heartRateData
+												.systolic)
 										}
 									}
 									return;
@@ -15555,7 +16195,8 @@
 											.shoubiaosn,
 											heartRateDatatime);
 										// 实时血压(19)后启 PPG；仅定时/实时血压/立即测量可启 PPG
-										if (that.isBpw1BpPacketEligibleForLiveMeasure(heartRateDatatime)) {
+										if (that.isBpw1BpPacketEligibleForLiveMeasure(
+												heartRateDatatime)) {
 											that.tryStartBpw1PpgAfterBp('实时血压19', true);
 										}
 									}
@@ -15591,7 +16232,8 @@
 				// 历史同步：血压/心率分包到达，保留未配对缓存，避免后包清空导致漏报
 				const keepHistoryBp = that.isBpw1HistorySyncing() ? [...(that.bpResult || [])] : [];
 				that.bpResult = []
-				const bpRecords = (bpResultdata && bpResultdata.data && bpResultdata.data.records) ? bpResultdata.data
+				const bpRecords = (bpResultdata && bpResultdata.data && bpResultdata.data.records) ?
+					bpResultdata.data
 					.records : [];
 				// 必须包含全部记录（含最后一条）。原先 length-1 会在单条实时血压时让 bpResult 为空，历史上报只剩心率
 				for (let i = 0; i < bpRecords.length; i++) {
@@ -15630,7 +16272,8 @@
 				// 兜底：把当前包血压写入 bpResult，保证历史合并能拿到本条
 				if (parseBloodData && parseBloodData.systolic > 0 && parseBloodData.diastolic > 0) {
 					const curKey = that.normalizeDateTimeKey(`${datealltime} ${parseBloodData.time}`)
-					const exists = that.bpResult.some(bp => that.normalizeDateTimeKey(`${bp.date} ${bp.time}`) === curKey)
+					const exists = that.bpResult.some(bp => that.normalizeDateTimeKey(
+						`${bp.date} ${bp.time}`) === curKey)
 					if (!exists) {
 						that.bpResult.push({
 							date: datealltime,
@@ -15647,7 +16290,8 @@
 						// App 发令后：额外要求设备时间不早于发令时刻，避免同步旧血压抢跑 after_bp PPG
 						const sessionWantsLiveBp = !!(that.xueya_xinlv || that.bpw1AwaitingBpHrPair || that
 							.bpw1PendingLiveBp)
-						const packetOkForLive = that.isBpw1BpPacketEligibleForLiveMeasure(hexDataupdatewatchtime)
+						const packetOkForLive = that.isBpw1BpPacketEligibleForLiveMeasure(
+							hexDataupdatewatchtime)
 						const forceLiveBpBySession = sessionWantsLiveBp && packetOkForLive
 						const forceLiveBpByTime = !that.isBpw1HistorySyncing() && packetOkForLive
 						// 历史同步中：仅 App 已发测压令/会话中才打断；纯同步近时戳勿当实时（会误启 PPG）
@@ -15667,20 +16311,24 @@
 						// 首页展示：历史仍按时间门禁；实时测量(forceLiveBp)强制刷（不弹窗、不启 PPG）
 						that.runHomeVitalRefreshIfAllowed(hexDataupdatewatchtime, 'parseBloodDatatime', () => {
 							uni.setStorageSync("parseBloodDatatime", hexDataupdatewatchtime)
-							that.lowPressure = that.Blood === "mmHg" ? parseBloodData.diastolic : (Number(
-								parseBloodData.diastolic) * 0.133).toFixed(1);
-							that.highPressure = that.Blood === "mmHg" ? parseBloodData.systolic : (Number(
-								parseBloodData.systolic) * 0.133).toFixed(1);
+							that.lowPressure = that.Blood === "mmHg" ? parseBloodData.diastolic : (
+								Number(
+									parseBloodData.diastolic) * 0.133).toFixed(1);
+							that.highPressure = that.Blood === "mmHg" ? parseBloodData.systolic : (
+								Number(
+									parseBloodData.systolic) * 0.133).toFixed(1);
 							uni.setStorageSync("lowPressure", parseBloodData.diastolic)
 							uni.setStorageSync("highPressure", parseBloodData.systolic)
-							that.updateBloodPressureStatus(parseBloodData.diastolic, parseBloodData.systolic);
+							that.updateBloodPressureStatus(parseBloodData.diastolic, parseBloodData
+								.systolic);
 						}, {
 							forceLiveRefresh: !!forceLiveBp,
 							watchBp: true
 						});
 						// 历史同步：只走合并上报；不弹血压高提示、不启动 PPG、不进入实时配对
 						if (isHistorySync) {
-							that.sendack2(that.formatData(that.dataBuffer), BPW1DeviceId, BPW1serviceId, BPW1write);
+							that.sendack2(that.formatData(that.dataBuffer), BPW1DeviceId, BPW1serviceId,
+								BPW1write);
 							that.resetDataState()
 							uni.getNetworkType({
 								success: function(res) {
@@ -15697,7 +16345,8 @@
 						}
 						// 同步已结束后的旧历史包：合并去重上报，勿当实时血压（避免断开/提前结束后持续实时上报）
 						if (!forceLiveBp && !packetOkForLive) {
-							that.sendack2(that.formatData(that.dataBuffer), BPW1DeviceId, BPW1serviceId, BPW1write);
+							that.sendack2(that.formatData(that.dataBuffer), BPW1DeviceId, BPW1serviceId,
+								BPW1write);
 							that.resetDataState()
 							uni.getNetworkType({
 								success: function(res) {
@@ -15768,7 +16417,8 @@
 							};
 							console.log('【BPW1】血压包含脉搏，立即合并上报', parseBloodData.bloodPressureType);
 						} else if (!that.bpw1PendingBpCompanionHr) {
-							const buffered = that.findBpw1BufferedCompanionHr(hexDataupdatewatchtime, datealltime,
+							const buffered = that.findBpw1BufferedCompanionHr(hexDataupdatewatchtime,
+								datealltime,
 								parseBloodData.time);
 							if (buffered) {
 								that.bpw1PendingBpCompanionHr = buffered;
@@ -15794,7 +16444,8 @@
 						if (that.bpw1PendingLiveBp) {
 							that.scheduleBpw1LiveBpHrRetry();
 						}
-						that.sendack2(that.formatData(that.dataBuffer), BPW1DeviceId, BPW1serviceId, BPW1write);
+						that.sendack2(that.formatData(that.dataBuffer), BPW1DeviceId, BPW1serviceId,
+							BPW1write);
 						that.resetDataState()
 						break;
 					}
@@ -15818,7 +16469,8 @@
 					day,
 					datealltime
 				} = that.parseBinaryTime(heartTime);
-				const hexData = protocolData.Covmamlueand.slice(protocolData.Covmamlueand.length - 16, protocolData
+				const hexData = protocolData.Covmamlueand.slice(protocolData.Covmamlueand.length - 16,
+					protocolData
 					.Covmamlueand.length);
 				const oxygenRateData = that.parseHeartRateData(hexData);
 				let oxygenupdatewatchtime = that.datatime(datealltime + " " + oxygenRateData.time)
@@ -15846,7 +16498,8 @@
 									if (res.networkType === 'none') {
 										return;
 									}
-									that.jakoblife_fat_scale3(that.shoubiaomac, oxygenRateData.diastolic,
+									that.jakoblife_fat_scale3(that.shoubiaomac, oxygenRateData
+										.diastolic,
 										that.shoubiaosn, "血氧", oxygenupdatewatchtime);
 								},
 								fail: function(err) {
@@ -15989,7 +16642,8 @@
 								const shuzhangya = decimalArray[1]
 								const length = decimalArray.length - 2
 								const maibo = decimalArray[length]
-								that.jakoblife_fat_scale2(deviceId, shousuoye, shuzhangya, maibo, deviceSn)
+								that.jakoblife_fat_scale2(deviceId, shousuoye, shuzhangya, maibo,
+									deviceSn)
 								break
 							case "03": //血氧
 							{
@@ -16014,7 +16668,8 @@
 							case "07": //体温
 								let tiwen = parseInt(otherDatatiwen1, 16) / 10 // 第二个参数16表示输入是16进制
 								let parts = otherDatatiwen2.match(/.{1,2}/g);
-								let tiwentimes = parts.map(p => parseInt(p, 16))[2] + "/" + parts.map(p =>
+								let tiwentimes = parts.map(p => parseInt(p, 16))[2] + "/" + parts.map(
+									p =>
 									parseInt(p, 16))[3]
 								uni.setStorageSync("tiwen", tiwen)
 								uni.setStorageSync("tiwentimes", tiwentimes)
@@ -16031,7 +16686,8 @@
 									const length = decimalArray.length - 1
 									const maibo = decimalArray[3]
 									const year = that.hexToDecimal(otherData2)
-									that.jakoblife_fat_scale2(deviceId, shousuoye, shuzhangya, maibo, deviceSn)
+									that.jakoblife_fat_scale2(deviceId, shousuoye, shuzhangya, maibo,
+										deviceSn)
 								}
 								break
 							default:
@@ -16044,9 +16700,11 @@
 				let that = this
 				return (res) => {
 					const sourceId = that.normalizeBleMac(res.deviceId)
-					const watchId = that.normalizeBleMac(that.deviceIdwatch || uni.getStorageSync('deviceIdwatch') ||
+					const watchId = that.normalizeBleMac(that.deviceIdwatch || uni.getStorageSync(
+							'deviceIdwatch') ||
 						fallbackDeviceId)
-					if (that.isSameBleUuid(res.serviceId, BPW1serviceId) && sourceId && sourceId === watchId) {
+					if (that.isSameBleUuid(res.serviceId, BPW1serviceId) && sourceId && sourceId ===
+						watchId) {
 						let BPW1DeviceId = res.deviceId
 						try {
 							that.touchBpw1BleLinkAlive()
@@ -16077,16 +16735,20 @@
 									const ProtocolLength = dataList.slice(2, 6); // 协议长度 2个字节
 									that.tempBuffer = parseInt(ProtocolLength, 16) + 4;
 									if (dataList.length <= 40) {
-										that.synchronizationpack = that.calculateQuotient(that.tempBuffer, 20);
+										that.synchronizationpack = that.calculateQuotient(that.tempBuffer,
+											20);
 									} else {
-										that.synchronizationpack = that.calculateQuotient(that.tempBuffer, 80);
+										that.synchronizationpack = that.calculateQuotient(that.tempBuffer,
+											80);
 									}
 									break
 								case "00":
-									that.handleSportProtocol00(dataList, BPW1DeviceId, BPW1serviceId, BPW1write)
+									that.handleSportProtocol00(dataList, BPW1DeviceId, BPW1serviceId,
+										BPW1write)
 									break
 								case "10":
-									that.handleSleepProtocol10(dataList, BPW1DeviceId, BPW1serviceId, BPW1write)
+									that.handleSleepProtocol10(dataList, BPW1DeviceId, BPW1serviceId,
+										BPW1write)
 									break
 								default:
 									console.log("default睡眠数据", dataList)
@@ -16121,7 +16783,8 @@
 										that.endBpw1HistorySync('device_sync_done')
 										that.blewatch_id = "0"
 										that.blewatch_id2 = "1"
-										that.sendack2(hexData, BPW1DeviceId, BPW1serviceId, BPW1write);
+										that.sendack2(hexData, BPW1DeviceId, BPW1serviceId,
+											BPW1write);
 										that.resetDataState();
 									}, 500)
 									break
@@ -16188,14 +16851,29 @@
 									// 		parsePPGConfigdata)
 									// }
 									// console.log("蓝牙acc/ppg收到的命令：", JSON.stringify(dataall))
-									// Status01 前再认一次会话，防止标记被误清后不 ACK
+									// 冷启动已清 UI 忙态：仅同一绑定手表的真实传数请求恢复一次定时会话。
+									const coldResume = that._bpw1ColdStartPpgResume
+									if (coldResume && that.normalizeBleMac(coldResume.deviceId) === sourceId) {
+										that._bpw1ColdStartPpgResume = null
+										if (Status === '01' && Date.now() < coldResume.until &&
+											that.normalizeBleMac(uni.getStorageSync('deviceIdwatch')) === sourceId &&
+											!that.isEmotionMeasureBusySession() && !that.hasLiveBpw1EmotionSession() &&
+											!that.bpw6PpgTransferStarted &&
+											!(u16proBLE.isPpgManagedRead && u16proBLE.isPpgManagedRead())) {
+											uni.setStorageSync('sendwatch', 1)
+										}
+									}
+									// Status01 前再认一次会话， 防止标记被误清后不 ACK
 									if (!that.isBpw1ActivePpgSession()) {
-										if (that.bpw1ImmediateCmdStarted || that.bpw1ImmediatePpgLaunchLock || (that
-												._bpw1ImmediateCmdAt && Date.now() - that._bpw1ImmediateCmdAt < 120000
+										if (that.bpw1ImmediateCmdStarted || that
+											.bpw1ImmediatePpgLaunchLock || (that
+												._bpw1ImmediateCmdAt && Date.now() - that
+												._bpw1ImmediateCmdAt < 120000
 											)) {
 											that.immediateEmotionMeasure = true
 											that.sleep_alertid = 1
-										} else if ((that._bpw1AfterBpCmdAt && Date.now() - that._bpw1AfterBpCmdAt <
+										} else if ((that._bpw1AfterBpCmdAt && Date.now() - that
+												._bpw1AfterBpCmdAt <
 												120000) || !!that._bpw1AfterBpPpgTimer) {
 											that.yalixueyatype = true
 											that.sleep_alertid = 1
@@ -16216,19 +16894,24 @@
 										that.bpw1PpgTransferDeadline = Date.now() + 80 * 1000
 										that.watchtimer2 = setInterval(() => {
 											const lastPkt = that.bpw1PpgLastPacketAt || 0
-											const hasBuf = Array.isArray(that.bufferPPG) && that.bufferPPG
+											const hasBuf = Array.isArray(that.bufferPPG) && that
+												.bufferPPG
 												.length > 0
 											// 仅「已经收到过 PPG 样本」后才启用 35s 断流；等首包阶段只看 deadline
-											const staleAfterData = hasBuf && lastPkt > 0 && (Date.now() -
+											const staleAfterData = hasBuf && lastPkt > 0 && (Date
+												.now() -
 												lastPkt > 35000)
 											const deadline = that.bpw1PpgTransferDeadline || 0
 											if (!staleAfterData && Date.now() < deadline) {
 												return
 											}
-											if (!staleAfterData && hasBuf && lastPkt > 0 && Date.now() -
+											if (!staleAfterData && hasBuf && lastPkt > 0 && Date
+												.now() -
 												lastPkt < 25000) {
-												that.bpw1PpgTransferDeadline = Date.now() + 45 * 1000
-												console.log('【BPW1】PPG仍在收数，延长传输等待', that.bufferPPG.length)
+												that.bpw1PpgTransferDeadline = Date.now() + 45 *
+													1000
+												console.log('【BPW1】PPG仍在收数，延长传输等待', that.bufferPPG
+													.length)
 												return
 											}
 											clearInterval(that.watchtimer2);
@@ -16244,24 +16927,28 @@
 											that.bpw1PpgTransferDeadline = 0
 											console.log('【BPW1】PPG传输超时(未收到Status02)', {
 												samples: hasBuf ? that.bufferPPG.length : 0,
-												lastPktAgoMs: lastPkt ? (Date.now() - lastPkt) : -1,
+												lastPktAgoMs: lastPkt ? (Date.now() -
+													lastPkt) : -1,
 												staleAfterData: !!staleAfterData,
 												waitFirstPkt: !hasBuf
 											})
 											if (uni.getStorageSync("sendwatch") === 1) {
 												that.notifyQxScheduledMeasureEnd('PPG传输超时未收到02')
 												uni.removeStorageSync("sendwatch")
-											} else if (that.isBpw1ActivePpgSession() || that.yalixueyatype ||
+											} else if (that.isBpw1ActivePpgSession() || that
+												.yalixueyatype ||
 												that.immediateEmotionMeasure) {
-												that.notifyBpw1PpgFailOrInterrupt('BPW1 PPG传输超时未收到02', {
-													silent: true
-												})
+												that.notifyBpw1PpgFailOrInterrupt(
+													'BPW1 PPG传输超时未收到02', {
+														silent: true
+													})
 											} else {
 												console.log('【BPW1】PPG传输超时但会话已结束，仅清状态')
 												that.resetDataState();
 											}
 										}, 1000)
-									} else if (that.watchtimer2 && (Status === '02' || !isActivePpgSession)) {
+									} else if (that.watchtimer2 && (Status === '02' || !
+											isActivePpgSession)) {
 										// Status02 由下方 case 清定时器；非会话包不另起超时
 									}
 									that.blewatch_id2 = "1"
@@ -16271,7 +16958,8 @@
 											if (!that.bpw1PpgTransferActive) {
 												that.bufferPPG = []
 											} else {
-												console.log('【BPW1】传数中忽略重复Status01清缓存', that.bufferPPG.length)
+												console.log('【BPW1】传数中忽略重复Status01清缓存', that.bufferPPG
+													.length)
 											}
 											clearInterval(that.watchtimer);
 											that.watchtimer = null
@@ -16301,7 +16989,8 @@
 												const ackStatus01 = (tag) => {
 													that.sendack(hexData, BPW1DeviceId, BPW1serviceId,
 														BPW1write);
-													console.log('【BPW1】Status01已ACK，等待PPG数据包', tag || '')
+													console.log('【BPW1】Status01已ACK，等待PPG数据包', tag ||
+														'')
 												}
 												setTimeout(() => ackStatus01('first'), 50)
 												// 首包迟迟不来：重发一次 Status01 ACK（防写失败/表端丢 ACK）
@@ -16327,7 +17016,8 @@
 											break
 										case "02": //结束采集ACC/PPG数据
 											console.log('【BPW1】收到Status02传输结束', {
-												samples: Array.isArray(that.bufferPPG) ? that.bufferPPG
+												samples: Array.isArray(that.bufferPPG) ? that
+													.bufferPPG
 													.length : 0,
 												sendwatch: uni.getStorageSync('sendwatch')
 											})
@@ -16349,8 +17039,8 @@
 											try {
 												that.flushBpw1PendingHardRecover('ppg-status02')
 											} catch (eFlush02) {}
-											const ppgSamples = Array.isArray(that.bufferPPG) ? that.bufferPPG.slice() :
-												[]
+											const ppgSamples = Array.isArray(that.bufferPPG) ? that
+												.bufferPPG.slice() : []
 											const binary = that.packInt16(ppgSamples)
 											that.bufferPPG = []
 											const emptyPpg = ppgSamples.length === 0
@@ -16363,7 +17053,8 @@
 											}
 											uni.removeStorageSync("sendwatch")
 											setTimeout(() => {
-												that.sendack(hexData, BPW1DeviceId, BPW1serviceId, BPW1write);
+												that.sendack(hexData, BPW1DeviceId, BPW1serviceId,
+													BPW1write);
 											}, 3000)
 											that.resetDataState();
 											// 空包/失败结束：立刻恢复按钮，勿上传空波形导致云端一直分析、按钮卡灰
@@ -16392,7 +17083,8 @@
 												that.afterBpAiTrainPpgRunning === true ||
 												that.afterBpAiTrainProgressActive === true ||
 												that._bpw1AfterBpLaunching === true ||
-												!!(that._bpw1AfterBpCmdAt && Date.now() - that._bpw1AfterBpCmdAt <
+												!!(that._bpw1AfterBpCmdAt && Date.now() - that
+													._bpw1AfterBpCmdAt <
 													180000)
 											)
 											if (wasImmediateCloud) {
@@ -16429,10 +17121,12 @@
 												that.watchtimer = null
 												clearInterval(that.watchtimer2);
 												that.watchtimer2 = null
-												that._bpw1PpgTransferGen = (that._bpw1PpgTransferGen || 0) + 1
+												that._bpw1PpgTransferGen = (that._bpw1PpgTransferGen ||
+													0) + 1
 												uni.hideLoading();
 												setTimeout(() => {
-													that.sendack(hexData, BPW1DeviceId, BPW1serviceId,
+													that.sendack(hexData, BPW1DeviceId,
+														BPW1serviceId,
 														BPW1write);
 												}, 3000)
 												that.resetDataState();
@@ -16484,9 +17178,11 @@
 								const otaPayload = dataList.slice(18, dataList.length).toUpperCase()
 								// 回连后手表常周期性推设备信息：节流日志，避免每 ~12s 刷屏
 								const nowOtaLog = Date.now()
-								if (!that._bpw1OtaInfoLogAt || nowOtaLog - that._bpw1OtaInfoLogAt > 60000) {
+								if (!that._bpw1OtaInfoLogAt || nowOtaLog - that._bpw1OtaInfoLogAt >
+									60000) {
 									that._bpw1OtaInfoLogAt = nowOtaLog
-									console.log('【BPW1】设备信息包', otaPayload.slice(0, 24) + (otaPayload.length >
+									console.log('【BPW1】设备信息包', otaPayload.slice(0, 24) + (otaPayload
+										.length >
 										24 ? '…' : ''))
 								}
 								uni.setStorageSync("otadatares", otaPayload)
@@ -16512,7 +17208,8 @@
 									}
 									console.log('【BPW1】传数中已ACK设备信息', {
 										assembling,
-										samples: Array.isArray(that.bufferPPG) ? that.bufferPPG.length : 0
+										samples: Array.isArray(that.bufferPPG) ? that.bufferPPG
+											.length : 0
 									})
 									return
 								}
@@ -16551,9 +17248,11 @@
 							that.handleXueyangBufferData(BPW1DeviceId, BPW1serviceId, BPW1write)
 						}
 						//同步数据
-						if (that.synchronizationpack > 0 && that.dataBuffer.length === that.synchronizationpack) {
+						if (that.synchronizationpack > 0 && that.dataBuffer.length === that
+							.synchronizationpack) {
 							setTimeout(() => {
-								that.sendack2(that.formatData(that.dataBuffer), BPW1DeviceId, BPW1serviceId,
+								that.sendack2(that.formatData(that.dataBuffer), BPW1DeviceId,
+									BPW1serviceId,
 									BPW1write);
 								that.resetDataState()
 							}, 500)
@@ -16571,7 +17270,7 @@
 						if (that.quotientPPG > 0 && that.dataBuffer.length === that.quotientPPG) {
 							that.handlePpgBufferData(BPW1DeviceId, BPW1serviceId, BPW1write)
 							// 勿整包打印 dataBuffer，控制台序列化会严重拖慢后台收数
-							// console.log("PPG数据", that.bufferPPG.length)
+							// console.log("PPG数据", that.bufferPPG)
 						}
 						// } else if (res.serviceId === SERVICE_ID) {
 						// 	that.buffer += that.ab2hex(res.value)
@@ -16609,13 +17308,16 @@
 							that.xeuyejisn !== "0" &&
 							that.xeuyejimac !== "0") {
 							let parsedData = that.parseQueryString(asciiString);
-							const measureTs = that.resolveUploadTime(parsedData && (parsedData.time || parsedData
+							const measureTs = that.resolveUploadTime(parsedData && (parsedData.time ||
+								parsedData
 								.tim || parsedData.date));
 							that.runHomeVitalRefreshIfAllowed(measureTs, 'parseBloodDatatime', () => {
-								that.lowPressure = that.Blood === "mmHg" ? parsedData.dia.trim() : (Number(
-									parsedData.dia.trim()) * 0.133).toFixed(1);
-								that.highPressure = that.Blood === "mmHg" ? parsedData.sys.trim() : (Number(
-									parsedData.sys.trim()) * 0.133).toFixed(1);
+								that.lowPressure = that.Blood === "mmHg" ? parsedData.dia.trim() :
+									(Number(
+										parsedData.dia.trim()) * 0.133).toFixed(1);
+								that.highPressure = that.Blood === "mmHg" ? parsedData.sys.trim() :
+									(Number(
+										parsedData.sys.trim()) * 0.133).toFixed(1);
 								that.pulse = parsedData.pul.trim();
 								uni.setStorageSync("lowPressure", parsedData.dia.trim())
 								uni.setStorageSync("highPressure", parsedData.sys.trim())
@@ -16624,7 +17326,8 @@
 								if (that.QX_HIDE) {
 									that.bgaaa(parsedData.dia.trim(), parsedData.sys.trim())
 								}
-								that.updateBloodPressureStatus(parsedData.dia.trim(), parsedData.sys.trim());
+								that.updateBloodPressureStatus(parsedData.dia.trim(), parsedData
+									.sys.trim());
 							}, {
 								forceLiveRefresh: true
 							});
@@ -16657,11 +17360,17 @@
 					// console.log("获取用户信息", UserInfo)
 					if (UserInfo.code == 200) {
 						uni.setStorageSync("userid", UserInfo.data.userId);
+						this.syncEnvironmentSnapshot().catch(error => console.warn(
+							'[Environment] 环境快照同步失败',
+							error))
 						if (this.currentIndex === 2) {
-							this.chuhsikg = uni.getStorageSync("danwei2") === 1 ? this.$t('英镑') : this.$t('千克');
-							this.newweightKG = uni.getStorageSync("danwei2") === 1 ? this.$t('英镑') : this.$t(
-								'千克1');
-							this.Initial_weight = (this.chuhsikg === "kg" || this.chuhsikg === "千克") ? UserInfo
+							this.chuhsikg = uni.getStorageSync("danwei2") === 1 ? this.$t('英镑') : this
+								.$t('千克');
+							this.newweightKG = uni.getStorageSync("danwei2") === 1 ? this.$t('英镑') :
+								this.$t(
+									'千克1');
+							this.Initial_weight = (this.chuhsikg === "kg" || this.chuhsikg === "千克") ?
+								UserInfo
 								.data.weight : WeightConverter.kgToLb(UserInfo.data.weight);
 						}
 						this.handleUserInformation(UserInfo.data);
@@ -16712,17 +17421,28 @@
 				}
 			},
 			processUserInfo(userData) {
+				this.stopHomeOverviewPoll()
 				this.getInfo(userData);
 				uni.setStorageSync("userid", userData.userId);
 				this.pending(userData.userId);
 				this.queryDevices();
 				this.questionnairelist()
+				// 离页后返回的用户信息不能重新启动首页轮询。
+				if (!this.QX_HIDE) return
 				this.timsdpad = setInterval(res => {
+					if (!this.QX_HIDE) {
+						this.stopHomeOverviewPoll()
+						return
+					}
 					this.pending(userData.userId);
 					if (this.currentIndex === 0) {
 						this.list_recipe()
 					}
 				}, 8000)
+			},
+			stopHomeOverviewPoll() {
+				if (this.timsdpad) clearInterval(this.timsdpad)
+				this.timsdpad = null
 			},
 			pending(datainfo) {
 				const data = {
@@ -16760,13 +17480,15 @@
 				const hasBpw6 = list.some((item) => String(item && item.deviceModelId) === '30001');
 				if (hasBpw6) return;
 				const mac = this.deviceIdwatch6 || uni.getStorageSync('BPW6devicemac') || '';
-				const hasCache = !!(mac || uni.getStorageSync('BPW6deviceSn') || uni.getStorageSync('BPW6deviceId'));
+				const hasCache = !!(mac || uni.getStorageSync('BPW6deviceSn') || uni.getStorageSync(
+					'BPW6deviceId'));
 				if (!hasCache) return;
 				this.clearBpw6ReconnectTimersOnly();
 				this.stopBpw6BleStatusPoll();
 				this.bpw6BleMonitorActive = false;
 				const bpw1Mac = this.deviceIdwatch || uni.getStorageSync('deviceIdwatch') || '';
-				const hasBpw1 = list.some((item) => String(item && item.deviceModelId) === '30000') || !!bpw1Mac;
+				const hasBpw1 = list.some((item) => String(item && item.deviceModelId) === '30000') || !!
+					bpw1Mac;
 				// 已绑 BPW1 时不能拆掉全局连接监听，否则 BPW1 断开后不会再回连
 				if (!hasBpw1) {
 					this.unregisterBpw6BleConnectionMonitor();
@@ -16812,6 +17534,7 @@
 					'content-type': 'application/json;charset=UTF-8'
 				}).then(res => {
 					if (res.code === 200) {
+						res.rows = excludeBPReaderDevices(res.rows)
 						recordBoundDevices(res.rows, bindingContext)
 						res.rows = this.resolveZk872BleRows(res.rows)
 						if (!this.queryDevicesDone) {
@@ -16837,8 +17560,10 @@
 								item.deviceTypeId !== "11").map(item => item.mac);
 							this.deviceList = deviceslist1;
 							uni.setStorageSync("deviceList", deviceslist1)
-							const hasBpw1 = res.rows.some((item) => String(item.deviceModelId) === "30000");
-							const hasBpw6 = res.rows.some((item) => String(item.deviceModelId) === "30001");
+							const hasBpw1 = res.rows.some((item) => String(item.deviceModelId) ===
+								"30000");
+							const hasBpw6 = res.rows.some((item) => String(item.deviceModelId) ===
+								"30001");
 							try {
 								uni.setStorageSync('qx_emotion_bind_snapshot', {
 									hasBpw1: !!hasBpw1,
@@ -16874,6 +17599,9 @@
 							}
 						} else {
 							// 设备列表为空：未绑定任何设备，立即测量置灰，并清掉残留手表缓存
+							this.deviceList = [];
+							this.devicetypelist = [];
+							uni.setStorageSync('deviceList', []);
 							try {
 								uni.setStorageSync('qx_emotion_bind_snapshot', {
 									hasBpw1: false,
@@ -16906,7 +17634,7 @@
 			// ZK872 提前绑定时服务端可能保留旧 iOS UUID，回连和数据匹配使用本机扫描地址。
 			resolveZk872BleRows(rows) {
 				if (!Array.isArray(rows)) return rows
-				return rows.map(row => {
+				return excludeBPReaderDevices(rows).map(row => {
 					if (!row || String(row.deviceModelId) !== '10005' || !row.deviceSn) return row
 					try {
 						const cached = uni.getStorageSync('zk872WifiBle:' + row.deviceSn)
@@ -16961,7 +17689,7 @@
 					that.devicetypelist.push(that.devicetype)
 				});
 				const newList = that.devicetypelist.filter(item => item !== that.devicetype);
-				newList.push(that.devicetype);
+				if (rows.length > 0) newList.push(that.devicetype);
 				that.devicetypelist = newList;
 				// 在循环外统一存储，避免多次写入
 				if (that.devicdsdmac.length > 0) {
@@ -16975,27 +17703,32 @@
 				}
 			},
 			handleDeviceType10And13(row) {
+				if (!row || isBPReaderDeviceSn(row.deviceSn)) return;
 				if (this.deviceList.length !== 0 || uni.getStorageSync("deviceList").length !== 0) {
 					this.initBluetooth(row);
 				}
 				uni.setStorageSync("deviceSn", row.deviceSn);
 			},
 			handleDeviceType11(row) {
+				if (!row || isBPReaderDeviceSn(row.deviceSn)) return;
 				let that = this
 				const TestUniPlugin = uni.requireNativePlugin("DCTestUniPlugin-TestModule");
 				const options = systemInfo.platform === "android" ? "" : "options";
 				TestUniPlugin.startScan(options, (callback) => {
-					const data = systemInfo.platform === "android" ? callback.data : JSON.parse(callback.data);
+					const data = systemInfo.platform === "android" ? callback.data : JSON.parse(
+						callback.data);
 					if (row.mac === data.mac) {
 						if (systemInfo.platform === "android" && data.weightStatus === 1 &&
 							data.weight !== "0.00" && data.testStatus === 255) {
-							if ((data.weightUnit === 6 || data.weightUnit === 4) && (that.newweightKG === "lb" ||
+							if ((data.weightUnit === 6 || data.weightUnit === 4) && (that
+									.newweightKG === "lb" ||
 									that.newweightKG === "英镑")) {
 								that.Latest_weight = data.weight
 								that.lastWeightbishi = "0"
 								uni.setStorageSync("weightlb", data.weight)
 								uni.setStorageSync("weightkg", WeightConverter.lbToKg(data.weight))
-							} else if (data.weightUnit === 0 && (that.newweightKG === "KG" || that.newweightKG ===
+							} else if (data.weightUnit === 0 && (that.newweightKG === "KG" || that
+									.newweightKG ===
 									"千克")) {
 								that.Latest_weight = data.weight
 								that.lastWeightbishi = ""
@@ -17006,25 +17739,29 @@
 									if (data.weightUnit === 0) {
 										that.Latest_weight = data.weight
 										that.lastWeightbishi = ""
-										uni.setStorageSync("weightlb", WeightConverter.kgToLb(data.weight))
+										uni.setStorageSync("weightlb", WeightConverter.kgToLb(data
+											.weight))
 										uni.setStorageSync("weightkg", data.weight)
 									} else {
 										that.Latest_weight = WeightConverter.lbToKg(data.weight)
 										that.lastWeightbishi = ""
 										uni.setStorageSync("weightlb", data.weight)
-										uni.setStorageSync("weightkg", WeightConverter.lbToKg(data.weight))
+										uni.setStorageSync("weightkg", WeightConverter.lbToKg(data
+											.weight))
 									}
 								} else {
 									if (data.weightUnit === 0) {
 										that.Latest_weight = WeightConverter.kgToLb(data.weight)
 										that.lastWeightbishi = ""
-										uni.setStorageSync("weightlb", WeightConverter.kgToLb(data.weight))
+										uni.setStorageSync("weightlb", WeightConverter.kgToLb(data
+											.weight))
 										uni.setStorageSync("weightkg", data.weight)
 									} else {
 										that.Latest_weight = data.weight
 										that.lastWeightbishi = "0"
 										uni.setStorageSync("weightlb", data.weight)
-										uni.setStorageSync("weightkg", WeightConverter.lbToKg(data.weight))
+										uni.setStorageSync("weightkg", WeightConverter.lbToKg(data
+											.weight))
 									}
 								}
 							}
@@ -17117,8 +17854,9 @@
 							next.Step_number = prev.Step_number;
 							next.Step_count = prev.Step_count || '-/-';
 						} else {
-							const isBpw6 = !!(uni.getStorageSync('BPW6devicemac') || uni.getStorageSync(
-								'BPW6deviceSn'));
+							const isBpw6 = !!(uni.getStorageSync('BPW6devicemac') || uni
+								.getStorageSync(
+									'BPW6deviceSn'));
 							// BPW6：布局/本地 storage 里的心率常滞后，占位等 list_recipe，避免重开闪上一次
 							if (isBpw6) {
 								next.Step_number = '-';
@@ -17155,14 +17893,15 @@
 				});
 			},
 			// 查询用户缓存数据列表 - 体重卡片
-			cardlist2(WeightData) {
+			cardlist2(WeightData, isCurrent) {
 				let data = {
 					dataType: WeightData,
 				}
-				this.$get(this.$url_APP_IP + "/prod-api/device/data/list", data, {
+				return this.$get(this.$url_APP_IP + "/prod-api/device/data/list", data, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json'
 				}).then((listres) => {
+					if (isCurrent && !isCurrent()) return
 					if (listres.code === 200) {
 						if (listres.total === 0) {
 							uni.setStorageSync("kapianlist2", this.list2)
@@ -17228,7 +17967,8 @@
 			applyCachedCardList() {
 				const bloodCards = uni.getStorageSync('kapianlist')
 				if (bloodCards && bloodCards.length) {
-					const isBpw6 = !!(uni.getStorageSync('BPW6devicemac') || uni.getStorageSync('BPW6deviceSn'))
+					const isBpw6 = !!(uni.getStorageSync('BPW6devicemac') || uni.getStorageSync(
+						'BPW6deviceSn'))
 					if (isBpw6) {
 						// BPW6：重开 App 先不展示缓存心率，等 list_recipe，避免先闪上一次再变正确
 						this.list = bloodCards.map((card) => {
@@ -17251,6 +17991,7 @@
 			},
 			//获取设备基础信息
 			get_device_info(deviceSn) {
+				if (isBPReaderDeviceSn(deviceSn)) return;
 				const data = {
 					deviceSn: deviceSn
 				}
@@ -17427,7 +18168,8 @@
 				if (!m) {
 					return 0;
 				}
-				const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]) - 8, Number(m[5]),
+				const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]) - 8, Number(m[
+						5]),
 					Number(m[6]));
 				return Number.isNaN(ms) ? 0 : Math.floor(ms / 1000);
 			},
@@ -17444,7 +18186,8 @@
 					if (!row || row.register !== register) {
 						continue;
 					}
-					if (!this.isValidRegisterVal(row.registerVal) && !(this.registerUpdateTimeSec(row.updateTime) > 0)) {
+					if (!this.isValidRegisterVal(row.registerVal) && !(this.registerUpdateTimeSec(row
+							.updateTime) > 0)) {
 						continue;
 					}
 					if (!best) {
@@ -17492,7 +18235,8 @@
 					const low = this.getLatestRegisterFromList(sideData, 'lowPressure');
 					const time = Math.max(this.registerUpdateTimeSec(high && high.updateTime), this
 						.registerUpdateTimeSec(low && low.updateTime));
-					const hasVal = this.isValidRegisterVal(high?.registerVal) || this.isValidRegisterVal(low
+					const hasVal = this.isValidRegisterVal(high?.registerVal) || this.isValidRegisterVal(
+						low
 						?.registerVal);
 					return {
 						high: high?.registerVal,
@@ -17758,7 +18502,8 @@
 				const apiBpSec = this.normalizeHomeVitalTs(latestBp.time)
 				const apiHrSec = this.normalizeHomeVitalTs(latestHr && latestHr.time)
 				const apiBpHrPaired = apiBpSec > 0 && apiHrSec > 0 && Math.abs(apiBpSec - apiHrSec) <= 2
-				const apiBpDiffersLocal = this.isValidRegisterVal(latestBp.high) && this.isValidRegisterVal(latestBp
+				const apiBpDiffersLocal = this.isValidRegisterVal(latestBp.high) && this.isValidRegisterVal(
+						latestBp
 						.low) &&
 					(String(localHigh).trim() !== String(latestBp.high).trim() ||
 						String(localLow).trim() !== String(latestBp.low).trim())
@@ -17802,8 +18547,10 @@
 						.time
 				} : latestHr;
 				const applyHomeBp = (highVal, lowVal) => {
-					this.lowPressure = this.Blood === "mmHg" ? lowVal : (Number(lowVal) * 0.133).toFixed(1);
-					this.highPressure = this.Blood === "mmHg" ? highVal : (Number(highVal) * 0.133).toFixed(1);
+					this.lowPressure = this.Blood === "mmHg" ? lowVal : (Number(lowVal) * 0.133).toFixed(
+						1);
+					this.highPressure = this.Blood === "mmHg" ? highVal : (Number(highVal) * 0.133)
+						.toFixed(1);
 					this.updateBloodPressureStatus(lowVal, highVal);
 				};
 				if (keepLocalBp) {
@@ -17828,7 +18575,8 @@
 					this.pulsetime = this.formatDate(latestHr.time);
 				}
 				// 更新卡片列表（在 this.list 上写接口数值/日期，再回写缓存）
-				const kapianlist = (this.list && this.list.length) ? this.list : (uni.getStorageSync("kapianlist") || []);
+				const kapianlist = (this.list && this.list.length) ? this.list : (uni.getStorageSync(
+					"kapianlist") || []);
 				if ((!this.list || !this.list.length) && kapianlist.length) {
 					this.list = kapianlist
 				}
@@ -17862,7 +18610,9 @@
 				if (!Array.isArray(rows) || this._armCuffLogBusy) {
 					return;
 				}
-				const deviceSn = rows.filter(row => String(row && row.deviceModelId) === '10005' && row.deviceSn)
+				const deviceSn = excludeBPReaderDevices(rows).filter(row => String(row && row
+							.deviceModelId) === '10005' &&
+						row.deviceSn)
 					.map(row => row.deviceSn);
 				if (!deviceSn.length) {
 					this.armCuffHomeBp = null;
@@ -17894,7 +18644,8 @@
 					'content-type': 'application/json;charset=UTF-8'
 				}).then(res => {
 					this._armCuffLogBusy = false;
-					if (reqId !== this._listRecipeReqId || !res || res.code !== 200 || !Array.isArray(res.data)) {
+					if (reqId !== this._listRecipeReqId || !res || res.code !== 200 || !Array.isArray(
+							res.data)) {
 						return;
 					}
 					let best = null;
@@ -17909,10 +18660,13 @@
 							if (!detail) {
 								return;
 							}
-							const ts = this.normalizeHomeVitalTs(detail.timestamp) || this
-								.registerUpdateTimeSec((dayStr + ' ' + (detail.time || ''))
+							const ts = this.normalizeHomeVitalTs(detail.timestamp) ||
+								this
+								.registerUpdateTimeSec((dayStr + ' ' + (detail.time ||
+										''))
 									.trim());
-							if (ts > bestTs && this.isValidRegisterVal(detail.highPressure) && this
+							if (ts > bestTs && this.isValidRegisterVal(detail
+									.highPressure) && this
 								.isValidRegisterVal(detail.lowPressure)) {
 								bestTs = ts;
 								best = detail;
@@ -17922,7 +18676,8 @@
 					if (!best || !bestTs) {
 						return;
 					}
-					const localTs = this.normalizeHomeVitalTs(uni.getStorageSync('parseBloodDatatime'));
+					const localTs = this.normalizeHomeVitalTs(uni.getStorageSync(
+						'parseBloodDatatime'));
 					const sameLocalBp = bestTs === localTs &&
 						Number(best.highPressure) === Number(uni.getStorageSync('highPressure')) &&
 						Number(best.lowPressure) === Number(uni.getStorageSync('lowPressure'));
@@ -17943,7 +18698,8 @@
 					uni.setStorageSync('highPressure', high);
 					uni.setStorageSync('lowPressure', low);
 					this.lowPressure = this.Blood === 'mmHg' ? low : (Number(low) * 0.133).toFixed(1);
-					this.highPressure = this.Blood === 'mmHg' ? high : (Number(high) * 0.133).toFixed(1);
+					this.highPressure = this.Blood === 'mmHg' ? high : (Number(high) * 0.133).toFixed(
+						1);
 					if (this.isValidRegisterVal(best.heartrate)) {
 						this.pulse = best.heartrate;
 						uni.setStorageSync('pulse', best.heartrate);
@@ -17957,13 +18713,17 @@
 			// 处理体重数据
 			processWeightData(data) {
 				if (this.lastWeightbishi === "" && !uni.getStorageSync("tizhidata")) {
-					this.Latest_weight = (this.newweightKG === "KG" || this.newweightKG === "千克") ? this.getRegisterVal(
-						data, 'register', 'weight') : WeightConverter.kgToLb(this.getRegisterVal(data, 'register',
-						'weight'));
+					this.Latest_weight = (this.newweightKG === "KG" || this.newweightKG === "千克") ? this
+						.getRegisterVal(
+							data, 'register', 'weight') : WeightConverter.kgToLb(this.getRegisterVal(data,
+							'register',
+							'weight'));
 				}
 				this.Latest_date = this.getUpdateTime(data, 'register', 'weight')
-				this.Target_weight = (this.chuhsikg === "kg" || this.chuhsikg === "千克") ? this.getRegisterVal(data,
-					'register', 'goal_weight') : WeightConverter.kgToLb(this.getRegisterVal(data, 'register',
+				this.Target_weight = (this.chuhsikg === "kg" || this.chuhsikg === "千克") ? this.getRegisterVal(
+					data,
+					'register', 'goal_weight') : WeightConverter.kgToLb(this.getRegisterVal(data,
+					'register',
 					'goal_weight'));
 				this.Chest_circumference = this.getRegisterVal(data, 'register', 'chest_circumference');
 				this.waistline = this.getRegisterVal(data, 'register', 'waistline');
@@ -18007,7 +18767,8 @@
 				});
 				this.sleep = this.getRegisterVal(data, 'register', 'sleep');
 				this.sleep_time = this.getUpdateTime(data, 'register', 'sleep')
-				if (this.getRegisterVal(data, 'register', 'sleep') === null || this.getRegisterVal(data, 'register',
+				if (this.getRegisterVal(data, 'register', 'sleep') === null || this.getRegisterVal(data,
+						'register',
 						'sleep') === "-/-") {
 					this.totalLight = "--/--"
 					this.totalDeep = "--/--"
@@ -18042,7 +18803,8 @@
 					const row = this.getLatestRegisterFromList(data, 'steps');
 					const stepsRaw = row && this.isValidRegisterVal(row.registerVal) ? row.registerVal :
 						this.getRegisterVal(data, 'register', 'steps');
-					const time = row ? this.formatDate(row.updateTime) : this.getUpdateTime(data, 'register',
+					const time = row ? this.formatDate(row.updateTime) : this.getUpdateTime(data,
+						'register',
 						'steps');
 					const dayKey = this.normalizeStepDateKey(time);
 					const n = parseInt(stepsRaw, 10);
@@ -18078,9 +18840,11 @@
 				const unit = uni.getStorageSync("danwei1") === 0 ? this.$t("英寸") : this.$t("厘米");
 				heightItem.type_LX = unit;
 				heightItem.title = this.$t("身高")
-				heightItem.Step_number = height !== null ? ((unit === "英寸" || unit === "inch") ? WeightConverter.cmToInch(
-					height) : height) : '-/-';
-				heightItem.Step_count = this.formatDate(this.findValue(item, 'register', 'height')?.updateTime);
+				heightItem.Step_number = height !== null ? ((unit === "英寸" || unit === "inch") ?
+					WeightConverter.cmToInch(
+						height) : height) : '-/-';
+				heightItem.Step_count = this.formatDate(this.findValue(item, 'register', 'height')
+					?.updateTime);
 			},
 			// 处理体温卡片
 			processTemperature(item, name) {
@@ -18099,18 +18863,23 @@
 			// 处理心率卡片（数值+日期均以接口最新一条为准；BPW6 同槽 pending 防旧值闪回）
 			processxiblv(item, name) {
 				const hrItem = this.getLatestRegisterFromList(item, 'heartrate');
-				const serverPulse = hrItem && this.isValidRegisterVal(hrItem.registerVal) ? hrItem.registerVal : null;
-				const keepPending = this.shouldKeepBpw6PendingHrAgainstServer(serverPulse, hrItem && hrItem.updateTime);
+				const serverPulse = hrItem && this.isValidRegisterVal(hrItem.registerVal) ? hrItem
+					.registerVal : null;
+				const keepPending = this.shouldKeepBpw6PendingHrAgainstServer(serverPulse, hrItem && hrItem
+					.updateTime);
 				let pulse;
 				let pulsetime;
 				if (keepPending && this.bpw6PendingHrUi) {
 					pulse = this.bpw6PendingHrUi.value;
-					pulsetime = this.bpw6PendingHrUi.ts != null ? this.formatDate(Number(this.bpw6PendingHrUi.ts) * 1000) :
+					pulsetime = this.bpw6PendingHrUi.ts != null ? this.formatDate(Number(this.bpw6PendingHrUi
+							.ts) * 1000) :
 						(this.pulsetime || '-/-');
 				} else {
-					pulse = serverPulse != null ? serverPulse : (this.pulse != null && this.pulse !== '' ? this.pulse :
+					pulse = serverPulse != null ? serverPulse : (this.pulse != null && this.pulse !== '' ? this
+						.pulse :
 						'0');
-					pulsetime = hrItem?.updateTime ? this.formatDate(hrItem.updateTime) : (this.pulsetime || '-/-');
+					pulsetime = hrItem?.updateTime ? this.formatDate(hrItem.updateTime) : (this.pulsetime ||
+						'-/-');
 				}
 				this.pulsetime = pulsetime;
 				if (this.isValidRegisterVal(pulse)) {
@@ -18187,10 +18956,12 @@
 			// 处理血氧卡片（数值+日期均以接口最新一条为准）
 			processBloodOxygen(item, name) {
 				const o2Item = this.getLatestRegisterFromList(item, 'oxygen');
-				const xueyang = o2Item && this.isValidRegisterVal(o2Item.registerVal) ? o2Item.registerVal : uni
+				const xueyang = o2Item && this.isValidRegisterVal(o2Item.registerVal) ? o2Item.registerVal :
+					uni
 					.getStorageSync("xueyang");
-				const xueyangtimes = o2Item?.updateTime ? this.formatDate(o2Item.updateTime) : (uni.getStorageSync(
-					"xueyangtimes") || '-/-');
+				const xueyangtimes = o2Item?.updateTime ? this.formatDate(o2Item.updateTime) : (uni
+					.getStorageSync(
+						"xueyangtimes") || '-/-');
 				if (this.isValidRegisterVal(xueyang)) {
 					uni.setStorageSync("xueyang", xueyang);
 					uni.setStorageSync("xueyangtimes", xueyangtimes);
@@ -18255,7 +19026,8 @@
 				// 首页所有 BLE 设备共用入口，注册顺序不改变各设备的接收通道。
 				const that = this
 				u16proBLE.setForwardNotifyHandler((res, bytes, handledResult) => {
-					const hexPreview = bytes.length ? bytes.slice(0, 8).map(b => b.toString(16).padStart(2, '0'))
+					const hexPreview = bytes.length ? bytes.slice(0, 8).map(b => b.toString(16)
+							.padStart(2, '0'))
 						.join('') : ''
 					if (bytes.length && bytes[0] === 0xBC) {
 						// console.log('【BPW6】BC notify', res.serviceId, hexPreview, bytes.length)
@@ -18270,7 +19042,8 @@
 							that._bpw6LastValidNotifyAt = Date.now();
 							that._bpw6LastValidNotifyDeviceId = boundMac;
 						}
-						that.BPW6paredata(handledResult, BPW6DeviceId, uni.getStorageSync('BPW6deviceSn') ||
+						that.BPW6paredata(handledResult, BPW6DeviceId, uni.getStorageSync(
+								'BPW6deviceSn') ||
 							deviceSn)
 						return
 					}
@@ -18309,8 +19082,10 @@
 					serverData.data.forEach(item => {
 						if (item.object && item.object.details) {
 							item.object.details.forEach(detail => {
-								const hasBp = (detail.highPressure != null && detail.highPressure !==
-									'') || (detail.lowPressure != null && detail.lowPressure !== '');
+								const hasBp = (detail.highPressure != null && detail
+									.highPressure !==
+									'') || (detail.lowPressure != null && detail
+									.lowPressure !== '');
 								if (!hasBp) {
 									return;
 								}
@@ -18323,7 +19098,8 @@
 									}
 								}
 								if (detail.timestamp != null && detail.timestamp !== '') {
-									const tsNum = this.normalizeUnixTimestamp(detail.timestamp);
+									const tsNum = this.normalizeUnixTimestamp(detail
+										.timestamp);
 									if (tsNum != null) {
 										existingTimes.add(String(tsNum));
 										existingTimes.add(this.formatTimestampKey(tsNum));
@@ -18374,7 +19150,8 @@
 									}
 								}
 								if (detail.timestamp != null && detail.timestamp !== '') {
-									const tsNum = this.normalizeUnixTimestamp(detail.timestamp);
+									const tsNum = this.normalizeUnixTimestamp(detail
+										.timestamp);
 									if (tsNum != null) {
 										setHr(String(tsNum));
 										setHr(this.formatTimestampKey(tsNum));
@@ -18589,20 +19366,23 @@
 												!that.yalixueyatype &&
 												!that._bpw1AfterBpPpgTimer &&
 												!that._bpw1AfterBpLaunching) {
-												that.applyEmotionButtonIdleByBind('等心率超时后PPG未启动')
+												that.applyEmotionButtonIdleByBind(
+													'等心率超时后PPG未启动')
 											}
 										}
 									},
 									fail: function() {
 										if (wantPpg) {
-											const ok = that.tryStartBpw1PpgAfterBp('等心率超时强制合并-网络失败',
+											const ok = that.tryStartBpw1PpgAfterBp(
+												'等心率超时强制合并-网络失败',
 												requireBlewatchIdForYali
 											)
 											if (!ok && !that.isBpw1ActivePpgSession() &&
 												!that.yalixueyatype &&
 												!that._bpw1AfterBpPpgTimer &&
 												!that._bpw1AfterBpLaunching) {
-												that.applyEmotionButtonIdleByBind('等心率超时后PPG未启动')
+												that.applyEmotionButtonIdleByBind(
+													'等心率超时后PPG未启动')
 											}
 										}
 									}
@@ -18615,7 +19395,8 @@
 								this.clearBpw1LiveBpMeasureGate('等心率超时放弃合并')
 								// 实时血压已结束：仍启血压后 PPG；后续单独心率仍可按库缺失补报
 								if (wantPpg) {
-									const ok = this.tryStartBpw1PpgAfterBp('等心率超时后', requireBlewatchIdForYali)
+									const ok = this.tryStartBpw1PpgAfterBp('等心率超时后',
+										requireBlewatchIdForYali)
 									if (!ok &&
 										!this.isBpw1ActivePpgSession() &&
 										!this.yalixueyatype &&
@@ -18891,7 +19672,8 @@
 				}
 				const companion = that.bpw1PendingBpCompanionHr;
 				const hasValidHr = !!(companion && that.isValidBpw1HeartRate(companion.heartRate));
-				const skew = (hasValidHr && companion.ts != null) ? Math.abs(Number(companion.ts) - Number(pending.ts)) :
+				const skew = (hasValidHr && companion.ts != null) ? Math.abs(Number(companion.ts) - Number(
+						pending.ts)) :
 					Infinity;
 				const sameDeviceTime = !!(hasValidHr && pending.date && pending.time &&
 					that.normalizeDateTimeKey(`${companion.date} ${companion.time}`) ===
@@ -18930,7 +19712,8 @@
 						if (res.networkType === 'none') {
 							// 无网也启 PPG：手表侧血压已完成
 							if (wantPpg) {
-								const ok = that.tryStartBpw1PpgAfterBp('合并成功无网', requireBlewatchIdForYali);
+								const ok = that.tryStartBpw1PpgAfterBp('合并成功无网',
+									requireBlewatchIdForYali);
 								if (!ok) {
 									that.applyEmotionButtonIdleByBind('血压后PPG未启动-无网')
 								}
@@ -18950,7 +19733,8 @@
 							pending.ts
 						);
 						if (wantPpg) {
-							const ok = that.tryStartBpw1PpgAfterBp('血压心率合并成功', requireBlewatchIdForYali);
+							const ok = that.tryStartBpw1PpgAfterBp('血压心率合并成功',
+								requireBlewatchIdForYali);
 							if (!ok) {
 								that.applyEmotionButtonIdleByBind('血压后PPG未启动-合并成功')
 							}
@@ -18959,7 +19743,8 @@
 					fail: function(err) {
 						console.error('获取网络类型失败：', err);
 						if (wantPpg) {
-							const ok = that.tryStartBpw1PpgAfterBp('合并成功网络失败', requireBlewatchIdForYali);
+							const ok = that.tryStartBpw1PpgAfterBp('合并成功网络失败',
+								requireBlewatchIdForYali);
 							if (!ok) {
 								that.applyEmotionButtonIdleByBind('血压后PPG未启动-网络失败')
 							}
@@ -19217,7 +20002,8 @@
 						return;
 					}
 					Object.keys(obj).forEach((k) => {
-						if (k && obj[k] != null && obj[k] !== '' && !this.bpw6UploadedHrSlotValue.has(k)) {
+						if (k && obj[k] != null && obj[k] !== '' && !this.bpw6UploadedHrSlotValue.has(
+								k)) {
 							this.bpw6UploadedHrSlotValue.set(String(k), obj[k]);
 						}
 					});
@@ -20076,6 +20862,8 @@
 			},
 			/** 血压后 PPG 仅网络失败补传两次；复用原始数据/SN/时间，业务结果仍按原流程处理。 */
 			postWatchPpgRawData(data, retryNetwork = false) {
+				if (isBPReaderDeviceSn(data.deviceSn)) return Promise.reject(new Error(
+					'BP reader SN cannot upload watch data'));
 				const maxRetries = retryNetwork && !this.isQxScheduledPpgSession() ? 2 : 0
 				const url = this.$url_APP_IP + '/prod-api/device/ppgdata'
 				const token = uni.getStorageSync('token')
@@ -20092,10 +20880,11 @@
 						throw err
 					}
 					console.warn('PPG上传网络失败，等待补传', data.deviceModel, attempt + 1)
-					return new Promise(resolve => setTimeout(resolve, (attempt + 1) * 2000)).then(() => {
-						if (!canRetry()) throw err
-						return send(attempt + 1)
-					})
+					return new Promise(resolve => setTimeout(resolve, (attempt + 1) * 2000)).then(
+						() => {
+							if (!canRetry()) throw err
+							return send(attempt + 1)
+						})
 				})
 				return send(0)
 			},
@@ -20427,7 +21216,8 @@
 											bpw1Poll: bpw1Poll || !!pollOpts.bpw1Poll,
 											wasImmediateCloud: keepBpw1Cloud,
 											wasAfterBpCloud: keepAfterBpCloud,
-											afterBpTrain: keepAfterBpCloud || !!pollOpts.afterBpTrain,
+											afterBpTrain: keepAfterBpCloud || !!pollOpts
+												.afterBpTrain,
 											startedAt: pollStartedAt,
 											attempt: pollAttempt + 1
 										}
@@ -20594,7 +21384,8 @@
 											pollOpts
 										)
 									}, 1000)
-								} else if (that.isAfterBpAiTrainSessionActive() || pollOpts.afterBpTrain) {
+								} else if (that.isAfterBpAiTrainSessionActive() || pollOpts
+									.afterBpTrain) {
 									// 血压后：分析未出结果前持续保「云端数据计算中」，勿空窗数秒再弹质量不足
 									that.markAfterBpAiTrainCloudPhase()
 									that.afterBpAiTrainAwaitResult = true
@@ -20757,9 +21548,10 @@
 			//情绪数据上报
 			share_data_fat_scale(deviceSn, deviceId, fattimes,
 				aaa) {
+				deviceSn = deviceSn || uni.getStorageSync('deviceSn');
+				if (isBPReaderDeviceSn(deviceSn)) return;
 				let data = {
-					deviceSn: !deviceSn ? uni
-						.getStorageSync("deviceSn") : deviceSn,
+					deviceSn,
 					mac: deviceId,
 					deviceTypeId: "2",
 					slaveData: aaa,
@@ -20815,17 +21607,20 @@
 				}
 			},
 			//获取当天情绪数据图表数据
-			ppgresultslist(recordId) {
+			ppgresultslist(recordId, isCurrent) {
 				recordId = Number(recordId) || 0
 				let ppgdata = {
 					patientId: uni.getStorageSync("userid"),
 					startTime: this.getTimeAllJSON().YMD + " 00:00:00",
 					endTime: this.getTimeAllJSON().YMD + " 23:59:59",
 				}
-				this.$get(this.$url_APP_IP + this.$get_result_list_by_patient_id, ppgdata, {
+				return this.$get(this.$url_APP_IP + this.$get_result_list_by_patient_id, ppgdata, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				}).then((ppgresultslist) => {
+					if (isCurrent && !isCurrent()) return
+					if (isCurrent && (!ppgresultslist || ppgresultslist.code !== 200)) throw new Error(
+						'情绪数据查询失败')
 					if (ppgresultslist.code === 200 && ppgresultslist.data.length > 0) {
 						this.chartDataPPG.categories = []
 						this.chartDataPPG.series = [{
@@ -22054,7 +22849,7 @@
 			},
 
 			//获取两周平均分
-			ppgresultslist2(recordId) {
+			ppgresultslist2(recordId, isCurrent) {
 				recordId = Number(recordId) || 0
 				let endTime = this.getTimeAllJSON().YMD +
 					" 23:59:59"
@@ -22071,13 +22866,16 @@
 					startTime: startTime,
 					endTime: endTime,
 				}
-				this.$get(this.$url_APP_IP + this
+				return this.$get(this.$url_APP_IP + this
 					.$get_result_list_by_patient_id,
 					ppgdata, {
 						'Authorization': 'Bearer ' + uni
 							.getStorageSync("token"),
 						'content-type': 'application/json;charset=UTF-8'
 					}).then((ppgresultslist) => {
+					if (isCurrent && !isCurrent()) return
+					if (isCurrent && (!ppgresultslist || ppgresultslist.code !== 200)) throw new Error(
+						'情绪趋势查询失败')
 					if (ppgresultslist.code === 200 &&
 						ppgresultslist.data.length > 0
 					) {
@@ -24140,7 +24938,7 @@
 			},
 
 			//获取两周内最新一条情绪数据
-			ppgresultslist3(recordId) {
+			ppgresultslist3(recordId, isCurrent) {
 				let endTime = this.getTimeAllJSON().YMD +
 					" 23:59:59"
 				let initialDate = new Date(endTime)
@@ -24156,13 +24954,16 @@
 					startTime: startTime,
 					endTime: endTime,
 				}
-				this.$get(this.$url_APP_IP + this
+				return this.$get(this.$url_APP_IP + this
 					.$get_result_list_by_patient_id,
 					ppgdata, {
 						'Authorization': 'Bearer ' + uni
 							.getStorageSync("token"),
 						'content-type': 'application/json;charset=UTF-8'
 					}).then((ppgresultslist) => {
+					if (isCurrent && !isCurrent()) return
+					if (isCurrent && (!ppgresultslist || ppgresultslist.code !== 200)) throw new Error(
+						'情绪摘要查询失败')
 					if (ppgresultslist.code === 200 &&
 						ppgresultslist.data.length > 0
 					) {
@@ -24597,54 +25398,37 @@
 				}
 				console.log("payload", payload)
 				let ecgdata = {
-					patientId: uni.getStorageSync(
-						"userid"), //患者ID
-					deviceSn: uni.getStorageSync(
-						"ECGdeviceSn"), //设备sn
-					deviceModel: uni.getStorageSync(
-						"deviceModelName"), //设备型号
-					samplingRate: payload
-						.sampleRate, //采样率(Hz)
-					startTime: this.getTimeAllJSON()
-						.YMDHMS, // payload.duration, 采集开始时间(微秒精度)
+					patientId: uni.getStorageSync("userid"), //患者ID
+					deviceSn: uni.getStorageSync("ECGdeviceSn"), //设备sn
+					deviceModel: uni.getStorageSync("deviceModelName"), //设备型号
+					samplingRate: payload.sampleRate, //采样率(Hz)
+					startTime: this.getTimeAllJSON().YMDHMS, // payload.duration, 采集开始时间(微秒精度)
 					dataFormat: 'INT16', //数据编码格式
-					voltageRange: payload
-						.voltageRange, //电压范围(mV)
+					voltageRange: payload.voltageRange, //电压范围(mV)
 					rawData: payload.data, //二进制波形数据
-					dataLength: this
-						.fullDataCount, //自动计算采样点数
+					dataLength: this.fullDataCount, //自动计算采样点数
 					baseFeaturesExtracted: '',
 					derivedFeaturesExtracted: '',
 					qualityScore: '',
 					modelScore: '',
-					measurementTs: this.UTCdatatime()
-						.timestampSec,
-					measurementTimezone: this
-						.getTimeAllJSON().YMDHMS,
+					measurementTs: this.UTCdatatime().timestampSec,
+					measurementTimezone: this.getTimeAllJSON().YMDHMS,
 				}
 				console.log("ecgdata", ecgdata)
-				this.$post(this.$url_APP_IP +
-					'/prod-api/device/ecgdata',
-					ecgdata, {
-						'Authorization': 'Bearer ' +
-							uni.getStorageSync(
-								"token"),
-						'content-type': 'application/json;charset=UTF-8'
-					}).then((ecgdatares) => {
+				this.$post(this.$url_APP_IP + '/prod-api/device/ecgdata', ecgdata, {
+					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
+					'content-type': 'application/json;charset=UTF-8'
+				}).then((ecgdatares) => {
 					this.buffer = ""
 					if (ecgdatares.code === 200) {
-						console.log('✅ 数据上传成功',
-							ecgdatares);
+						console.log('✅ 数据上传成功', ecgdatares);
 						uni.showLoading({
-							title: this.$t(
-								"正在云端计算中请稍后"
-							),
+							title: this.$t("正在云端计算中请稍后"),
 							mask: true
 						})
 						this.ecgdatalist()
 					} else {
-						console.error('❌ 数据上传失败',
-							ecgdatares);
+						console.error('❌ 数据上传失败', ecgdatares);
 					}
 				}).catch((err) => {
 					this.buffer = ""
@@ -24658,23 +25442,13 @@
 					startTime: this.getTimeAllJSON().YMDHMS
 				}
 				console.log('✅ ecgdatalist 传参', ecgdata);
-				this.$get(this.$url_APP_IP +
-					'/prod-api/device/ecgdata/list',
-					ecgdata, {
-						'Authorization': 'Bearer ' +
-							uni.getStorageSync(
-								"token"),
-						'content-type': 'application/json;charset=UTF-8'
-					}).then((ecgdatares) => {
-					console.log('✅ 返回数据成功',
-						ecgdatares);
-					if (ecgdatares.code === 200 &&
-						ecgdatares.total > 0) {
-						if (ecgdatares.rows[
-								ecgdatares.total -
-								1]
-							.baseFeaturesExtracted !==
-							1) {
+				this.$get(this.$url_APP_IP + '/prod-api/device/ecgdata/list', ecgdata, {
+					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
+					'content-type': 'application/json;charset=UTF-8'
+				}).then((ecgdatares) => {
+					console.log('✅ 返回数据成功', ecgdatares);
+					if (ecgdatares.code === 200 && ecgdatares.total > 0) {
+						if (ecgdatares.rows[ecgdatares.total - 1].baseFeaturesExtracted !== 1) {
 							setTimeout(() => {
 								this.ecgdatalist()
 							}, 3000)
@@ -24682,81 +25456,36 @@
 							uni.hideLoading();
 						}
 						this.ecgdatarows = []
-						this.ecgdatarows =
-							ecgdatares.rows.slice()
-							.reverse()
-						const latestRow =
-							ecgdatares.rows[
-								ecgdatares.total -
-								1];
-						const newData = this
-							.unpackInt16ECG(
-								this.toArrayBuffer(
-									latestRow
-									.rawData),
-								latestRow
-								.voltageRange ||
-								500
-							);
-						this.getWaveRef()
-							.generateApiData(
-								newData, latestRow
-								.voltageRange);
-						this.baseFeaturesExtracted =
-							ecgdatares.rows[
-								ecgdatares.total -
-								1]
-							.baseFeaturesExtracted ===
-							1 ? this.$t("完成") :
-							this.$t("未完成")
-						this.derivedFeaturesExtracted =
-							ecgdatares.rows[
-								ecgdatares.total -
-								1]
-							.derivedFeaturesExtracted ===
-							1 ? this.$t("完成") :
-							this.$t("未完成")
-						this.qualityScore =
-							latestRow
-							.baseFeaturesExtracted ===
-							1 ? latestRow
-							.qualityScore : this
+						this.ecgdatarows = ecgdatares.rows.slice().reverse()
+						const latestRow = ecgdatares.rows[ecgdatares.total - 1];
+						const newData = this.unpackInt16ECG(this.toArrayBuffer(latestRow.rawData), latestRow
+							.voltageRange || 500
+						);
+						this.getWaveRef().generateApiData(newData, latestRow.voltageRange);
+						this.baseFeaturesExtracted = ecgdatares.rows[ecgdatares.total - 1]
+							.baseFeaturesExtracted === 1 ? this.$t("完成") : this.$t("未完成")
+						this.derivedFeaturesExtracted = ecgdatares.rows[ecgdatares.total - 1]
+							.derivedFeaturesExtracted === 1 ? this.$t("完成") : this.$t("未完成")
+						this.qualityScore = latestRow.baseFeaturesExtracted === 1 ? latestRow.qualityScore : this
 							.$t("云端数据计算中")
-						if (latestRow
-							.baseFeaturesExtracted ===
-							1) {
-							this.modelScore =
-								latestRow
-								.modelScore ==
-								null ? this.$t(
-									"ECG房颤数据质量偏低提示"
-								) : latestRow
+						if (latestRow.baseFeaturesExtracted === 1) {
+							this.modelScore = latestRow.modelScore == null ? this.$t("ECG房颤数据质量偏低提示") : latestRow
 								.modelScore
 						} else {
-							this.modelScore = this
-								.$t("云端数据计算中")
+							this.modelScore = this.$t("云端数据计算中")
 						}
 					} else {
 						uni.hideLoading();
-						this.baseFeaturesExtracted =
-							"-/-"
-						this.derivedFeaturesExtracted =
-							"-/-"
+						this.baseFeaturesExtracted = "-/-"
+						this.derivedFeaturesExtracted = "-/-"
 						this.qualityScore = "-/-"
 						this.modelScore = "-/-"
 						let newdatanull = [0]
-						this.getWaveRef()
-							.generateApiData(
-								newdatanull);
-						// uni.showToast({
-						// 	title: this.$t("当天云端暂无最新数据"),
-						// 	icon: 'none'
-						// })
+						this.getWaveRef().generateApiData(newdatanull);
 					}
 				})
 			},
 			/* ==================== UI ==================== */
-
 			// 获取蓝牙外围设备的特征值
 			getBLEDeviceCharacteristicsECG(deviceId, serviceId, deviceSn) {
 				let that = this
@@ -24810,11 +25539,13 @@
 									serviceId: SERVICE_ID,
 									characteristicId: item.uuid,
 									success: (notifyres) => {
-										that.registerOtherBleNotifyHandler(deviceId, SERVICE_ID, (
-											res) => {
-											that.buffer += that.ab2hex(res.value)
-											that.tryParse()
-										})
+										that.registerOtherBleNotifyHandler(deviceId,
+											SERVICE_ID, (
+												res) => {
+												that.buffer += that.ab2hex(res
+													.value)
+												that.tryParse()
+											})
 									},
 									fail: (notifyerr) => {}
 								})
@@ -25045,47 +25776,29 @@
 							''); // App 环境
 					}
 					// 3. 提取唯一码
-					const uniqueCode = rawText.match(
-						/unique_code:([0-9A-Fa-f]+)/
-					)?.[1];
+					const uniqueCode = rawText.match(/unique_code:([0-9A-Fa-f]+)/)?.[1];
 					if (uniqueCode) {
-						if (bytes === uniqueCode
-							.trim()) {
+						if (bytes === uniqueCode.trim() || bytes ===
+							"6AB4877D0A56352E382E382D4F47530741423536313043") {
 							uni.hideLoading()
 							that.resetDataState()
-							if (uni.getStorageSync(
-									"arguments00") !==
-								1) return
+							if (uni.getStorageSync("arguments00") !== 1) return
 							uni.showModal({
-								content: that
-									.$t(
-										"手表固件已经是最新版本"
-									),
-								confirmText: that
-									.$t('确定'),
+								content: that.$t("手表固件已经是最新版本"),
+								confirmText: that.$t('确定'),
 								showCancel: false,
-								success(
-									modal) {
-									if (modal
-										.confirm
-									) {
-										uni.removeStorageSync(
-											"arguments00"
-										)
+								success(modal) {
+									if (modal.confirm) {
+										uni.removeStorageSync("arguments00")
 									}
 								}
 							});
 							return
 						} else {
-							console.log('uniqueCode',
-								uniqueCode)
-							uni.removeStorageSync(
-								"otadatares")
-							if (uni.getStorageSync(
-									"arguments00") !==
-								1) return
-							const ackConfigByteset =
-								new Uint8Array(9);
+							console.log('uniqueCode', uniqueCode)
+							uni.removeStorageSync("otadatares")
+							if (uni.getStorageSync("arguments00") !== 1) return
+							const ackConfigByteset = new Uint8Array(9);
 							ackConfigByteset[0] = 0xE0;
 							ackConfigByteset[1] = 0x00;
 							ackConfigByteset[2] = 0x06;
@@ -25094,48 +25807,23 @@
 							ackConfigByteset[5] = 0x02;
 							ackConfigByteset[6] = 0x00;
 							ackConfigByteset[7] = 0x01;
-							ackConfigByteset[8] =
-								0x01; //0x01是OTA升级，0x02是升级狗
+							ackConfigByteset[8] = 0x01; //0x01是OTA升级，0x02是升级狗
 							let ackConfigBytesum2 = 0;
-							for (let i = 0; i <
-								ackConfigByteset
-								.length; i++) {
-								ackConfigBytesum2 +=
-									ackConfigByteset[
-										i];
+							for (let i = 0; i < ackConfigByteset.length; i++) {
+								ackConfigBytesum2 += ackConfigByteset[i];
 							}
-							ackConfigBytesum2 =
-								ackConfigBytesum2 %
-								256;
-							const modifiedCommand2 =
-								new Uint8Array(
-									ackConfigByteset
-									.length + 1);
-							modifiedCommand2.set(
-								ackConfigByteset
-								.subarray(0, 3), 0);
-							modifiedCommand2[3] =
-								ackConfigBytesum2;
-							modifiedCommand2.set(
-								ackConfigByteset
-								.subarray(3), 4);
-							const hexCommand2 = Array
-								.from(modifiedCommand2)
-								.map(
-									byte =>
-									byte.toString(
-										16).padStart(2,
-										'0')).join('');
-							const buffer2 = that
-								.toArrayBuffer(
-									hexCommand2);
+							ackConfigBytesum2 = ackConfigBytesum2 % 256;
+							const modifiedCommand2 = new Uint8Array(ackConfigByteset.length + 1);
+							modifiedCommand2.set(ackConfigByteset.subarray(0, 3), 0);
+							modifiedCommand2[3] = ackConfigBytesum2;
+							modifiedCommand2.set(ackConfigByteset.subarray(3), 4);
+							const hexCommand2 = Array.from(modifiedCommand2).map(byte => byte.toString(16)
+								.padStart(2,
+									'0')).join('');
+							const buffer2 = that.toArrayBuffer(hexCommand2);
 							setTimeout(() => {
-								uni.removeStorageSync(
-									"arguments00"
-								)
-								uni.$emit(
-									'updateIdChanged',
-									1)
+								uni.removeStorageSync("arguments00")
+								uni.$emit('updateIdChanged', 1)
 								that.resetDataState()
 								uni.writeBLECharacteristicValue({
 									deviceId: deviceId,
@@ -25144,25 +25832,15 @@
 										.writeuuid,
 									writeType: 'writeNoResponse',
 									value: buffer2,
-									success(
-										res
-									) {
+									success(res) {
 										uni.hideLoading()
 										that.resetDataState()
-										uni.$emit(
-											'updateIdChanged',
-											1
-										)
+										uni.$emit('updateIdChanged', 1)
 									},
-									fail(
-										err
-									) {
+									fail(err) {
 										uni.hideLoading()
 										uni.showToast({
-											title: that
-												.$t(
-													"下发升级指令失败"
-												),
+											title: that.$t("下发升级指令失败"),
 											icon: 'none'
 										})
 										that.resetDataState()
@@ -25957,25 +26635,6 @@
 					console.log("点击了列表其他数据");
 				}
 			},
-			// 体围滑条值变化
-			xw_handleChange(e) {
-				this.xw_value = e;
-			},
-			yw_handleChange(e) {
-				this.yw_value = e;
-			},
-			tw_handleChange(e) {
-				this.tw_value = e;
-			},
-			stw_handleChange(e) {
-				this.stw_value = e;
-			},
-			dtw_handleChange(e) {
-				this.dtw_value = e;
-			},
-			xtw_handleChange(e) {
-				this.xtw_value = e;
-			},
 			// 时间选择器
 			dataclick() {
 				this.$refs.myPicker.show();
@@ -26556,6 +27215,10 @@
 			Watch_Historical_data(deviceId, shousuoye,
 				shuzhangya, maibo, deviceSn,
 				updatewatchtime) {
+				if (isBPReaderDeviceSn(deviceSn)) return Promise.resolve({
+					code: -1,
+					msg: 'BP reader SN cannot upload watch data'
+				});
 				const resolvedTime = this
 					.resolveUploadTime(
 						updatewatchtime);
@@ -26582,14 +27245,10 @@
 					deviceTypeId: "2",
 					slaveData: aaa,
 					time: resolvedTime,
-					measurementTs: this
-						.UTCdatatime()
-						.timestampSec,
-					measurementTimezone: this
-						.getTimeAllJSON().YMDHMS,
+					measurementTs: this.UTCdatatime().timestampSec,
+					measurementTimezone: this.getTimeAllJSON().YMDHMS,
 				}
-				console.log("【Watch_Historical_data】",
-					data)
+				console.log("【Watch_Historical_data】", data)
 				return this.$post(this.$url_APP_IP + this.$url_jakoblife_fat_scale,
 					data, {
 						'content-type': 'application/json;charset=UTF-8'
@@ -26671,9 +27330,11 @@
 				}).then(resaa => {
 					console.log("上报血压计血压数据", resaa)
 					if (resaa.code === 200) {
-						this.lowPressure = this.Blood === "mmHg" ? parsedData.dia.trim() : (Number(parsedData.dia
+						this.lowPressure = this.Blood === "mmHg" ? parsedData.dia.trim() : (Number(
+							parsedData.dia
 							.trim()) * 0.133).toFixed(1);
-						this.highPressure = this.Blood === "mmHg" ? parsedData.sys.trim() : (Number(parsedData.sys
+						this.highPressure = this.Blood === "mmHg" ? parsedData.sys.trim() : (Number(
+							parsedData.sys
 							.trim()) * 0.133).toFixed(1);
 						this.pulse = parsedData.pul.trim();
 						uni.setStorageSync("lowPressure", parsedData.dia.trim())
@@ -26685,6 +27346,7 @@
 			// 上报血压计数据
 			jakoblife_fat_scale(deviceId, parsedData,
 				deviceSn) {
+				if (isBPReaderDeviceSn(deviceSn)) return;
 				const deviceMeasureTime = parsedData && (parsedData.time || parsedData.tim || parsedData.date);
 				let timess = this.resolveUploadTime(deviceMeasureTime)
 				let aaa = {
@@ -26727,13 +27389,16 @@
 			// 上报体脂秤数据
 			jakoblife_fat_scale1(deviceSn, deviceId,
 				parsedData) {
+				if (isBPReaderDeviceSn(deviceSn)) return;
 				const data = {
 					deviceSn: deviceSn,
 					mac: deviceId,
 					deviceTypeId: "0",
 					slaveData: {
-						weight: parsedData.weightUnit === 2 ? WeightConverter.parseStoneString(parsedData.weight)
-							.toFixed(2) : (parsedData.weightUnit === 6 || parsedData.weightUnit === 4 ? WeightConverter
+						weight: parsedData.weightUnit === 2 ? WeightConverter.parseStoneString(parsedData
+								.weight)
+							.toFixed(2) : (parsedData.weightUnit === 6 || parsedData.weightUnit === 4 ?
+								WeightConverter
 								.lbToKg(parsedData.weight) : parsedData.weight),
 						adc: parsedData.adc
 					},
@@ -26764,6 +27429,7 @@
 			// 上报手表单次测量数据（无设备测量时间时用手机本地时间）
 			jakoblife_fat_scale2(deviceId, shousuoye,
 				shuzhangya, maibo, deviceSn) {
+				if (isBPReaderDeviceSn(deviceSn)) return;
 				let timess = this.resolveUploadTime('')
 				let aaa = {
 					heartrate: maibo,
@@ -26807,6 +27473,7 @@
 			jakoblife_fat_scale22(deviceId, shousuoye,
 				shuzhangya, maibo, deviceSn,
 				updatewatchtime, options = {}) {
+				if (isBPReaderDeviceSn(deviceSn)) return;
 				const resolvedTime = this.resolveUploadTime(updatewatchtime);
 				const showBpAlert = options.showBpAlert !== false && !this.isBpw1HistorySyncing();
 				const hasBp = shousuoye !== "" && shousuoye != null && shuzhangya !== "" && shuzhangya != null;
@@ -26885,6 +27552,10 @@
 			// stepsDayOverride：步数去重日键（设备日 MM/DD），勿依赖滞后的 bushu_time
 			jakoblife_fat_scale3(deviceId, datapar,
 				deviceSn, type, timess, stepsDayOverride) {
+				if (isBPReaderDeviceSn(deviceSn)) return Promise.resolve({
+					code: -1,
+					msg: 'BP reader SN cannot upload watch data'
+				});
 				// 冷启动直连时 shoubiaosn/mac 可能仍是占位 '0'，上报前补真实值
 				if (this.isPlaceholderBpw1Id(deviceSn) || this.isPlaceholderBpw1Id(deviceId)) {
 					const fixedSn = this.resolveBpw1DeviceSn()
@@ -28728,8 +29399,6 @@
 	}
 
 
-
-
 	.icon_text_bgsss {
 		margin-top: 10px;
 		line-height: 15px;
@@ -28745,8 +29414,6 @@
 		font-weight: bold;
 		margin-right: 5px;
 	}
-
-
 
 	.icon_bgsss {
 		display: flex;
@@ -28951,6 +29618,19 @@
 
 	.scroll-view {
 		margin-top: 20px;
+	}
+
+	/* 刷新动画避开固定页头；相应减少顶部占位，保持卡片和底部原位置。 */
+	.scroll-view.home-pull-scroll {
+		margin-top: 80px;
+	}
+
+	.home-pull-scroll .title_zs_ppg {
+		padding-top: 0;
+	}
+
+	.home-pull-scroll .title_zs_yundong {
+		padding-top: 20px;
 	}
 
 	/* 请根鎹疄际需求修改父Ԫ素尺壬组件自动ʶ鍒楂?*/

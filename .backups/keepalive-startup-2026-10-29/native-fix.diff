@@ -1,0 +1,198 @@
+--- a/src/main/java/com/example/KeepAlivesdkplugin/KeepAliveService.java
++++ b/src/main/java/com/example/KeepAlivesdkplugin/KeepAliveService.java
+@@ -32,6 +32,8 @@
+                     | ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK;
+ 
+     private boolean foregroundStarted = false;
++    private boolean foregroundStartFailed = false;
++    private static KeepAliveService activeInstance;
+ 
+     // 防止频繁重启
+     private static long lastDestroyTime = 0;
+@@ -71,7 +73,9 @@
+     public void onCreate() {
+         super.onCreate();
+         mainHandler = new Handler(Looper.getMainLooper());
+-        createNotificationChannel();
++        // Fulfil startForegroundService before location, wake locks or restart scheduling.
++        if (!startInitialForeground()) return;
++        activeInstance = this;
+         // ========== 新增：初始化定位管理类 ==========
+         locationManagerHelper = LocationManagerHelper.getInstance(this);
+         initLocationCallback();
+@@ -82,7 +86,6 @@
+         // 获取定位唤醒锁（防止CPU休眠）
+         acquireLocationWakeLock();
+         startScreenWakeTimerIfNeeded();
+-        ensureForegroundStarted(null, null, null, false);
+         ensureKeepAliveChain();
+         restoreLocationKeepAliveState();
+         startNightWatchIfNeeded();
+@@ -359,6 +362,10 @@
+ 
+     @Override
+     public int onStartCommand(Intent intent, int flags, int startId) {
++        if (foregroundStartFailed) {
++            stopSelf();
++            return START_NOT_STICKY;
++        }
+         boolean fromAlarm = intent != null && intent.getBooleanExtra("from_alarm", false);
+         boolean fromBoot = intent != null && intent.getBooleanExtra("from_boot", false);
+         boolean fromJob = intent != null && intent.getBooleanExtra("from_job", false);
+@@ -376,7 +383,9 @@
+                 content = getString(R.string.night_keep_alive_content);
+             }
+         }
+-        ensureForegroundStarted(title, content, icon, fromAlarm);
++        if (!ensureForegroundStarted(title, content, icon, fromAlarm)) {
++            return START_NOT_STICKY;
++        }
+         if (intent != null && "ACTION_STOP_SERVICE".equals(intent.getAction())) {
+             Log.d(TAG, "收到停止服务请求");
+             KeepAliveHelper.setKeepAliveEnabled(this, false);
+@@ -435,25 +444,82 @@
+     /**
+      * 必须在 5 秒内调用，避免系统杀死未展示通知的前台服务
+      */
+-    private void ensureForegroundStarted(String title, String content, String icon, boolean fromAlarm) {
+-        if (title == null) {
+-            title = getString(R.string.application_running);
+-        }
+-        if (content == null) {
+-            content = getString(R.string.running);
+-        }
++    private boolean startInitialForeground() {
+         try {
+-            Notification notification = buildNotification(title, content, icon, fromAlarm);
+-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+-                ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPES);
+-            } else {
+-                startForeground(NOTIFICATION_ID, notification);
+-            }
+-            foregroundStarted = true;
++            createNotificationChannel();
++            // No app resources, custom icon lookup or PendingIntent work on the startup path.
++            Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
++                    ? new Notification.Builder(this, CHANNEL_ID) : new Notification.Builder(this);
++            Notification notification = builder.setContentTitle("JakobLife")
++                    .setContentText("Device connection service running")
++                    .setSmallIcon(android.R.drawable.stat_notify_sync)
++                    .setOngoing(true).setOnlyAlertOnce(true)
++                    .setPriority(Notification.PRIORITY_LOW).build();
++            promoteToForeground(notification);
++            return true;
++        } catch (Exception e) {
++            stopAfterForegroundFailure(e);
++            return false;
++        }
++    }
++
++    private void promoteToForeground(Notification notification) {
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
++            ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPES);
++        } else {
++            startForeground(NOTIFICATION_ID, notification);
++        }
++        foregroundStarted = true;
++    }
++
++    private void stopAfterForegroundFailure(Exception error) {
++        foregroundStartFailed = true;
++        foregroundStarted = false;
++        Log.e(TAG, "Foreground promotion failed; stopping service without restart", error);
++        try {
++            KeepAliveHelper.setKeepAliveEnabled(this, false);
++            NightKeepAliveHelper.setEnabled(this, false);
++            KeepAliveScheduler.cancelAllAlarms(this);
++        } catch (Exception cleanupError) {
++            Log.w(TAG, "Unable to cancel keepalive scheduling", cleanupError);
++        } finally {
++            // Do not leave a pending foreground-service deadline after a rejected promotion.
++            stopSelf();
++        }
++    }
++
++    private boolean ensureForegroundStarted(String title, String content, String icon, boolean fromAlarm) {
++        Notification notification;
++        try {
++            if (title == null) {
++                title = getString(R.string.application_running);
++            }
++            if (content == null) {
++                content = getString(R.string.running);
++            }
++            notification = buildNotification(title, content, icon, fromAlarm);
++        } catch (Exception e) {
++            Log.w(TAG, "Custom notification failed; using startup notification", e);
++            return startInitialForeground();
++        }
++        try {
++            // Every start command must fulfil a fresh startForegroundService request.
++            promoteToForeground(notification);
+             Log.d(TAG, "前台服务通知已展示: " + title);
++            return true;
+         } catch (Exception e) {
+-            Log.e(TAG, "启动前台服务失败: " + e.getMessage());
+-            refreshKeepAliveChainsDebounced();
++            stopAfterForegroundFailure(e);
++            return false;
++        }
++    }
++
++    /** Stopping location must never create a new foreground service. Called on the UI thread. */
++    public static void stopLocationIfRunning(Context context) {
++        context.getSharedPreferences("keep_alive_config", Context.MODE_PRIVATE).edit()
++                .putBoolean("location_keepalive_enabled", false).apply();
++        KeepAliveService service = activeInstance;
++        if (service != null && !service.foregroundStartFailed) {
++            service.stopLocationKeepAlive();
+         }
+     }
+     /**
+@@ -655,6 +721,7 @@
+ 
+     @Override
+     public void onDestroy() {
++        if (activeInstance == this) activeInstance = null;
+         // 保存定位保活状态，以便下次启动时恢复
+         saveLocationKeepAliveState(enableLocationKeepAlive);
+         // ========== 新增：停止定位保活 ==========
+@@ -669,6 +736,8 @@
+         // ====================================
+         super.onDestroy();
+         Log.d(TAG, "前台服务已销毁");
++
++        if (foregroundStartFailed) return;
+ 
+         // 防频繁重启机制
+         long currentTime = System.currentTimeMillis();
+@@ -716,6 +785,10 @@
+ 
+     @Override
+     public void onTaskRemoved(Intent rootIntent) {
++        if (foregroundStartFailed) {
++            super.onTaskRemoved(rootIntent);
++            return;
++        }
+         Log.d(TAG, "应用被划掉，准备重启服务并刷新保活链");
+ 
+         KeepAliveScheduler.scheduleServiceRestart(this, 500L);
+--- a/src/main/java/com/example/KeepAlivesdkplugin/KeepAliveModule.java
++++ b/src/main/java/com/example/KeepAlivesdkplugin/KeepAliveModule.java
+@@ -952,14 +952,8 @@
+     @UniJSMethod(uiThread = true)
+     public void stopLocationKeepAlive(UniJSCallback callback) {
+         try {
+-            Intent intent = new Intent(mContext, KeepAliveService.class);
+-            intent.putExtra("action", "stop_location_keepalive");
+-
+-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+-                mContext.startForegroundService(intent);
+-            } else {
+-                mContext.startService(intent);
+-            }
++            Context context = mContext != null ? mContext : mUniSDKInstance.getContext();
++            KeepAliveService.stopLocationIfRunning(context);
+ 
+             JSONObject result = new JSONObject();
+             result.put("code", 0);

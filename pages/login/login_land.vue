@@ -198,6 +198,7 @@
 		onShow() {
 			let that = this;
 			refreshActiveAppBaseUrl(Vue)
+			uni.$emit('MEDICATION_REMINDER_LOGOUT')
 			uni.removeStorageSync("token")
 			isInChinaByIP().then(isInChina => {
 				if (isInChina) {

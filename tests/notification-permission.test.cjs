@@ -27,7 +27,7 @@ function setup(options = {}) {
     showModal: opts => { modals.push(opts); options.showModal?.(opts); }, showToast: noop, reLaunch: noop
   };
   const context = vm.createContext({ uni, module: { exports: {} }, console: { log: noop, warn: noop },
-    hasAnyBoundDevice: () => bound, systemInfo: { appVersion: 'test-version' },
+    hasAnyBoundDevice: () => bound, isWatchKeepAliveStopped: () => false, hasMedicationReminderKeepAlive: () => false, systemInfo: { appVersion: 'test-version' },
     setTimeout: (fn, ms) => { timers.set(++timerId, { fn, ms }); return timerId; },
     clearTimeout: id => timers.delete(id),
     setInterval: (fn, ms) => { timers.set(++timerId, { fn, ms, interval: true }); return timerId; },
@@ -45,7 +45,7 @@ function setup(options = {}) {
     } }
   });
   vm.runInContext(read('nativeplugins/KeepAlivesdkplugin/keepAliveManager.js')
-    .replace(/^import .*;\r?\n/m, '').replace('export default keepAliveManagerInstance;', 'module.exports = keepAliveManagerInstance;'), context);
+    .replace(/^import\s+\{[\s\S]*?\}\s+from\s+['"][^'"]+['"];?\r?\n/gm, '').replace('export default keepAliveManagerInstance;', 'module.exports = keepAliveManagerInstance;'), context);
   const manager = context.module.exports;
   manager.createNotificationChannel = noop;
   function check(granted = true) {

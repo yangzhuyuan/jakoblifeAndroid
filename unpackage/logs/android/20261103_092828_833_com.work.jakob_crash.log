@@ -1,0 +1,9 @@
+11-03 09:28:30.649 30255 31036 E AndroidRuntime: FATAL EXCEPTION: Thread-13
+11-03 09:28:30.649 30255 31036 E AndroidRuntime: Process: com.work.jakob, PID: 30255
+11-03 09:28:30.649 30255 31036 E AndroidRuntime: java.lang.IllegalStateException: Can't compress a recycled bitmap
+11-03 09:28:30.649 30255 31036 E AndroidRuntime: 	at android.graphics.Bitmap.checkRecycled(Bitmap.java:517)
+11-03 09:28:30.649 30255 31036 E AndroidRuntime: 	at android.graphics.Bitmap.compress(Bitmap.java:1579)
+11-03 09:28:30.649 30255 31036 E AndroidRuntime: 	at io.dcloud.media.live.push.LivePusher.saveBitmap(LivePusher.java:893)
+11-03 09:28:30.649 30255 31036 E AndroidRuntime: 	at io.dcloud.media.live.push.LivePusher.access$200(LivePusher.java:58)
+11-03 09:28:30.649 30255 31036 E AndroidRuntime: 	at io.dcloud.media.live.push.LivePusher$9.run(LivePusher.java:853)
+11-03 09:28:30.649 30255 31036 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1033)

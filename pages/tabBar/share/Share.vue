@@ -86,10 +86,6 @@
 	import SwitchComponent from "../../../components/sharevue/SwitchComponent.vue";
 	import UserInfo from "../../../components/sharevue/UserInfo.vue";
 	import SharedData from "../../../components/sharevue/SharedData.vue";
-	const postheader = {
-		'Authorization': 'Bearer ' + uni.getStorageSync("token"),
-		'content-type': 'application/x-www-form-urlencoded;'
-	}
 	export default {
 		components: {
 			SwitchComponent,
@@ -113,6 +109,9 @@
 		onHide() {
 			this.clearTimer();
 		},
+		onUnload() {
+			this.clearTimer();
+		},
 
 		onShow() {
 			this.startTimer();
@@ -120,20 +119,63 @@
 
 		methods: {
 			clearTimer() {
+				this._sharePollActive = false;
 				if (this.lettimer) {
 					clearInterval(this.lettimer);
 					this.lettimer = null;
 				}
+				this.cancelShareRequest();
 			},
 			startTimer() {
-				const timerLogic = () => {
-					if (this.show1) {
-						this.shareList();
-					} else if (this.show2) {
-						this.receiverList();
+				this.clearTimer();
+				this._sharePollActive = true;
+				this.refreshShareList();
+				// 上一次请求完成前不再发起，避免慢网下每秒累积多个请求。
+				this.lettimer = setInterval(() => this.refreshShareList(), 5000);
+			},
+			cancelShareRequest() {
+				const pending = this._shareRequest;
+				this._shareRequest = null;
+				if (pending && pending.task) pending.task.abort();
+			},
+			refreshShareList() {
+				if (!this._sharePollActive) return;
+				const mode = this.show1 ? 'share' : 'receiver';
+				const token = uni.getStorageSync('token');
+				const userId = uni.getStorageSync('userid');
+				const baseUrl = this.$url_APP_IP;
+				if (!token || !userId) {
+					this.cancelShareRequest();
+					return;
+				}
+				const previous = this._shareRequest;
+				if (previous && previous.mode === mode && previous.token === token &&
+					previous.userId === userId && previous.baseUrl === baseUrl) return;
+				this.cancelShareRequest();
+				const pending = { mode, token, userId, baseUrl, task: null };
+				this._shareRequest = pending;
+				const isCurrent = () => this._sharePollActive && this._shareRequest === pending &&
+					(this.show1 ? 'share' : 'receiver') === mode &&
+					uni.getStorageSync('token') === token && uni.getStorageSync('userid') === userId &&
+					this.$url_APP_IP === baseUrl;
+				pending.task = uni.request({
+					url: baseUrl + (mode === 'share' ? this.$url_share_list : this.$url_receiver_list),
+					method: 'POST',
+					data: mode === 'share' ? { shareId: userId } : { receiverId: userId },
+					header: {
+						Authorization: 'Bearer ' + token,
+						'content-type': 'application/x-www-form-urlencoded;'
+					},
+					timeout: 15000,
+					success: (res) => {
+						if (!isCurrent() || res.statusCode !== 200 || !res.data || res.data.code !== 200) return;
+						this.swiperlist = Array.isArray(res.data.data) ? res.data.data : [];
+						this.shareShow = this.swiperlist.length === 0;
+					},
+					complete: () => {
+						if (this._shareRequest === pending) this._shareRequest = null;
 					}
-				};
-				this.lettimer = setInterval(timerLogic, 300);
+				});
 			},
 			swipeIndex1(e) {
 				this.currentIndex1 = e.detail.current;
@@ -142,38 +184,20 @@
 				this.currentIndex2 = e.detail.current;
 			},
 			shareList() {
-				const data = {
-					shareId: uni.getStorageSync("userid")
-				}
-				this.$post(this.$url_APP_IP + this.$url_share_list, data, postheader).then(pending => {
-					if (pending.code === 200) {
-						this.shareShow = !pending.data || pending.data.length === 0;
-						if (pending.data && pending.data.length > 0) {
-							this.swiperlist = pending.data;
-						}
-					}
-				})
+				this.refreshShareList();
 			},
 			receiverList() {
-				const data = {
-					receiverId: uni.getStorageSync("userid")
-				}
-				this.$post(this.$url_APP_IP + this.$url_receiver_list, data, postheader).then(pending => {
-					if (pending.code === 200) {
-						this.shareShow = !pending.data || pending.data.length === 0;
-						if (pending.data && pending.data.length > 0) {
-							this.swiperlist = pending.data;
-						}
-					}
-				})
+				this.refreshShareList();
 			},
 			clicked1() {
 				this.show1 = true;
 				this.show2 = false;
+				this.refreshShareList();
 			},
 			clicked2() {
 				this.show1 = false;
 				this.show2 = true;
+				this.refreshShareList();
 			},
 			Share_with_others() {
 				uni.navigateTo({

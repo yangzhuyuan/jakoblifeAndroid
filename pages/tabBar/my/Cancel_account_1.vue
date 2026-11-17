@@ -28,6 +28,7 @@
 </template>
 
 <script>
+	import { isBPReaderDeviceSn, unbindBPReaderDevicesForAccount } from '@/pages/api/bpReaderDevice.js';
 	export default {
 		data() {
 			return {
@@ -62,6 +63,7 @@
 				}).then(queryDevices => {
 					if (queryDevices.code === 200) {
 						for (let i = 0; queryDevices.rows.length > i; i++) {
+							if (isBPReaderDeviceSn(queryDevices.rows[i].deviceSn)) continue;
 							if (queryDevices.rows[i].mac !== "" || queryDevices.rows[i].mac !== null) {
 								this.connectedDevices.push(queryDevices.rows[i].mac)
 								if (queryDevices.rows[i].deviceModelName === "BPW1") {
@@ -131,13 +133,34 @@
 				}
 			},
 			//注销用户
-			delete_self() {
+			async delete_self() {
+				if (this._cancellingAccount) return;
+				this._cancellingAccount = true;
+				const token = uni.getStorageSync('token');
+				const userId = uni.getStorageSync('userid');
 				let that = this
-				console.log("注销用户" + that.$url_APP_IP, uni.getStorageSync("token"))
-				that.$post(that.$url_APP_IP + that.$url_delete_self, {}, {
-					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
+				try {
+					await unbindBPReaderDevicesForAccount({
+						baseUrl: this.$url_APP_IP,
+						queryDevicesUrl: this.$url_queryDevices,
+						unbindUrl: this.$url_getunbind,
+						post: (...args) => this.$post(...args),
+						storage: uni
+					});
+					if (token !== uni.getStorageSync('token') || userId !== uni.getStorageSync('userid')) {
+						throw new Error('Account changed during cancellation');
+					}
+				} catch (error) {
+					console.warn('[BPReader] account device cleanup failed', error);
+					uni.showToast({ title: this.$t('第三方设备解绑失败，请检查网络后重试。'), icon: 'none' });
+					this._cancellingAccount = false;
+					return;
+				}
+				return that.$post(that.$url_APP_IP + that.$url_delete_self, {}, {
+					'Authorization': 'Bearer ' + token,
 					'content-type': 'application/json;charset=UTF-8'
 				}).then(res => {
+					if (token !== uni.getStorageSync('token') || userId !== uni.getStorageSync('userid')) return;
 					console.log("注销用户", res)
 					if (res.code == 200) {
 						if (Vue.prototype.$globalTimers.heartbeatInterval) {
@@ -145,6 +168,7 @@
 							Vue.prototype.$globalTimers.heartbeatInterval = null;
 						}
 						this.calculateChecksumsss(this.bpwsn)
+						uni.$emit('MEDICATION_REMINDER_LOGOUT')
 						uni.clearStorageSync()
 						that.disconnectAllBluetoothDevices()
 						uni.closeBluetoothAdapter()
@@ -166,6 +190,11 @@
 							})
 						}, 1000)
 					}
+				}).catch(error => {
+					console.warn('[Account] cancellation failed', error);
+					uni.showToast({ title: this.$t('失败'), icon: 'none' });
+				}).finally(() => {
+					this._cancellingAccount = false;
 				})
 			},
 			openBluetoothSettings() {

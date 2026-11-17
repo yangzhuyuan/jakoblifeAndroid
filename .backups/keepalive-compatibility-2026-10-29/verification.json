@@ -1,0 +1,12 @@
+{
+  "pluginVersion": "1.0.2",
+  "aarSha256": "6dd02364e9785e7e6c2c60bcdc8680a9fe337c32e6450aeaea9fe4d66248e41b",
+  "tests": {
+    "total": 422,
+    "passed": 419,
+    "failed": 3,
+    "baselineFailed": 3
+  },
+  "nativeBuild": "assembleRelease succeeded",
+  "deviceRetest": "pending new custom base"
+}

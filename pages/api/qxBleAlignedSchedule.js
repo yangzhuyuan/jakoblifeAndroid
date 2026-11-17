@@ -7,10 +7,7 @@
  */
 
 import Vue from 'vue'
-import { hasAnyBoundDevice, DEVICE_BINDING_STATE_CHANGED } from './deviceBindingState.js'
-import {
-	getRequest
-} from './request.js'
+import { hasAnyBoundDevice, getDeviceBindingContext, DEVICE_BINDING_STATE_CHANGED, LAST_WATCH_UNBOUND } from './deviceBindingState.js'
 import {
 	APP_IP_CN,
 	getActiveAppBaseUrl
@@ -50,12 +47,15 @@ const POLL_OUTSIDE_MS = 60 * 1000
 const QX_REMOTE_REFRESH_MIN_MS = 3 * 60 * 1000
 /** 本地缺 key 时拉取最小间隔，防止 planNext 连打 */
 const QX_REMOTE_REFRESH_MISSING_MS = 12 * 1000
+/** 配置同步不能沿用通用请求的 20 分钟超时，缺配置时也须及时恢复重试。 */
+const QX_REMOTE_REQUEST_TIMEOUT_MS = 10 * 1000
 /** 与 App.vue getBaseUrl 未写入 storage 时的默认一致 */
 const FALLBACK_BASE_URL = APP_IP_CN
 
 const OTA_DATA_RES_WATCH_CMD_IDS = new Set([
 	'6986AF9F0656352E382E350741423536313043',
 	'69C0EB890656352E382E370741423536313043',
+	'6AB4877D0A56352E382E382D4F47530741423536313043',
 	'69D616630656352E382E380741423536313043',
 	'69E5814C0656352E382E390741423536313043',
 	'69E587830656352E382E380741423536313043'
@@ -94,9 +94,9 @@ const QX_SLOT_DISPATCH_RETRY_MS = 20 * 1000
 const QX_SLOT_DISPATCH_MAX_ATTEMPTS = 3
 /** 同槽连续重试间隔（毫秒） */
 const QX_SLOT_DISPATCH_RETRY_GAP_MS = 800
-/** 在设定的测量时段内，心跳间隔（毫秒）；前台再二次节流 */
+/** 在设定的测量时段内，心跳间隔（毫秒）；前台待命每轮输出状态 */
 const QX_SCHEDULE_HEARTBEAT_MS = 20 * 1000
-/** 前台待命心跳最少间隔（避免与保活叠成 7 秒一卡） */
+/** 前台测量状态纠偏最少间隔（避免与保活叠加影响页面） */
 const QX_FG_HEARTBEAT_WORK_MIN_MS = 30 * 1000
 /** 前台扫已连接列表节流 */
 const QX_FG_BLE_POLL_MIN_MS = 60 * 1000
@@ -1728,6 +1728,9 @@ let qxHeartbeatTimer = null
 let qxBleTimeSyncTimer = null
 let deferredPlanNextTimer = null
 let lastQxRemoteFetchAt = 0
+let lastWatchUnbindGeneration = 0
+const WATCH_RESET_PENDING_KEY = 'qx_watch_unbind_pending'
+let watchResetSync = null
 let planNextInFlight = false
 let qxMeasureInFlight = false
 /** 本轮调度启动后、首次采集完成前（首次测量心跳用前台/后台代替「测量进行中」） */
@@ -2065,6 +2068,7 @@ export function isMainSleepAlertMeasureBusy() {
 
 /** 清除调度侧「测量进行中」相关状态（不误清非定时测量的 sendwatch） */
 function resetQxScheduleBusyState(reason, opts = {}) {
+	const endedDevice = getQxScheduledMeasureDevice()
 	const advanceSlot = opts.advanceSlot === true
 	const clearSendwatch = opts.clearSendwatch === true ||
 		(opts.clearSendwatch !== false && (qxMeasureInFlight || isQxScheduledMeasureStorageOn()))
@@ -2090,7 +2094,7 @@ function resetQxScheduleBusyState(reason, opts = {}) {
 			uni.setStorageSync('sleep_alertdisabled', false)
 		} catch (e) {}
 		try {
-			uni.$emit('EMOTION_MEASURE_BUSY', false)
+			uni.$emit('EMOTION_MEASURE_BUSY', false, endedDevice)
 		} catch (e2) {}
 	}
 	if (logSessionEnd && (wasInFlight || reason)) {}
@@ -3081,13 +3085,114 @@ function normalizeTimePicker(t) {
 }
 
 function needsQxStorageRefresh() {
-	const t1 = uni.getStorageSync('starttime')
-	const t2 = uni.getStorageSync('endtime')
-	const ix = uni.getStorageSync('Interval_time')
-	if (t1 === '' || t1 === undefined || t1 === null) return true
-	if (t2 === '' || t2 === undefined || t2 === null) return true
-	if (ix === '' || ix === undefined || ix === null) return true
+	for (const profile of SCHEDULE_PROFILES) {
+		const enabled = uni.getStorageSync(profile.switchKey)
+		if (enabled === '' || enabled === undefined || enabled === null) return true
+		if (!readStorageFlagOn(profile.switchKey)) continue
+		for (const key of [profile.startKey, profile.endKey, profile.intervalKey]) {
+			const value = uni.getStorageSync(key)
+			if (value === '' || value === undefined || value === null) return true
+		}
+	}
 	return false
+}
+
+function readQxConfigSnapshot() {
+	return JSON.stringify(SCHEDULE_PROFILES.map((profile) =>
+		[profile.switchKey, profile.startKey, profile.endKey, profile.intervalKey]
+			.map((key) => uni.getStorageSync(key))))
+}
+
+function requestQxConfig(base, token, editData = null) {
+	return new Promise((resolve, reject) => {
+		let settled = false
+		let task = null
+		const finish = (error, data) => {
+			if (settled) return
+			settled = true
+			clearTimeout(timer)
+			if (error) reject(error)
+			else resolve(data)
+		}
+		const timer = setTimeout(() => {
+			finish(new Error('QX_DATA request timeout'))
+			try {
+				if (task && typeof task.abort === 'function') task.abort()
+			} catch (e) {}
+		}, QX_REMOTE_REQUEST_TIMEOUT_MS)
+		try {
+			task = uni.request({
+				url: base + '/prod-api/device/data/' + (editData ? 'editData' : 'list'),
+				method: editData ? 'POST' : 'GET',
+				data: editData || { dataType: 'QX_DATA' },
+				header: { Authorization: 'Bearer ' + token, 'content-type': 'application/json' },
+				timeout: QX_REMOTE_REQUEST_TIMEOUT_MS,
+				success: (res) => {
+					if (res.statusCode === 200) finish(null, res.data)
+					else finish(new Error('QX_DATA HTTP ' + res.statusCode))
+				},
+				fail: (error) => finish(error || new Error('QX_DATA request failed'))
+			})
+		} catch (error) {
+			finish(error)
+		}
+	})
+}
+
+/** 解绑已成功但配置保存失败时，保留关闭状态；下次读取配置前重试。 */
+export function syncQxWatchUnbindReset() {
+	const pending = uni.getStorageSync(WATCH_RESET_PENDING_KEY)
+	if (!pending || pending.scope !== getDeviceBindingContext().scope) return Promise.resolve()
+	if (watchResetSync && watchResetSync.pendingId === pending.id) return watchResetSync.promise
+	const token = uni.getStorageSync('token')
+	const base = getAppBaseUrl()
+	const current = () => token === uni.getStorageSync('token') && base === getAppBaseUrl() &&
+		uni.getStorageSync(WATCH_RESET_PENDING_KEY).id === pending.id
+	const promise = (async () => {
+		const res = await requestQxConfig(base, token)
+		if (!current()) return
+		if (!res || res.code !== 200 || !Array.isArray(res.rows)) throw new Error('QX_DATA read failed')
+		const data = res.rows.length && res.rows[0].data ? parseQxDataRow(res.rows[0].data) : pending.data
+		if (!data) throw new Error('QX_DATA invalid config')
+		const saved = await requestQxConfig(base, token, {
+			dataType: 'QX_DATA',
+			data: JSON.stringify({ ...data, SWITCH_QX: false, SWITCH_QX_EMOTION: false }).replace(/"/g, '')
+		})
+		if (!saved || saved.code !== 200) throw new Error('QX_DATA save failed')
+		if (current()) uni.removeStorageSync(WATCH_RESET_PENDING_KEY)
+	})()
+	watchResetSync = { pendingId: pending.id, promise }
+	promise.finally(() => {
+		if (watchResetSync && watchResetSync.promise === promise) watchResetSync = null
+	}).catch(() => {})
+	return promise
+}
+
+function closeQxSchedulesAfterLastWatchUnbound() {
+	lastWatchUnbindGeneration++
+	const data = {}
+	SCHEDULE_PROFILES.forEach((p, index) => {
+		const suffix = index ? 'Emotion' : ''
+		data['starttime' + suffix] = uni.getStorageSync(p.startKey) || p.defaultStart
+		data['endtime' + suffix] = uni.getStorageSync(p.endKey) || p.defaultEnd
+		data['intervalMinute' + suffix] = INTERVAL_MINUTES[Number(uni.getStorageSync(p.intervalKey))] || 10
+	})
+	const scope = getDeviceBindingContext().scope
+	uni.setStorageSync(WATCH_RESET_PENDING_KEY, { scope, id: scope + ':' + Date.now() + ':' + lastWatchUnbindGeneration, data })
+	SCHEDULE_PROFILES.forEach(p => {
+		uni.setStorageSync(p.switchKey, false)
+		;[p.startKey, p.endKey, p.intervalKey].forEach(key => uni.removeStorageSync(key))
+	})
+	stopGlobalQxBleAlignedSchedule()
+	clearQxPpgXferBusy()
+	clearBpw6ScheduleCompleteRelayFlag()
+	;['sendwatch', QX_MAIN_SLEEP_ALERT_DISABLED_KEY, QX_EMOTION_BPW6_KEY].forEach(key => uni.removeStorageSync(key))
+	lastQxRemoteFetchAt = 0
+	syncQxWatchUnbindReset().catch(e => console.warn('[qxBle] 解绑后关闭定时待同步', e))
+}
+
+function assertQxWatchNotUnbound(generation) {
+	if (generation !== lastWatchUnbindGeneration) throw new Error('QX watch unbound')
 }
 
 /**
@@ -3095,16 +3200,17 @@ function needsQxStorageRefresh() {
  * @returns {Promise<boolean>} 是否成功写入
  */
 export async function fetchQxDataAndApplyStorage() {
+	const generation = lastWatchUnbindGeneration
+	await syncQxWatchUnbindReset()
 	const token = uni.getStorageSync('token')
 	if (!token) return false
 	const base = getAppBaseUrl()
-	const res = await getRequest(base + '/prod-api/device/data/list', {
-		dataType: 'QX_DATA'
-	}, {
-		Authorization: 'Bearer ' + token,
-		'content-type': 'application/json'
-	})
-	if (res.code !== 200 || !res.rows || !res.rows.length || !res.rows[0].data) {
+	const before = readQxConfigSnapshot()
+	const res = await requestQxConfig(base, token)
+	// 请求期间切换账号/环境或修改定时设置后，旧响应不得覆盖当前配置。
+	if (generation !== lastWatchUnbindGeneration || token !== uni.getStorageSync('token') || base !== getAppBaseUrl() ||
+		before !== readQxConfigSnapshot()) return false
+	if (!res || res.code !== 200 || !res.rows || !res.rows.length || !res.rows[0].data) {
 		if (!needsQxStorageRefresh()) {
 			return true
 		}
@@ -3159,11 +3265,17 @@ export async function maybeRefreshQxFromServer() {
 	const gap = missing ? QX_REMOTE_REFRESH_MISSING_MS : QX_REMOTE_REFRESH_MIN_MS
 	if (now - lastQxRemoteFetchAt < gap) return
 	lastQxRemoteFetchAt = now
-	try {
-		await fetchQxDataAndApplyStorage()
-	} catch (e) {
+	const before = readQxConfigSnapshot()
+	const refresh = fetchQxDataAndApplyStorage().then((applied) => {
+		// 本地配置完整时先恢复计时；远端确有变化再重排，保留正在进行的采集。
+		if (!missing && applied && before !== readQxConfigSnapshot()) {
+			if (!isQxMeasureSessionActive()) clearNextFireAt()
+			return planNext({ lifecycle: true })
+		}
+	}).catch((e) => {
 		console.log('[qxBle] QX_DATA 拉取失败', e)
-	}
+	})
+	if (missing) await refresh
 }
 
 function hexToArrayBuffer(hex) {
@@ -3842,9 +3954,10 @@ function requestMainBpw6ScheduledPpgStart(deviceId, timeoutMs = 45000) {
 
 /** 调度侧直发 PPG：与 Main 立即测量/血压后同一 startPPGMeasurementWithDuration 协议 */
 async function startBpw6PpgDirectFromSchedule(deviceId) {
+	const generation = lastWatchUnbindGeneration
 	const targetDeviceId = deviceId
 	await ensureQxBleBackgroundRuntime('BPW6调度直发前')
-	armBpw6ScheduleCompleteRelay(targetDeviceId)
+	assertQxWatchNotUnbound(generation)
 	try {
 		uni.$emit('EMOTION_MEASURE_BUSY', true)
 	} catch (eBusy) {}
@@ -3865,41 +3978,32 @@ async function startBpw6PpgDirectFromSchedule(deviceId) {
 			u16proBLE.ensurePpgPreferForDevice(targetDeviceId)
 		}
 	} catch (ePref) {}
+	assertQxWatchNotUnbound(generation)
 	const profile = (typeof u16proBLE.getPpgDeviceProfile === 'function') ?
 		(u16proBLE.getPpgDeviceProfile(targetDeviceId) || '') : ''
 	// 与 Main 血压后/定时静默启动相同参数（immediateMode=false, forceNotify=false）
 	const skip49 = profile === 'standard' || profile === 'compat' || !!u16proBLE._ppgPrefer4AStart
-	let result = null
-	for (let attempt = 1; attempt <= 3; attempt++) {
-		try {
-			result = await Promise.race([
-				u16proBLE.startPPGMeasurementWithDuration(60, targetDeviceId, true, {
-					forceNotify: false,
-					skip49: skip49 || attempt > 1,
-					immediateMode: false
-				}),
-				delayMs(12000).then(() => null)
-			])
-			if (result && result.success) {
-				console.log('[qxBle] //定时测量-BLE命令已下发', targetDeviceId, '成功')
-				return result
-			}
-			console.log('[qxBle] //定时测量-BLE命令已下发', targetDeviceId, '失败', attempt)
-		} catch (err) {
-			console.log('[qxBle] //定时测量-PPG启动异常', attempt, err)
-			result = null
-		}
-		if (attempt < 3) {
-			await delayMs(800 * attempt)
-		}
+	// 协议层被拒后可能等待 90 秒完成通知，必须等本次真正结束才允许重试。
+	// Promise.race 的 12 秒超时不会取消 BLE 流程，会导致下一轮预停止正在等待的测量。
+	// 同槽重试统一交给 executeQxMeasurementOnce，避免内外三次叠成九次。
+	const result = await u16proBLE.startPPGMeasurementWithDuration(60, targetDeviceId, true, {
+		forceNotify: false,
+		skip49,
+		immediateMode: false
+	})
+	assertQxWatchNotUnbound(generation)
+	if (!result || !result.success) {
+		console.log('[qxBle] //定时测量-PPG启动未成功', targetDeviceId, result)
+		throw new Error('BPW6 PPG启动失败')
 	}
-	clearBpw6ScheduleCompleteRelayFlag()
-	try {
-		if (typeof u16proBLE.cancelPpgMeasurementCompleteWatch === 'function') {
-			u16proBLE.cancelPpgMeasurementCompleteWatch()
-		}
-	} catch (eCancel) {}
-	throw new Error('BPW6 PPG启动失败')
+	if (result.waitedComplete) {
+		console.log('[qxBle] //定时测量-启动等待期间已测完', targetDeviceId)
+	} else {
+		// 启动流程已结束后才挂中继，避免覆盖协议层自己的 0x58/0x4B 等待。
+		armBpw6ScheduleCompleteRelay(targetDeviceId)
+		console.log('[qxBle] //定时测量-BLE命令已下发', targetDeviceId, '成功')
+	}
+	return result
 }
 
 /**
@@ -3909,6 +4013,7 @@ async function startBpw6PpgDirectFromSchedule(deviceId) {
  * 不改立即测量 / 血压后 PPG
  */
 async function runOneBpw6QxMeasurement(deviceId) {
+	const generation = lastWatchUnbindGeneration
 	const targetDeviceId = deviceId || readQxEmotionDeviceId()
 	if (!targetDeviceId) {
 		throw new Error('无BPW6设备')
@@ -3930,6 +4035,7 @@ async function runOneBpw6QxMeasurement(deviceId) {
 		}
 	}
 	const finishStarted = (tag) => {
+		assertQxWatchNotUnbound(generation)
 		markSessionBusyEarly(true)
 		qxMeasureSessionStartedAt = Date.now()
 		refreshKeepAliveNotificationIfNeeded()
@@ -3941,33 +4047,41 @@ async function runOneBpw6QxMeasurement(deviceId) {
 	markSessionBusyEarly(false)
 	console.log('[qxBle] //定时测量-BPW6开始下发', targetDeviceId, qxAppInForeground ? '前台' : '后台')
 	await ensureQxBleBackgroundRuntime('BPW6定时下发前')
+	assertQxWatchNotUnbound(generation)
 	// 后台：直发（与立即测量同 startPPG）；前台可先走 Main
 	if (!qxAppInForeground) {
 		await delayMs(200)
 		await probeBpw6LinkBeforeMeasure(targetDeviceId)
 		await delayMs(100)
-		await startBpw6PpgDirectFromSchedule(targetDeviceId)
-		finishStarted('BPW6后台直发成功-等待测完')
-		return
+		assertQxWatchNotUnbound(generation)
+		const result = await startBpw6PpgDirectFromSchedule(targetDeviceId)
+		if (!result.waitedComplete) finishStarted('BPW6后台直发成功-等待测完')
+		return result
 	}
 
 	const mainResult = await requestMainBpw6ScheduledPpgStart(targetDeviceId)
+	assertQxWatchNotUnbound(generation)
 	if (mainResult === true) {
 		finishStarted('BPW6定时启动成功-等待测完')
 		return
 	}
-	await startBpw6PpgDirectFromSchedule(targetDeviceId)
-	finishStarted('BPW6定时直发成功-等待测完')
+	const result = await startBpw6PpgDirectFromSchedule(targetDeviceId)
+	if (!result.waitedComplete) finishStarted('BPW6定时直发成功-等待测完')
+	return result
 }
 
 function runOneBpw1QxMeasurement(deviceId, serviceId, characteristicId) {
+	const generation = lastWatchUnbindGeneration
 	console.log('[qxBle] //定时测量-BPW1开始下发', deviceId)
 	return new Promise((resolve, reject) => {
 		// 对齐 Main：延迟→探测→再延迟→测量；写入走兼容 write（不改 Main）
 		setTimeout(() => {
+			if (generation !== lastWatchUnbindGeneration) return resolve()
 			writeBpw1ScheduleCommand(deviceId, serviceId, characteristicId, 'e0000609200101000100')
 				.then(() => {
+					if (generation !== lastWatchUnbindGeneration) return resolve()
 					setTimeout(() => {
+						if (generation !== lastWatchUnbindGeneration) return resolve()
 						const otaBP = uni.getStorageSync('otaBP')
 						let ppgHex = 'e00006F3060104000101'
 						if (OTA_DATA_RES_WATCH_CMD_IDS.has(otaBP)) {
@@ -3976,6 +4090,7 @@ function runOneBpw1QxMeasurement(deviceId, serviceId, characteristicId) {
 						writeBpw1ScheduleCommand(deviceId, serviceId, characteristicId,
 								ppgHex)
 							.then(() => {
+								if (generation !== lastWatchUnbindGeneration) return resolve()
 								uni.setStorageSync('sendwatch', 1)
 								markQxScheduledMeasureStorage('bpw1')
 								qxMeasureSessionStartedAt = Date.now()
@@ -4083,13 +4198,14 @@ function tickScheduleHeartbeat(tag = '') {
 		parts.push(buildBleConnectedForHeartbeatLog() ? 'BLE已连接' : 'BLE未连接')
 		qxScheduleLog(...parts)
 	}
-	// 前台空闲（无槽或离点>45s）：只打轻量状态日志，跳过扫蓝牙/刷通知等重活
+	// 前台空闲（无槽或离点>45s）：每次 20 秒心跳输出轻量日志，跳过扫蓝牙/刷通知等重活
 	if (qxAppInForeground && !xferBusy && !qxMeasureInFlight &&
 		(remainSecEarly < 0 || remainSecEarly > 45)) {
+		// 共用的状态纠偏时间戳仍按原规则更新，只放开日志输出。
 		if (!qxLastHeartbeatWorkAt || now - qxLastHeartbeatWorkAt >= QX_FG_HEARTBEAT_WORK_MIN_MS) {
 			qxLastHeartbeatWorkAt = now
-			logHeartbeatStatusLine(remainSecEarly)
 		}
+		logHeartbeatStatusLine(remainSecEarly)
 		return
 	}
 	// 前台假「测量中」且无槽/离点还远：低频纠偏 + 状态日志，不扫蓝牙/刷通知/设闹钟
@@ -4298,6 +4414,7 @@ function schedulePlanNext(ms) {
 }
 
 async function executeQxMeasurementOnce() {
+	const generation = lastWatchUnbindGeneration
 	if (!isSwitchOn()) return false
 	if (!isCurrentlyInScheduleWindow()) {
 		return false
@@ -4340,8 +4457,10 @@ async function executeQxMeasurementOnce() {
 	pauseQxBleTimeSyncForMeasure()
 	refreshKeepAliveNotificationIfNeeded()
 	await ensureQxBleBackgroundRuntime('下发测量前')
+	if (generation !== lastWatchUnbindGeneration) return false
 
 	const target = await resolveQxMeasurementTarget()
+	if (generation !== lastWatchUnbindGeneration) return false
 	let dev = target.deviceId
 	let useBpw6 = !!target.useBpw6
 	if (!dev) {
@@ -4365,8 +4484,10 @@ async function executeQxMeasurementOnce() {
 	verifyQxBleWatchConnected('下发测量前').catch(() => {})
 	let lastError = null
 	for (let attempt = 1; attempt <= QX_SLOT_DISPATCH_MAX_ATTEMPTS; attempt++) {
+		if (generation !== lastWatchUnbindGeneration) return false
 		try {
 			const ready = await ensureQxBleDeviceConnectedForWrite(dev)
+			if (generation !== lastWatchUnbindGeneration) return false
 			if (!ready) {
 				throw {
 					errMsg: 'writeBLECharacteristicValue:fail no connection',
@@ -4375,16 +4496,20 @@ async function executeQxMeasurementOnce() {
 				}
 			}
 			await runOneQxMeasurement(dev, DEFAULT_SERVICE_ID, DEFAULT_CHAR_ID, useBpw6)
+			if (generation !== lastWatchUnbindGeneration) return false
 			const activeSlot = readMeasureSlotAt() || slotAt
 			if (activeSlot > 0) {
 				const next = getNextUnionAlignedSlotDate(new Date(), new Date(activeSlot + 1))
 				persistNextFireAt(next ? next.getTime() : activeSlot)
 			}
-			startQxMeasureWatchdog()
+			// 启动等待期间可能已测完并由 Main 收尾，勿重新挂一个已结束会话的看门狗。
+			if (qxMeasureInFlight) startQxMeasureWatchdog()
 			refreshKeepAliveNotificationIfNeeded()
 			return true
 		} catch (e) {
+			if (generation !== lastWatchUnbindGeneration) return false
 			lastError = e
+			console.log('[qxBle] //定时测量-槽位下发失败', attempt, e && (e.errMsg || e.message) || e)
 			clearQxScheduledMeasureIfDevice(useBpw6 ? 'bpw6' : 'bpw1')
 			qxMeasureSessionStartedAt = 0
 			try {
@@ -4761,7 +4886,7 @@ export function startGlobalQxBleAlignedSchedule() {
 	return planNext().catch((e) => console.log('[qxBle] planNext', e))
 }
 
-/** App 启动：先尝试拉 QX_DATA 写缓存，再若开关开则恢复调度 */
+/** App 启动：已有完整配置就立即恢复调度，云端配置异步同步。 */
 export async function resumeQxBleScheduleIfEnabled() {
 	initQxBleConnectionMonitor()
 
@@ -4788,6 +4913,7 @@ export async function resumeQxBleScheduleIfEnabled() {
 }
 
 try {
+	uni.$on(LAST_WATCH_UNBOUND, closeQxSchedulesAfterLastWatchUnbound)
 	keepAliveManager.registerQxBleWakeHandler(handleQxBleKeepAliveWake)
 	uni.$on(DEVICE_BINDING_STATE_CHANGED, (hasDevices) => {
 		if (!hasDevices) stopBpw6BgGattReconnectWatch()

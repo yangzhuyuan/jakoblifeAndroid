@@ -1,5 +1,8 @@
-// 仅用于后台保活资格判断；不要用 MAC、在线状态或设备型号判断是否已绑定。
+import { excludeBPReaderDevices } from './bpReaderDevice.js'
+
+// 仅用于实体设备的后台保活资格判断；最后一块手表主动解绑后暂停，重新绑定手表恢复。
 export const DEVICE_BINDING_STATE_CHANGED = 'DEVICE_BINDING_STATE_CHANGED'
+export const LAST_WATCH_UNBOUND = 'LAST_WATCH_UNBOUND'
 const STORAGE_KEY = 'app_bound_device_state'
 let revision = 0
 
@@ -20,34 +23,53 @@ export function getDeviceBindingContext() {
 export function hasAnyBoundDevice() {
 	const scope = currentScope()
 	const state = uni.getStorageSync(STORAGE_KEY)
-	return !!(scope && state && state.scope === scope && state.hasDevices === true)
+	return !!(scope && state && state.scope === scope && state.hasDevices === true && !state.watchKeepAliveStopped)
 }
 
-function saveState(hasDevices) {
+export function isWatchKeepAliveStopped() {
+	const scope = currentScope()
+	const state = uni.getStorageSync(STORAGE_KEY)
+	return !!(scope && state && state.scope === scope && state.watchKeepAliveStopped)
+}
+
+function isWatchModel(modelId) {
+	return String(modelId) === '30000' || String(modelId) === '30001'
+}
+
+function saveState(hasDevices, watchKeepAliveStopped = isWatchKeepAliveStopped()) {
 	const scope = currentScope()
 	if (!scope) return
 	const previous = uni.getStorageSync(STORAGE_KEY)
-	uni.setStorageSync(STORAGE_KEY, { scope, hasDevices })
-	if (!previous || previous.scope !== scope || previous.hasDevices !== hasDevices) {
-		uni.$emit(DEVICE_BINDING_STATE_CHANGED, hasDevices)
+	uni.setStorageSync(STORAGE_KEY, { scope, hasDevices, watchKeepAliveStopped })
+	if (!previous || previous.scope !== scope || previous.hasDevices !== hasDevices ||
+		!!previous.watchKeepAliveStopped !== watchKeepAliveStopped) {
+		uni.$emit(DEVICE_BINDING_STATE_CHANGED, hasAnyBoundDevice())
 	}
 }
 
 // 失败/非列表响应不覆盖缓存；绑定、解绑或切换账号之前发出的旧请求不能覆盖新状态。
 export function recordBoundDevices(rows, context = getDeviceBindingContext()) {
 	if (!Array.isArray(rows) || context.scope !== currentScope() || context.revision !== revision) return
-	saveState(rows.length > 0)
+	const devices = excludeBPReaderDevices(rows)
+	saveState(devices.length > 0, devices.some(item => isWatchModel(item.deviceModelId)) ? false : isWatchKeepAliveStopped())
 }
 
-export function markDeviceBound() {
+export function markDeviceBound(modelId) {
 	revision++
-	saveState(true)
+	saveState(true, isWatchModel(modelId) ? false : isWatchKeepAliveStopped())
+	uni.$emit('HEALTH_REMINDER_DEVICES_CHANGED')
 }
 
 export function recordDeviceUnbound(deviceSn, rows, context = getDeviceBindingContext()) {
 	if (!deviceSn || !Array.isArray(rows) || context.scope !== currentScope()) return
+	const devices = excludeBPReaderDevices(rows)
+	const remaining = devices.filter(item => String(item.deviceSn) !== String(deviceSn))
+	const lastWatch = devices.some(item => String(item.deviceSn) === String(deviceSn) && isWatchModel(item.deviceModelId)) &&
+		!remaining.some(item => isWatchModel(item.deviceModelId))
 	revision++
-	saveState(rows.some(item => String(item.deviceSn) !== String(deviceSn)))
+	saveState(remaining.length > 0, lastWatch || isWatchKeepAliveStopped())
+	if (lastWatch) uni.$emit(LAST_WATCH_UNBOUND)
+	uni.$emit('HEALTH_REMINDER_DEVICES_CHANGED')
 }
 
 // APP_LOGOUT 在清空 storage 前发出，先通知现有后台任务停止。

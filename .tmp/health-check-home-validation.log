@@ -1,0 +1,31 @@
+✔ BP settings are opt-in, save independently and disabling retains times without touching medication (4.3791ms)
+✔ BP rejects overlapping active times and invalid dates before writing, but allows disjoint weekdays (1.4358ms)
+✔ notification history, checks and schedules use distinct server records, replay is idempotent (2.1262ms)
+✔ actual BP measurement is day-scoped, survives manual undo, and does not check the next day (2.092ms)
+✔ out-of-order retries cannot restore an older manual completion after undo (1.3494ms)
+✔ legacy grouped checks flatten using latest per-medicine status (1.1521ms)
+✔ BP and medication keepalive owners are independent and account-scoped (1.3025ms)
+✔ runtime acknowledges a native action only after both check and history server saves succeed (2.1394ms)
+✔ manual BP and medication checks persist without the new native module, with independent undo and history (2.8907ms)
+✔ a missing native plugin or a rejected native plan cannot block manual server records (2.9177ms)
+✔ manual cloud fallback still reports server failure and does not fabricate a successful check (1.29ms)
+✔ account changes during a check cannot write the previous tap to the next account (5.0828ms)
+✔ native success followed by cloud failure retains its event without writing a second manual history (1.3446ms)
+✔ snoozing still requires native notification support and cannot create a fake server-only reminder (1.1394ms)
+✔ home checkbox uses the real runtime fallback and reloads checked/unchecked state without failure toast (2.4312ms)
+✔ account switch during a pending event sync never acknowledges or saves for the new account (2.1706ms)
+✔ runtime detects a real same-day BP record and cancels that day through a native measured action (1.7211ms)
+✔ historical, incomplete and absent BP data do not cancel today (3.518ms)
+✔ logout removes only BP keepalive ownership and suppresses late measurement callbacks (1.6665ms)
+✔ successful BP upload observation preserves request semantics and excludes unrelated/failed/old readings (2.0074ms)
+✔ BP page starts disabled without writing defaults and adds a non-overlapping time (1.9375ms)
+✔ BP page saves edited time/repeat settings separately; failed save keeps edits available (1.7066ms)
+✔ BP page cannot write a previously loaded account after account/server changes (1.3278ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.7569

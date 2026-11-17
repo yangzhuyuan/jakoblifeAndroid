@@ -1,0 +1,20 @@
+{
+  "beforeSha256": "5efa5c4dd9ddf2ef3e879778e26fa0ae05de5dd5f23ad5da77cfc7d40bb1718b",
+  "afterSha256": "9eb450e93518562c50e1a9b118963100856d441ab391556d3bc1695b475b01a0",
+  "replacedClasses": [
+    "com/jakob/bpreader/live/LiveScanActivity$1.class",
+    "com/jakob/bpreader/live/LiveScanActivity$2.class",
+    "com/jakob/bpreader/live/LiveScanActivity$3$1.class",
+    "com/jakob/bpreader/live/LiveScanActivity$3.class",
+    "com/jakob/bpreader/live/LiveScanActivity.class",
+    "com/jakob/bpreader/live/LiveScanConsensus.class"
+  ],
+  "otherClassesUnchanged": true,
+  "aarManifestAndResourcesUnchanged": true,
+  "readerSdkSha256": "4334cb12f9ba67c02f214140893759df7fc96ec55c0c4f38886e5a0841b17108",
+  "recognitionConsensusChecksPassed": true,
+  "recognitionOnly": true,
+  "uniCompileDependencySha256": "c0469dd840c077fef8949877786bb4fe53a7621594e3cba7813970ae3390f6fa",
+  "fastjsonCompileDependencySha256": "641a4d65ab32fbfdccd9c718e3f83ebc4caabdb5e4fe5b3d51527c5fe692631d",
+  "deviceTested": false
+}

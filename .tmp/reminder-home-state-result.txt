@@ -1,0 +1,19 @@
+✔ bp: a click immediately advances home to the next empty slot while retaining the checked list row (7.6684ms)
+✔ medication: a click immediately advances home to the next empty slot while retaining the checked list row (4.4074ms)
+✔ reaching 09:00 advances an unchecked 08:00 reminder without fabricating a list completion (2.9126ms)
+✔ checking the last time retains that checked slot today, and tomorrow starts empty (2.5826ms)
+✔ several quick checks are independent and the same pending slot cannot be submitted twice (3.0504ms)
+✔ a failed save rolls back its own slot in every view without erasing another successful check (2.3624ms)
+✔ stale dashboard reads cannot flicker a pending or just-saved check back to unchecked (2.4151ms)
+✔ old day-completion records cannot check or block new BP times, and undo remains per occurrence (3.1025ms)
+✔ a later server update can replace a completed optimistic overlay (2.1459ms)
+✔ switching accounts clears optimistic state and late old-account results cannot populate the new view (3.0221ms)
+✔ relocated reminder components, imports, routes and SVG assets resolve without old production paths (5.7824ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.3625

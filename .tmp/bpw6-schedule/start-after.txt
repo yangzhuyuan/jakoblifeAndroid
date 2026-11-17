@@ -1,0 +1,35 @@
+✔ 90-second protocol completion wait is not overlapped by a new start at 12 seconds (7.609ms)
+✔ positive start ACK arms one completion watch after startup settles (3.0851ms)
+✔ a failed protocol operation returns to the slot retry owner instead of nesting three more starts (4.8044ms)
+✔ completion during startup does not restart measuring state or training UI (4.825ms)
+✔ cold boot: stale sendwatch=1 recovers with schedules off (9.0978ms)
+✔ cold boot: stale sendwatch="1" recovers with schedules off (5.1182ms)
+✔ cold cleanup retains real BPW1/BPW6 sessions, live schedules, and warm-start behavior (35.3604ms)
+✔ cold cleanup keeps an unbound device disabled and restores a standalone after-BP orphan (6.7304ms)
+✔ BPW6 scheduled start followed by missing completion recovers at the existing watchdog timeout (4.1789ms)
+✔ schedule cleanup cannot clear another active measurement or transfer (46.8107ms)
+✔ scheduled BPW6 completion without a start ACK still reads data on 0x4B success=true (6.3581ms)
+✔ scheduled BPW6 completion without a start ACK still reads data on 0x4B success=false (6.2776ms)
+✔ restarted BPW6 completion restores button after empty without a scheduler watchdog (19.435ms)
+✔ restarted BPW6 completion restores button after read-error without a scheduler watchdog (8.4871ms)
+✔ restarted BPW6 completion restores button after invalid-samples without a scheduler watchdog (8.2629ms)
+✔ restarted BPW6 completion restores button after upload-error without a scheduler watchdog (6.8982ms)
+✔ restarted BPW6 completion restores button after upload-rejected without a scheduler watchdog (7.1223ms)
+✔ restarted BPW6 completion restores button after success without a scheduler watchdog (7.0359ms)
+✔ restarted BPW6 start ACK 73 gets one existing five-minute completion timeout (7.0082ms)
+✔ restarted BPW6 start ACK 74 gets one existing five-minute completion timeout (7.036ms)
+✔ normal startup paths retain their existing completion watchers and UI behavior (51.9524ms)
+✔ orphan completion fallback preserves another measurement, transfer, upload, or cloud wait (45.0106ms)
+✔ recovered completion continues reading/uploading once and invalidates the old timeout (7.0341ms)
+✔ BPW1 late ACK after cold cleanup cannot disable an idle bound watch without a recovery timer (7.5956ms)
+✔ BPW1 normal scheduled, immediate, after-BP and transfer ACKs retain busy state and original timers (44.2129ms)
+✔ BPW1 orphan ACK preserves BPW6 measurement, transfer and cloud wait without creating another timer (29.3684ms)
+✔ BPW1 card heart rate and ordinary blood pressure ACKs retain their original enabled button (15.0357ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 497.6488

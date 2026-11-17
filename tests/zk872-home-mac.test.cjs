@@ -29,6 +29,7 @@ function setup({ platform = 'android', cache = { deviceId: MAC, platform: 'andro
       removeStorageSync: key => storage.delete(key), getSystemInfoSync: () => ({ platform }), setBLEMTU: noop,
       getNetworkType: options => options.success({ networkType: 'none' }) }
   };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../pages/api/bpReaderDevice.js'), 'utf8').replace(/export /g, ''), context);
   const page = Object.assign(vm.runInNewContext(methods, context), {
     queryDevicesDone: true, currentIndex: 0, deviceList: [OLD_UUID],
     $url_APP_IP: '', $url_queryDevices: '/query',

@@ -1,0 +1,116 @@
+✔ API responses retain failure/unsupported codes and never treat absent results as success (1.3805ms)
+✔ measurement commands use booleans and API V2 measurement enums, not history-query enums (1.3875ms)
+✔ ECG buttons send dedicated start/stop commands and a completed stop is not repeated on exit (0.2725ms)
+[API V2 接收原始数据] 指令回调 startECGMeasurement { code: 0 }
+[API V2 接收数据] 指令回调 startECGMeasurement data={"code":0}
+[API V2 接收原始数据] 指令回调 stopECGMeasurement { code: 2 }
+[API V2 接收数据] 指令回调 stopECGMeasurement data={"code":2}
+[API V2 接收原始数据] 指令回调 startECGMeasurement { code: -2, message: '当前插件不支持此操作：startECGMeasurement' }
+[API V2 接收数据] 指令回调 startECGMeasurement data={"code":-2,"message":"当前插件不支持此操作：startECGMeasurement"}
+[API V2 接收原始数据] 指令回调 stopECGMeasurement { code: -2, message: '当前插件不支持此操作：stopECGMeasurement' }
+[API V2 接收数据] 指令回调 stopECGMeasurement data={"code":-2,"message":"当前插件不支持此操作：stopECGMeasurement"}
+[API V2 接收原始数据] 指令回调 startECGMeasurement { code: 0 }
+[API V2 接收数据] 指令回调 startECGMeasurement data={"code":0}
+[API V2 接收原始数据] 指令回调 stopECGMeasurement { code: 2 }
+[API V2 接收数据] 指令回调 stopECGMeasurement data={"code":2}
+[API V2 接收原始数据] 指令回调 startECGMeasurement { code: -2, message: '当前插件不支持此操作：startECGMeasurement' }
+[API V2 接收数据] 指令回调 startECGMeasurement data={"code":-2,"message":"当前插件不支持此操作：startECGMeasurement"}
+[API V2 接收原始数据] 指令回调 stopECGMeasurement { code: -2, message: '当前插件不支持此操作：stopECGMeasurement' }
+[API V2 接收数据] 指令回调 stopECGMeasurement data={"code":-2,"message":"当前插件不支持此操作：stopECGMeasurement"}
+✔ leaving during ECG start waits for acknowledgement and stops only the ECG started by this panel (3.0788ms)
+✔ unsupported ECG start is reported as failure and is not stopped later (0.295ms)
+✔ ECG native methods receive only a callback and preserve failure codes on both platforms (1.0666ms)
+✔ blood pressure has its own menu item and uses the documented integer flag start/stop API (0.2096ms)
+✔ leaving during a blood pressure start waits for acknowledgement then sends the blood pressure stop (1.2751ms)
+✔ blood pressure values come from real events and accept both ordinary and inflatable structured results (0.5194ms)
+✔ PPG configures the demo sample rate before 04 and 08; double clicks cannot overlap (0.6698ms)
+✔ a partially failed PPG start is reported as failure and both attempted channels are closed (0.7296ms)
+✔ a failed stop still attempts the second channel and does not claim that PPG is off (0.1944ms)
+✔ leaving during the first start waits for it and closes both channels without starting the second (0.6719ms)
+[API V2 接收原始数据] 指令回调 appControlWave { code: '0', data: { accepted: true } }
+[API V2 接收数据] 指令回调 appControlWave data={"code":"0","data":{"accepted":true}}
+[API V2 接收原始数据] 指令回调 appStartBloodMeasurement { code: 2 }
+[API V2 接收数据] 指令回调 appStartBloodMeasurement data={"code":2}
+[API V2 接收原始数据] 指令回调 appStartBloodMeasurement { code: 2 }
+[API V2 接收数据] 指令回调 appStartBloodMeasurement data={"code":2}
+[API V2 接收原始数据] 指令回调 appStartBloodMeasurement { code: 0 }
+[API V2 接收数据] 指令回调 appStartBloodMeasurement data={"code":0}
+[API V2 接收原始数据] 指令回调 appStartBloodMeasurement { code: 0 }
+[API V2 接收数据] 指令回调 appStartBloodMeasurement data={"code":0}
+[API V2 接收原始数据] 指令回调 appStartBloodMeasurement { code: -2, message: '当前插件不支持此操作：appStartBloodMeasurement' }
+[API V2 接收数据] 指令回调 appStartBloodMeasurement data={"code":-2,"message":"当前插件不支持此操作：appStartBloodMeasurement"}
+[API V2 接收原始数据] 指令回调 appControlWave { code: 0, data: { converted: 'map' } }
+[API V2 接收数据] 指令回调 appControlWave data={"code":0,"data":{"converted":"map"}}
+[API V2 接收原始数据] 指令回调 appControlWave { code: 2, message: '当前 iOS 插件不支持 PPG' }
+[API V2 接收数据] 指令回调 appControlWave data={"code":2,"message":"当前 iOS 插件不支持 PPG"}
+[API V2 接收原始数据] 指令回调 appControlMeasureHealthData { code: -2, message: '当前插件不支持此操作：appControlMeasureHealthData' }
+[API V2 接收数据] 指令回调 appControlMeasureHealthData data={"code":-2,"message":"当前插件不支持此操作：appControlMeasureHealthData"}
+[API V2 接收原始数据] 指令回调 appControlMeasureHealthData { code: -1, message: '指令响应超时，请检查设备连接' }
+[API V2 接收数据] 指令回调 appControlMeasureHealthData data={"code":-1,"message":"指令响应超时，请检查设备连接"}
+[API V2 接收原始数据] 指令回调 appControlMeasureHealthData { code: -1, message: 'native failure' }
+[API V2 接收数据] 指令回调 appControlMeasureHealthData data={"code":-1,"message":"native failure"}
+[onRealDataResponse] dataType= 1537 raw= { heartValue: 73 }
+[onRealDataResponse] dataType= 1538 raw= { bloodOxygen: 98 }
+[PPG原始数据] dataType=1551 data={"green":[1000000]}
+✔ disconnect or device switch prevents remaining start/cleanup commands from reaching another device (0.2264ms)
+✔ closing an idle panel never sends stop commands for measurements started by another page (0.2224ms)
+✔ a rejected start is not recorded as a running measurement or stopped on another page later (0.1542ms)
+✔ PPG channel data preserves numeric width and stores only the latest bounded sample preview (0.3317ms)
+✔ events, rather than command responses, update heart rate, oxygen and throttled PPG snapshots (0.6558ms)
+✔ event teardown removes only this receiver and never clears native listeners owned by other pages (0.1804ms)
+✔ the bridge prefers the documented plugin method and accepts each command callback once (0.3196ms)
+✔ blood pressure prefers the dedicated native method and does not retry via another API on rejection (0.4156ms)
+✔ the existing plugin blood pressure compatibility route receives boolean start/stop and measurement type 1 (0.244ms)
+✔ iOS event warmup happens once per plugin and does not remove any shared event listeners (0.1678ms)
+✔ the old Android plugin uses the verified SDK appControlWave signature without replacing callbacks (0.2541ms)
+✔ unsupported/missing methods, thrown calls and timeout are failures; late callbacks are ignored (0.39ms)
+✔ existing Android callbacks still handle heart/oxygen normally while forwarding new panel data (2.3794ms)
+✔ panel errors cannot block the existing heart/oxygen handling (1.1834ms)
+✔ native inflatable blood pressure parsing is reused without altering existing history refresh or result toast (2.2991ms)
+✔ the existing delayed ReadWriteOK polling also enables the new panel when the device becomes ready (1.6917ms)
+✔ panel forwards only documented result streams and disposes its own session on hide/unmount (2.5965ms)
+✔ documented named event envelopes decode without interpreting failure responses as readings (0.2665ms)
+✔ ECG preserves original and filtered sample formats, bounds previews and throttles high frequency updates (1.1258ms)
+[API V2 接收原始数据] ECG 实时回调 type=1541 { originalData: [ 1 ], data: [ 2 ] }
+[API V2 接收数据] ECG 实时回调 type=1541 data={"originalData":[1],"data":[2]}
+[API V2 接收原始数据] 指令回调 startECGMeasurement { code: 0, data: null }
+[API V2 接收数据] 指令回调 startECGMeasurement data={"code":0,"data":null}
+[API V2 接收原始数据] ECG 实时回调 type=1541 { data: [ 3 ] }
+[API V2 接收数据] ECG 实时回调 type=1541 data={"data":[3]}
+[API V2 接收原始数据] 指令回调 stopECGMeasurement { code: 2, data: null }
+[API V2 接收数据] 指令回调 stopECGMeasurement data={"code":2,"data":null}
+[API V2 接收原始数据] ECG 实时回调 type=1541 { data: [ 4 ] }
+[API V2 接收数据] ECG 实时回调 type=1541 data={"data":[4]}
+✔ ECG result queries preserve native responses and report failures without inventing results (0.4953ms)
+✔ Android ECG uses separate SDK acknowledgement and repeated data callbacks, without replacing shared real-time callbacks (0.7038ms)
+✔ watch initialization and global BLE listeners are reused; unloading and reopening target only the current page (2.3052ms)
+✔ failed initialization or denied permissions cannot start scanning; scan results require success and an array (4.8379ms)
+✔ duplicate scan taps share one native request and late results after leaving are discarded (1.7902ms)
+✔ Android scan accepts the native list delivered at scan argument times 2000 ms, after the ordinary timeout (1.4542ms)
+✔ an unresponsive Android scan still times out after its native callback window and ignores late data (1.2966ms)
+✔ iOS scanning and other plugin commands retain their ten-second timeout (3.0017ms)
+✔ Android connection acknowledgement does not synchronize settings until ReadWriteOK, and readiness only syncs once (1.7819ms)
+[API V2 接收原始数据] 健康历史数据 心率 type=2 device=watch-a { code: 1, data: [ { heartRate: 99 } ] }
+[API V2 接收数据] 健康历史数据 心率 type=2 device=watch-a data={"code":1,"data":[{"heartRate":99}]}
+✔ an early ready event before the connect acknowledgement is retained, and late acknowledgements after unload do nothing (2.5138ms)
+✔ disconnect failures preserve the connection; iOS uses an identifier array and accepts identifier-only scan devices (1.4038ms)
+✔ history responses from a failed query or an invalidated connection cannot update the current device (1.3863ms)
+✔ iOS warms the native event channel before connecting and shares that warmup with measurement subscriptions (1.1832ms)
+✔ missing settings methods do not interrupt readiness or falsely report synchronization success (1.6633ms)
+✔ delayed pairing cannot pair a switched device or use a failed capability response (2.1313ms)
+✔ connection readiness timeout restores the device list for retry on both platforms (2.4072ms)
+✔ API V2 health broadcasts subscribe after readiness and log every documented raw event without sending commands (2.8055ms)
+✔ health event teardown leaves other receivers intact and resubscribes once when returning to the page (1.3564ms)
+✔ disconnect and device switching isolate health broadcasts; failed disconnect restores monitoring (1.4259ms)
+✔ existing Android raw callbacks also feed health broadcast detection while preserving panel and history handling (1.5712ms)
+✔ connected Android state 9 prints subscription and received data logs without enabling measurements (1.4954ms)
+✔ broadcast payload logging preserves the complete callback, including empty or non-JSON payloads (2.3226ms)
+✔ unmapped Android broadcast types are printed without changing existing processing (1.2931ms)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 55
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130.8787

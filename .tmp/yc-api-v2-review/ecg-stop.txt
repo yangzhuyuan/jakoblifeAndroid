@@ -1,0 +1,46 @@
+Compiled from "YcUniAppPluginECG.java"
+class com.android.bluetooth.ycSdkPlugin.YcUniAppPluginECG$3 implements com.yucheng.ycbtsdk.response.BleDataResponse {
+  final io.dcloud.feature.uniapp.bridge.UniJSCallback val$callback;
+
+  com.android.bluetooth.ycSdkPlugin.YcUniAppPluginECG$3(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1                  // Field val$callback:Lio/dcloud/feature/uniapp/bridge/UniJSCallback;
+       5: aload_0
+       6: invokespecial #2                  // Method java/lang/Object."<init>":()V
+       9: return
+
+  public void onDataResponse(int, float, java.util.HashMap);
+    Code:
+       0: ldc           #3                  // String YcUniAppPluginECG
+       2: ldc           #4                  // String appEcgTestEnd-onDataResponse
+       4: invokestatic  #5                  // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+       7: pop
+       8: iload_1
+       9: invokestatic  #6                  // Method com/android/bluetooth/ycSdkPlugin/BluetoothPlugin.convertPluginState:(I)I
+      12: istore        4
+      14: new           #7                  // class com/alibaba/fastjson/JSONObject
+      17: dup
+      18: invokespecial #8                  // Method com/alibaba/fastjson/JSONObject."<init>":()V
+      21: astore        5
+      23: aload         5
+      25: ldc           #10                 // String code
+      27: iconst_0
+      28: invokestatic  #11                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      31: invokevirtual #12                 // Method com/alibaba/fastjson/JSONObject.put:(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+      34: pop
+      35: aload         5
+      37: ldc           #13                 // String data
+      39: iload         4
+      41: invokestatic  #11                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      44: invokevirtual #12                 // Method com/alibaba/fastjson/JSONObject.put:(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+      47: pop
+      48: aload_0
+      49: getfield      #1                  // Field val$callback:Lio/dcloud/feature/uniapp/bridge/UniJSCallback;
+      52: aload         5
+      54: iconst_0
+      55: invokestatic  #14                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      58: invokestatic  #15                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG.access$000:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;Lcom/alibaba/fastjson/JSONObject;Ljava/lang/Boolean;)V
+      61: return
+}

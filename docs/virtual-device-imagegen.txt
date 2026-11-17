@@ -1,0 +1,8 @@
+Asset: static/image/virtual-device.jpg
+Current asset: Exact copy of the user-provided JPG f620152972debd698c337231f5445eab.jpg (1024x1024).
+Display: Existing 160rpx image area, with 1.15x scale for the virtual-device image to compensate for its white margins and match the watch's visible height.
+
+Previous asset (replaced): Built-in image_gen tool, converted to 512x512 RGB JPEG at quality 95.
+Previous reference: codex-clipboard-9fb007fb-6d2b-4a8e-9ccc-f8078e21045f.png.
+Previous prompt:
+Use case: logo-brand. Asset type: a small JPG icon in a mobile app device-management list. Input image 1 is a style reference only: its small blue rounded device glyph. Create one new, clean square virtual-device icon matching that simple friendly style. Center a blue rounded upright rectangular outline, with a simplified blue digital panel inside, a few small white interface dots/squares, and a short blue bottom dash, evoking a software/virtual device. Use uniform medium-blue #548BFF, smooth rounded strokes, flat 2D geometry, pure solid white #FFFFFF background. The main symbol occupies about 72% of the square image height. Crisp readable shapes at small size. No text, numbers, letters, logos, watermark, gradients, shadows, photographic objects, physical blood-pressure monitors, or realistic medical hardware. Output one square 1024x1024 image.

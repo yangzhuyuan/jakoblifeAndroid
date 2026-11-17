@@ -1,0 +1,25 @@
+{
+  "name": "Jakob血压计本地识别",
+  "id": "Jakob-BPReader",
+  "version": "1.1.2",
+  "description": "离线图片与实时取景血压读数识别、单位识别及确认",
+  "_dp_type": "nativeplugin",
+  "_dp_nativeplugin": {
+    "android": {
+      "plugins": [
+        {
+          "type": "module",
+          "name": "Jakob-BPReader",
+          "class": "com.jakob.bpreader.JakobBPModule"
+        }
+      ],
+      "integrateType": "aar",
+      "minSdkVersion": 26,
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ]
+    }
+  }
+}

@@ -55,6 +55,7 @@ const FALLBACK_BASE_URL = APP_IP_CN
 const OTA_DATA_RES_WATCH_CMD_IDS = new Set([
 	'6986AF9F0656352E382E350741423536313043',
 	'69C0EB890656352E382E370741423536313043',
+	'6AB4877D0A56352E382E382D4F47530741423536313043',
 	'69D616630656352E382E380741423536313043',
 	'69E5814C0656352E382E390741423536313043',
 	'69E587830656352E382E380741423536313043'
@@ -1172,7 +1173,8 @@ function clearBpw6BgGattDozeAlarm() {
 					intent.setPackage(main.getPackageName())
 					let flags = 0x8000000
 					try {
-						flags = flags | (PendingIntent.FLAG_IMMUTABLE != null ? PendingIntent.FLAG_IMMUTABLE : 0x04000000)
+						flags = flags | (PendingIntent.FLAG_IMMUTABLE != null ? PendingIntent.FLAG_IMMUTABLE :
+							0x04000000)
 					} catch (eFlag) {
 						flags = flags | 0x04000000
 					}
@@ -1272,14 +1274,28 @@ function scheduleBpw6BgGattDozeAlarm(delayMs) {
 			const Handler = plus.android.importClass('android.os.Handler')
 			const Looper = plus.android.importClass('android.os.Looper')
 			const handler = new Handler(Looper.getMainLooper())
-			const runnable = plus.android.implements('java.lang.Runnable', { run: runHandler })
+			const runnable = plus.android.implements('java.lang.Runnable', {
+				run: runHandler
+			})
 			handler.postDelayed(runnable, delay)
-			_bpw6BgGattDozeHandler = { handler, runnable, jsTimer: null }
+			_bpw6BgGattDozeHandler = {
+				handler,
+				runnable,
+				jsTimer: null
+			}
 		} else {
-			_bpw6BgGattDozeHandler = { handler: null, runnable: null, jsTimer: setTimeout(runHandler, delay) }
+			_bpw6BgGattDozeHandler = {
+				handler: null,
+				runnable: null,
+				jsTimer: setTimeout(runHandler, delay)
+			}
 		}
 	} catch (e) {
-		_bpw6BgGattDozeHandler = { handler: null, runnable: null, jsTimer: setTimeout(runHandler, delay) }
+		_bpw6BgGattDozeHandler = {
+			handler: null,
+			runnable: null,
+			jsTimer: setTimeout(runHandler, delay)
+		}
 	}
 
 	// Doze 精确闹钟（长时间黑屏/超距后回来的关键）

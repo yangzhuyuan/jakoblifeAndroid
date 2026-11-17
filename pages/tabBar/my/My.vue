@@ -51,6 +51,8 @@
 								color="#3298F7"></uni-icons>
 							<uni-icons v-else-if="item.title === '警报'" type="notification-filled" size="20"
 								color="#3298F7"></uni-icons>
+							<uni-icons v-else-if="item.title === '吃药提醒'" type="calendar-filled" size="20"
+								color="#3298F7"></uni-icons>
 							<uni-icons v-else-if="item.title === 'ECG模板'" type="heart-filled" size="20"
 								color="#3298F7"></uni-icons>
 							<uni-icons v-else-if="item.title === '脉诊健康管理'" type="heart-filled" size="20"
@@ -74,6 +76,21 @@
 					</view>
 					<text class="row-label">{{$t('推送开关')}}</text>
 					<switch @change="switch1Change" class="push-switch" :checked="switchsdss" color="#3298F7" />
+				</view>
+				<view class="row-line"></view>
+				<view class="menu-row shop-row" hover-class="shop-row-hover"
+					@click="navigateToPage('/pages/tabBar/my/JakoblifeShop')">
+					<view class="icon-box shop-icon-box">
+						<uni-icons type="cart-filled" size="24" color="#168FF5"></uni-icons>
+					</view>
+					<view class="row-main">
+						<view class="shop-title-row">
+							<text class="row-label">{{$t('Jakoblife商城')}}</text>
+							<text class="shop-new-badge">{{$t('商城新标记')}}</text>
+						</view>
+						<text class="row-sub">{{$t('购买Jakoblife智能健康设备')}}</text>
+					</view>
+					<uni-icons type="right" size="16" color="#4383AD"></uni-icons>
 				</view>
 			</view>
 
@@ -154,6 +171,10 @@
 					title: '警报',
 					url: '/pages/tabBar/my/Alarms'
 				},
+				// {
+				// 	title: '吃药提醒',
+				// 	url: '/pages/tabBar/main/Reminders/MedicationReminder'
+				// },
 				{
 					title: '生成健康报告',
 					url: '/pages/tabBar/tendency/supplement'
@@ -581,6 +602,41 @@
 
 	.push-row {
 		padding-right: 0;
+	}
+
+	.shop-row {
+		margin: 4px -8px 0;
+		padding: 12px 8px;
+		border-radius: 12px;
+		background: #e4f3ff;
+	}
+
+	.shop-row-hover {
+		background: #d4eaff;
+	}
+
+	.shop-row .shop-icon-box {
+		background: #d2eaff;
+	}
+
+	.shop-title-row {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+	}
+
+	.shop-new-badge {
+		margin-left: 8px;
+		padding: 2px 7px;
+		border-radius: 12px;
+		background: #ed343a;
+		color: #ffffff;
+		font-size: 10px;
+		line-height: 1.3;
+	}
+
+	.shop-row .row-sub {
+		color: #738291;
 	}
 
 	.push-switch {

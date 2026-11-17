@@ -1,0 +1,39 @@
+{
+  "checkpoint": "Before the camera-first change at 2026-11-02T03:03:11.921Z",
+  "preservedHashes": {
+    "pages/api/bpReaderExpiry.js": "2e49d0cd313526a20a1dec2eded6f741abb3025dd75f82f805a642cd9b1f135f",
+    "pages/api/bpReaderUsage.js": "f353a21cf17e111c3128974892bded62fb29d1860f5a9076672c9e16adc7ebbd",
+    "pages/tabBar/my/JakoblifeShop.vue": "be2d7d421c7418b099381075b7e1bf5757394d664dcacfbbb4807571234e58e2",
+    "pages/tabBar/main/BodyFatSwiperItem.vue": "c9282bc0f8b4e4434b037df5071eaccded6762939f7950e116b0b604f34fede0",
+    "pages/tabBar/main/Health_Summary_Panel.vue": "0a9c5aafae74536d337c3169cd862a97a0341d3732709c47e25ab14cf28255b9",
+    "static/image/jakoblife-shop-banner-zh.jpg": "1a3843bfa39adeb3adb6f0d2ad36582a45e90b495fd8e368806560527dd7ecfc",
+    "static/image/jakoblife-shop-banner-en.jpg": "c0ffd150ed53cfbc2fb4d17b7c02ada1ca6b779d53f7ec939b1453cc35d7b315"
+  },
+  "files": [
+    {
+      "path": "pages\\tabBar\\main\\BPMeasurement.vue",
+      "beforeHash": "318f91e781c02d2c9f01911d7e6d931b3870e4f5bf86a3541d9bb8bf0f0bec3b",
+      "restoredHash": "296b1638c0025d3ba27226d6ea8079a8132073f2ac8047e32329a1bafa77463e"
+    },
+    {
+      "path": "pages\\tabBar\\main\\BPReader.vue",
+      "beforeHash": "a3f38599cffb4eb9d95b851c75afb62980f20b58cf3f11cf16ac5dc82323d6f0",
+      "restoredHash": "faa4dacf7682a0ea35d49c4dd5b0c66e04903087c3e869b195b044fd09183ae7"
+    },
+    {
+      "path": "pages\\api\\language.js",
+      "beforeHash": "62142b6a45cacd9dc904f85e884e7c4b4c47d314ff1950fdb8a9375441f1d028",
+      "restoredHash": "33b5896c9b6b7737e36430bec0948399854e864095ec702c3675f4afa0b4a54d"
+    },
+    {
+      "path": "tests\\bp-reader-expiry.test.cjs",
+      "beforeHash": "81b7e4b833416ab86960e21d0b0d504add2edb38e0202988693f22a22490bc8b",
+      "restoredHash": "5b60abfc1d2183d0acc7ebe1438de68b8e0a8aa980dbdedf6a2715b9aa09d213"
+    },
+    {
+      "path": "tests\\bp-reader-usage.test.cjs",
+      "beforeHash": "1b5c0ddc14e0bc534ea601a4def070691f5b0f7022f671b2d3b6e16ae6e14f10",
+      "restoredHash": "6c02a6f4af20f6ae7d1638c692ce2f97b1ec74a047cec4297854940fc4e5361e"
+    }
+  ]
+}

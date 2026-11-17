@@ -1,0 +1,10 @@
+10-28 12:40:45.570  6493  6493 E AndroidRuntime: FATAL EXCEPTION: main
+10-28 12:40:45.570  6493  6493 E AndroidRuntime: Process: com.work.jakob, PID: 6493
+10-28 12:40:45.570  6493  6493 E AndroidRuntime: android.app.RemoteServiceException: Context.startForegroundService() did not then call Service.startForeground(): ServiceRecord{1efb497 u0 com.work.jakob/com.example.KeepAlivesdkplugin.KeepAliveService}
+10-28 12:40:45.570  6493  6493 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1993)
+10-28 12:40:45.570  6493  6493 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+10-28 12:40:45.570  6493  6493 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:214)
+10-28 12:40:45.570  6493  6493 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7492)
+10-28 12:40:45.570  6493  6493 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+10-28 12:40:45.570  6493  6493 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:492)
+10-28 12:40:45.570  6493  6493 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)

@@ -50,6 +50,7 @@ function setup(mode = 'replace') {
       getNetworkType: noop, hideLoading: noop, showLoading: noop, showToast: noop
     }
   });
+  vm.runInContext(read('pages/api/bpReaderDevice.js').replace(/export /g, ''), context);
   const manager = Object.assign(extract(managerSource,
     ['setForwardNotifyHandler', 'addScopedNotifyHandler', 'removeScopedNotifyHandler',
       'clearForwardNotifyRouting', '_registerUnifiedBleListener', '_isSameBleUuid'], context, '\t', true), {

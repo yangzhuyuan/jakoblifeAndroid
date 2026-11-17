@@ -1,0 +1,14 @@
+10-28 12:00:51.043 19980 19980 E AndroidRuntime: FATAL EXCEPTION: main
+10-28 12:00:51.043 19980 19980 E AndroidRuntime: Process: com.work.jakob, PID: 19980
+10-28 12:00:51.043 19980 19980 E AndroidRuntime: android.app.ForegroundServiceDidNotStartInTimeException: Context.startForegroundService() did not then call Service.startForeground(): ServiceRecord{e3bbd18 u0 com.work.jakob/com.example.KeepAlivesdkplugin.KeepAliveService}
+10-28 12:00:51.043 19980 19980 E AndroidRuntime: 	at android.app.ActivityThread.throwRemoteServiceException(ActivityThread.java:2600)
+10-28 12:00:51.043 19980 19980 E AndroidRuntime: 	at android.app.ActivityThread.access$4000(ActivityThread.java:313)
+10-28 12:00:51.043 19980 19980 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3029)
+10-28 12:00:51.043 19980 19980 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:117)
+10-28 12:00:51.043 19980 19980 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+10-28 12:00:51.043 19980 19980 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:293)
+10-28 12:00:51.043 19980 19980 E AndroidRuntime: 	at android.app.ActivityThread.loopProcess(ActivityThread.java:10022)
+10-28 12:00:51.043 19980 19980 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10011)
+10-28 12:00:51.043 19980 19980 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+10-28 12:00:51.043 19980 19980 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:586)
+10-28 12:00:51.043 19980 19980 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1242)

@@ -266,8 +266,7 @@
 					</view>
 					<view class="popupsdind-body">
 						<view class="popupsdind_1">
-							<input type="digit" v-model="tizhong" :placeholder="$t('请输入体重')"
-								class="popupsdind-input" />
+							<input type="digit" v-model="tizhong" :placeholder="$t('请输入体重')" class="popupsdind-input" />
 							<text class="popupsdind-unit">{{newweightKG}}</text>
 						</view>
 					</view>
@@ -335,8 +334,10 @@
 								<text></text>
 							</view>
 							<view style="width: 90vw;margin-top: 10px;" v-if="tihziRulerReady >= 1">
-								<select-ruler :key="circumferenceUnitIndex" :min="0" :max="circumferenceRulerMax" :disable="false" :multiple="10" :point="1"
-									:defaultValue="circumferenceRulerValue(xw_value)" @change="xw_handleChange"></select-ruler>
+								<select-ruler :key="circumferenceUnitIndex" :min="0" :max="circumferenceRulerMax"
+									:disable="false" :multiple="10" :point="1"
+									:defaultValue="circumferenceRulerValue(xw_value)"
+									@change="xw_value = $event"></select-ruler>
 							</view>
 							<view style="display: flex;justify-content: space-between;margin-top: 20px;">
 								<view class="title_select_ruler">{{$t('腰围')}}</view>
@@ -347,8 +348,10 @@
 								<text></text>
 							</view>
 							<view style="width: 90vw;padding: 10px;" v-if="tihziRulerReady >= 2">
-								<select-ruler :key="circumferenceUnitIndex" :min="0" :max="circumferenceRulerMax" :disable="false" :multiple="10" :point="1"
-									:defaultValue="circumferenceRulerValue(yw_value)" @change="yw_handleChange"></select-ruler>
+								<select-ruler :key="circumferenceUnitIndex" :min="0" :max="circumferenceRulerMax"
+									:disable="false" :multiple="10" :point="1"
+									:defaultValue="circumferenceRulerValue(yw_value)"
+									@change="yw_value = $event"></select-ruler>
 							</view>
 							<view style="display: flex;justify-content: space-between;margin-top: 20px;">
 								<view class="title_select_ruler">{{$t('臀围')}}</view>
@@ -359,8 +362,10 @@
 								<text></text>
 							</view>
 							<view style="width: 90vw;padding: 10px;" v-if="tihziRulerReady >= 3">
-								<select-ruler :key="circumferenceUnitIndex" :min="0" :max="circumferenceRulerMax" :disable="false" :multiple="10" :point="1"
-									:defaultValue="circumferenceRulerValue(tw_value)" @change="tw_handleChange"></select-ruler>
+								<select-ruler :key="circumferenceUnitIndex" :min="0" :max="circumferenceRulerMax"
+									:disable="false" :multiple="10" :point="1"
+									:defaultValue="circumferenceRulerValue(tw_value)"
+									@change="tw_value = $event"></select-ruler>
 							</view>
 							<view style="display: flex;justify-content: space-between;margin-top: 20px;">
 								<view class="title_select_ruler">{{$t('上臂围')}}</view>
@@ -371,8 +376,10 @@
 								<text></text>
 							</view>
 							<view style="width: 90vw;padding: 10px;" v-if="tihziRulerReady >= 4">
-								<select-ruler :key="circumferenceUnitIndex" :min="0" :max="circumferenceRulerMax" :disable="false" :multiple="10" :point="1"
-									:defaultValue="circumferenceRulerValue(stw_value)" @change="stw_handleChange"></select-ruler>
+								<select-ruler :key="circumferenceUnitIndex" :min="0" :max="circumferenceRulerMax"
+									:disable="false" :multiple="10" :point="1"
+									:defaultValue="circumferenceRulerValue(stw_value)"
+									@change="stw_value = $event"></select-ruler>
 							</view>
 							<view style="display: flex;justify-content: space-between;margin-top: 20px;">
 								<view class="title_select_ruler">{{$t('大腿围')}}</view>
@@ -383,8 +390,10 @@
 								<text></text>
 							</view>
 							<view style="width: 90vw;padding: 10px;" v-if="tihziRulerReady >= 5">
-								<select-ruler :key="circumferenceUnitIndex" :min="0" :max="circumferenceRulerMax" :disable="false" :multiple="10" :point="1"
-									:defaultValue="circumferenceRulerValue(dtw_value)" @change="dtw_handleChange"></select-ruler>
+								<select-ruler :key="circumferenceUnitIndex" :min="0" :max="circumferenceRulerMax"
+									:disable="false" :multiple="10" :point="1"
+									:defaultValue="circumferenceRulerValue(dtw_value)"
+									@change="dtw_value = $event"></select-ruler>
 							</view>
 							<view style="display: flex;justify-content: space-between;margin-top: 20px;">
 								<view class="title_select_ruler">{{$t('小腿围')}}</view>
@@ -395,8 +404,10 @@
 								<text></text>
 							</view>
 							<view style="width: 90vw;padding: 10px;" v-if="tihziRulerReady >= 6">
-								<select-ruler :key="circumferenceUnitIndex" :min="0" :max="circumferenceRulerMax" :disable="false" :multiple="10" :point="1"
-									:defaultValue="circumferenceRulerValue(xtw_value)" @change="xtw_handleChange"></select-ruler>
+								<select-ruler :key="circumferenceUnitIndex" :min="0" :max="circumferenceRulerMax"
+									:disable="false" :multiple="10" :point="1"
+									:defaultValue="circumferenceRulerValue(xtw_value)"
+									@change="xtw_value = $event"></select-ruler>
 							</view>
 						</view>
 						<button @tap="select_ruler()"
@@ -585,12 +596,19 @@
 </template>
 <script>
 	import {
+		isBPReaderDeviceSn,
+		excludeBPReaderDevices
+	} from '@/pages/api/bpReaderDevice.js';
+	import {
 		mapState,
 		mapMutations
 	} from 'vuex'
 	import {
 		isInChinaByIP
 	} from '../../api/isInChinaByIP.js';
+	import {
+		getLocalTimeAllJSON
+	} from '../../api/unitls/timezone.js';
 	import WeightConverter from '../../api/unitls/weightConverter.js';
 	import {
 		classifyBloodPressure
@@ -943,7 +961,8 @@
 				}
 				if (circumferenceUnit !== this.circumferenceUnitIndex) {
 					const fields = ['xiongwei', 'yaowei', 'tunwei', 'shangtunwei', 'datuiwei', 'xiaotuiwei',
-						'xw_value', 'yw_value', 'tw_value', 'stw_value', 'dtw_value', 'xtw_value'];
+						'xw_value', 'yw_value', 'tw_value', 'stw_value', 'dtw_value', 'xtw_value'
+					];
 					fields.forEach(field => {
 						this[field] = this.convertMeasurementInput(this[field], value => circumferenceUnit === 0 ?
 							WeightConverter.cmToInch(value) : WeightConverter.inchToCm(value));
@@ -1323,30 +1342,6 @@
 				this.$refs.tihzi_popup_hd.open("center")
 			},
 
-			xw_handleChange(e) {
-				this.xw_value = e;
-			},
-
-			yw_handleChange(e) {
-				this.yw_value = e;
-			},
-
-			tw_handleChange(e) {
-				this.tw_value = e;
-			},
-
-			stw_handleChange(e) {
-				this.stw_value = e;
-			},
-
-			dtw_handleChange(e) {
-				this.dtw_value = e;
-			},
-
-			xtw_handleChange(e) {
-				this.xtw_value = e;
-			},
-
 			ddclosess() {
 				this.fillOut = false
 			},
@@ -1428,6 +1423,17 @@
 					}
 				})
 			},
+			//通用时间（跟随设备时区，改时区后实时生效）
+			getTimeAllJSON() {
+				return getLocalTimeAllJSON()
+			},
+			/** UTC 时间戳（上报 measurementTs 用） */
+			UTCdatatime() {
+				return {
+					timestampMs: Date.now(),
+					timestampSec: Math.floor(Date.now() / 1000)
+				};
+			},
 			//用户在app手动上报六围数据
 			fat_scale() {
 				let that = this;
@@ -1458,7 +1464,9 @@
 							//小腿围   
 							calf_circumference: that.circumferenceToCm(that.xiaotuiwei),
 						},
-						time: timestamp
+						time: timestamp,
+						measurementTs: that.UTCdatatime().timestampSec,
+						measurementTimezone: that.getTimeAllJSON().YMDHMS,
 					},
 					header: {
 						'Authorization': 'Bearer ' + uni.getStorageSync("token"),
@@ -1545,8 +1553,12 @@
 					}
 				})
 			},
-			// 确认手动输入六围数据
+			// 体围确认（手动输入）
 			popup_sd() {
+				this.validateAndProceed();
+			},
+			// 验证六围数据并提交
+			validateAndProceed() {
 				const measurements = [{
 						value: this.xiongwei,
 						message: this.$t('请输入胸围')
@@ -1594,6 +1606,7 @@
 					'content-type': 'application/json;charset=UTF-8'
 				}).then(res => {
 					if (res.code === 200) {
+						res.rows = excludeBPReaderDevices(res.rows);
 						uni.stopPullDownRefresh(); // 停止下拉刷新动画
 						if (!res.rows || res.rows.length === 0) {
 							uni.getStorageInfo({
@@ -1633,6 +1646,7 @@
 			},
 			// 判断设备并对对应设备蓝牙连接
 			aaaa(rows) {
+				rows = excludeBPReaderDevices(rows);
 				for (let i = 0; rows.length > i; i++) {
 					switch (this.types_index) {
 						case 0:
@@ -1829,6 +1843,7 @@
 			},
 			//获取设备基础信息
 			get_device_info(deviceSn) {
+				if (isBPReaderDeviceSn(deviceSn)) return;
 				const data = {
 					deviceSn: deviceSn
 				}
@@ -1839,102 +1854,102 @@
 					if (res.code == 200) {
 						switch (this.types_index) {
 							case 0:
-								if (res.data.deviceTypeId === "13") {
-									this.setTenddeviceSn(deviceSn)
-									this.get_trend_data(this.startTime, this.endTime)
-									this.query_month_avg(this.startTime, this.endTime)
-									this.query_minmax(this.startTime, this.endTime)
-								} else {
-									this.setTenddeviceSn("")
-									this.chartData.categories = []
-									this.chartData.series[0].data = []
-									this.chartData.series[1].data = []
-									this.chartData2.categories = []
-									this.chartData2.series[0].data = []
-									this.Systolic_blood_pressure = "--"
-									this.Diastolic_blood_pressure = "--"
-									//最近
-									this.lately_Blood_pressure = "--"
-									this.lately_Systolic_blood_pressure = "--"
-									this.lately_Diastolic_blood_pressure = "--"
-									this.lately_pulse = "--"
-									//平均
-									this.average_Blood_pressure = "--"
-									this.average_Systolic_blood_pressure = "--"
-									this.average_Diastolic_blood_pressure = "--"
-									this.average_pulse = "--"
-									//最高
-									this.Maximum_Blood_pressure = "--"
-									this.Maximum_Systolic_blood_pressure = "--"
-									this.Maximum_Diastolic_blood_pressure = "--"
-									this.Maximum_pulse = "--"
-									//最低
-									this.Minimum_Blood_pressure = "--"
-									this.Minimum_Systolic_blood_pressure = "--"
-									this.Minimum_Diastolic_blood_pressure = "--"
-									this.Minimum_pulse = "--"
-								}
+								// if (res.data.deviceTypeId === "13") {
+								this.setTenddeviceSn(deviceSn)
+								this.get_trend_data(this.startTime, this.endTime)
+								this.query_month_avg(this.startTime, this.endTime)
+								this.query_minmax(this.startTime, this.endTime)
+								// } else {
+								// 	this.setTenddeviceSn("")
+								// 	this.chartData.categories = []
+								// 	this.chartData.series[0].data = []
+								// 	this.chartData.series[1].data = []
+								// 	this.chartData2.categories = []
+								// 	this.chartData2.series[0].data = []
+								// 	this.Systolic_blood_pressure = "--"
+								// 	this.Diastolic_blood_pressure = "--"
+								// 	//最近
+								// 	this.lately_Blood_pressure = "--"
+								// 	this.lately_Systolic_blood_pressure = "--"
+								// 	this.lately_Diastolic_blood_pressure = "--"
+								// 	this.lately_pulse = "--"
+								// 	//平均
+								// 	this.average_Blood_pressure = "--"
+								// 	this.average_Systolic_blood_pressure = "--"
+								// 	this.average_Diastolic_blood_pressure = "--"
+								// 	this.average_pulse = "--"
+								// 	//最高
+								// 	this.Maximum_Blood_pressure = "--"
+								// 	this.Maximum_Systolic_blood_pressure = "--"
+								// 	this.Maximum_Diastolic_blood_pressure = "--"
+								// 	this.Maximum_pulse = "--"
+								// 	//最低
+								// 	this.Minimum_Blood_pressure = "--"
+								// 	this.Minimum_Systolic_blood_pressure = "--"
+								// 	this.Minimum_Diastolic_blood_pressure = "--"
+								// 	this.Minimum_pulse = "--"
+								// }
 								break
 							case 1:
-								if (res.data.deviceTypeId === "10") {
-									this.setTenddeviceSn(deviceSn)
-									this.get_trend_data(this.startTime, this.endTime)
-									this.query_month_avg(this.startTime, this.endTime)
-									this.query_minmax(this.startTime, this.endTime)
-								} else {
-									this.setTenddeviceSn("")
-									this.chartData.categories = []
-									this.chartData.series[0].data = []
-									this.chartData.series[1].data = []
-									this.chartData2.categories = []
-									this.chartData2.series[0].data = []
-									this.Systolic_blood_pressure = "--"
-									this.Diastolic_blood_pressure = "--"
-									//最近
-									this.lately_Blood_pressure = "--"
-									this.lately_Systolic_blood_pressure = "--"
-									this.lately_Diastolic_blood_pressure = "--"
-									this.lately_pulse = "--"
-									//平均
-									this.average_Blood_pressure = "--"
-									this.average_Systolic_blood_pressure = "--"
-									this.average_Diastolic_blood_pressure = "--"
-									this.average_pulse = "--"
-									//最高
-									this.Maximum_Blood_pressure = "--"
-									this.Maximum_Systolic_blood_pressure = "--"
-									this.Maximum_Diastolic_blood_pressure = "--"
-									this.Maximum_pulse = "--"
-									//最低
-									this.Minimum_Blood_pressure = "--"
-									this.Minimum_Systolic_blood_pressure = "--"
-									this.Minimum_Diastolic_blood_pressure = "--"
-									this.Minimum_pulse = "--"
-								}
+								// if (res.data.deviceTypeId === "10") {
+								this.setTenddeviceSn(deviceSn)
+								this.get_trend_data(this.startTime, this.endTime)
+								this.query_month_avg(this.startTime, this.endTime)
+								this.query_minmax(this.startTime, this.endTime)
+								// } else {
+								// 	this.setTenddeviceSn("")
+								// 	this.chartData.categories = []
+								// 	this.chartData.series[0].data = []
+								// 	this.chartData.series[1].data = []
+								// 	this.chartData2.categories = []
+								// 	this.chartData2.series[0].data = []
+								// 	this.Systolic_blood_pressure = "--"
+								// 	this.Diastolic_blood_pressure = "--"
+								// 	//最近
+								// 	this.lately_Blood_pressure = "--"
+								// 	this.lately_Systolic_blood_pressure = "--"
+								// 	this.lately_Diastolic_blood_pressure = "--"
+								// 	this.lately_pulse = "--"
+								// 	//平均
+								// 	this.average_Blood_pressure = "--"
+								// 	this.average_Systolic_blood_pressure = "--"
+								// 	this.average_Diastolic_blood_pressure = "--"
+								// 	this.average_pulse = "--"
+								// 	//最高
+								// 	this.Maximum_Blood_pressure = "--"
+								// 	this.Maximum_Systolic_blood_pressure = "--"
+								// 	this.Maximum_Diastolic_blood_pressure = "--"
+								// 	this.Maximum_pulse = "--"
+								// 	//最低
+								// 	this.Minimum_Blood_pressure = "--"
+								// 	this.Minimum_Systolic_blood_pressure = "--"
+								// 	this.Minimum_Diastolic_blood_pressure = "--"
+								// 	this.Minimum_pulse = "--"
+								// }
 								break
 							case 2:
-								if (res.data.deviceTypeId === "11") {
-									this.setTenddeviceSn(deviceSn)
-									this.get_trend_data(this.startTime, this.endTime)
-									this.query_weight_avg(this.startTime, this.endTime)
-									let str = localDate + ' 00:00:00'
-									let end = localDate + " 23:59:59"
-									this.query_weight_day(str, end)
-								} else {
-									this.setTenddeviceSn("")
-									this.chartData.categories = []
-									this.chartData.series[0].data = []
-									this.chartData.series[1].data = []
-									this.chartData2.categories = []
-									this.chartData2.series[0].data = []
-									this.Mean_value = "--"
-									this.bmi = "--"
-									this.weight_value = "--"
-									this.level_weight = "--"
-									this.max_weight = "--"
-									this.min_weight = "--"
-									this.avg_weight = "--"
-								}
+								// if (res.data.deviceTypeId === "11") {
+								this.setTenddeviceSn(deviceSn)
+								this.get_trend_data(this.startTime, this.endTime)
+								this.query_weight_avg(this.startTime, this.endTime)
+								let str = localDate + ' 00:00:00'
+								let end = localDate + " 23:59:59"
+								this.query_weight_day(str, end)
+								// } else {
+								// 	this.setTenddeviceSn("")
+								// 	this.chartData.categories = []
+								// 	this.chartData.series[0].data = []
+								// 	this.chartData.series[1].data = []
+								// 	this.chartData2.categories = []
+								// 	this.chartData2.series[0].data = []
+								// 	this.Mean_value = "--"
+								// 	this.bmi = "--"
+								// 	this.weight_value = "--"
+								// 	this.level_weight = "--"
+								// 	this.max_weight = "--"
+								// 	this.min_weight = "--"
+								// 	this.avg_weight = "--"
+								// }
 								break
 						}
 					} else if (res.code == 500) {

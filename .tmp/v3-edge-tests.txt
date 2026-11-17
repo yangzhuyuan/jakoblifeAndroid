@@ -1,0 +1,29 @@
+✔ legacy BP detail timestamps remain visible without invented quality or medication status (1.6981ms)
+✔ native measurement IDs deduplicate and conflicting duplicates cannot enter means (1.2808ms)
+✔ automatic nighttime, motion, unconfirmed OCR and invalid values do not enter fixed means (1.4704ms)
+✔ one reading is not a paired session and extra readings do not inflate day weighting (0.6155ms)
+✔ 3-day preliminary and 7-day main thresholds use matching sessions and paired days (4.535ms)
+✔ L0/L1/L2 follow explicit medication status, verified complete regimen and measurement quality (9.3905ms)
+✔ all ingredients, doses and all-drug confirmation are required for complete regimens (5.0847ms)
+✔ future starts and recent dated regimen changes cannot use pre-treatment readings for L2 (5.442ms)
+✔ invalid timezones are retained as source metadata but never treated as valid original zones (4.0145ms)
+✔ no response is unknown; checkbox time never substitutes for actual medication time (1.8662ms)
+✔ undo, BP events and future actual times cannot confirm medication intake (0.2348ms)
+✔ same-day regimen changes count both prior and new schedule times only while effective (0.6238ms)
+✔ legacy plans with unknown effective start cannot invent historical planned doses (0.1195ms)
+✔ comparison requires two complete stages, approved coverage and actual dose records (23.8767ms)
+✔ different devices and missing original timezones block before/after comparison (4.4324ms)
+✔ only confirmed doctor targets are retained; inputs and history remain unchanged (4.4769ms)
+✔ document vocabulary keeps market/formulation variants separate and never recommends a dose (2.8872ms)
+✔ extended plans use existing MedicationReminder dataType and preserve immutable previous snapshots (2.3673ms)
+✔ legacy unknown-drug plans migrate without guessing status or overwriting the prior snapshot (0.9364ms)
+✔ failed read/write and account/server changes cannot replace regimen history (4.8073ms)
+✔ invalid dates and numeric doses are rejected but an unknown medication remains saveable (0.7354ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.3601

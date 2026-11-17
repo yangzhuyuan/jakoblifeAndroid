@@ -1,0 +1,23 @@
+✔ all four profile fields are required, with whitespace and nonfinite values treated as missing (3.0721ms)
+✔ complete server profile enters directly without a modal or any save (1.9566ms)
+✔ each missing field blocks entry until a successful profile save (6.8791ms)
+✔ profile cancel and read failure never navigate or write (1.1832ms)
+✔ save failure retains editable form and entry can be retried (1.262ms)
+✔ rapid entry and save taps result in one request and one navigation (1.1999ms)
+✔ editing an existing profile uses the same dialog even when all fields exist (1.2122ms)
+✔ imperial display preserves original cm/kg precision; edits convert to metric without changing units (1.3774ms)
+✔ age/birthday mapping preserves an unchanged birthday and handles leap years (0.8864ms)
+✔ account change during profile read cannot navigate (0.9329ms)
+✔ server change during profile read cannot navigate (0.9443ms)
+✔ destroy change during profile read cannot navigate (1.2596ms)
+✔ account change during profile save cannot navigate (1.586ms)
+✔ server change during profile save cannot navigate (1.0435ms)
+✔ destroy change during profile save cannot navigate (1.0653ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.3574

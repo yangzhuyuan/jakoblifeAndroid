@@ -25,14 +25,21 @@
 			</view>
 			<text class="status-time">{{ $t('今日更新') }}</text>
 		</view>
+		<HealthReminderCard v-if="embedded" :active="tabActive" />
 		<view class="metric-grid">
 			<view class="metric-card" v-for="(m, i) in metrics" :key="i">
+				<view v-if="embedded && m.helpType === 'bp'" class="bp-reader-entry" @click.stop="openBPMeasurement">
+					<view class="bp-reader-icon">
+						<uni-icons type="scan" size="40rpx" color="#FFFFFF"></uni-icons>
+					</view>
+				</view>
 				<view class="metric-left" @click.stop="onMetricTap(m)">
 					<image class="metric-icon-img" :src="m.icon" mode="aspectFit" />
 					<text v-if="m.measurable" class="metric-measure">{{ $t('测量') }}</text>
 				</view>
 				<view class="metric-right">
-					<text class="metric-name">{{ m.name }}</text>
+					<text class="metric-name"
+						:class="{ 'metric-name-with-entry': embedded && m.helpType === 'bp' }">{{ m.name }}</text>
 					<text class="metric-value">{{ m.value }}</text>
 					<text class="metric-unit" v-if="m.unit">{{ m.unit }}</text>
 					<text class="metric-date" v-if="m.date">{{ m.date }}</text>
@@ -74,11 +81,15 @@
 			</view>
 			<button class="insight-btn" @click="onViewReport">{{ $t('查看详细报告') }} ›</button>
 		</view>
+		<view class="shop-banner" @click="onShopTap">
+			<image class="shop-banner-image" :src="shopBannerImage" mode="widthFix" :aria-label="$t('Jakoblife商城')" />
+		</view>
 		<text class="hs-footer">{{ $t('仅用于健康测量与趋势分析不用于诊断或治疗') }}</text>
 	</view>
 </template>
 
 <script>
+	import HealthReminderCard from './Reminders/HealthReminderCard.vue'
 	import WeightConverter from '@/pages/api/unitls/weightConverter.js'
 	import {
 		classifyBloodPressure
@@ -86,6 +97,7 @@
 
 	export default {
 		name: 'HealthSummaryPanel',
+		components: { HealthReminderCard },
 		props: {
 			syncWatchBp: {
 				type: Object,
@@ -261,6 +273,15 @@
 			};
 		},
 		computed: {
+			isShopBannerChinese() {
+				const locale = (this.$i18n && this.$i18n.locale) || uni.getLocale() || '';
+				return locale.toLowerCase().indexOf('zh') === 0;
+			},
+			shopBannerImage() {
+				return this.isShopBannerChinese ?
+					'/static/image/jakoblife-shop-banner-zh.jpg' :
+					'/static/image/jakoblife-shop-banner-en.jpg';
+			},
 			rangeLabel() {
 				return this.rangeIndex === 0 ? this.$t('最近7天') : this.$t('最近30天');
 			},
@@ -588,6 +609,17 @@
 			}
 		},
 		methods: {
+			openBPMeasurement() {
+				uni.navigateTo({
+					url: '/pages/tabBar/main/BPMeasurement',
+					events: {
+						manualBPReported: () => {
+							this.$emit('manual-bp-reported');
+							this.refreshData();
+						}
+					}
+				});
+			},
 			normalizeUnitIndex(val) {
 				if (val === '' || val == null) return 0;
 				return Number(val) === 1 ? 1 : 0;
@@ -1473,7 +1505,8 @@
 						this.syncWatchBp.userId === uni.getStorageSync('userid');
 					const keepWatchBp = (watchBp && apiBpTs <= watchBp.time) ||
 						(hasWatchBp && apiBpTs < this.normalizeHomeVitalTs(this.apiBpTs));
-					if (!keepArmCuffBp && !keepWatchBp && this.isValidRegisterVal(latestBp.high) && this.isValidRegisterVal(
+					if (!keepArmCuffBp && !keepWatchBp && this.isValidRegisterVal(latestBp.high) && this
+						.isValidRegisterVal(
 							latestBp.low)) {
 						this.highPressure = latestBp.high;
 						this.lowPressure = latestBp.low;
@@ -1512,6 +1545,11 @@
 				});
 			},
 			onTrendTap() {},
+			onShopTap() {
+				uni.navigateTo({
+					url: '/pages/tabBar/my/JakoblifeShop'
+				});
+			},
 			onViewReport() {
 				uni.navigateTo({
 					url: '/pages/tabBar/main/report_all_type/report_all_type'
@@ -1733,6 +1771,34 @@
 		margin-top: 24rpx;
 	}
 
+	.bp-reader-entry {
+		position: absolute;
+		top: 8rpx;
+		right: 8rpx;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 64rpx;
+		height: 64rpx;
+	}
+
+	.bp-reader-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44rpx;
+		height: 44rpx;
+		border-radius: 8rpx;
+		background-color: #3298F7;
+	}
+
+	.metric-name-with-entry {
+		width: 100%;
+		padding-right: 52rpx;
+		box-sizing: border-box;
+	}
+
 	.metric-grid {
 		margin-top: 20px;
 		display: flex;
@@ -1742,6 +1808,7 @@
 	}
 
 	.metric-card {
+		position: relative;
 		width: 48.4%;
 		background: #FFFFFF;
 		border-radius: 32rpx;
@@ -2086,6 +2153,18 @@
 
 	.insight-btn::after {
 		border: none;
+	}
+
+	.shop-banner {
+		margin-bottom: 32rpx;
+		border-radius: 32rpx;
+		overflow: hidden;
+		background: #168ff5;
+	}
+
+	.shop-banner-image {
+		display: block;
+		width: 100%;
 	}
 
 	.hs-footer {

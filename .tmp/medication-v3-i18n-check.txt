@@ -1,0 +1,16 @@
+✔ V3 report exposes 1/3/7/30-day views and queries existing pressure API without writes (5.943ms)
+✔ disabled analysis issues no request and stale range results cannot replace the current report (2.7266ms)
+✔ account changes suppress pending report results (1.1268ms)
+✔ server changes suppress pending report results (0.8659ms)
+✔ destroy changes suppress pending report results (0.9151ms)
+✔ pressure failure clears an old report and cannot export stale data (0.7708ms)
+✔ drug text/search debounce keeps free text and product choice never fills dose or frequency (0.8647ms)
+✔ new profile, drug and report labels resolve in both languages and class labels follow live $t changes (2.4456ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.8619

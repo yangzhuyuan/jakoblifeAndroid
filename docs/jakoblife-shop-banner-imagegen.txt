@@ -1,0 +1,27 @@
+Generation mode: built-in image_gen (not CLI).
+Chinese source: C:/Users/27474/.codex/generated_images/01a199de-5686-7930-9a4f-711858daae05/exec-a88c2139-ae2d-4eac-bbe6-b94ba7b26a1a.png
+English source: C:/Users/27474/.codex/generated_images/01a199de-5686-7930-9a4f-711858daae05/exec-8e995193-722c-4627-8886-0f23ab1549dc.png
+Final assets: static/image/jakoblife-shop-banner-zh.jpg and static/image/jakoblife-shop-banner-en.jpg
+Export: JPEG quality 95, original generated pixel dimensions preserved, no screenshot cropping or upscaling.
+
+Chinese generation prompt:
+Use case: ads-marketing. Asset type: finished high-resolution app promotional banner.
+Input image 1 is a low-resolution screenshot used ONLY as a composition, product-category and color reference. Recreate the banner artwork from scratch at high resolution; do not enlarge, sharpen, copy screenshot pixels, include surrounding UI, or leave screenshot borders.
+Create ONE standalone wide horizontal premium JakobLife health store advertising banner, target 3072 x 1024 pixels (3:1). Full-bleed saturated azure/cyan blue background fills the whole rectangular canvas, no white outer margin, no rounded outer corners (the app adds rounded corners). Match the reference's simple two-zone composition: left approximately 46% holds white crisp typography, right holds four detailed premium consumer health devices on a low white/ice-blue elliptical display platform: black smartwatch with black silicone strap and readable tiny generic health numbers, a compact silver-white wrist-cuff blood pressure monitor, a white upper-arm blood pressure monitor with black LCD showing generic blood-pressure numbers, and a slim white square body-composition scale with four silver electrode circles. Render each device with crisp realistic edges and glossy studio material, no additional product types. A subtle glowing cyan semicircular halo arcs behind the devices. Bright clean commercial product lighting, no people.
+The exact visible main text, in simplified Chinese, on the left is:
+"JakobLife 智能健康商城"
+Below it on two lines:
+"智能健康设备，"
+"守护您和家人的健康"
+At lower left, a white rounded pill contains blue bold text "查看产品" and one right-pointing chevron.
+Use highly legible modern sans-serif typography, elegant clean Chinese strokes, enough safe inset on every edge; keep ALL text fully contained, no text/device collisions. Large headline and concise supporting copy remain readable when scaled to 350px width. Preserve exact spelling JakobLife. Do not add extra claims, discounts, invented logos, watermark, border, status bar, phone frame or neighboring cards. Output an opaque high-resolution banner, preferably JPEG.
+
+English localization prompt:
+Use case: text-localization. Asset type: finished high-resolution app promotional banner, matching Chinese companion.
+Input image 1 is the high-resolution Chinese banner to localize. Keep exactly the same full-bleed blue/cyan backdrop, four health devices (black smartwatch, white wrist-cuff monitor, white upper-arm blood pressure monitor, white body-composition scale), platform, halo, lighting, materials, colors and framing. Replace ONLY the left-side text with English and adjust its typography/line breaks within the same left content area so there is no overlap.
+Exact headline: "JakobLife Health Store"
+Exact supporting text on two lines:
+"Smart health devices for"
+"you and your family"
+White rounded pill with exact blue text: "Explore Products" followed by one right chevron.
+Produce a single crisp opaque wide banner at the same resolution and aspect ratio as the input, target 3072 x 1024 pixels (3:1). All typography is highly legible, accurate and large enough at 350px display width. Full bleed rectangle; no outer white margin, screenshot edges, app chrome, frame, watermark, extra copy or extra products. Prefer JPEG output.

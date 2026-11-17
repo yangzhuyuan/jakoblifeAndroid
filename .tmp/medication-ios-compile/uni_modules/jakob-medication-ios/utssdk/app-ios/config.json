@@ -1,0 +1,9 @@
+{
+  "deploymentTarget": "10.0",
+  "frameworks": [
+    "Foundation.framework",
+    "UIKit.framework",
+    "UserNotifications.framework"
+  ],
+  "hooksClass": "UTSSDKModulesJakobMedicationIosJakobReminderHook"
+}

@@ -1,0 +1,312 @@
+Compiled from "YcUniAppPluginECG.java"
+class com.android.bluetooth.ycSdkPlugin.YcUniAppPluginECG$2 implements com.yucheng.ycbtsdk.response.BleRealDataResponse {
+  final io.dcloud.feature.uniapp.bridge.UniJSCallback val$callback;
+
+  com.android.bluetooth.ycSdkPlugin.YcUniAppPluginECG$2(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1                  // Field val$callback:Lio/dcloud/feature/uniapp/bridge/UniJSCallback;
+       5: aload_0
+       6: invokespecial #2                  // Method java/lang/Object."<init>":()V
+       9: return
+
+  public void onRealDataResponse(int, java.util.HashMap);
+    Code:
+       0: ldc           #3                  // String YcUniAppPluginECG
+       2: ldc           #4                  // String onRealDataResponse
+       4: invokestatic  #5                  // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+       7: pop
+       8: iload_1
+       9: sipush        1541
+      12: if_icmpne     115
+      15: aload_2
+      16: ifnull        115
+      19: aload_2
+      20: ldc           #7                  // String originalData
+      22: invokevirtual #8                  // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      25: checkcast     #9                  // class java/util/ArrayList
+      28: astore_3
+      29: aload_2
+      30: ldc           #10                 // String data
+      32: invokevirtual #8                  // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      35: checkcast     #9                  // class java/util/ArrayList
+      38: astore        4
+      40: new           #11                 // class java/util/HashMap
+      43: dup
+      44: invokespecial #12                 // Method java/util/HashMap."<init>":()V
+      47: astore        5
+      49: aload         5
+      51: ldc           #14                 // String deviceRealECGData
+      53: aload_3
+      54: invokevirtual #15                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      57: pop
+      58: aload         5
+      60: ldc           #16                 // String deviceRealECGFilteredData
+      62: aload         4
+      64: invokevirtual #15                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      67: pop
+      68: new           #17                 // class com/alibaba/fastjson/JSONObject
+      71: dup
+      72: invokespecial #18                 // Method com/alibaba/fastjson/JSONObject."<init>":()V
+      75: astore        6
+      77: aload         6
+      79: ldc           #20                 // String code
+      81: iconst_0
+      82: invokestatic  #21                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      85: invokevirtual #22                 // Method com/alibaba/fastjson/JSONObject.put:(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+      88: pop
+      89: aload         6
+      91: ldc           #10                 // String data
+      93: aload         5
+      95: invokevirtual #22                 // Method com/alibaba/fastjson/JSONObject.put:(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+      98: pop
+      99: aload_0
+     100: getfield      #1                  // Field val$callback:Lio/dcloud/feature/uniapp/bridge/UniJSCallback;
+     103: aload         6
+     105: iconst_0
+     106: invokestatic  #23                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     109: invokestatic  #24                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG.access$000:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;Lcom/alibaba/fastjson/JSONObject;Ljava/lang/Boolean;)V
+     112: goto          630
+     115: iload_1
+     116: sipush        1540
+     119: if_icmpne     201
+     122: aload_2
+     123: ifnull        201
+     126: aload_2
+     127: ldc           #10                 // String data
+     129: invokevirtual #8                  // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     132: checkcast     #9                  // class java/util/ArrayList
+     135: astore_3
+     136: new           #11                 // class java/util/HashMap
+     139: dup
+     140: invokespecial #12                 // Method java/util/HashMap."<init>":()V
+     143: astore        4
+     145: aload         4
+     147: ldc           #25                 // String deviceRealPPGData
+     149: aload_3
+     150: invokevirtual #15                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     153: pop
+     154: new           #17                 // class com/alibaba/fastjson/JSONObject
+     157: dup
+     158: invokespecial #18                 // Method com/alibaba/fastjson/JSONObject."<init>":()V
+     161: astore        5
+     163: aload         5
+     165: ldc           #20                 // String code
+     167: iconst_0
+     168: invokestatic  #21                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     171: invokevirtual #22                 // Method com/alibaba/fastjson/JSONObject.put:(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+     174: pop
+     175: aload         5
+     177: ldc           #10                 // String data
+     179: aload         4
+     181: invokevirtual #22                 // Method com/alibaba/fastjson/JSONObject.put:(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+     184: pop
+     185: aload_0
+     186: getfield      #1                  // Field val$callback:Lio/dcloud/feature/uniapp/bridge/UniJSCallback;
+     189: aload         5
+     191: iconst_0
+     192: invokestatic  #23                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     195: invokestatic  #24                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG.access$000:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;Lcom/alibaba/fastjson/JSONObject;Ljava/lang/Boolean;)V
+     198: goto          630
+     201: iload_1
+     202: sipush        1539
+     205: if_icmpne     436
+     208: aload_2
+     209: ifnull        436
+     212: aload_2
+     213: ldc           #26                 // String heartValue
+     215: invokevirtual #8                  // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     218: checkcast     #27                 // class java/lang/Integer
+     221: invokevirtual #28                 // Method java/lang/Integer.intValue:()I
+     224: istore_3
+     225: aload_2
+     226: ldc           #29                 // String bloodSBP
+     228: invokevirtual #8                  // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     231: checkcast     #27                 // class java/lang/Integer
+     234: invokevirtual #28                 // Method java/lang/Integer.intValue:()I
+     237: istore        4
+     239: aload_2
+     240: ldc           #30                 // String bloodDBP
+     242: invokevirtual #8                  // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     245: checkcast     #27                 // class java/lang/Integer
+     248: invokevirtual #28                 // Method java/lang/Integer.intValue:()I
+     251: istore        5
+     253: iload_3
+     254: ifle          433
+     257: iload         5
+     259: ifle          433
+     262: iload         4
+     264: ifle          433
+     267: iload         4
+     269: iload         5
+     271: if_icmple     433
+     274: new           #11                 // class java/util/HashMap
+     277: dup
+     278: invokespecial #12                 // Method java/util/HashMap."<init>":()V
+     281: astore        6
+     283: aload         6
+     285: ldc           #31                 // String heartRate
+     287: iload_3
+     288: invokestatic  #21                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     291: invokevirtual #15                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     294: pop
+     295: aload         6
+     297: ldc           #32                 // String systolicBloodPressure
+     299: iload         4
+     301: invokestatic  #21                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     304: invokevirtual #15                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     307: pop
+     308: aload         6
+     310: ldc           #33                 // String diastolicBloodPressure
+     312: iload         5
+     314: invokestatic  #21                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     317: invokevirtual #15                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     320: pop
+     321: aload_2
+     322: ldc           #34                 // String hrv
+     324: invokevirtual #35                 // Method java/util/HashMap.containsKey:(Ljava/lang/Object;)Z
+     327: ifeq          370
+     330: aload_2
+     331: ldc           #34                 // String hrv
+     333: invokevirtual #8                  // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     336: checkcast     #27                 // class java/lang/Integer
+     339: invokevirtual #28                 // Method java/lang/Integer.intValue:()I
+     342: istore        7
+     344: iload         7
+     346: ifle          370
+     349: iload         7
+     351: sipush        150
+     354: if_icmpge     370
+     357: aload         6
+     359: ldc           #34                 // String hrv
+     361: iload         7
+     363: invokestatic  #21                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     366: invokevirtual #15                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     369: pop
+     370: new           #11                 // class java/util/HashMap
+     373: dup
+     374: invokespecial #12                 // Method java/util/HashMap."<init>":()V
+     377: astore        7
+     379: aload         7
+     381: ldc           #36                 // String deviceRealBloodPressure
+     383: aload         6
+     385: invokevirtual #15                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     388: pop
+     389: new           #17                 // class com/alibaba/fastjson/JSONObject
+     392: dup
+     393: invokespecial #18                 // Method com/alibaba/fastjson/JSONObject."<init>":()V
+     396: astore        8
+     398: aload         8
+     400: ldc           #20                 // String code
+     402: iconst_0
+     403: invokestatic  #21                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     406: invokevirtual #22                 // Method com/alibaba/fastjson/JSONObject.put:(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+     409: pop
+     410: aload         8
+     412: ldc           #10                 // String data
+     414: aload         7
+     416: invokevirtual #22                 // Method com/alibaba/fastjson/JSONObject.put:(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+     419: pop
+     420: aload_0
+     421: getfield      #1                  // Field val$callback:Lio/dcloud/feature/uniapp/bridge/UniJSCallback;
+     424: aload         8
+     426: iconst_0
+     427: invokestatic  #23                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     430: invokestatic  #24                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG.access$000:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;Lcom/alibaba/fastjson/JSONObject;Ljava/lang/Boolean;)V
+     433: goto          630
+     436: iload_1
+     437: sipush        1777
+     440: if_icmpne     540
+     443: aload_2
+     444: ifnull        540
+     447: aload_2
+     448: ldc           #10                 // String data
+     450: invokevirtual #8                  // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     453: checkcast     #37                 // class java/lang/Float
+     456: invokevirtual #38                 // Method java/lang/Float.floatValue:()F
+     459: fstore_3
+     460: new           #11                 // class java/util/HashMap
+     463: dup
+     464: invokespecial #12                 // Method java/util/HashMap."<init>":()V
+     467: astore        4
+     469: aload         4
+     471: ldc           #39                 // String deviceRealECGAlgorithmRR
+     473: ldc           #40                 // String %.2f
+     475: iconst_1
+     476: anewarray     #41                 // class java/lang/Object
+     479: dup
+     480: iconst_0
+     481: fload_3
+     482: invokestatic  #42                 // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+     485: aastore
+     486: invokestatic  #43                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     489: invokevirtual #15                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     492: pop
+     493: new           #17                 // class com/alibaba/fastjson/JSONObject
+     496: dup
+     497: invokespecial #18                 // Method com/alibaba/fastjson/JSONObject."<init>":()V
+     500: astore        5
+     502: aload         5
+     504: ldc           #20                 // String code
+     506: iconst_0
+     507: invokestatic  #21                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     510: invokevirtual #22                 // Method com/alibaba/fastjson/JSONObject.put:(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+     513: pop
+     514: aload         5
+     516: ldc           #10                 // String data
+     518: aload         4
+     520: invokevirtual #22                 // Method com/alibaba/fastjson/JSONObject.put:(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+     523: pop
+     524: aload_0
+     525: getfield      #1                  // Field val$callback:Lio/dcloud/feature/uniapp/bridge/UniJSCallback;
+     528: aload         5
+     530: iconst_0
+     531: invokestatic  #23                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     534: invokestatic  #24                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG.access$000:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;Lcom/alibaba/fastjson/JSONObject;Ljava/lang/Boolean;)V
+     537: goto          630
+     540: iload_1
+     541: sipush        1776
+     544: if_icmpne     630
+     547: aload_2
+     548: ifnull        630
+     551: aload_2
+     552: ldc           #10                 // String data
+     554: invokevirtual #8                  // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     557: checkcast     #37                 // class java/lang/Float
+     560: invokevirtual #38                 // Method java/lang/Float.floatValue:()F
+     563: f2i
+     564: istore_3
+     565: new           #11                 // class java/util/HashMap
+     568: dup
+     569: invokespecial #12                 // Method java/util/HashMap."<init>":()V
+     572: astore        4
+     574: aload         4
+     576: ldc           #44                 // String deviceRealECGAlgorithmHRV
+     578: iload_3
+     579: invokestatic  #21                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     582: invokevirtual #15                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     585: pop
+     586: new           #17                 // class com/alibaba/fastjson/JSONObject
+     589: dup
+     590: invokespecial #18                 // Method com/alibaba/fastjson/JSONObject."<init>":()V
+     593: astore        5
+     595: aload         5
+     597: ldc           #20                 // String code
+     599: iconst_0
+     600: invokestatic  #21                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     603: invokevirtual #22                 // Method com/alibaba/fastjson/JSONObject.put:(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+     606: pop
+     607: aload         5
+     609: ldc           #10                 // String data
+     611: aload         4
+     613: invokevirtual #22                 // Method com/alibaba/fastjson/JSONObject.put:(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+     616: pop
+     617: aload_0
+     618: getfield      #1                  // Field val$callback:Lio/dcloud/feature/uniapp/bridge/UniJSCallback;
+     621: aload         5
+     623: iconst_0
+     624: invokestatic  #23                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     627: invokestatic  #24                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG.access$000:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;Lcom/alibaba/fastjson/JSONObject;Ljava/lang/Boolean;)V
+     630: return
+}

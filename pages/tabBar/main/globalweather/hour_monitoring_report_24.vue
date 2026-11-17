@@ -699,7 +699,7 @@
 				return timesssaa
 			},
 			calculateTimeRange() {
-				this.chinaMonitorRange = resolveChinaMonitorReportRange(1);
+				this.chinaMonitorRange = resolveChinaMonitorReportRange(1, new Date(), true);
 				if (this.chinaMonitorRange) {
 					this.monitorInfo.startTime = this.chinaMonitorRange.startTime;
 					this.monitorInfo.endTime = this.chinaMonitorRange.endTime;

@@ -1,0 +1,47 @@
+✔ BP settings are opt-in, save independently and disabling retains times without touching medication (4.2513ms)
+✔ BP rejects overlapping active times and invalid dates before writing, but allows disjoint weekdays (1.4812ms)
+✔ notification history, checks and schedules use distinct server records, replay is idempotent (1.9479ms)
+✔ actual BP measurement is day-scoped, survives manual undo, and does not check the next day (1.3424ms)
+✔ out-of-order retries cannot restore an older manual completion after undo (2.0876ms)
+✔ legacy grouped checks flatten using latest per-medicine status (1.1851ms)
+✔ BP and medication keepalive owners are independent and account-scoped (1.2777ms)
+✔ runtime acknowledges a native action only after both check and history server saves succeed (2.4798ms)
+✔ account switch during a pending event sync never acknowledges or saves for the new account (4.9229ms)
+✔ runtime detects a real same-day BP record and cancels that day through a native measured action (1.954ms)
+✔ historical, incomplete and absent BP data do not cancel today (3.6159ms)
+✔ logout removes only BP keepalive ownership and suppresses late measurement callbacks (1.5095ms)
+✔ successful BP upload observation preserves request semantics and excludes unrelated/failed/old readings (2.6781ms)
+✔ BP page starts disabled without writing defaults and adds a non-overlapping time (1.7835ms)
+✔ BP page saves edited time/repeat settings separately; failed save keeps edits available (1.6955ms)
+✔ BP page cannot write a previously loaded account after account/server changes (1.4635ms)
+0 0 { detail: { value: [ 8, 0 ] } }
+0 1 { detail: { value: [ 20, 30 ] } }
+0 0 { detail: { value: [ 2, 30 ] } }
+0 0 { detail: { value: [ 2 ] } }
+0 0 { detail: { value: [ 0, 0 ] } }
+0 0 { detail: { value: [ 0, 5 ] } }
+0 0 { detail: { value: [ 23, 59 ] } }
+✔ new settings use the scan endpoints and headers with only their own dataType (3.6378ms)
+✔ saving then leaving still persists the independently stored analysis choice (1.8539ms)
+✔ iOS capacity and sound permission warnings preserve server saves and explain the required action (2.8048ms)
+✔ superseded iOS sync does not mark the newer notification schedule as failed (1.022ms)
+✔ saving edits, disabled schedules and an empty list replaces only the medication configuration (1.0394ms)
+✔ invalid fields never reach the save endpoint (1.3141ms)
+✔ failed, malformed or unrelated server reads cannot become an editable empty configuration (4.504ms)
+✔ a failed initial load can be retried without dropping server records (1.0819ms)
+✔ page creates schedules, edits times/days, saves and reloads the server result (1.9963ms)
+✔ time selection keeps both columns and rejects the reported hour-only value (1.3353ms)
+✔ confirming midnight replaces 08:00 and survives save, notification sync and reopening (1.6953ms)
+✔ invalid forms and server failures retain unsaved edits and do not claim success (2.5489ms)
+✔ rapid save taps send once and editing is locked until completion (0.9303ms)
+✔ account changes reject stale loads and prevent writes with previous credentials (0.8198ms)
+✔ a late save after leaving, account switching or server switching cannot update the page (3.0302ms)
+✔ a changed server cannot receive a save and logged-out visits issue no requests (4.1361ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.6549

@@ -1,0 +1,530 @@
+Compiled from "SourceFile"
+public class com.yucheng.ycbtsdk.Constants$DATATYPE {
+  public static final int SettingTime = 256;
+
+  public static final int SettingAlarm = 257;
+
+  public static final int SettingGoal = 258;
+
+  public static final int SettingUserInfo = 259;
+
+  public static final int SettingUnit = 260;
+
+  public static final int SettingLongsite = 261;
+
+  public static final int SettingAntiLose = 262;
+
+  public static final int SettingHandWear = 264;
+
+  public static final int SettingAppSystem = 265;
+
+  public static final int SettingNotify = 266;
+
+  public static final int SettingHeartAlarm = 267;
+
+  public static final int SettingHeartMonitor = 268;
+
+  public static final int SettingFindPhone = 269;
+
+  public static final int SettingRestoreFactory = 270;
+
+  public static final int SettingNotDisturb = 271;
+
+  public static final int SettingLanguage = 274;
+
+  public static final int SettingRaiseScreen = 275;
+
+  public static final int SettingDisplayBrightness = 276;
+
+  public static final int SettingSkin = 277;
+
+  public static final int SettingBloodRange = 278;
+
+  public static final int SettingDeviceName = 279;
+
+  public static final int SettingMainTheme = 281;
+
+  public static final int SettingSleepRemind = 282;
+
+  public static final int SettingDataCollect = 283;
+
+  public static final int SettingStudentData = 286;
+
+  public static final int SettingTemperatureAlarm = 287;
+
+  public static final int SettingTemperatureMonitor = 288;
+
+  public static final int SettingScreenTime = 289;
+
+  public static final int SettingAmbientLight = 290;
+
+  public static final int SettingWorkingMode = 291;
+
+  public static final int SettingAccidentMode = 292;
+
+  public static final int SettingBraceletStatusAlert = 293;
+
+  public static final int SettingBloodOxygenModeMonitor = 294;
+
+  public static final int SettingScheduleModification = 295;
+
+  public static final int SettingAmbientTemperatureAndHumidity = 296;
+
+  public static final int SettingScheduleSwitch = 297;
+
+  public static final int SettingStepCountingStateTime = 298;
+
+  public static final int SettingUploadReminder = 299;
+
+  public static final int SettingBluetoothBroadcastInterval = 300;
+
+  public static final int SettingBluetoothTransmittingPower = 301;
+
+  public static final int SettingExerciseHeartRateZone = 302;
+
+  public static final int SettingEventReminder = 303;
+
+  public static final int SettingEventReminderSwitch = 304;
+
+  public static final int SettingConfigInDifWorkingModes = 305;
+
+  public static final int SettingInsuranceSwitch = 306;
+
+  public static final int SettingLunchDoNotDisturbMode = 307;
+
+  public static final int SettingDeviceMac = 308;
+
+  public static final int SettingAirPumpFrequency = 309;
+
+  public static final int SettingSosSwitch = 310;
+
+  public static final int SettingLatitudeAndLongitude = 311;
+
+  public static final int SettingBloodAlarm = 312;
+
+  public static final int SettingBloodOxygenAlarm = 313;
+
+  public static final int SettingVibrationTime = 314;
+
+  public static final int SettingLaserTreatmentParams = 315;
+
+  public static final int SettingVibrationIntensity = 316;
+
+  public static final int SettingRegularReminder = 317;
+
+  public static final int SettingRespiratoryRateAlarm = 318;
+
+  public static final int SettingBloodSugarAlarm = 319;
+
+  public static final int SettingAutomaticMeasurementTime = 320;
+
+  public static final int SettingSettingCustomDial = 321;
+
+  public static final int GetDeviceInfo = 512;
+
+  public static final int GetDeviceSupportFunction = 513;
+
+  public static final int GetDeviceMac = 514;
+
+  public static final int GetDeviceName = 515;
+
+  public static final int GetDeviceUserConfig = 519;
+
+  public static final int GetDeviceLog = 520;
+
+  public static final int GetThemeInfo = 521;
+
+  public static final int GetElectrodeLocation = 522;
+
+  public static final int GetDeviceScreenInfo = 523;
+
+  public static final int GetNowStep = 524;
+
+  public static final int GetHistoryOutline = 525;
+
+  public static final int GetRealTemp = 526;
+
+  public static final int GetScreenInfo = 527;
+
+  public static final int GetHeavenEarthAndFiveElement = 528;
+
+  public static final int GetRealBloodOxygen = 529;
+
+  public static final int GetCurrentAmbientLightIntensity = 530;
+
+  public static final int GetCurrentAmbientTempAndHumidity = 531;
+
+  public static final int GetScheduleInfo = 532;
+
+  public static final int GetSensorSamplingInfo = 533;
+
+  public static final int GetCurrentSystemWorkingMode = 534;
+
+  public static final int GetInsuranceRelatedInfo = 535;
+
+  public static final int GetUploadConfigurationInfoOfReminder = 536;
+
+  public static final int GetStatusOfManualMode = 537;
+
+  public static final int GetEventReminderInfo = 538;
+
+  public static final int GetChipScheme = 539;
+
+  public static final int GetDeviceRemindInfo = 543;
+
+  public static final int GetAllRealDataFromDevice = 544;
+
+  public static final int GetLaserTreatmentParams = 545;
+
+  public static final int GetALiIOTActivationState = 546;
+
+  public static final int GetScreenParameters = 547;
+
+  public static final int GetCardInfo = 548;
+
+  public static final int GetPowerStatistics = 549;
+
+  public static final int GetSleepStatus = 550;
+
+  public static final int AppFindDevice = 768;
+
+  public static final int AppHeartSwitch = 769;
+
+  public static final int AppBloodSwitch = 770;
+
+  public static final int AppBloodCalibration = 771;
+
+  public static final int AppMessageControl = 776;
+
+  public static final int AppControlReal = 777;
+
+  public static final int AppControlWave = 779;
+
+  public static final int AppRunMode = 780;
+
+  public static final int AppControlTakePhoto = 782;
+
+  public static final int AppTodayWeather = 786;
+
+  public static final int AppTomorrowWeather = 787;
+
+  public static final int AppECGPPGStatus = 788;
+
+  public static final int AppHealthArg = 789;
+
+  public static final int AppShutDown = 790;
+
+  public static final int AppTemperatureCorrect = 791;
+
+  public static final int AppTemperatureMeasure = 792;
+
+  public static final int AppTemperatureCode = 799;
+
+  public static final int AppEmoticonIndex = 793;
+
+  public static final int AppHealthWriteBack = 794;
+
+  public static final int AppSleepWriteBack = 795;
+
+  public static final int AppUserInfoWriteBack = 796;
+
+  public static final int AppUpgradeReminder = 797;
+
+  public static final int AppAmbientLightMeasurementControl = 798;
+
+  public static final int AppAmbientTempHumidityMeasurementControl = 800;
+
+  public static final int AppInsuranceNews = 801;
+
+  public static final int AppSensorSwitchControl = 802;
+
+  public static final int AppMobileModel = 803;
+
+  public static final int AppEffectiveStep = 804;
+
+  public static final int AppEffectiveHeart = 805;
+
+  public static final int AppEarlyWarning = 806;
+
+  public static final int AppPushMessage = 807;
+
+  public static final int AppPushContacts = 808;
+
+  public static final int AppPushTempAndHumidCalibration = 809;
+
+  public static final int AppPushFemalePhysiological = 810;
+
+  public static final int AppPushCallState = 811;
+
+  public static final int AppWritebackData = 812;
+
+  public static final int AppStartBloodMeasurement = 814;
+
+  public static final int AppStartMeasurement = 815;
+
+  public static final int SpecificInformationPush = 816;
+
+  public static final int AppBloodSugarCalibration = 817;
+
+  public static final int AppPDNumber = 818;
+
+  public static final int AppSendLocationNumber = 819;
+
+  public static final int AppSendCardNumber = 820;
+
+  public static final int AppSendMeasureNumber = 821;
+
+  public static final int AppSendProductInfo = 822;
+
+  public static final int AppUricAcidCalibration = 823;
+
+  public static final int AppLipidCalibration = 824;
+
+  public static final int AppSendUUID = 825;
+
+  public static final int DeviceFindMobile = 1024;
+
+  public static final int DeviceLostReminder = 1025;
+
+  public static final int DeviceAnswerAndClosePhone = 1026;
+
+  public static final int DeviceTakePhoto = 1027;
+
+  public static final int DeviceStartMusic = 1028;
+
+  public static final int DeviceSos = 1029;
+
+  public static final int DeviceDrinkingPatterns = 1030;
+
+  public static final int DeviceConnectOrDisconnect = 1031;
+
+  public static final int DeviceSportMode = 1032;
+
+  public static final int DeviceSyncContacts = 1033;
+
+  public static final int DeviceRest = 1034;
+
+  public static final int DeviceEndECG = 1035;
+
+  public static final int DeviceSportModeControl = 1036;
+
+  public static final int DeviceSwitchDial = 1037;
+
+  public static final int DeviceMeasurementResult = 1038;
+
+  public static final int DeviceAlarmData = 1039;
+
+  public static final int DeviceInflatedBloodMeasureResult = 1040;
+
+  public static final int DeviceUpgradeResult = 1041;
+
+  public static final int DevicePPIData = 1042;
+
+  public static final int DeviceMeasurStatusAndResults = 1043;
+
+  public static final int RequestDynamicCode = 1045;
+
+  public static final int Health_HistorySport = 1282;
+
+  public static final int Health_HistorySleep = 1284;
+
+  public static final int Health_HistoryHeart = 1286;
+
+  public static final int Health_HistoryBlood = 1288;
+
+  public static final int Health_HistoryAll = 1289;
+
+  public static final int Health_HistoryBloodOxygen = 1306;
+
+  public static final int Health_HistoryTempAndHumidity = 1308;
+
+  public static final int Health_HistoryTemp = 1310;
+
+  public static final int Health_HistoryAmbientLight = 1312;
+
+  public static final int Health_HistoryFall = 1321;
+
+  public static final int Health_HistoryHealthMonitoring = 1323;
+
+  public static final int Health_HistorySportMode = 1325;
+
+  public static final int Health_HistoryComprehensiveMeasureData = 1327;
+
+  public static final int health_BackgroundReminderRecord = 1329;
+
+  public static final int Health_History_Body_Data = 1331;
+
+  public static final int Health_DeleteSport = 1344;
+
+  public static final int Health_DeleteSleep = 1345;
+
+  public static final int Health_DeleteHeart = 1346;
+
+  public static final int Health_DeleteBlood = 1347;
+
+  public static final int Health_DeleteAll = 1348;
+
+  public static final int Health_DeleteBloodOxygen = 1349;
+
+  public static final int Health_DeleteTempAndHumidity = 1350;
+
+  public static final int Health_DeleteTemp = 1351;
+
+  public static final int Health_DeleteAmbientLight = 1352;
+
+  public static final int Health_DeleteFall = 1353;
+
+  public static final int Health_DeleteHealthMonitoring = 1354;
+
+  public static final int Health_DeleteSportMode = 1355;
+
+  public static final int Health_DeleteComprehensiveMeasureData = 1356;
+
+  public static final int Health_DeleteBackgroundReminderRecord = 1357;
+
+  public static final int Health_DeleteBodyData = 1358;
+
+  public static final int Health_HistoryBlock = 1408;
+
+  public static final int Real_UploadSport = 1536;
+
+  public static final int Real_UploadHeart = 1537;
+
+  public static final int Real_UploadBloodOxygen = 1538;
+
+  public static final int Real_UploadBlood = 1539;
+
+  public static final int Real_UploadPPG = 1540;
+
+  public static final int Real_UploadECG = 1541;
+
+  public static final int Real_UploadRun = 1542;
+
+  public static final int Real_UploadRespiratoryRate = 1543;
+
+  public static final int Real_UploadSensor = 1544;
+
+  public static final int Real_UploadAmbientlight = 1545;
+
+  public static final int Real_UploadBodyData = 1552;
+
+  public static final int Real_UploadComprehensive = 1546;
+
+  public static final int Real_UploadSchedule = 1547;
+
+  public static final int Real_UploadEventReminder = 1548;
+
+  public static final int Real_UploadOGA = 1549;
+
+  public static final int Real_UploadInflatedBlood = 1550;
+
+  public static final int Real_UploadMulPhotoelectricWaveform = 1551;
+
+  public static final int Real_UploadECGHrv = 1776;
+
+  public static final int Real_UploadECGRR = 1777;
+
+  public static final int Collect_QueryNum = 1792;
+
+  public static final int Collect_GetWithIndex = 1793;
+
+  public static final int Collect_GetWithTimestamp = 1794;
+
+  public static final int Collect_File_Count = 1797;
+
+  public static final int Collect_File_List = 1798;
+
+  public static final int Collect_File_Content = 1799;
+
+  public static final int Collect_File_Sync = 1815;
+
+  public static final int Collect_File_Sync_Verify = 1831;
+
+  public static final int Collect_SyncData = 1808;
+
+  public static final int Collect_SyncCheck = 1824;
+
+  public static final int Collect_DeleteIndex = 1840;
+
+  public static final int Collect_DeleteTimestamp = 1841;
+
+  public static final int WatchDialDownload = 2304;
+
+  public static final int WatchDialSend = 2305;
+
+  public static final int WatchDialBlook = 2306;
+
+  public static final int WatchDialInfo = 2307;
+
+  public static final int WatchDialDelete = 2308;
+
+  public static final int WatchDialSetCurrent = 2309;
+
+  public static final int PrefabWatchDialDownload = 2310;
+
+  public static final int SwitchMachineLogoDownload = 2311;
+
+  public static final int WatchDialProgress = 39168;
+
+  public static final int WatchUIUpgradeInfo = 32256;
+
+  public static final int WatchUIUpgradeDown = 32257;
+
+  public static final int WatchUIUpgradeSend = 32258;
+
+  public static final int WatchUIUpgradeBlook = 32259;
+
+  public static final int OtaUI_GetFileBreak = 32256;
+
+  public static final int OtaUI_SyncFileInfo = 32257;
+
+  public static final int OtaUI_SyncBlock = 32258;
+
+  public static final int OtaUI_SyncBlockCheck = 32259;
+
+  public static final int JLDATA = 43690;
+
+  public static final int ALIDATA = 48059;
+
+  public static final int JLOTADATA = 52428;
+
+  public static final int Customize_CGM = 3329;
+
+  public static final int Customize_Intelligent_Functions = 3330;
+
+  public static final int Customize_Data_Sync = 3445;
+
+  public static final int Customize_File_Sync = 3446;
+
+  public static final int Customize_Block_Verify = 3456;
+
+  public static final int SelfInspection = 3072;
+
+  public static final int OneKeyBackground = 3586;
+
+  public static final int DataSetting = 3587;
+
+  public static final int Gsensor = 3588;
+
+  public static final int ElectricGuantityMonitoring = 3589;
+
+  public static final int PowerMonitoringDataUploadFormat = 3445;
+
+  public static final int VibrationMotorControl = 3590;
+
+  public static final int OpenFactory = 2057;
+
+  public static final int OTADownload = 2560;
+
+  public static final int OTAProgress = 39178;
+
+  public static final int OtaSend = 2561;
+
+  public static final int OtaBlock = 2562;
+
+  public com.yucheng.ycbtsdk.Constants$DATATYPE();
+    Code:
+       0: aload_0
+       1: invokespecial #532                // Method java/lang/Object."<init>":()V
+       4: return
+}

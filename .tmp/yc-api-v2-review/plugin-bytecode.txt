@@ -1,0 +1,639 @@
+Compiled from "BluetoothPlugin.java"
+public class com.android.bluetooth.ycSdkPlugin.BluetoothPlugin extends io.dcloud.feature.uniapp.common.UniModule {
+  private boolean isInit;
+
+  public com.android.bluetooth.ycSdkPlugin.BluetoothPlugin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/dcloud/feature/uniapp/common/UniModule."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #2                  // Field isInit:Z
+       9: return
+
+  public void initPlugin(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_0
+       1: invokespecial #3                  // Method initListener:()V
+       4: aload_0
+       5: getfield      #4                  // Field mUniSDKInstance:Lio/dcloud/feature/uniapp/AbsSDKInstance;
+       8: invokeinterface #5,  1            // InterfaceMethod io/dcloud/feature/uniapp/AbsSDKInstance.getContext:()Landroid/content/Context;
+      13: aload_1
+      14: invokestatic  #6                  // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginInit.initPlugin:(Landroid/content/Context;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+      17: return
+
+  public void setReconnectEnabled(boolean, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #7                  // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginInit.setReconnectEnabled:(ZLio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void resetBond(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #8                  // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginInit.resetBond:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void exitScanDevice(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #9                  // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginInit.exitScanDevice:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void getBluetoothState(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #10                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginDevice.getBluetoothState:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void scanDevice(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field mUniSDKInstance:Lio/dcloud/feature/uniapp/AbsSDKInstance;
+       4: invokeinterface #5,  1            // InterfaceMethod io/dcloud/feature/uniapp/AbsSDKInstance.getContext:()Landroid/content/Context;
+       9: iload_1
+      10: aload_2
+      11: invokestatic  #11                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginDevice.scanDevice:(Landroid/content/Context;ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+      14: return
+
+  public void stopScanDevice(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #12                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginDevice.stopScanDevice:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void connectDevice(java.lang.String, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #13                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginDevice.connectDevice:(Ljava/lang/String;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void disconnectDevice(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #14                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginDevice.disConnectDevice:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void queryDeviceHealthData(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #15                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginHealthData.queryDeviceHealthData:(ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void deleteDeviceHealthData(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #16                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginHealthData.deleteDeviceHealthData:(ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void getDeviceFeature(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #17                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginQuery.getDeviceFeature:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void queryDeviceBasicInfo(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #18                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginQuery.queryDeviceBasicInfo:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void queryDeviceMacAddress(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #19                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginQuery.queryDeviceMacAddress:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void queryDeviceModel(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #20                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginQuery.queryDeviceModel:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void queryDeviceMCU(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #21                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginQuery.queryDeviceMCU:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void setDeviceSyncPhoneTime(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #22                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceSyncPhoneTime:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void setDeviceStepGoal(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #23                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceStepGoal:(ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceSleepGoal(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #24                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceSleepGoal:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceUserInfo(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #25                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceUserInfo:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceSkinColor(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #26                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceSkinColor:(ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceUnit(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #27                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceUnit:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceAntiLost(boolean, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #28                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceAntiLost:(ZLio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceNotDisturb(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #29                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceNotDisturb:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceLanguage(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #30                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceLanguage:(ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceSedentary(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #31                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceSedentary:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceWearingPosition(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #32                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceWearingPosition:(ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setPhoneSystemInfo(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #33                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setPhoneSystemInfo:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void restoreFactorySettings(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #34                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.restoreFactorySettings:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void setDeviceWristBrightScreen(boolean, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #35                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceWristBrightScreen:(ZLio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceDisplayBrightness(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #36                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceDisplayBrightness:(ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceTemperatureMonitoringMode(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #37                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceTemperatureMonitoringMode:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceHealthMonitoringMode(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #38                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceHealthMonitoringMode:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceHeartRateAlarm(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #39                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceHeartRateAlarm:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceBloodPressureAlarm(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #40                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceBloodPressureAlarm:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceBloodOxygenAlarm(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #41                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceBloodOxygenAlarm:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceRespirationRateAlarm(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #42                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceRespirationRateAlarm:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceTemperatureAlarm(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #43                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceTemperatureAlarm:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void queryDeviceTheme(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #44                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.queryDeviceTheme:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void setDeviceTheme(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #45                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceTheme:(ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceSleepReminder(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #46                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceSleepReminder:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDevicePeriodicReminderTask(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #47                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDevicePeriodicReminderTask:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void setDeviceInfoPush(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #48                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginSetting.setDeviceInfoPush:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void sendPhoneUUIDToDevice(java.lang.String, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #49                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginAppControl.sendPhoneUUIDToDevice:(Ljava/lang/String;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void sendDeviceMenstrualCycle(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #50                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginAppControl.sendDeviceMenstrualCycle:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void findDevice(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #51                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginAppControl.findDevice:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void deviceSystemOperator(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #52                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginAppControl.deviceSystemOperator:(ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void bloodPressureCalibration(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #53                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginAppControl.bloodPressureCalibration:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void temperatureCalibration(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #54                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginAppControl.temperatureCalibration:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void bloodGlucoseCalibration(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #55                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginAppControl.bloodGlucoseCalibration:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void sendTodayWeather(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #56                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginAppControl.sendTodayWeather:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void sendTomorrowWeather(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #57                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginAppControl.sendTomorrowWeather:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void uricAcidCalibration(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #58                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginAppControl.uricAcidCalibration:(ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void bloodFatCalibration(java.lang.String, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #59                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginAppControl.bloodFatCalibration:(Ljava/lang/String;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void appPushNotifications(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #60                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginAppControl.appPushNotifications:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void sendBusinessCard(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #61                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginAppControl.sendBusinessCard:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void queryBusinessCard(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #62                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginAppControl.queryBusinessCard:(ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void appControlTakePhoto(boolean, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #63                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginDeviceControl.appControlTakePhoto:(ZLio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void appControlSport(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #64                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginDeviceControl.appControlSport:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void appControlMeasureHealthData(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #65                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginDeviceControl.appControlMeasureHealthData:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void realTimeDataUpload(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #66                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginDeviceControl.realTimeDataUpload:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void startECGMeasurement(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #67                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG.startECGMeasurement:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void stopECGMeasurement(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #68                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG.stopECGMeasurement:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void getECGResult(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #69                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG.getECGResult:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void queryCollectDataBasicInfo(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #70                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginCollectData.queryCollectDataBasicInfo:(ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void queryCollectDataInfo(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #71                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginCollectData.queryCollectDataInfo:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void deleteCollectData(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #72                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginCollectData.deleteCollectData:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void deviceUpgrade(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field mUniSDKInstance:Lio/dcloud/feature/uniapp/AbsSDKInstance;
+       4: invokeinterface #5,  1            // InterfaceMethod io/dcloud/feature/uniapp/AbsSDKInstance.getContext:()Landroid/content/Context;
+       9: aload_1
+      10: aload_2
+      11: invokestatic  #73                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginOTA.deviceUpgrade:(Landroid/content/Context;Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+      14: return
+
+  public void queryWatchFaceInfo(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #74                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginWatchFace.queryWatchFaceInfo:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void changeWatchFace(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #75                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginWatchFace.changeWatchFace:(ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void deleteWatchFace(int, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #76                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginWatchFace.deleteWatchFace:(ILio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void installWatchFace(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #77                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginWatchFace.installWatchFace:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void queryDeviceCustomWatchFaceInfo(java.lang.String, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #78                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginWatchFace.queryDeviceCustomWatchFaceInfo:(Ljava/lang/String;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void installCustomWatchFace(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field mUniSDKInstance:Lio/dcloud/feature/uniapp/AbsSDKInstance;
+       4: invokeinterface #5,  1            // InterfaceMethod io/dcloud/feature/uniapp/AbsSDKInstance.getContext:()Landroid/content/Context;
+       9: aload_1
+      10: aload_2
+      11: invokestatic  #79                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginWatchFace.installCustomWatchFace:(Landroid/content/Context;Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+      14: return
+
+  public void changeJieLiWatchFace(java.lang.String, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #80                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginWatchFace.changeJieLiWatchFace:(Ljava/lang/String;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void deleteJieLiWatchFace(java.lang.String, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #81                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginWatchFace.deleteJieLiWatchFace:(Ljava/lang/String;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void installJieLiWatchFace(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #82                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginWatchFace.installJieLiWatchFace:(Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       5: return
+
+  public void queryDeviceDisplayParametersInfo(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_1
+       1: invokestatic  #83                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginWatchFace.queryDeviceDisplayParametersInfo:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+       4: return
+
+  public void installJieLiCustomWatchFace(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field mUniSDKInstance:Lio/dcloud/feature/uniapp/AbsSDKInstance;
+       4: invokeinterface #5,  1            // InterfaceMethod io/dcloud/feature/uniapp/AbsSDKInstance.getContext:()Landroid/content/Context;
+       9: aload_1
+      10: aload_2
+      11: invokestatic  #84                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginWatchFace.installJieLiCustomWatchFace:(Landroid/content/Context;Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+      14: return
+
+  public void updateJieLiDeviceContacts(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field mUniSDKInstance:Lio/dcloud/feature/uniapp/AbsSDKInstance;
+       4: invokeinterface #5,  1            // InterfaceMethod io/dcloud/feature/uniapp/AbsSDKInstance.getContext:()Landroid/content/Context;
+       9: aload_1
+      10: aload_2
+      11: invokestatic  #85                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginContact.updateJieLiDeviceContacts:(Landroid/content/Context;Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+      14: return
+
+  public void queryJieLiDeviceContacts(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field mUniSDKInstance:Lio/dcloud/feature/uniapp/AbsSDKInstance;
+       4: invokeinterface #5,  1            // InterfaceMethod io/dcloud/feature/uniapp/AbsSDKInstance.getContext:()Landroid/content/Context;
+       9: aload_1
+      10: invokestatic  #86                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginContact.queryJieLiDeviceContacts:(Landroid/content/Context;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+      13: return
+
+  public void updateDeviceContacts(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field mUniSDKInstance:Lio/dcloud/feature/uniapp/AbsSDKInstance;
+       4: invokeinterface #5,  1            // InterfaceMethod io/dcloud/feature/uniapp/AbsSDKInstance.getContext:()Landroid/content/Context;
+       9: aload_1
+      10: aload_2
+      11: invokestatic  #87                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginContact.updateDeviceContacts:(Landroid/content/Context;Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+      14: return
+
+  public void getLogFilePath(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field mUniSDKInstance:Lio/dcloud/feature/uniapp/AbsSDKInstance;
+       4: invokeinterface #5,  1            // InterfaceMethod io/dcloud/feature/uniapp/AbsSDKInstance.getContext:()Landroid/content/Context;
+       9: aload_1
+      10: aload_2
+      11: invokestatic  #88                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginLogger.getLogFilePath:(Landroid/content/Context;Ljava/lang/Object;Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+      14: return
+
+  private void initListener();
+    Code:
+       0: aload_0
+       1: getfield      #2                  // Field isInit:Z
+       4: ifeq          16
+       7: ldc           #89                 // String initListener
+       9: ldc           #90                 // String 委托已设置过，不需要重新设置
+      11: invokestatic  #91                 // Method android/util/Log.i:(Ljava/lang/String;Ljava/lang/String;)I
+      14: pop
+      15: return
+      16: aload_0
+      17: iconst_1
+      18: putfield      #2                  // Field isInit:Z
+      21: return
+
+  public static int convertPluginState(int);
+    Code:
+       0: sipush        252
+       3: iload_0
+       4: sipush        255
+       7: iand
+       8: if_icmpeq     22
+      11: sipush        253
+      14: iload_0
+      15: sipush        255
+      18: iand
+      19: if_icmpne     24
+      22: iconst_2
+      23: ireturn
+      24: iconst_0
+      25: iload_0
+      26: if_icmpne     31
+      29: iconst_0
+      30: ireturn
+      31: iconst_1
+      32: ireturn
+}

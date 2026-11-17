@@ -9,12 +9,13 @@
 					<view style="background: #F8F9FB;padding-bottom: 180px;">
 						<view class="title_zs_1"></view>
 						<BloodPressureSwiperItem :Languageceliang="Languageceliang" :xueya="xueya"
-							:title_name="title_name" :Blood="Blood" :highPressure="highPressure" :armCuffHomeBp="armCuffHomeBp"
-							:lowPressure="lowPressure" :pulse="pulse" :pulsetime="pulsetime" :xueyang="xueyang"
-							:xueyangtimes="xueyangtimes" :list="list" @update:list="list = $event" :binaji="binaji"
-							:disabledsaaa="disabledsaaa" :animation="animation" :tabActive="currentIndex === 0"
-							:delate_icon="delate_icon" :button_show="button_show" @measure-link="xueyaclicklink"
-							@xueya-tap="xueya_tap" @xueya-click="xueyaclick" @edit-cards="tiaozhen" @AI-note="clicknote"
+							:title_name="title_name" :Blood="Blood" :highPressure="highPressure"
+							:armCuffHomeBp="armCuffHomeBp" :lowPressure="lowPressure" :pulse="pulse"
+							:pulsetime="pulsetime" :xueyang="xueyang" :xueyangtimes="xueyangtimes" :list="list"
+							@update:list="list = $event" :binaji="binaji" :disabledsaaa="disabledsaaa"
+							:animation="animation" :tabActive="currentIndex === 0" :delate_icon="delate_icon"
+							:button_show="button_show" @measure-link="xueyaclicklink" @xueya-tap="xueya_tap"
+							@xueya-click="xueyaclick" @edit-cards="tiaozhen" @AI-note="clicknote"
 							@update:disabled="handleUpdateDisabled1" @card-click="listclisck" @bmi-tap="BMI_tap"
 							@delete-card="delate_icon_cl" @confirm-cards="ture_bt" @add-card="add_bt_xy" />
 					</view>
@@ -711,6 +712,7 @@
 		'6986AF9F0656352E382E350741423536313043',
 		'69C0EB890656352E382E370741423536313043',
 		'69D616630656352E382E380741423536313043',
+		'6AB4877D0A56352E382E382D4F47530741423536313043',
 		'69E5814C0656352E382E390741423536313043',
 		'69E587830656352E382E380741423536313043'
 	]);
@@ -17830,7 +17832,11 @@
 						Number(best.lowPressure) === Number(uni.getStorageSync('lowPressure'));
 					// 回到首页时也确认同一条缓存记录，通知面板解除旧概览的阻挡。
 					if (bestTs > localTs || sameLocalBp) {
-						this.armCuffHomeBp = { high: best.highPressure, low: best.lowPressure, time: bestTs };
+						this.armCuffHomeBp = {
+							high: best.highPressure,
+							low: best.lowPressure,
+							time: bestTs
+						};
 					}
 					if (localTs && bestTs <= localTs) {
 						return;

@@ -43,6 +43,7 @@ function setup() {
     setStorageSync: (key, value) => storage.set(key, value),
     getNetworkType: options => options.success({ networkType: 'none' })
   } };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../pages/api/bpReaderDevice.js'), 'utf8').replace(/export /g, ''), context);
   const request = (url, data) => new Promise(resolve => requests.push({ url, data, resolve }));
   const main = Object.assign({ highPressure: 120, lowPressure: 80, pulse: 70, Blood: 'mmHg', list: [],
     armCuffHomeBp: null, watchHomeBp: null, bpw6PendingHrUi: null, _listRecipeReqId: 1,

@@ -1,0 +1,42 @@
+<template>
+	<view class="medication-page" :class="{ 'overview-page': viewMode === 'overview' }">
+		<template v-if="viewMode === 'overview'">
+			<view class="health-hero"><view class="hero-calendar"><ReminderIcon kind="calendar" :size="64" /><uni-icons class="hero-bell" type="notification-filled" size="27" color="#ffbd26" /></view><view><text class="health-title">{{ hrt('health') }}</text><text class="health-intro">{{ hrt('intro') }}</text></view></view>
+			<view class="health-entry" @click="openBloodPressureReminder"><ReminderIcon kind="bp" /><view><text class="entry-title">{{ hrt('bp') }}</text><text class="entry-description">{{ hrt('bpIntro') }}</text></view><text class="chevron">›</text></view>
+			<view class="health-entry" @click="openMedicationEditor"><ReminderIcon kind="medication" /><view><text class="entry-title">{{ hrt('medication') }}</text><text class="entry-description">{{ hrt('medEntry') }}</text></view><text class="chevron">›</text></view>
+			<view class="health-plan"><text class="plan-title">{{ hrt('plan') }}</text><view class="plan-list">
+				<view v-if="healthLoadError" class="plan-empty" @click="loadHealthDashboard">{{ hrt('loadFailed') }}</view>
+				<view v-else-if="!healthUpcoming.length" class="plan-empty">{{ hrt(healthLoading ? 'loading' : 'noPlan') }}</view>
+				<view v-for="slot in healthUpcoming" :key="slot.kind + slot.id" class="plan-row">
+					<ReminderIcon :kind="slot.kind" /><view class="plan-time"><text>{{ healthTime(slot.time) }}</text><text class="plan-date">{{ slot.date }}</text></view><text class="plan-label">{{ slot.kind === 'bp' ? hrt('measure') : slot.label || hrt('take') }}</text>
+					<view class="check-hit" role="checkbox" :aria-checked="healthIsChecked(slot)" :aria-label="hrt(healthIsChecked(slot) ? 'done' : 'unchecked')" @click="toggleHealthCheck(slot)"><view class="reminder-check" :class="{ checked: healthIsChecked(slot), busy: healthChecking === slot.id }"><text v-if="healthIsChecked(slot)">✓</text></view></view>
+				</view>
+			</view></view>
+		</template>
+		<template v-else>
+			<view v-if="loading" class="state-card">{{ hrt('loading') }}</view>
+			<view v-else-if="loadError" class="state-card" @click="loadReminders">{{ hrt('loadFailed') }}</view>
+			<template v-else-if="loaded">
+				<view v-if="notificationHint" class="notification-status"><text>{{ $t(notificationHint) }}</text><button v-if="notificationState.available" @click="openNotificationSettings(!notificationState.notifications ? 'notifications' : !notificationState.exact ? 'exact' : 'sound', notificationState.blockedSound)">{{ $t('吃药提醒开启通知') }}</button></view>
+				<view v-for="(item, index) in reminders" :key="item.id" class="medication-group">
+					<view class="medicine-heading"><ReminderIcon kind="medication" /><view class="medicine-title"><text>{{ hrt('medication') }}{{ reminders.length > 1 ? ' ' + (index + 1) : '' }}</text><text class="medicine-description">{{ hrt('medIntro') }}</text></view><switch :checked="item.enabled" :disabled="saving" color="#26b80b" @change="setEnabled(index, $event)" /></view>
+					<view class="medicine-fields">
+						<view class="medicine-row"><uni-icons type="compose" size="25" color="#0097ff" /><text class="row-label">{{ hrt('name') }}</text><input v-model="item.name" class="row-input" :disabled="saving" maxlength="60" :placeholder="$t('吃药提醒药名占位')" /></view>
+						<view class="medicine-row" @click="toggleEditor(index, 'time')"><uni-icons type="clock" size="26" color="#0097ff" /><text class="row-label">{{ hrt('time') }}</text><text class="row-value">{{ item.times.map(time => healthTime(time)).join(' / ') }}</text><text class="chevron">›</text></view>
+						<view v-if="expandedField === index + ':time'" class="field-detail time-list"><view v-for="(time, timeIndex) in item.times" :key="timeIndex" class="time-chip"><picker mode="multiSelector" :range="timeRanges" :value="timePickerValue(time)" :disabled="saving" @change="setTime(index, timeIndex, $event)"><view class="time-value">{{ healthTime(time) }}</view></picker><button v-if="item.times.length > 1" class="remove-time" :disabled="saving" @click="removeTime(index, timeIndex)">×</button></view><button v-if="item.times.length < maxTimes" class="add-time" :disabled="saving" @click="addTime(index)">+ {{ hrt('addTime') }}</button></view>
+						<view class="medicine-row" @click="toggleEditor(index, 'repeat')"><uni-icons type="calendar" size="26" color="#0097ff" /><text class="row-label">{{ hrt('repeat') }}</text><text class="row-value">{{ repeatLabel(item) }}</text><text class="chevron">›</text></view>
+						<view v-if="expandedField === index + ':repeat'" class="field-detail"><button class="everyday-button" :disabled="saving" @click="setEveryday(index)">{{ hrt('every') }}</button><view class="weekday-list"><button v-for="day in weekdays" :key="day.value" class="weekday-button" :class="{ selected: item.weekdays.includes(day.value) }" :disabled="saving" @click="toggleDay(index, day.value)">{{ $t(day.label) }}</button></view></view>
+						<view class="medicine-row"><ReminderIcon class="dose-symbol" kind="medication" /><text class="row-label">{{ hrt('dose') }}</text><input v-model="item.dose" class="row-input" :disabled="saving" maxlength="80" :placeholder="hrt('noDose')" /><text class="chevron">›</text></view>
+					</view>
+					<view class="extra-toggle" @click="toggleEditor(index, 'more')">{{ hrt('more') }} ⌄</view>
+					<view v-if="expandedField === index + ':more'" class="medicine-fields extra-fields"><view class="sound-row"><text>{{ $t('吃药提醒提示音') }}</text><picker class="sound-picker" :range="soundLabels" :value="soundIndex(item.sound)" :disabled="saving" @change="setSound(index, $event)"><view>{{ soundLabels[soundIndex(item.sound)] }} ›</view></picker><button v-if="item.sound !== 'silent'" class="sound-action" @click="previewSound(item.sound)">{{ $t('吃药提醒试听') }}</button></view><button class="sound-settings" @click="openNotificationSettings('sound', item.sound)">{{ $t('吃药提醒系统声音设置') }}</button><textarea v-model="item.note" :disabled="saving" maxlength="200" auto-height :placeholder="$t('吃药提醒备注占位')" /><button class="delete-button" :disabled="saving" @click="removeReminder(index)">{{ hrt('remove') }}</button></view>
+				</view>
+				<view v-if="!reminders.length" class="state-card">{{ hrt('unset') }}</view>
+				<view class="analysis-card"><view class="analysis-heading"><uni-icons type="bars" size="26" color="#008fff" /><text>{{ hrt('analysis') }}</text><uni-icons type="info" size="18" color="#596478" @click="showAnalysisHelp" /><switch :checked="analysisSettings.enabled" :disabled="saving || analysisLoadError" color="#26b80b" @change="analysisSettings.enabled = $event.detail.value" /></view><text class="analysis-description">{{ hrt('analysisIntro') }}</text><text v-if="analysisLoadError" class="analysis-error" @click="loadAnalysisSettings">{{ hrt('loadFailed') }}</text></view>
+				<button class="save-button" :disabled="saving" :loading="saving" @click="saveHealthSettings">{{ hrt(saving ? 'saving' : 'save') }}</button>
+				<MedicationEffectReport :enabled="savedAnalysisEnabled" :days="analysisSettings.days" :refreshKey="reportRefresh" @days-change="analysisSettings.days = $event" />
+				<button class="add-button" :disabled="saving || reminders.length >= maxReminders" @click="addReminder">+ {{ hrt('add') }}</button>
+			</template>
+		</template>
+	</view>
+</template>

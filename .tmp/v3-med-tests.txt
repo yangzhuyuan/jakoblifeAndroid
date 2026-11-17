@@ -1,0 +1,88 @@
+✔ new settings use the scan endpoints and headers with only their own dataType (3.7025ms)
+✔ saving then leaving still persists the independently stored analysis choice (40.9562ms)
+✔ zh-CN: saving enabled medication without BP shows the translated suggestion after both independent saves (2.2956ms)
+✔ en-US: saving enabled medication without BP shows the translated suggestion after both independent saves (2.9193ms)
+✔ BP suggestion checks effective settings and does not mistake failed reads for an unset reminder (6.6951ms)
+✔ BP advice cannot appear after account while its read is pending (1.0689ms)
+✔ BP advice cannot appear after server while its read is pending (0.913ms)
+✔ BP advice cannot appear after leave while its read is pending (0.878ms)
+✔ iOS capacity and sound permission warnings preserve server saves and explain the required action (4.7232ms)
+✔ superseded iOS sync does not mark the newer notification schedule as failed (1.3719ms)
+✔ audible Android reminders with silent channels or zero volume show a warning and open the affected settings (1.9883ms)
+✔ notification and alarm permissions retain priority over sound warnings, while iOS opens app settings (1.0835ms)
+✔ saving edits, disabled schedules and an empty list replaces only the medication configuration (1.0424ms)
+✔ invalid fields never reach the save endpoint (1.3437ms)
+✖ existing medication reminders and times survive loading and saving without truncation (1.6488ms)
+✔ multi-reminder handlers remain usable when the commented controls are restored (10.5314ms)
+✔ an empty account retry creates one disabled draft without arming or saving it (1.4225ms)
+✔ failed, malformed or unrelated server reads cannot become an editable empty configuration (4.7222ms)
+✖ a failed initial load can be retried without dropping server records (1.0897ms)
+✔ page creates schedules, edits times/days, saves and reloads the server result (1.5516ms)
+✔ time selection keeps both columns and rejects the reported hour-only value (1.6423ms)
+✔ confirming midnight replaces 08:00 and survives save, notification sync and reopening (2.5219ms)
+✔ invalid forms and server failures retain unsaved edits and do not claim success (3.7304ms)
+✖ rapid save taps send once and editing is locked until completion (1.5729ms)
+✔ account changes reject stale loads and prevent writes with previous credentials (1.1475ms)
+✔ a late save after leaving, account switching or server switching cannot update the page (4.1441ms)
+✔ a changed server cannot receive a save and logged-out visits issue no requests (9.5593ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 24
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.707
+
+✖ failing tests:
+
+test at tests\medication-reminder.test.cjs:218:1
+✖ existing medication reminders and times survive loading and saving without truncation (1.6488ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '药品 A' !== '服用降压药'
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:229:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '药品 A',
+    expected: '服用降压药',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\medication-reminder.test.cjs:283:1
+✖ a failed initial load can be retried without dropping server records (1.0897ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '药品 A' !== '服用降压药'
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:293:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '药品 A',
+    expected: '服用降压药',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\medication-reminder.test.cjs:368:1
+✖ rapid save taps send once and editing is locked until completion (1.5729ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:380:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

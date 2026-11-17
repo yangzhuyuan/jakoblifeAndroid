@@ -1,0 +1,1158 @@
+{
+	"pages": [{
+			"path": "pages/index/iosLogin",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black",
+				"app-plus": {
+					"nvue": true
+				}
+			}
+		}, {
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/Main",
+			"style": {
+				"navigationBarTitleText": "首页",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/tabBar/tendency/Tendency",
+			"style": {
+				"navigationBarTitleText": "趋势",
+				"navigationBarBackgroundColor": "#F5F7FA",
+				"navigationBarTextStyle": "black",
+				"enablePullDownRefresh": true,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"float": "right",
+							"text": "\ue8bd",
+							"fontSrc": "/static/ted.ttf",
+							"fontSize": "22px",
+							"color": "#3298F7"
+						}]
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/tabBar/share/Share",
+			"style": {
+				"navigationBarTitleText": "共享",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/My",
+			"style": {
+				"navigationBarTitleText": "我的",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/JakoblifeShop",
+			"style": {
+				"navigationBarTitleText": "Jakoblife 商城",
+				"navigationBarBackgroundColor": "#2298F7",
+				"navigationBarTextStyle": "white",
+				"backgroundColor": "#F4F7FC"
+			}
+		},
+		{
+			"path": "pages/login/login_land",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom",
+				"app-plus": {
+					"popGesture": "none"
+				}
+			}
+		},
+		{
+			"path": "pages/login/Forget_password",
+			"style": {
+				"navigationBarTitleText": "重置密码",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+
+			}
+		},
+		{
+			"path": "pages/login/Forget_password_2",
+			"style": {
+				"navigationBarTitleText": "重置密码",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+
+		{
+			"path": "pages/login/Forget_password_3",
+			"style": {
+				"navigationBarTitleText": "重置密码",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/login/true_register",
+			"style": {
+				"navigationBarTitleText": "注册",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/login/true_register_phone",
+			"style": {
+				"navigationBarTitleText": "注册",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/login/Register_success",
+			"style": {
+				"navigationBarTitleText": "注册",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/login/Register_success2",
+			"style": {
+				"navigationBarTitleText": "绑定成功",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/Bind/cs_manage",
+			"style": {
+				"navigationBarTitleText": "选择管理类型",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/Bind/Bing_page/Bing_page",
+			"style": {
+				"navigationBarTitleText": "绑定设备",
+				"navigationBarBackgroundColor": "#EFEFF4",
+				"navigationBarTextStyle": "black",
+				"enablePullDownRefresh": true //设置为true表示当前页面开启下拉刷新
+			}
+		},
+		{
+			"path": "pages/Bind/Bing_page/Bing_page_1",
+			"style": {
+				"navigationBarTitleText": "绑定设备",
+				"navigationBarBackgroundColor": "#EFEFF4",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/Bind/Bing_page/Bind_fail",
+			"style": {
+				"navigationBarTitleText": "绑定设备",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/Bind/Bing_page/Bind_page_2",
+			"style": {
+				"navigationBarTitleText": "绑定设备",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/login/Bind_phone",
+			"style": {
+				"navigationBarTitleText": "绑定手机号",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/Bind/Bing_page/Bind_pg",
+			"style": {
+				"navigationBarTitleText": "绑定设备",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/service/Service_Agreement",
+			"style": {
+				"navigationBarTitleText": "《JakobLife软件服务使用协议》",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/Bind/Bing_page/Bind_success",
+			"style": {
+				"navigationBarTitleText": "绑定设备",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/Bind/Bing_xueya/Bing_xueya",
+			"style": {
+				"navigationBarTitleText": "绑定设备",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/Bind/Bing_xueya/Bing_xueya_2",
+			"style": {
+				"navigationBarTitleText": "为设备连接WiFi",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/Bind/Bing_xueya/Bing_xueya_LY",
+			"style": {
+				"navigationBarTitleText": "绑定设备",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/Bind/Bing_xueya/Bing_xueya_LY_2",
+			"style": {
+				"navigationBarTitleText": "蓝牙绑定设备",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/tendency/Add_new_data",
+			"style": {
+				"navigationBarTitleText": "添加新数据",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/tendency/Historical_record",
+			"style": {
+				// "enablePullDownRefresh": true,
+				// "onReachBottomDistance": 120,
+				"navigationStyle": "custom"
+				// "app-plus": {
+				// 	"pullToRefresh": {
+				// 		"support": true,
+				// 		"color": "black", //小圈圈的颜色
+				// 		"style": "circle" //小圈圈的样式
+				// 	}
+				// }
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Health_record",
+			"style": {
+				"navigationBarTitleText": "健康档案",
+				"navigationBarBackgroundColor": "#dceefc",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/message",
+			"style": {
+				"navigationBarTitleText": "消息",
+				"navigationBarBackgroundColor": "#EFEFF4",
+				"navigationBarTextStyle": "black",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Invite",
+			"style": {
+				"navigationBarTitleText": "邀请",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Invite_2",
+			"style": {
+				"navigationBarTitleText": "邀请",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Unit_setting",
+			"style": {
+				"navigationBarTitleText": "单位设置",
+				"navigationBarBackgroundColor": "#dceefc",
+				"navigationBarTextStyle": "black",
+				"backgroundColor": "#EEF5FB"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Help_center",
+			"style": {
+				"navigationBarTitleText": "帮助中心",
+				"navigationBarBackgroundColor": "#dceefc",
+				"navigationBarTextStyle": "black",
+				"backgroundColor": "#EEF5FB"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Safety_center",
+			"style": {
+				"navigationBarTitleText": "账号与安全",
+				"navigationBarBackgroundColor": "#dceefc",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Cancel_account",
+			"style": {
+				"navigationBarTitleText": "注销账号",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Cancel_account_1",
+			"style": {
+				"navigationBarTitleText": "注销账号",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/About_Update",
+			"style": {
+				"navigationBarTitleText": "关于&更新",
+				"navigationBarBackgroundColor": "#dceefc",
+				"navigationBarTextStyle": "black",
+				"backgroundColor": "#EEF5FB"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Text_content",
+			"style": {
+				"navigationBarTitleText": "关于&更新",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Change_number",
+			"style": {
+				"navigationBarTitleText": "原手机号验证",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Member_name_modification",
+			"style": {
+				"navigationBarTitleText": "会员名修改",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Password_setting",
+			"style": {
+				"navigationBarTitleText": "密码设置",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+
+		{
+			"path": "pages/tabBar/device/Equipment_management",
+			"style": {
+				"navigationBarTitleText": "设备管理",
+				"navigationBarBackgroundColor": "#F8F9FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Equipment_management1",
+			"style": {
+				"navigationBarTitleText": "设备管理",
+				"navigationBarBackgroundColor": "#F8F9FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Reminder_setting",
+			"style": {
+				"navigationBarTitleText": "提醒设置",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black",
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "\ue614",
+							"fontSrc": "/static/add.ttf",
+							"fontSize": "22px",
+							"color": "#000"
+						}]
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Reminder_setting_1",
+			"style": {
+				"navigationBarTitleText": "提醒设置",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/repeat",
+			"style": {
+				"navigationBarTitleText": "重复",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Vibration",
+			"style": {
+				"navigationBarTitleText": "震动",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Audio",
+			"style": {
+				"navigationBarTitleText": "铃声",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/share/Share_with",
+			"style": {
+				"navigationBarTitleText": "共享给",
+				"navigationBarBackgroundColor": "#EFEFF4",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/share/Shared_success",
+			"style": {
+				"navigationBarTitleText": "共享给",
+				"navigationBarTextStyle": "black",
+				"navigationBarBackgroundColor": "#F5F5F5"
+			}
+		},
+		{
+			"path": "pages/tabBar/share/Share_with_2",
+			"style": {
+				"navigationBarTitleText": "与他人共享",
+				"navigationBarBackgroundColor": "#EFEFF4",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/card",
+			"style": {
+				"navigationBarTitleText": "编辑数据卡片",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black",
+				"animationType": "zoom-fade-out",
+				"animationDuration": 200
+			}
+		}, {
+			"path": "pages/tabBar/main/card1",
+			"style": {
+				"navigationBarTitleText": "编辑数据卡片",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black",
+				"animationType": "zoom-fade-out",
+				"animationDuration": 200
+			}
+		},
+		{
+			"path": "pages/components/drag-and-drop-sort-A/drag-and-drop-sort-A",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/tag",
+			"style": {
+				"navigationBarTitleText": "标签",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/share/Share_with_3",
+			"style": {
+				"navigationBarTitleText": "共享给",
+				"navigationBarBackgroundColor": "#EFEFF4",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/share/Shared_list",
+			"style": {
+				"navigationBarTitleText": "共享列表",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/login/Bind_phone_1",
+			"style": {
+				"navigationBarTitleText": "新手机号验证",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/login/new_phone_bind",
+			"style": {
+				"navigationBarTitleText": "新手机号绑定",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/login/Force_binding_phone",
+			"style": {
+				"navigationBarTitleText": "绑定手机号",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/login/Force_binding_phone_frist",
+			"style": {
+				"navigationBarTitleText": "绑定手机号",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/login/Force_binding_email_frist",
+			"style": {
+				"navigationBarTitleText": "绑定邮箱",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/service/Usage_agreement",
+			"style": {
+				"navigationBarTitleText": "使用协议",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/avatar_set",
+			"style": {
+				"navigationBarTitleText": "头像设置",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/Bind/Bing_xueya/lanya_wifi",
+			"style": {
+				"navigationBarTitleText": "蓝牙搜索页面",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/Bind/Bing_xueya/lanyashebe",
+			"style": {
+				"navigationBarTitleText": "蓝牙搜索页面",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/tabBar/tendency/yulan",
+			"style": {
+				"navigationBarTitleText": "预览",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/tendency/supplement",
+			"style": {
+				"navigationBarTitleText": "信息补充",
+				"navigationBarBackgroundColor": "#dceefc",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/tendency/Report",
+			"style": {
+				"navigationBarTitleText": "动态血压检测报告",
+				"navigationStyle": "custom",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/tendency/dtyulanya",
+			"style": {
+				"navigationBarTitleText": "动态血压检测报告",
+				"navigationStyle": "custom",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/login/true_register_email",
+			"style": {
+				"navigationBarTitleText": "绑定邮箱",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "uni_modules/uni-upgrade-center-app/pages/upgrade-popup",
+			"style": {
+				"disableScroll": true,
+				"app-plus": {
+					"backgroundColorTop": "transparent",
+					"background": "transparent",
+					"titleNView": false,
+					"scrollIndicator": false,
+					"popGesture": "none",
+					"animationType": "fade-in",
+					"animationDuration": 200
+				}
+			}
+		},
+		{
+			"path": "pages/login/bind_youxiang",
+			"style": {
+				"navigationBarTitleText": "绑定邮箱",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Watch_Guide",
+			"style": {
+				"navigationBarTitleText": "血压手表绑定问题",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Alarms",
+			"style": {
+				"navigationBarTitleText": "警报",
+				"navigationBarBackgroundColor": "#dceefc",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Webview",
+			"style": {
+				"navigationBarTitleText": "备案号",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Webview1",
+			"style": {
+				"navigationBarTitleText": "反馈",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/vidohelp/Webview2",
+			"style": {
+				"navigationBarTitleText": "帮助",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/vidohelp/Webview4",
+			"style": {
+				"navigationBarTitleText": "帮助",
+				"navigationBarBackgroundColor": "#F7F7F7",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/Bind/Bing_page/helpcenterss",
+			"style": {
+				"navigationBarTitleText": "帮助",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/Watch_measurement",
+			"style": {
+				"navigationBarTitleText": "手表定时测量",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/Bind/Bing_page/Bind_Type",
+			"style": {
+				"navigationBarTitleText": "绑定类型"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/fankui",
+			"style": {
+				"navigationBarTitleText": "反馈",
+				"navigationBarBackgroundColor": "#dceefc",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/vidohelp/vidohelp",
+			"style": {
+				"navigationBarTitleText": "帮助",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/vidohelp/vidohelp2",
+			"style": {
+				"navigationBarTitleText": "帮助",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/vidohelp/vidohelp3",
+			"style": {
+				"navigationBarTitleText": "帮助",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/sleep_report/Reports_Alerts",
+			"style": {
+				"navigationBarTitleText": "定时测量",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/Testing",
+			"style": {
+				"navigationBarTitleText": "手表设置",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/sleep_report/sleep_report",
+			"style": {
+				"navigationBarTitleText": "情绪检测",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/sleep_report/sleep_alerts",
+			"style": {
+				"navigationBarTitleText": "警报",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/APP_update_his",
+			"style": {
+				"navigationBarTitleText": "app版本历史记录",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/WatctOTA/WatctOTA",
+			"style": {
+				"navigationBarTitleText": "OTA",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/emotion_trend_detail",
+			"style": {
+				"navigationBarTitleText": "AI健康趋势分析",
+				"navigationBarBackgroundColor": "#dceefc",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/score/score",
+			"style": {
+				"navigationBarTitleText": "评分",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/score/qingxubaogao",
+			"style": {
+				"navigationBarTitleText": "详细报告",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/share/share_history",
+			"style": {
+				"navigationBarTitleText": "情绪",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/globalweather/globalweather",
+			"style": {
+				"navigationBarTitleText": "天气",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/share/share_history_BOOL",
+			"style": {
+				"navigationBarTitleText": "情绪",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/globalweather/bloodpressuretimer",
+			"style": {
+				"navigationBarTitleText": "定时血压测量",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/globalweather/Personal_Information",
+			"style": {
+				"navigationBarTitleText": "个人信息",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/globalweather/hour_monitoring_report_24",
+			"style": {
+				"navigationBarTitleText": "24小时监测报告",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/globalweather/day_monitoring_report_7",
+			"style": {
+				"navigationBarTitleText": "7天动态监测报告",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/Pulsediagnosis",
+			"style": {
+				"navigationBarTitleText": "脉诊健康管理",
+				"navigationBarBackgroundColor": "#667eea",
+				"navigationBarTextStyle": "white",
+				"enablePullDownRefresh": false,
+				"backgroundColor": "#667eea"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/globalweather/Monitoring",
+			"style": {
+				"navigationBarTitleText": "定时监测",
+				"navigationBarBackgroundColor": "#dceefc",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/globalweather/quick_index",
+			"style": {
+				"navigationBarTitleText": "定时测量",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/globalweather/custom_index",
+			"style": {
+				"navigationBarTitleText": "定时测量",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/sleep_report/Reports_Alerts_new",
+			"style": {
+				"navigationBarTitleText": "定时测量",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/ecgFull",
+			"style": {
+				"navigationBarTitleText": "ECG",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/report_all_type/report_all_type",
+			"style": {
+				"navigationBarTitleText": "报告",
+				"navigationBarBackgroundColor": "#dceefc",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/report_all_type/Smooth_BP_Data",
+			"style": {
+				"navigationBarTitleText": "无感血压数据",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/ECGdemo/ECGdemo",
+			"style": {
+				"navigationBarTitleText": "ECG",
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/Health_Summary",
+			"style": {
+				"navigationBarTitleText": "健康摘要",
+				"navigationBarBackgroundColor": "#EEF5FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/newatch/newwatchindex",
+			"style": {
+				"navigationBarTitleText": "新手表",
+				"navigationBarBackgroundColor": "#EEF5FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/newatch/health_data/health_data",
+			"style": {
+				"navigationBarTitleText": "Health data",
+				"navigationBarBackgroundColor": "#EEF5FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/newatch/query/query",
+			"style": {
+				"navigationBarTitleText": "Query",
+				"navigationBarBackgroundColor": "#EEF5FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/newatch/setting/setting",
+			"style": {
+				"navigationBarTitleText": "Setting",
+				"navigationBarBackgroundColor": "#EEF5FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/newatch/appController/appController",
+			"style": {
+				"navigationBarTitleText": "App Controller",
+				"navigationBarBackgroundColor": "#EEF5FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/newatch/deviceController/deviceController",
+			"style": {
+				"navigationBarTitleText": "Device Controller",
+				"navigationBarBackgroundColor": "#EEF5FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/newatch/ecg/ecg",
+			"style": {
+				"navigationBarTitleText": "ECG",
+				"navigationBarBackgroundColor": "#EEF5FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/newatch/ota/ota",
+			"style": {
+				"navigationBarTitleText": "OTA",
+				"navigationBarBackgroundColor": "#EEF5FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/newatch/collection_data/collection_data",
+			"style": {
+				"navigationBarTitleText": "Collection data",
+				"navigationBarBackgroundColor": "#EEF5FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/newatch/watch_face/watch_face",
+			"style": {
+				"navigationBarTitleText": "Watch face",
+				"navigationBarBackgroundColor": "#EEF5FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/newatch/log/log",
+			"style": {
+				"navigationBarTitleText": "Log",
+				"navigationBarBackgroundColor": "#EEF5FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/newatch/util/util",
+			"style": {
+				"navigationBarTitleText": "Util",
+				"navigationBarBackgroundColor": "#EEF5FB",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/BPMeasurement",
+			"style": {
+				"navigationBarTitleText": "测量血压",
+				"navigationBarBackgroundColor": "#2298F7",
+				"navigationBarTextStyle": "white",
+				"backgroundColor": "#F5FAFD"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/BPReader",
+			"style": {
+				"navigationBarTitleText": "扫描血压",
+				"navigationBarBackgroundColor": "#F1F7FE",
+				"navigationBarTextStyle": "black",
+				"backgroundColor": "#EAF4FE"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/bp-live-scan",
+			"style": {
+				"navigationBarTitleText": "实时扫描",
+				"navigationBarBackgroundColor": "#111111",
+				"navigationBarTextStyle": "white",
+				"backgroundColor": "#111111"
+			}
+		}
+
+	],
+
+	"globalStyle": {
+		"pageOrientation": "portrait",
+		"navigationBarTitleText": "JakobLife",
+		"navigationBarTextStyle": "white",
+		"navigationBarBackgroundColor": "#000000",
+		"backgroundColor": "#F8F8F8",
+		"backgroundColorTop": "#F4F5F6",
+		"backgroundColorBottom": "#F4F5F6",
+		"scrollIndicator": "none",
+		"app-plus": {
+			"scrollIndicator": "none" //全局 在APP页面都不显示滚动条
+		}
+
+	},
+	"tabBar": {
+		"color": "#7A7E83",
+		"selectedColor": "#1296DB",
+		"borderStyle": "black",
+		"backgroundColor": "#fff",
+		"list": [{
+				"pagePath": "pages/tabBar/main/Main",
+				"iconPath": "/static/image/main_2.png",
+				"selectedIconPath": "/static/image/main_1.png",
+				"text": "首页"
+			},
+			{
+				"pagePath": "pages/tabBar/tendency/Tendency",
+				"iconPath": "static/image/qushi2.png",
+				"selectedIconPath": "static/image/qushi1.png",
+				"text": "趋势"
+			},
+			{
+				"pagePath": "pages/tabBar/device/Equipment_management",
+				"iconPath": "/static/icons/add2.png",
+				"selectedIconPath": "/static/icons/add.png",
+				"text": "设备"
+			},
+			{
+				"pagePath": "pages/tabBar/share/Share",
+				"iconPath": "/static/image/gongxiang2.png",
+				"selectedIconPath": "/static/image/gongxiang1.png",
+				"text": "共享"
+			}, {
+				"pagePath": "pages/tabBar/my/My",
+				"iconPath": "/static/image/my2.png",
+				"selectedIconPath": "/static/image/my1.png",
+				"text": "更多"
+			}
+		]
+	},
+	"condition": { //模式配置，仅开发期间生效
+		"current": 0, //当前激活的模式(list 的索引项)
+		"list": [{
+			"name": "", //模式名称
+			"path": "", //启动页面，必选
+			"query": "" //启动参数，在页面的onLoad函数里面得到
+		}]
+	}
+}

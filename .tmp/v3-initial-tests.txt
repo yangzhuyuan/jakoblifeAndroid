@@ -1,0 +1,607 @@
+✔ BP settings are opt-in, save independently and disabling retains times without touching medication (158.106ms)
+✔ BP rejects overlapping active times and invalid dates before writing, but allows disjoint weekdays (2.697ms)
+✔ notification history, checks and schedules use distinct server records, replay is idempotent (2.4103ms)
+✔ real BP measurements only retain legacy history and never fill manual checkboxes (1.6856ms)
+✔ out-of-order retries cannot restore an older manual completion after undo (2.1119ms)
+✔ legacy grouped checks flatten using latest per-medicine status (1.5454ms)
+✔ BP and medication keepalive owners are independent and account-scoped (1.7575ms)
+✔ runtime acknowledges a native action only after both check and history server saves succeed (2.7971ms)
+✔ manual BP and medication checks persist without the new native module, with independent undo and history (3.1671ms)
+✔ a missing native plugin or a rejected native plan cannot block manual server records (3.3834ms)
+✔ manual cloud fallback still reports server failure and does not fabricate a successful check (2.1883ms)
+✔ account changes during a check cannot write the previous tap to the next account (5.4763ms)
+✔ native success followed by cloud failure retains its event without writing a second manual history (1.922ms)
+✔ snoozing still requires native notification support and cannot create a fake server-only reminder (1.6349ms)
+✔ native BP notification taps are acknowledged without fabricating a completion or history entry (2.1982ms)
+✔ ignoring a medication popup schedules native follow-ups with current translations without checking it (5.6208ms)
+✔ medication notification tap taken preserves the original occurrence through the runtime (2.3888ms)
+✔ medication notification tap once preserves the original occurrence through the runtime (1.9074ms)
+✔ medication notification tap stop preserves the original occurrence through the runtime (2.1224ms)
+✔ native due events reach the foreground prompt once even when reminder history cannot sync (3.6538ms)
+✔ bp popup confirmation persists the occurrence and refreshes reminder checkboxes (2.6975ms)
+✔ medication popup confirmation persists the occurrence and refreshes reminder checkboxes (2.2953ms)
+✔ home checkbox uses the real runtime fallback and reloads checked/unchecked state without failure toast (2.9777ms)
+✔ normal arriving during a checkbox save replays once after rollback (5.2102ms)
+✔ normal arriving during a checkbox save stays suppressed after success (6.168ms)
+✔ follow-up arriving during a checkbox save replays once after rollback (2.638ms)
+✔ follow-up arriving during a checkbox save stays suppressed after success (2.6612ms)
+✔ normal-popup completion suppresses all remaining medication follow-up popups for that time (3.3391ms)
+✔ home completion suppresses all remaining medication follow-up popups for that time (4.3433ms)
+✔ plan completion suppresses all remaining medication follow-up popups for that time (2.829ms)
+✔ home-after-ignore completion suppresses all remaining medication follow-up popups for that time (2.8788ms)
+✔ plan-after-ignore completion suppresses all remaining medication follow-up popups for that time (3.786ms)
+✔ account switch during a pending event sync never acknowledges or saves for the new account (1.9089ms)
+✔ runtime retains every configured BP time despite a real same-day measurement (1.7803ms)
+✔ historical, incomplete and absent BP data do not cancel today (4.4075ms)
+✔ logout removes only BP keepalive ownership and suppresses late measurement callbacks (1.8557ms)
+✔ successful BP upload observation preserves request semantics and excludes unrelated/failed/old readings (32.8039ms)
+✔ BP page starts disabled without writing defaults and adds a non-overlapping time (10.3863ms)
+✔ BP page saves edited time/repeat settings separately; failed save keeps edits available (2.1036ms)
+✔ BP page cannot write a previously loaded account after account/server changes (1.5023ms)
+✔ legacy BP settings default to system sound and unsupported selections never reach the server (1.4054ms)
+✔ BP sound selection, preview and settings are per reminder and persist without changing medication (1.8309ms)
+✔ BP native plan retains selected sounds and localized channel labels without replacing medication plans (1.5874ms)
+✔ BP warns on old modules and routes blocked sound channels to the BP settings entry (1.7453ms)
+✔ BP sound warnings target the affected alarm category or system volume without touching schedules (2.6114ms)
+✔ reminder name labels, placeholder and validation text use the requested Chinese and English terms (0.0651ms)
+✔ BP reminders select latest paired reading in each +/-30-minute window, excluding all other readings (86.5639ms)
+✔ without BP reminders use earliest pre-medication reading and latest midday/evening reading (2.1034ms)
+✔ a reading matched by overlapping reminders or repeated API rows counts once (1.273ms)
+✔ today keeps actual readings in time order while seven days averages the same selected readings by day (1.4112ms)
+✔ each of the seven days uses its weekday schedule and excludes days outside the range (1.4947ms)
+✔ an active BP plan without an occurrence today does not fall back to unrelated midday readings (1.1803ms)
+✔ all enabled medication times contribute pre-reminder readings, respecting weekdays (1.2342ms)
+✔ summary-only, untimed, invalid and unpaired readings cannot enter the filtered report (1.5625ms)
+✔ default today excludes yesterday, future readings and cross-midnight window spillover (1.6833ms)
+✔ timestamps, date/time strings, JSON objects and multiple row sources are handled without overwriting the day (1.5761ms)
+✔ report defaults to today and reads only reminder settings plus pressure, with no configuration writes (2.877ms)
+✔ disabled BP master switch uses medication/midday/evening selection (1.6705ms)
+✔ failed reminder settings never fall back to all-pressure averages (1.6643ms)
+✔ late responses after account changes never display the previous account data (1.2135ms)
+✔ range choices are only today and seven days, including accounts with a saved 30-day preference (51.1951ms)
+✖ new settings use the scan endpoints and headers with only their own dataType (118.265ms)
+✖ saving then leaving still persists the independently stored analysis choice (1.0754ms)
+✖ zh-CN: saving enabled medication without BP shows the translated suggestion after both independent saves (1.0512ms)
+✖ en-US: saving enabled medication without BP shows the translated suggestion after both independent saves (0.846ms)
+✖ BP suggestion checks effective settings and does not mistake failed reads for an unset reminder (1.4686ms)
+✖ BP advice cannot appear after account while its read is pending (0.8187ms)
+✖ BP advice cannot appear after server while its read is pending (0.8932ms)
+✖ BP advice cannot appear after leave while its read is pending (0.8858ms)
+✖ iOS capacity and sound permission warnings preserve server saves and explain the required action (0.9742ms)
+✖ superseded iOS sync does not mark the newer notification schedule as failed (0.9656ms)
+✖ audible Android reminders with silent channels or zero volume show a warning and open the affected settings (0.8809ms)
+✖ notification and alarm permissions retain priority over sound warnings, while iOS opens app settings (1.2107ms)
+✖ saving edits, disabled schedules and an empty list replaces only the medication configuration (0.8198ms)
+✖ invalid fields never reach the save endpoint (0.881ms)
+✖ existing medication reminders and times survive loading and saving without truncation (0.8115ms)
+✖ multi-reminder handlers remain usable when the commented controls are restored (0.7604ms)
+✖ an empty account retry creates one disabled draft without arming or saving it (0.7861ms)
+✖ failed, malformed or unrelated server reads cannot become an editable empty configuration (0.7791ms)
+✖ a failed initial load can be retried without dropping server records (1.0422ms)
+✖ page creates schedules, edits times/days, saves and reloads the server result (0.8015ms)
+✖ time selection keeps both columns and rejects the reported hour-only value (0.758ms)
+✖ confirming midnight replaces 08:00 and survives save, notification sync and reopening (0.7814ms)
+✖ invalid forms and server failures retain unsaved edits and do not claim success (0.8307ms)
+✖ rapid save taps send once and editing is locked until completion (0.7593ms)
+✖ account changes reject stale loads and prevent writes with previous credentials (0.7511ms)
+✖ a late save after leaving, account switching or server switching cannot update the page (1.0754ms)
+✖ a changed server cannot receive a save and logged-out visits issue no requests (0.7864ms)
+✔ bp: a click immediately advances home to the next empty slot while retaining the checked list row (183.8538ms)
+✔ reaching 09:00 advances an unchecked 08:00 reminder without fabricating a list completion (2.713ms)
+✔ checking the last time retains that checked slot today, and tomorrow starts empty (2.4407ms)
+✔ zh-CN bp: labels follow time, optimistic checks, undo and the next day (3.128ms)
+✔ zh-CN medication: labels follow time, optimistic checks, undo and the next day (2.7508ms)
+✔ en-US bp: labels follow time, optimistic checks, undo and the next day (2.8102ms)
+✔ en-US medication: labels follow time, optimistic checks, undo and the next day (2.6391ms)
+✔ a failed medication check restores the overdue label across home and plan without clearing the schedule (2.429ms)
+✔ several quick checks are independent and the same pending slot cannot be submitted twice (2.3011ms)
+✔ a failed save rolls back its own slot in every view without erasing another successful check (2.5377ms)
+✔ stale dashboard reads cannot flicker a pending or just-saved check back to unchecked (1.9858ms)
+✔ old day-completion records cannot check or block new BP times, and undo remains per occurrence (2.4253ms)
+✔ a later server update can replace a completed optimistic overlay (2.1779ms)
+✔ switching accounts clears optimistic state and late old-account results cannot populate the new view (1.6714ms)
+✔ bp: confirming 17:00 before it is due retains 17:00 instead of skipping to 18:00 (4.0659ms)
+✔ medication: confirming 17:00 before it is due retains 17:00 instead of skipping to 18:00 (5.0748ms)
+✔ zh-CN bp: before-time confirmation uses its own translated message (2.3017ms)
+✔ zh-CN medication: before-time confirmation uses its own translated message (1.8095ms)
+✔ en-US bp: before-time confirmation uses its own translated message (1.908ms)
+✔ en-US medication: before-time confirmation uses its own translated message (1.7488ms)
+✔ confirmation after account cannot save an old reminder (2.1801ms)
+✔ confirmation after server cannot save an old reminder (2.4378ms)
+✔ confirmation after leave cannot save an old reminder (1.8283ms)
+✔ relocated reminder components, imports, routes and JPG assets resolve without old production paths (276.1625ms)
+ℹ tests 112
+ℹ suites 0
+ℹ pass 85
+ℹ fail 27
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 705.7225
+
+✖ failing tests:
+
+test at tests\medication-reminder.test.cjs:68:1
+✖ new settings use the scan endpoints and headers with only their own dataType (118.265ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:69:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests\medication-reminder.test.cjs:90:1
+✖ saving then leaving still persists the independently stored analysis choice (1.0754ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:91:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:101:39
+✖ zh-CN: saving enabled medication without BP shows the translated suggestion after both independent saves (1.0512ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:102:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:101:39
+✖ en-US: saving enabled medication without BP shows the translated suggestion after both independent saves (0.846ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:102:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:116:1
+✖ BP suggestion checks effective settings and does not mistake failed reads for an unset reminder (1.4686ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:125:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:133:50
+✖ BP advice cannot appear after account while its read is pending (0.8187ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:134:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:133:50
+✖ BP advice cannot appear after server while its read is pending (0.8932ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:134:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:133:50
+✖ BP advice cannot appear after leave while its read is pending (0.8858ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:134:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:143:1
+✖ iOS capacity and sound permission warnings preserve server saves and explain the required action (0.9742ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:149:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:158:1
+✖ superseded iOS sync does not mark the newer notification schedule as failed (0.9656ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:159:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:165:1
+✖ audible Android reminders with silent channels or zero volume show a warning and open the affected settings (0.8809ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:167:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:180:1
+✖ notification and alarm permissions retain priority over sound warnings, while iOS opens app settings (1.2107ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:181:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:195:1
+✖ saving edits, disabled schedules and an empty list replaces only the medication configuration (0.8198ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:196:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:207:1
+✖ invalid fields never reach the save endpoint (0.881ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:208:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:218:1
+✖ existing medication reminders and times survive loading and saving without truncation (0.8115ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:219:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:242:1
+✖ multi-reminder handlers remain usable when the commented controls are restored (0.7604ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:243:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:255:1
+✖ an empty account retry creates one disabled draft without arming or saving it (0.7861ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:256:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:269:1
+✖ failed, malformed or unrelated server reads cannot become an editable empty configuration (0.7791ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:273:15)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:283:1
+✖ a failed initial load can be retried without dropping server records (1.0422ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:284:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:296:1
+✖ page creates schedules, edits times/days, saves and reloads the server result (0.8015ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:297:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:323:1
+✖ time selection keeps both columns and rejects the reported hour-only value (0.758ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:324:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:334:1
+✖ confirming midnight replaces 08:00 and survives save, notification sync and reopening (0.7814ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:335:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:351:1
+✖ invalid forms and server failures retain unsaved edits and do not claim success (0.8307ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:353:15)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:368:1
+✖ rapid save taps send once and editing is locked until completion (0.7593ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:369:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:386:1
+✖ account changes reject stale loads and prevent writes with previous credentials (0.7511ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:387:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:400:1
+✖ a late save after leaving, account switching or server switching cannot update the page (1.0754ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:402:15)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+
+test at tests\medication-reminder.test.cjs:418:1
+✖ a changed server cannot receive a save and logged-out visits issue no requests (0.7864ms)
+  evalmachine.<anonymous>:15
+  			MedicationDrugFields,
+  			^
+  
+  ReferenceError: MedicationDrugFields is not defined
+      at evalmachine.<anonymous>:15:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:57:6)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-reminder.test.cjs:419:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)

@@ -1,0 +1,16 @@
+{
+  "name": "Jakob吃药提醒",
+  "id": "Jakob-MedicationReminder",
+  "version": "1.0.0",
+  "description": "独立的服药定时通知和提示音",
+  "_dp_type": "nativeplugin",
+  "_dp_nativeplugin": {
+    "android": {
+      "plugins": [{ "type": "module", "name": "Jakob-MedicationReminder", "class": "com.jakob.medication.MedicationModule" }],
+      "integrateType": "aar",
+      "minSdkVersion": 23,
+      "permissions": ["android.permission.POST_NOTIFICATIONS", "android.permission.SCHEDULE_EXACT_ALARM", "android.permission.RECEIVE_BOOT_COMPLETED", "android.permission.VIBRATE"],
+      "dependencies": ["com.alibaba:fastjson:1.2.83"]
+    }
+  }
+}

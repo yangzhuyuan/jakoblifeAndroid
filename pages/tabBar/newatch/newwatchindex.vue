@@ -1,13 +1,46 @@
 <template>
 	<view class="page">
 		<view class="row" v-show="showListView">
-			<button class="button" size="mini" @click="startScan()">开始扫描</button>
+			<button class="button" size="mini" :disabled="scanning || connecting"
+				@click="startScan()">{{ scanning ? '扫描中…' : '开始扫描' }}</button>
+			<button class="button" size="mini"
+				@click="broadcastListening ? stopUniBleBroadcast() : startUniBleBroadcast()">{{ broadcastListening ? '停止监听' : '监听广播' }}</button>
 		</view>
 		<view class="row">
 			<text>日志</text>
 		</view>
 		<view class="row" v-show="!showListView && message">
 			<text class="log-text">{{ message }}</text>
+		</view>
+		<view class="broadcast-data" v-if="showListView && (broadcastListening || broadcastPacket)">
+			<text>广播设备：{{ broadcastDeviceId }}</text>
+			<text>{{ broadcastListening ? '监听中' : '已停止监听' }}，已接收 {{ broadcastPacketCount }} 包</text>
+			<template v-if="broadcastPacket">
+				<text>最近接收：{{ broadcastPacket.receivedAt }}，RSSI：{{ broadcastPacket.RSSI }}</text>
+				<view v-if="broadcastPacket.parsed" class="broadcast-values">
+					<text>血压－收缩压（高压）：{{ broadcastPacket.parsed.systolic }} mmHg</text>
+					<text>血压－舒张压（低压）：{{ broadcastPacket.parsed.diastolic }} mmHg</text>
+					<text>心率：{{ broadcastPacket.parsed.heartRate }} 次/分</text>
+					<text>血氧：{{ broadcastPacket.parsed.bloodOxygen }}%；体温：{{ broadcastPacket.parsed.temperatureCelsius.toFixed(2) }}
+						℃</text>
+					<text>步数：{{ broadcastPacket.parsed.steps }} 步；里程：{{ broadcastPacket.parsed.distanceMeters }}
+						米</text>
+					<text>睡眠：{{ broadcastPacket.parsed.sleepHours }} 小时；卡路里：{{ broadcastPacket.parsed.calories }}
+						kcal</text>
+					<text>电量：{{ broadcastPacket.parsed.batteryPercent }}%</text>
+					<text>公司
+						ID：{{ broadcastPacket.parsed.companyId }}；协议字段：{{ broadcastPacket.parsed.protocolVersionHex }}；固件：{{ broadcastPacket.parsed.firmwareVersion }}</text>
+					<text>圈号：{{ broadcastPacket.parsed.ringNumber }}；颜色索引：{{ broadcastPacket.parsed.colorIndex }}；预留：{{ broadcastPacket.parsed.reservedHex }}</text>
+					<text selectable>MAC1（微信运动）：{{ broadcastPacket.parsed.mac1 }}</text>
+				</view>
+				<text v-else class="broadcast-parse-error">{{ broadcastPacket.parseError }}</text>
+				<text v-if="broadcastPacket.parseWarning"
+					class="broadcast-parse-error">{{ broadcastPacket.parseWarning }}</text>
+				<text selectable>厂商数据（HEX）：{{ broadcastPacket.advertisDataHex || '本包无厂商数据' }}</text>
+				<text v-for="(value, uuid) in broadcastPacket.serviceDataHex" :key="uuid" selectable>服务
+					{{ uuid }}（HEX）：{{ value || '空' }}</text>
+			</template>
+			<text v-else>等待设备发送广播数据…</text>
 		</view>
 		<view class="row" v-show="showListView">
 			<text>设备列表</text>
@@ -25,6 +58,18 @@
 				</view>
 			</view>
 		</scroll-view>
+		<api-v2-health-panel v-if="!showListView" ref="apiV2Health" :device-id="apiV2DeviceId" :ready="apiV2Ready"
+			:active="apiV2Active" :to-plain-object="javaMapToObject" />
+		<view v-if="!showListView" class="health-monitor-settings">
+			<text>血压定时测量</text>
+			<view class="row">
+				<input class="monitor-interval" type="number" v-model="bpMonitorInterval" :disabled="bpMonitorBusy" />
+				<text>分钟（1–60）</text>
+				<button size="mini" :disabled="!apiV2Ready || !apiV2Active || bpMonitorBusy"
+					@click="setBloodPressureInterval">{{ bpMonitorBusy ? '设置中…' : '设置间隔' }}</button>
+			</view>
+			<text class="monitor-message">{{ bpMonitorMessage }}</text>
+		</view>
 		<scroll-view class="border list" scroll-y v-show="!showListView">
 			<view v-for="(item, index) in deviceInfoList" :key="index" class="list-item"
 				@click="deviceInfoItemClick(index)">
@@ -38,6 +83,46 @@
 	import {
 		requireYcBle
 	} from './util/ycBleAliases.js'
+	import ApiV2HealthPanel from './components/ApiV2HealthPanel.vue'
+	import {
+		normalizeApiV2Result,
+		subscribeApiV2Event,
+		prepareApiV2Events,
+		logApiV2Data
+	} from './util/ycApiV2Health.js'
+
+	// API V2 第十五节：健康广播为原始事件 payload，不作为指令应答解析。
+	const API_V2_HEALTH_EVENT_LABELS = {
+		deviceRealStep: '步数',
+		deviceRealSport: '运动数据',
+		deviceInfo: '设备状态',
+		deviceHealthDataMeasureStateChange: '测量状态与结果',
+		deviceRealHeartRate: '心率',
+		deviceRealBloodOxygen: '血氧',
+		deviceRealBloodPressure: '血压',
+		deviceRealTemperature: '体温',
+		deviceRealBloodGlucose: '血糖',
+		bloodData: '充气血压',
+		deviceSportStateChange: '运动状态',
+		deviceRealECG: 'ECG',
+		deviceMultiChannelPPGData: 'PPG'
+	}
+	// 当前 Android 插件由本页接管原生回调，复用已解析数据检测，不另行注册或覆盖回调。
+	const API_V2_NATIVE_REAL_EVENTS = {
+		1536: 'deviceRealStep',
+		1537: 'deviceRealHeartRate',
+		1538: 'deviceRealBloodOxygen',
+		1539: 'deviceRealBloodPressure',
+		1541: 'deviceRealECG',
+		1542: 'deviceRealSport',
+		1551: 'deviceMultiChannelPPGData'
+	}
+	const API_V2_NATIVE_DEVICE_EVENTS = {
+		1036: 'deviceSportStateChange',
+		1038: 'deviceHealthDataMeasureStateChange',
+		1040: 'bloodData',
+		1043: 'deviceHealthDataMeasureStateChange'
+	}
 
 	const DEVICE_MENU = [{
 			text: '1.DisConnect Device'
@@ -250,13 +335,21 @@
 	let androidPushRegistered = false
 	let androidBleStateRegistered = false
 	let androidPushReady = false
-	let globalEventBound = false
+	let currentWatchPage = null
 	let globalEvent = null
 	let connectReadyTimer = null
 	let rwOkRetryTimer = null
 	let healthQueryTimer = null
 	let pendingQueryTypes = []
 	let lastStepToastAt = 0
+	const UNI_BLE_BROADCAST_DEVICE_ID = '07:43:00:00:78:72'
+	// 部分 App 基座没有 offBluetoothDeviceFound，保留一个不持有页面的转发回调。
+	let uniBleBroadcastListener = null
+	let uniBleBroadcastReceiver = null
+
+	function forwardUniBleBroadcast(result) {
+		if (uniBleBroadcastReceiver) uniBleBroadcastReceiver(result)
+	}
 	/** 是否已在 ReadWriteOK(10) 下重试过心率/血氧实时上传 */
 	let realUploadRetriedOnRwOk = false
 	/** type -> 最近一条记录指纹，推送触发拉取后用于去重提示 */
@@ -280,25 +373,659 @@
 	}
 
 	export default {
+		components: {
+			ApiV2HealthPanel
+		},
 		data() {
 			return {
+				apiV2DeviceId: '',
+				apiV2Ready: false,
+				apiV2Active: false,
+				bpMonitorInterval: '20',
+				bpMonitorBusy: false,
+				bpMonitorMessage: '',
+				scanning: false,
+				connecting: false,
 				deviceList: [],
 				deviceInfoList: DEVICE_MENU,
 				showListView: true,
 				message: '',
+				broadcastListening: false,
+				broadcastDeviceId: UNI_BLE_BROADCAST_DEVICE_ID,
+				broadcastPacket: null,
+				broadcastPacketCount: 0,
 				blutoothStatus: 0
 			}
 		},
+		watch: {
+			apiV2DeviceId() {
+				this._bpMonitorRequest = null
+				this.bpMonitorBusy = false
+				const interval = this.readHealthMonitorInterval(this.apiV2DeviceId)
+				this.bpMonitorInterval = String(interval || 20)
+				this.bpMonitorMessage = interval ? '已保存间隔：' + interval + ' 分钟' : ''
+			}
+		},
 		onShow() {
+			this._watchDisposed = false
+			currentWatchPage = this
+			this.apiV2Active = true
+			this.apiV2DeviceId = String(identifier || '')
+			this._uniBleBroadcastActive = true
+			this._uniBleNotifyDisposed = false
 			this.initMethods()
 			if (!androidPushReady) {
 				this.showListView = true
+			} else {
+				this.apiV2Ready = !this.isAndroid() || this.isAndroidBleReady(this.getNativeConnectState())
+				this.startUniBleNotify()
+				this.startApiV2HealthEvents()
 			}
 		},
+		onHide() {
+			this.apiV2Active = false
+			this.stopApiV2HealthEvents()
+			this._uniBleBroadcastActive = false
+			this.stopUniBleBroadcast()
+		},
+		onUnload() {
+			this._watchDisposed = true
+			this.stopApiV2HealthEvents()
+			this._connectGeneration = (this._connectGeneration || 0) + 1
+			if (currentWatchPage === this) currentWatchPage = null;
+			(this._bleStateUnsubscribers || []).forEach(unsubscribe => unsubscribe())
+			this._bleStateUnsubscribers = null
+			this.clearWatchTimers()
+			this.apiV2Active = false
+			this._uniBleBroadcastActive = false
+			this.stopUniBleBroadcast()
+			this._uniBleNotifyDisposed = true
+			this.stopUniBleNotify()
+		},
 		methods: {
+			readHealthMonitorInterval(deviceId = identifier) {
+				if (!deviceId) return null
+				const cached = this._healthMonitorIntervals && this._healthMonitorIntervals[deviceId]
+				if (cached) return cached
+				try {
+					const value = Number(uni.getStorageSync('ycHealthMonitorInterval:' + deviceId))
+					return Number.isInteger(value) && value >= 1 && value <= 60 ? value : null
+				} catch (_) {
+					return null
+				}
+			},
+			async setBloodPressureInterval() {
+				if (!this.apiV2Ready || !this.apiV2Active || this.bpMonitorBusy || this._uniBleDisconnecting)
+				return false
+				const text = String(this.bpMonitorInterval).trim()
+				const interval = /^\d+$/.test(text) ? Number(text) : NaN
+				if (!Number.isInteger(interval) || interval < 1 || interval > 60) {
+					this.bpMonitorMessage = '请输入 1–60 分钟的整数间隔';
+					return false
+				}
+				const request = {
+					deviceId: identifier,
+					generation: this._connectGeneration || 0
+				}
+				this._bpMonitorRequest = request
+				this.bpMonitorBusy = true
+				this.bpMonitorMessage = '正在设置血压定时间隔…'
+				try {
+					const result = await this.callWatchPlugin('setDeviceHealthMonitoringMode', [
+						[1, interval]
+					])
+					// 所附 Android 插件把实际状态放在 data（0/1/2），外层 code 固定为 0。
+					if (this.isAndroid() && result.code === 0 && [1, 2, '1', '2'].includes(result.data)) result.code =
+						Number(result.data)
+					logApiV2Data('血压定时间隔 ' + interval + ' 分钟 device=' + request.deviceId, result)
+					if (this._bpMonitorRequest !== request || !this.isCurrentWatchRequest(request.generation, request
+							.deviceId)) return false
+					if (result.code !== 0) {
+						this.bpMonitorMessage = result.message || '设置失败，返回码：' + result.code;
+						return false
+					}
+					if (!this._healthMonitorIntervals) this._healthMonitorIntervals = {}
+					this._healthMonitorIntervals[request.deviceId] = interval
+					this.bpMonitorMessage = '已设置：每 ' + interval + ' 分钟测量一次'
+					try {
+						uni.setStorageSync('ycHealthMonitorInterval:' + request.deviceId, interval)
+					} catch (error) {
+						console.warn('[monitor] 保存间隔失败', error)
+					}
+					return true
+				} finally {
+					if (this._bpMonitorRequest === request) {
+						this._bpMonitorRequest = null;
+						this.bpMonitorBusy = false
+					}
+				}
+			},
+			startApiV2HealthEvents() {
+				if (!this.apiV2Active || !this.apiV2DeviceId || this._watchDisposed || this._uniBleDisconnecting) return
+				// 仅日志监听允许已建立 GATT 连接的状态，测量按钮仍等待 ReadWriteOK(10)。
+				if (!this.apiV2Ready && !(this.isAndroid() && this.isAndroidGattConnected(this.getNativeConnectState())))
+					return
+				const deviceId = this.apiV2DeviceId
+				const generation = this._connectGeneration || 0
+				const current = this._healthEventSession
+				if (current && current.deviceId === deviceId && current.generation === generation) return
+				this.stopApiV2HealthEvents()
+				const session = {
+					deviceId,
+					generation,
+					unsubscribers: []
+				}
+				this._healthEventSession = session
+				try {
+					prepareApiV2Events(ble, systemInfo)
+					if (!globalEvent) globalEvent = uni.requireNativePlugin('globalEvent')
+					Object.keys(API_V2_HEALTH_EVENT_LABELS).forEach(eventName => {
+						session.unsubscribers.push(subscribeApiV2Event(globalEvent, eventName, payload => {
+							if (this._healthEventSession === session) this.recordApiV2HealthEvent(
+								eventName, payload)
+						}))
+						console.log('[API V2 健康广播] 已订阅 ' + API_V2_HEALTH_EVENT_LABELS[eventName] + ' event=' +
+							eventName)
+					})
+					console.log('[API V2 健康广播] 已开始监听，设备=' + deviceId + '，等待设备上报数据')
+				} catch (error) {
+					this.stopApiV2HealthEvents()
+					console.warn('[API V2 健康广播] 监听失败', error)
+				}
+			},
+			stopApiV2HealthEvents() {
+				const session = this._healthEventSession
+				this._healthEventSession = null
+				if (session) {
+					session.unsubscribers.forEach(unsubscribe => unsubscribe())
+					console.log('[API V2 健康广播] 已停止监听，设备=' + session.deviceId)
+				}
+			},
+			recordApiV2HealthEvent(eventName, payload, source = 'globalEvent') {
+				const session = this._healthEventSession
+				if (!session || !eventName || !this.apiV2Active ||
+					this._uniBleDisconnecting || !this.isCurrentWatchRequest(session.generation, session.deviceId)) return
+				try {
+					// 单独打印整个回调数据；即使 JSON 序列化失败，也能查看原始 payload。
+					console.log('[API V2 广播原始数据] event=' + eventName + ' source=' + source + ' device=' + session.deviceId,
+						payload)
+					const data = typeof payload === 'string' ? payload : JSON.stringify(payload)
+					console.log('[API V2 健康广播] 收到数据 ' + (API_V2_HEALTH_EVENT_LABELS[eventName] || eventName) + ' event=' +
+						eventName +
+						' source=' + source + ' device=' + session.deviceId + ' data=' + data)
+				} catch (error) {
+					console.warn('[API V2 健康广播] 数据打印失败', eventName, error)
+				}
+			},
+			callWatchPlugin(method, args = [], timeoutMs = 10000) {
+				return new Promise(resolve => {
+					let settled = false
+					const timer = setTimeout(() => finish({
+						code: -1,
+						message: '蓝牙指令响应超时：' + method
+					}), timeoutMs)
+					const finish = raw => {
+						if (settled) return
+						settled = true
+						clearTimeout(timer)
+						resolve(normalizeApiV2Result(raw))
+					}
+					try {
+						if (!ble || typeof ble[method] !== 'function') finish({
+							code: -2,
+							message: '当前插件不支持：' + method
+						})
+						else ble[method](...args, finish)
+					} catch (error) {
+						finish({
+							code: -1,
+							message: error.message
+						})
+					}
+				})
+			},
+			isCurrentWatchRequest(generation, deviceId) {
+				return !this._watchDisposed && generation === (this._connectGeneration || 0) && deviceId === identifier
+			},
+			clearWatchTimers() {
+				this.clearConnectReadyTimer()
+				this.clearRwOkRetryTimer()
+				if (healthQueryTimer) clearTimeout(healthQueryTimer)
+				healthQueryTimer = null
+				pendingQueryTypes = [];
+				(this._watchTimers || []).forEach(timer => clearTimeout(timer))
+				this._watchTimers = []
+			},
+			deferWatchTask(callback, delay) {
+				const generation = this._connectGeneration || 0
+				const deviceId = identifier
+				if (!this._watchTimers) this._watchTimers = []
+				const timer = setTimeout(() => {
+					this._watchTimers = this._watchTimers.filter(value => value !== timer)
+					if (this.isCurrentWatchRequest(generation, deviceId) && !this._uniBleDisconnecting) callback()
+				}, delay)
+				this._watchTimers.push(timer)
+			},
+			invalidateWatchConnection() {
+				this.stopApiV2HealthEvents()
+				this._connectGeneration = (this._connectGeneration || 0) + 1
+				this.apiV2Ready = false
+				this.connecting = false
+				androidPushReady = false
+				realUploadRetriedOnRwOk = false
+				this.clearWatchTimers()
+				this.stopUniBleNotify()
+				this.showListView = true
+				uni.hideLoading()
+			},
+			syncConnectedDeviceSettings() {
+				const generation = this._connectGeneration || 0
+				const deviceId = identifier
+				const key = deviceId + ':' + generation
+				if (!this.apiV2Ready || this._settingsSyncedFor === key) return
+				this._settingsSyncedFor = key
+				this.callWatchPlugin('setDeviceSyncPhoneTime').then(res => {
+					if (this.isCurrentWatchRequest(generation, deviceId)) this.appendLog('[同步手机时间] ' + JSON
+						.stringify(res))
+				})
+				this.callWatchPlugin('setDeviceLanguage', [0x01]).then(res => {
+					if (this.isCurrentWatchRequest(generation, deviceId)) this.appendLog('[设置语言] ' + JSON
+						.stringify(res))
+				})
+			},
+			parseUniBleBroadcastV2(bytes) {
+				const invalid = error => ({
+					values: null,
+					error
+				})
+				if (!Array.isArray(bytes) || bytes.some(value => !Number.isInteger(value) || value < 0 || value > 255)) {
+					return invalid('厂商数据格式无效，保留原始数据。')
+				}
+				if (bytes.length < 29) return invalid('厂商数据不足 29 字节，暂不解析（当前 ' + bytes.length + ' 字节）。')
+				// 按提供的 V2 示例：10 78 E8 03 75 01 02 01 ...，偏移从公司 ID 开始。
+				// 公司 ID 不匹配时只提示，后续字段仍按原偏移解析。
+				// 文档标题为 V2，但包内“协议版本”字段明确为 01。
+				if (bytes[5] !== 0x01) return invalid('暂不支持此协议版本：0x' + bytes[5].toString(16).toUpperCase())
+				if ((bytes[4] & 0x0f) > 9 || bytes[22] > 99) return invalid('睡眠或体温的小数字段不符合 V2 规则，保留原始数据。')
+				const uint16LE = offset => bytes[offset] | (bytes[offset + 1] << 8)
+				const hexByte = value => ('0' + value.toString(16)).slice(-2).toUpperCase()
+				const companyId = '0x' + hexByte(bytes[0]) + hexByte(bytes[1])
+				return {
+					values: {
+						companyId,
+						distanceMeters: uint16LE(2),
+						sleepHours: (bytes[4] >> 4) + (bytes[4] & 0x0f) / 10,
+						protocolVersionHex: hexByte(bytes[5]),
+						firmwareVersionCode: uint16LE(6),
+						firmwareVersion: 'V' + bytes[7] + '.' + String(bytes[6]).padStart(2, '0'),
+						ringNumber: bytes[8],
+						colorIndex: bytes[9],
+						reservedHex: '0x' + hexByte(bytes[10]) + hexByte(bytes[11]),
+						systolic: bytes[12],
+						diastolic: bytes[13],
+						steps: uint16LE(14),
+						heartRate: bytes[16],
+						bloodOxygen: bytes[17],
+						calories: uint16LE(18),
+						batteryPercent: bytes[20],
+						temperatureCelsius: Number((bytes[21] + bytes[22] / 100).toFixed(2)),
+						mac1: bytes.slice(23, 29).map(hexByte).join(':')
+					},
+					error: '',
+					warning: companyId === '0x1078' ? '' : '公司 ID 与示例不同，已按 V2 格式继续解析。'
+				}
+			},
+			// 广播包通过设备发现接收，不建立 GATT 连接、不订阅特征值。
+			startUniBleBroadcast() {
+				if (!this._uniBleBroadcastActive || !this.showListView || this._uniBleBroadcastSession) return
+				const session = {
+					cancelled: false,
+					ownsDiscovery: false,
+					listener: null
+				}
+				this._uniBleBroadcastSession = session
+				this.broadcastListening = true
+				this.broadcastPacket = null
+				this.broadcastPacketCount = 0
+				const active = () => this._uniBleBroadcastActive && this._uniBleBroadcastSession === session && !session
+					.cancelled
+				const request = (method, options = {}) => new Promise((resolve, reject) => {
+					if (!active()) return reject(new Error('广播监听已停止'))
+					method.call(uni, {
+						...options,
+						success: resolve,
+						fail: reject
+					})
+				})
+				const toBytes = value => {
+					if (!value) return []
+					const bytes = ArrayBuffer.isView(value) ?
+						new Uint8Array(value.buffer, value.byteOffset, value.byteLength) : new Uint8Array(value)
+					return Array.from(bytes)
+				}
+				const hex = bytes => bytes.map(byte => ('0' + byte.toString(16)).slice(-2).toUpperCase()).join(' ')
+				// 上一次扫描彻底停止后才开始，避免迟到的回调停止新扫描。
+				session.promise = (this._uniBleBroadcastStopped || Promise.resolve()).then(async () => {
+					if (!active()) return
+					try {
+						if (this.isAndroid() && typeof plus !== 'undefined' && plus.android) {
+							const permissions = parseInt(plus.os.version, 10) >= 12 ? [
+								'android.permission.BLUETOOTH_SCAN', 'android.permission.BLUETOOTH_CONNECT'
+							] : Array.from(new Set(ANDROID_LOCATION_PERMISSIONS))
+							await new Promise((resolve, reject) => {
+								plus.android.requestPermissions(permissions, result => {
+									const denied = [...(result.deniedPresent || []), ...(result
+										.deniedAlways || [])]
+									if (denied.length) reject(new Error('蓝牙扫描权限未授权：' + denied
+										.join(', ')))
+									else resolve()
+								}, reject)
+							})
+						}
+						await request(uni.openBluetoothAdapter)
+						const state = await request(uni.getBluetoothAdapterState)
+						if (!active()) return
+						session.listener = result => {
+							if (!active()) return
+							const devices = Array.isArray(result) ? result : (result && result.devices) ||
+								[]
+							devices.forEach(device => {
+								const deviceId = String(device && device.deviceId || '').trim()
+									.replace(/-/g, ':').toUpperCase()
+								if (deviceId !== UNI_BLE_BROADCAST_DEVICE_ID) return
+								const advertisDataBytes = toBytes(device.advertisData)
+								const decoded = this.parseUniBleBroadcastV2(advertisDataBytes)
+								const serviceDataBytes = {}
+								const serviceDataHex = {}
+								Object.keys(device.serviceData || {}).forEach(uuid => {
+									serviceDataBytes[uuid] = toBytes(device.serviceData[
+										uuid])
+									serviceDataHex[uuid] = hex(serviceDataBytes[uuid])
+								})
+								const packet = {
+									receivedAt: new Date().toLocaleTimeString(),
+									deviceId: device.deviceId,
+									name: device.name || device.localName || '',
+									localName: device.localName || '',
+									RSSI: device.RSSI,
+									advertisDataBytes,
+									advertisDataHex: hex(advertisDataBytes),
+									parsed: decoded.values,
+									parseError: decoded.error,
+									parseWarning: decoded.warning || '',
+									advertisServiceUUIDs: device.advertisServiceUUIDs || [],
+									serviceDataBytes,
+									serviceDataHex
+								}
+								// 原始字节与本包解析结果一起保存，避免显示上一包的旧数值。
+								this.broadcastPacket = packet
+								this.broadcastPacketCount++
+								console.log('[uni BLE 广播] RX', packet)
+								if (packet.parsed) {
+									const values = packet.parsed
+									console.log('[uni BLE 广播] 数据名称与数值', {
+										'设备 ID': packet.deviceId,
+										'血压－收缩压（高压，mmHg）': values.systolic,
+										'血压－舒张压（低压，mmHg）': values.diastolic,
+										'心率（次/分）': values.heartRate,
+										'血氧（%）': values.bloodOxygen,
+										'体温（℃）': values.temperatureCelsius,
+										'步数（步）': values.steps,
+										'里程（米）': values.distanceMeters,
+										'睡眠（小时）': values.sleepHours,
+										'卡路里（kcal）': values.calories,
+										'电量（%）': values.batteryPercent
+									})
+								}
+							})
+						}
+						uniBleBroadcastReceiver = session.listener
+						if (!uniBleBroadcastListener) {
+							uni.onBluetoothDeviceFound(forwardUniBleBroadcast)
+							uniBleBroadcastListener = forwardUniBleBroadcast
+						}
+						if (!state.discovering) {
+							await request(uni.startBluetoothDevicesDiscovery, {
+								allowDuplicatesKey: true,
+								interval: 0
+							})
+							session.ownsDiscovery = true
+						}
+						if (active()) this.appendLog('[uni BLE 广播] ' + (state.discovering ?
+							'正在监听已有扫描任务的广播' : '已开始监听，无需连接设备'), {
+							deviceId: UNI_BLE_BROADCAST_DEVICE_ID
+						})
+					} catch (error) {
+						if (!active()) return
+						this.appendLog('[uni BLE 广播] 启动失败', error.errMsg || error.message || error)
+						this.stopUniBleBroadcast()
+					}
+				})
+				return session.promise
+			},
+			stopUniBleBroadcast() {
+				const session = this._uniBleBroadcastSession
+				if (!session) return this._uniBleBroadcastStopped || Promise.resolve()
+				this._uniBleBroadcastSession = null
+				this.broadcastListening = false
+				session.cancelled = true
+				if (session.listener && uniBleBroadcastReceiver === session.listener) {
+					uniBleBroadcastReceiver = null
+					if (uniBleBroadcastListener && typeof uni.offBluetoothDeviceFound === 'function') {
+						uni.offBluetoothDeviceFound(uniBleBroadcastListener)
+						uniBleBroadcastListener = null
+					}
+				}
+				this._uniBleBroadcastStopped = Promise.resolve(session.promise).then(() => {
+					// 只停止本页启动的扫描，不关闭蓝牙适配器或其他连接。
+					if (!session.ownsDiscovery) return
+					session.ownsDiscovery = false
+					return new Promise(resolve => {
+						try {
+							uni.stopBluetoothDevicesDiscovery({
+								fail: error => console.warn('[uni BLE 广播] 停止扫描失败', error),
+								complete: resolve
+							})
+						} catch (error) {
+							console.warn('[uni BLE 广播] 停止扫描失败', error)
+							resolve()
+						}
+					})
+				})
+				return this._uniBleBroadcastStopped
+			},
+			// 仅本页使用 uni 接收原始通知，YC 插件仍负责原有业务数据。
+			startUniBleNotify() {
+				const deviceId = String(identifier || '').trim()
+				if (!deviceId || this._uniBleNotifyDisposed || this._uniBleDisconnecting) return
+				if (this._uniBleNotifySession && this._uniBleNotifySession.deviceId === deviceId) {
+					return this._uniBleNotifySession.promise
+				}
+				this.stopUniBleNotify()
+				const session = {
+					deviceId,
+					cancelled: false,
+					ownsConnection: false,
+					listener: null
+				}
+				this._uniBleNotifySession = session
+				const active = () => this._uniBleNotifySession === session && !session.cancelled
+				const log = (message, data) => this.appendLog('[uni BLE] ' + message, data || {})
+				const request = (method, options = {}) => new Promise((resolve, reject) => {
+					if (!active()) return reject(new Error('通知监听已停止'))
+					try {
+						method.call(uni, {
+							...options,
+							success: result => {
+								if (method === uni.createBLEConnection) session.ownsConnection = true
+								if (!active()) {
+									this.closeUniBleNotifyConnection(session)
+									return reject(new Error('通知监听已停止'))
+								}
+								resolve(result || {})
+							},
+							fail: reject
+						})
+					} catch (error) {
+						reject(error)
+					}
+				})
+				session.listener = res => {
+					if (!active() || String(res.deviceId || '').toUpperCase() !== deviceId.toUpperCase()) return
+					const value = res.value
+					const bytes = Array.from(ArrayBuffer.isView(value) ?
+						new Uint8Array(value.buffer, value.byteOffset, value.byteLength) : new Uint8Array(value))
+					log('RX 收到通知', {
+						deviceId: res.deviceId,
+						serviceId: res.serviceId,
+						characteristicId: res.characteristicId,
+						length: bytes.length,
+						hex: bytes.map(byte => ('0' + byte.toString(16)).slice(-2).toUpperCase()).join(' '),
+						bytes
+					})
+				}
+				// 等待上一次连接关闭，防止迟到的回调关闭新连接。
+				session.promise = (this._uniBleNotifyStopped || Promise.resolve()).then(async () => {
+					if (!active()) return
+					try {
+						await request(uni.openBluetoothAdapter)
+						uni.onBLECharacteristicValueChange(session.listener)
+						let discovery
+						try {
+							discovery = await request(uni.getBLEDeviceServices, {
+								deviceId
+							})
+						} catch (error) {
+							if (!active()) return
+							if (![10002, 10006].includes(Number(error.errCode))) throw error
+							// SDK 的连接不一定被 uni 管理，只有 uni 未连接时才补建连接。
+							log('建立 uni 通知连接', {
+								deviceId
+							})
+							try {
+								await request(uni.createBLEConnection, {
+									deviceId,
+									timeout: 10000
+								})
+							} catch (connectError) {
+								if (Number(connectError.errCode) !== 10010) throw connectError
+							}
+							discovery = await request(uni.getBLEDeviceServices, {
+								deviceId
+							})
+						}
+						log('服务列表', {
+							deviceId,
+							services: discovery.services || []
+						})
+						const subscribed = new Set()
+						for (const service of discovery.services || []) {
+							if (!active()) return
+							const serviceId = service.uuid
+							if (!serviceId) continue
+							try {
+								const result = await request(uni.getBLEDeviceCharacteristics, {
+									deviceId,
+									serviceId
+								})
+								log('特征值列表', {
+									deviceId,
+									serviceId,
+									characteristics: result.characteristics || []
+								})
+								for (const characteristic of result.characteristics || []) {
+									if (!active()) return
+									const properties = characteristic.properties || {}
+									const characteristicId = characteristic.uuid
+									if (!characteristicId || (!properties.notify && !properties.indicate))
+										continue
+									const key = (serviceId + '/' + characteristicId).toUpperCase()
+									if (subscribed.has(key)) continue
+									try {
+										await request(uni.notifyBLECharacteristicValueChange, {
+											deviceId,
+											serviceId,
+											characteristicId,
+											state: true
+										})
+										subscribed.add(key)
+										log('notify 开启成功', {
+											deviceId,
+											serviceId,
+											characteristicId
+										})
+									} catch (error) {
+										if (!active()) return
+										log('notify 开启失败', {
+											deviceId,
+											serviceId,
+											characteristicId,
+											...error
+										})
+									}
+								}
+							} catch (error) {
+								if (!active()) return
+								log('获取特征值失败', {
+									deviceId,
+									serviceId,
+									...error
+								})
+							}
+						}
+						if (!active()) return
+						log(subscribed.size ? '等待设备通知数据' : '没有成功订阅的通知特征值', {
+							deviceId,
+							count: subscribed.size
+						})
+						if (!subscribed.size) this.stopUniBleNotify()
+					} catch (error) {
+						if (!active()) return
+						// log('通知初始化失败', {
+						// 	deviceId,
+						// 	errCode: error.errCode,
+						// 	errMsg: error.errMsg || error.message
+						// })
+						this.stopUniBleNotify()
+					}
+				})
+				return session.promise
+			},
+			stopUniBleNotify() {
+				const session = this._uniBleNotifySession
+				if (!session) return
+				this._uniBleNotifySession = null
+				session.cancelled = true
+				if (typeof uni.offBLECharacteristicValueChange === 'function') {
+					uni.offBLECharacteristicValueChange(session.listener)
+				}
+				this.closeUniBleNotifyConnection(session)
+				this._uniBleNotifyStopped = Promise.resolve(session.promise).then(() => session.closePromise)
+			},
+			closeUniBleNotifyConnection(session) {
+				// 仅释放本页创建的 uni 连接，不关闭全局适配器或已有连接。
+				if (!session.ownsConnection) return
+				session.ownsConnection = false
+				session.closePromise = new Promise(resolve => {
+					const fail = error => {
+						console.warn('[uni BLE] 关闭通知连接失败', session.deviceId, error)
+						resolve()
+					}
+					try {
+						uni.closeBLEConnection({
+							deviceId: session.deviceId,
+							success: resolve,
+							fail
+						})
+					} catch (error) {
+						fail(error)
+					}
+				})
+			},
 			isValidScanDevice(item) {
-				const mac = String(item.macAddress || item.deviceIdentifier || '').trim()
-				return !!mac
+				const address = item && (this.isAndroid() ? item.macAddress : item.identifier || item.deviceIdentifier ||
+					item.macAddress)
+				return !!String(address || '').trim()
 			},
 			isAndroid() {
 				return systemInfo == 'android'
@@ -314,16 +1041,39 @@
 				}
 			},
 			initMethods() {
+				if (this._pluginInitPromise) return this._pluginInitPromise
 				this.isAndroidOrIOS()
-				ble = requireYcBle()
-				console.log('bluetooth-ycSdkPlugin插件调用initPluginchu开始初始化：', ble)
-				ble.initPlugin((res) => {
-					console.log('initPlugin', res.message)
-					// init 后再反射，YCBTClient 更容易加载到
-					// this.printNativeConstructors()
+				this._pluginInitPromise = new Promise(resolve => {
+					let settled = false
+					const timer = setTimeout(() => finish({
+						code: -1,
+						message: '蓝牙插件初始化超时'
+					}), 10000)
+					const finish = raw => {
+						if (settled) return
+						settled = true
+						clearTimeout(timer)
+						const result = normalizeApiV2Result(raw)
+						if (!this._watchDisposed) {
+							if (result.code === 0) this.bindGlobalBleEvent()
+							else this.appendLog(result.message || '蓝牙插件初始化失败')
+						}
+						resolve(result.code === 0)
+					}
+					try {
+						ble = requireYcBle();
+						ble.initPlugin(finish)
+					} catch (error) {
+						finish({
+							code: -1,
+							message: error.message
+						})
+					}
+				}).then(ready => {
+					if (!ready) this._pluginInitPromise = null
+					return ready
 				})
-				console.log('initPlugin初始化结束 end')
-				this.bindGlobalBleEvent()
+				return this._pluginInitPromise
 			},
 			/** 把原生类方法打印成和 uni 插件对象类似的 JSON */
 			dumpJavaClassMethods(className) {
@@ -422,21 +1172,23 @@
 			},
 			parsePluginBleState(res) {
 				if (res == null) return NaN
-				if (typeof res === 'number' || typeof res === 'string') return Number(res)
-				if (res.bluetoothStateChange != null) return Number(res.bluetoothStateChange)
-				if (res.data != null && typeof res.data !== 'object') return Number(res.data)
-				if (res.data && res.data.bluetoothStateChange != null) {
-					return Number(res.data.bluetoothStateChange)
+				if (typeof res === 'string') {
+					try {
+						res = JSON.parse(res)
+					} catch (_) {
+						return NaN
+					}
 				}
+				if (typeof res === 'number') return res
+				if (!res || (res.code !== undefined && Number(res.code) !== 0)) return NaN
+				if (res.bluetoothStateChange != null) return Number(res.bluetoothStateChange)
+				if (res.data != null) return this.parsePluginBleState(res.data)
 				return NaN
 			},
 			bindGlobalBleEvent() {
-				console.log('[globalEvent] bindGlobalBleEvent 进入, bound=', globalEventBound)
-				if (globalEventBound) {
-					console.log('[globalEvent] 已绑定过，跳过重复监听')
-					return
-				}
+				if (this._bleStateUnsubscribers) return
 				try {
+					prepareApiV2Events(ble, systemInfo)
 					globalEvent = uni.requireNativePlugin('globalEvent')
 					console.log('globalEvent', globalEvent)
 				} catch (e) {
@@ -448,33 +1200,45 @@
 					return
 				}
 				const onState = (eventName, res) => {
+					if (this._watchDisposed || currentWatchPage !== this) return
 					console.log('蓝牙状态[' + eventName + ']' + JSON.stringify(res))
 					const state = this.parsePluginBleState(res)
 					this.blutoothStatus = state
 					this.appendLog('[globalEvent] ' + eventName + ' ' + JSON.stringify(res))
 					if (state === PLUGIN_BLE_STATE.connected) {
 						this.onPluginBleConnected()
+					} else if (['bluetoothStateChange', 'bleStateChangeEvent'].includes(eventName) && [PLUGIN_BLE_STATE
+							.off, PLUGIN_BLE_STATE.disconnected, PLUGIN_BLE_STATE.connectFailed
+						].includes(state)) {
+						this.invalidateWatchConnection()
+						this.showListView = true
 					}
 				}
 				const eventNames = [
 					'bluetoothStateChange',
-					'bleStateChangeEvent',
-					'bloodPressureEvent',
-					'bloodOxygenEvent',
-					'deviceMeasurementResult'
+					'bleStateChangeEvent'
 				]
+				this._bleStateUnsubscribers = []
 				eventNames.forEach((eventName) => {
 					try {
-						globalEvent.addEventListener(eventName, (res) => onState(eventName, res))
+						this._bleStateUnsubscribers.push(subscribeApiV2Event(globalEvent, eventName, res =>
+							onState(eventName, res)))
 						console.log('[globalEvent] 已监听', eventName)
 					} catch (e) {
 						console.warn('[globalEvent] 监听失败', eventName, e)
 					}
 				})
-				globalEventBound = false
 				console.log('[globalEvent] 绑定完成, 共', eventNames.length, '个事件')
 			},
 			onPluginBleConnected() {
+				if (this._watchDisposed || this._uniBleDisconnecting) return
+				this.apiV2Ready = !this.isAndroid() || this.getNativeConnectState() === BLE_STATE.ReadWriteOK
+				this.connecting = false
+				if (!this.isAndroid()) androidPushReady = true
+				this.syncConnectedDeviceSettings()
+				this.startApiV2HealthEvents()
+				this.stopUniBleBroadcast()
+				this.startUniBleNotify()
 				uni.hideLoading()
 				this.showListView = false
 				this.appendLog('[globalEvent] 设备已连接，拉取健康数据')
@@ -643,7 +1407,7 @@
 				const line = parts.join(' ')
 				console.log(line)
 				setTimeout(() => {
-					this.message = line
+					if (!this._watchDisposed) this.message = line
 				}, 0)
 			},
 			getNativeConnectState() {
@@ -678,12 +1442,16 @@
 				if (typeof plus === 'undefined' || !plus.android) return
 				try {
 					const YCBTClient = plus.android.importClass('com.yucheng.ycbtsdk.YCBTClient')
-					const self = this
 					const cb = plus.android.implements(
 						'com.yucheng.ycbtsdk.response.BleConnectResponse', {
 							onConnectResponse: function(code) {
+								const self = currentWatchPage
+								if (!self || self._watchDisposed) return
 								const st = Number(code)
 								console.log('[ble] registerBleStateChange=', st)
+								if (st === BLE_STATE.Disconnect || st === BLE_STATE.Disconnecting) {
+									self.invalidateWatchConnection()
+								}
 								if (st === BLE_STATE.ReadWriteOK) {
 									self.onAndroidBleReady(st)
 									return
@@ -709,7 +1477,10 @@
 				this.registerAndroidBleStateChange()
 				let tries = 0
 				const maxWaitTries = 60 // 最多约 30s 等 ReadWriteOK(10)
+				const generation = this._connectGeneration || 0
+				const deviceId = identifier
 				const tick = () => {
+					if (!this.isCurrentWatchRequest(generation, deviceId) || this._uniBleDisconnecting) return
 					const st = this.getNativeConnectState()
 					console.log('[ble] poll connectState=', st)
 					if (this.isAndroidBleReady(st)) {
@@ -724,6 +1495,8 @@
 							return
 						}
 						this.appendLog('[ble] 等待 GATT 就绪超时，state=' + st)
+						this.connecting = false
+						this.showListView = true
 						uni.hideLoading()
 						return
 					}
@@ -735,7 +1508,10 @@
 			watchForReadWriteOk() {
 				this.clearRwOkRetryTimer()
 				let tries = 0
+				const generation = this._connectGeneration || 0
+				const deviceId = identifier
 				const tick = () => {
+					if (!this.isCurrentWatchRequest(generation, deviceId) || this._uniBleDisconnecting) return
 					const st = this.getNativeConnectState()
 					console.log('[ble] watch ReadWriteOK poll=', st)
 					if (st === BLE_STATE.ReadWriteOK) {
@@ -755,6 +1531,9 @@
 			},
 			retryHeartOxygenRealUpload(reason) {
 				const st = this.getNativeConnectState()
+				this.apiV2Ready = st === BLE_STATE.ReadWriteOK
+				if (this.apiV2Ready && this.syncConnectedDeviceSettings) this.syncConnectedDeviceSettings()
+				if (this.apiV2Ready && this.startApiV2HealthEvents) this.startApiV2HealthEvents()
 				// 已在 10 成功重试过则跳过重复调用（到 10 的那次除外）
 				if (realUploadRetriedOnRwOk && reason !== 'state-change-to-10' && reason !== 'poll-to-10') {
 					return
@@ -774,7 +1553,15 @@
 				}
 			},
 			onAndroidBleReady(state) {
+				if (this._watchDisposed || this._uniBleDisconnecting) return
 				const st = Number(state)
+				this.apiV2Ready = st === BLE_STATE.ReadWriteOK
+				this.connecting = false
+				this.showListView = false
+				this.syncConnectedDeviceSettings()
+				this.startApiV2HealthEvents()
+				this.stopUniBleBroadcast()
+				this.startUniBleNotify()
 				if (androidPushReady) {
 					// 先前在 9 初始化过，现在到了 10：补开心率/血氧实时通道
 					if (st === BLE_STATE.ReadWriteOK) {
@@ -793,18 +1580,28 @@
 				} else {
 					realUploadRetriedOnRwOk = true
 				}
-				setTimeout(() => {
+				this.deferWatchTask(() => {
 					this.tryCreateBondAfterConnect()
 				}, 5000)
 			},
 			queryHealthByTypes(types, opt) {
-				if (!ble || typeof ble.queryDeviceHealthData !== 'function') return
+				if (this._watchDisposed || this._uniBleDisconnecting || !ble || typeof ble.queryDeviceHealthData !==
+					'function') return
+				const generation = this._connectGeneration || 0
+				const deviceId = identifier
 				const options = opt || {}
 				const uniq = Array.from(new Set([].concat(...types.map((t) => Array.isArray(t) ? t : [t]))
 					.filter((t) => t !== undefined && t !== null)))
 				uniq.forEach((type) => {
 					const label = (HEALTH_QUERIES.find((q) => q.type === type) || {}).label || ('type=' + type)
 					ble.queryDeviceHealthData(type, (queryRes) => {
+						if (!this.isCurrentWatchRequest(generation, deviceId)) return
+						logApiV2Data('健康历史数据 ' + label + ' type=' + type + ' device=' + deviceId, queryRes)
+						queryRes = normalizeApiV2Result(queryRes)
+						if (queryRes.code !== 0) {
+							this.appendLog('[自动拉取失败] ' + label + ' ' + (queryRes.message || queryRes.code))
+							return
+						}
 						this.appendLog('[自动拉取]' + label + ' ：')
 						this.appendLog('[自动拉取数据] ' + JSON.stringify(queryRes && queryRes.data))
 						this.detectHistoryChange(type, queryRes && queryRes.data, {
@@ -901,7 +1698,7 @@
 				this.appendLog('[测量结束] 主动补拉心率/血氧 type=' + t)
 				this.retryHeartOxygenRealUpload('measure-end');
 				[800, 2000, 4000].forEach((delay) => {
-					setTimeout(() => {
+					this.deferWatchTask(() => {
 						this.queryHealthByTypes(types, {
 							forceToast: true
 						})
@@ -910,8 +1707,8 @@
 			},
 			enableDeviceHealthMonitor() {
 				if (!ble) return
-				if (typeof ble.setDeviceHealthMonitoringMode === 'function') {
-					ble.setDeviceHealthMonitoringMode([1, 1], (res) => {
+				if (!this.bpMonitorBusy && typeof ble.setDeviceHealthMonitoringMode === 'function') {
+					ble.setDeviceHealthMonitoringMode([1, this.readHealthMonitorInterval() || 1], (res) => {
 						console.log('[monitor] healthMonitoring=', res)
 					})
 				}
@@ -930,6 +1727,9 @@
 				}
 			},
 			scheduleHealthQuery(types, delayMs) {
+				if (this._watchDisposed || this._uniBleDisconnecting) return
+				const generation = this._connectGeneration || 0
+				const deviceId = identifier
 				pendingQueryTypes = pendingQueryTypes.concat([].concat(...(types || []).map((t) => Array.isArray(t) ?
 					t : [t])))
 				if (healthQueryTimer) clearTimeout(healthQueryTimer)
@@ -937,6 +1737,7 @@
 					const list = pendingQueryTypes.slice()
 					pendingQueryTypes = []
 					healthQueryTimer = null
+					if (!this.isCurrentWatchRequest(generation, deviceId)) return
 					this.queryHealthByTypes(list)
 				}, delayMs == null ? 800 : delayMs)
 			},
@@ -1036,7 +1837,8 @@
 							}
 						}
 					)
-					YCBTClient.settingHeartMonitor(1, 1, logCb('settingHeartMonitor'))
+					if (!this.bpMonitorBusy) YCBTClient.settingHeartMonitor(1, this.readHealthMonitorInterval() || 1,
+						logCb('settingHeartMonitor'))
 					YCBTClient.appRealAllDataFromDevice(1, 1, logCb('appRealAllDataFromDevice'))
 				} catch (e) {
 					console.warn('[push] enableHeartRealUpload failed', e)
@@ -1095,6 +1897,11 @@
 				const bytes = this.decodeDatasBytes(obj.datas != null ? obj.datas :
 					(this.isJavaProxy(dataMap) ? plus.android.invoke(dataMap, 'get', 'datas') : null))
 				const parsed = this.parseInflatedBloodResult(bytes)
+				try {
+					if (parsed && this.$refs.apiV2Health) this.$refs.apiV2Health.acceptNativeBloodPressure(parsed)
+				} catch (error) {
+					console.warn('[API V2] 面板血压结果处理失败', error)
+				}
 				this.appendLog('[充气血压结果] ' + JSON.stringify(parsed || {
 					bytes
 				}))
@@ -1158,6 +1965,23 @@
 			onAndroidRealData(dataType, dataMap) {
 				const n = Number(dataType)
 				const obj = this.javaMapToObject(dataMap) || {}
+				try {
+					if (this.recordApiV2HealthEvent) this.recordApiV2HealthEvent(API_V2_NATIVE_REAL_EVENTS[n] || (
+						'nativeRealData:' + n), obj, 'androidRealData')
+					if (this.$refs.apiV2Health) this.$refs.apiV2Health.acceptNativeRealData(n, obj)
+				} catch (error) {
+					console.warn('[API V2] 面板数据处理失败', error)
+				}
+				if (n === 1540 || n === 1551) {
+					// 面板限频展示，控制台逐包打印完整 SDK 数据，不使用面板的 64 点预览。
+					try {
+						console.log('[PPG原始数据] dataType=' + n + ' data=' + JSON.stringify(obj))
+					} catch (error) {
+						console.warn('[PPG原始数据] JSON 序列化失败', error)
+						console.log('[PPG原始数据] dataType=', n, 'raw=', obj)
+					}
+					return
+				}
 				console.log('[onRealDataResponse] dataType=', n, 'raw=', obj)
 				const summary = this.summarizeRealData(n, obj)
 				this.appendLog('[实时上报] ', summary)
@@ -1223,11 +2047,12 @@
 			registerAndroidRealDataCallback() {
 				if (!this.isAndroid() || typeof plus === 'undefined' || !plus.android) return
 				const YCBTClient = plus.android.importClass('com.yucheng.ycbtsdk.YCBTClient')
-				const self = this
 				console.log("回调onRealDataResponse")
 				const realDataCb = plus.android.implements(
 					'com.yucheng.ycbtsdk.response.BleRealDataResponse', {
 						onRealDataResponse: function(dataType, map) {
+							const self = currentWatchPage
+							if (!self || self._watchDisposed || self._uniBleDisconnecting) return
 							console.log('[onRealDataResponse] 回调 dataType=', dataType)
 							self.onAndroidRealData(dataType, map)
 						}
@@ -1238,12 +2063,20 @@
 			},
 			onAndroidDeviceToApp(code, dataMap) {
 				if (Number(code) !== 0) {
-					console.log('[deviceToApp] ignore code=', code)
+					logApiV2Data('deviceToApp code=' + code, this.javaMapToObject(dataMap))
 					return
 				}
 				const type = this.mapGetNumber(dataMap, 'dataType')
 				const obj = this.javaMapToObject(dataMap) || {}
 				const dataType = type != null ? type : Number(obj.dataType)
+				try {
+					if (this.recordApiV2HealthEvent) this.recordApiV2HealthEvent(API_V2_NATIVE_DEVICE_EVENTS[dataType] || (
+						'nativeDeviceToApp:' + dataType), obj, 'androidDeviceToApp')
+					if ([DATA_TYPE_DEVICE_MEASUREMENT_RESULT, DATA_TYPE_MEASURE_STATUS_AND_RESULTS].includes(dataType) &&
+						this.$refs.apiV2Health) this.$refs.apiV2Health.acceptNativeMeasurement(obj)
+				} catch (error) {
+					console.warn('[API V2] 面板测量状态处理失败', error)
+				}
 				this.appendLog('[deviceToApp] dataType=' + dataType + ' ' + JSON.stringify(obj))
 
 				if (dataType === DATA_TYPE_DEVICE_SWITCH_DIAL) {
@@ -1281,11 +2114,12 @@
 				try {
 					const YCBTClient = plus.android.importClass('com.yucheng.ycbtsdk.YCBTClient')
 					console.log('[push] setupAndroidDevicePush connectState=', this.getNativeConnectState())
-					const self = this
 					if (!androidPushRegistered) {
 						const deviceToAppCb = plus.android.implements(
 							'com.yucheng.ycbtsdk.response.BleDeviceToAppDataResponse', {
 								onDataResponse: function(code, map) {
+									const self = currentWatchPage
+									if (!self || self._watchDisposed || self._uniBleDisconnecting) return
 									console.log('[deviceToApp] code=', code)
 									self.onAndroidDeviceToApp(code, map)
 								}
@@ -1311,7 +2145,7 @@
 					})
 
 					this.enableDeviceHealthMonitor()
-					setTimeout(() => {
+					this.deferWatchTask(() => {
 						historyFingerprint = {}
 						this.syncAllHealthHistory()
 					}, 1500)
@@ -1333,6 +2167,8 @@
 					item.name = String(item.name || '').trim()
 					if (this.isAndroid()) {
 						item.identifier = mac
+					} else {
+						item.identifier = String(item.identifier || item.deviceIdentifier || mac).trim()
 					}
 					console.log(
 						'设备信息name:' + item.name +
@@ -1348,41 +2184,52 @@
 				})
 				this.deviceList = nextList
 			},
-			startScan() {
-				uni.showLoading({
-					title: '正在扫描...',
-					mask: false
-				})
-				if (this.isAndroid()) {
-					this.startAndroidScan()
-					return
-				}
-				this.startIosScan()
-			},
-			startAndroidScan() {
-				plus.android.requestPermissions(ANDROID_LOCATION_PERMISSIONS, (e) => {
-					console.log('uniapp有权限' + JSON.stringify(e))
-				})
-				plus.android.requestPermissions(ANDROID_BLE_PERMISSIONS, (e) => {
-					console.log('uniapp有权限' + JSON.stringify(e))
+			async startScan() {
+				if (this.scanning || this.connecting) return
+				this.scanning = true
+				try {
+					await this.stopUniBleBroadcast()
+					if (!this._uniBleBroadcastActive || !await this.initMethods()) return
+					if (this.isAndroid() && !await this.requestWatchPermissions()) return
+					if (!this._uniBleBroadcastActive || this._watchDisposed) return
+					const generation = this._connectGeneration || 0
+					const deviceId = identifier
 					uni.showLoading({
-						title: '加载中'
+						title: '正在扫描...',
+						mask: false
 					})
-					ble.scanDevice(6, (res) => {
-						uni.hideLoading()
-						console.log(res.data)
-						this.fillDeviceList(res.data)
+					const scanTime = 6
+					// 当前 Android AAR 在 scanTime * 2000ms 后回传列表，额外预留 5 秒回调时间。
+					const timeoutMs = this.isAndroid() ? scanTime * 2000 + 5000 : 10000
+					const res = await this.callWatchPlugin('scanDevice', [scanTime], timeoutMs)
+					if (!this._uniBleBroadcastActive || !this.isCurrentWatchRequest(generation, deviceId)) return
+					if (res.code === 0 && Array.isArray(res.data)) this.fillDeviceList(res.data, {
+						sortByRssi: !this.isAndroid()
 					})
-				})
+					else this.appendLog(res.message || '扫描失败或设备列表格式无效')
+				} finally {
+					this.scanning = false
+					if (!this._watchDisposed) uni.hideLoading()
+				}
 			},
-			startIosScan() {
-				console.log('ios scanDevice111:' + JSON.stringify(ble))
-				ble.scanDevice(6, (res) => {
-					uni.hideLoading()
-					console.log(res.data)
-					this.fillDeviceList(res.data, {
-						sortByRssi: true
-					})
+			requestWatchPermissions() {
+				return new Promise(resolve => {
+					try {
+						const apiLevel = Number(plus.android.importClass('android.os.Build$VERSION').SDK_INT)
+						const permissions = ['android.permission.ACCESS_FINE_LOCATION']
+						if (apiLevel >= 31) permissions.push(...ANDROID_BLE_PERMISSIONS)
+						plus.android.requestPermissions(permissions, result => {
+							const denied = (result.deniedPresent || []).concat(result.deniedAlways || [])
+							if (denied.length) this.appendLog('请允许蓝牙和定位权限后重新扫描')
+							resolve(denied.length === 0)
+						}, error => {
+							this.appendLog('权限请求失败：' + JSON.stringify(error));
+							resolve(false)
+						})
+					} catch (error) {
+						this.appendLog(error.message);
+						resolve(false)
+					}
 				})
 			},
 			/**
@@ -1395,7 +2242,10 @@
 					console.warn('[createBond] plus.android 不可用')
 					return
 				}
+				const generation = this._connectGeneration || 0
+				const deviceId = identifier
 				const runBond = () => {
+					if (!this.isCurrentWatchRequest(generation, deviceId) || this._uniBleDisconnecting) return
 					try {
 						const YCBTClient = plus.android.importClass('com.yucheng.ycbtsdk.YCBTClient')
 						const FunctionConstant = plus.android.importClass(
@@ -1422,47 +2272,73 @@
 				if (ble && typeof ble.getDeviceFeature === 'function') {
 					ble.getDeviceFeature((featureRes) => {
 						console.log('[createBond] getDeviceFeature=', featureRes)
-						runBond()
+						if (normalizeApiV2Result(featureRes).code === 0) runBond()
 					})
 					return
 				}
 				runBond()
 			},
-			toConnect(address) {
+			async toConnect(address) {
+				if (this.scanning || this.connecting || !String(address || '').trim()) return
+				this.connecting = true
+				await this.stopUniBleBroadcast()
+				if (!this._uniBleBroadcastActive || !await this.initMethods() || this._watchDisposed) {
+					this.connecting = false
+					return
+				}
+				this.clearWatchTimers()
+				const generation = this._connectGeneration = (this._connectGeneration || 0) + 1
+				androidPushReady = false
+				this.apiV2Ready = false
+				this.stopApiV2HealthEvents()
+				this.apiV2DeviceId = String(address || '')
+				this.stopUniBleNotify()
+				this._uniBleDisconnecting = false
 				identifier = address
 				uni.showLoading({
 					title: '加载中'
 				})
 				console.log('开始连接设备' + address)
-				ble.connectDevice(address, (res) => {
-					console.log('连接设备返回的结果', res)
-					switch (res.code) {
-						case 0:
-							console.log('连接请求已发出', res)
-							this.showListView = false
-							androidPushReady = false
-							ble.getBluetoothState((resState) => {
-								console.log('插件蓝牙状态', resState, 'native=', this.getNativeConnectState())
-							})
-							// connectDevice 的 code=0 只表示发起连接；真正就绪靠 globalEvent.bleStateChangeEvent==2
-							if (this.isAndroid()) {
-								this.waitForAndroidBleReady()
-							}
-							ble.setDeviceSyncPhoneTime((resTime) => {
-								console.log('设置时间(同步手机时间)', resTime)
-							})
-							ble.setDeviceLanguage(0x01, (resLanguage) => {
-								console.log('设置语言', resLanguage)
-							})
-							break
-						default:
-							console.log('连接设备失败', res)
+				const res = await this.callWatchPlugin('connectDevice', [address])
+				if (!this.isCurrentWatchRequest(generation, address)) return
+				if (res.code === 0) {
+					this.showListView = false
+					// code=0 只表示连接请求已发出；设备就绪后才同步时间和语言。
+					if (this.apiV2Ready) return
+					if (this.isAndroid()) this.waitForAndroidBleReady()
+					else this.deferWatchTask(() => {
+						if (!this.apiV2Ready) {
+							this.connecting = false
+							this.showListView = true
 							uni.hideLoading()
-							break
-					}
+							this.appendLog('等待设备连接就绪超时，请重试')
+						}
+					}, 30000)
+				} else {
+					this.connecting = false
+					this.showListView = true
+					this.appendLog(res.message || '连接设备失败')
+					uni.hideLoading()
+				}
+			},
+
+
+			//获取蓝牙外围设备的服务
+			getBLEDeviceServices(deviceId) {
+				let that = this
+				uni.getBLEDeviceServices({
+					deviceId: deviceId,
+					success: (res) => {
+						console.log('获取蓝牙外围设备的服务: ', res)
+					},
+					fail(res) {}
 				})
 			},
+
 			onDisconnectSuccess() {
+				this.invalidateWatchConnection()
+				this._uniBleDisconnecting = true
+				this.stopUniBleNotify()
 				this.clearConnectReadyTimer()
 				this.clearRwOkRetryTimer()
 				androidPushReady = false
@@ -1475,16 +2351,32 @@
 				})
 				this.showListView = true
 			},
-			disconnectDevice() {
-				if (this.isAndroid()) {
-					ble.disconnectDevice((res) => {
-						this.onDisconnectSuccess()
-					})
-					return
+			async disconnectDevice() {
+				if (this._uniBleDisconnecting) return
+				const wasReady = this.apiV2Ready
+				this.apiV2Ready = false
+				this.stopApiV2HealthEvents()
+				this._uniBleDisconnecting = true
+				this.stopUniBleNotify()
+				const generation = this._connectGeneration || 0
+				const deviceId = identifier
+				// V2 Android 插件要求 identifier；保留旧自定义基座的无参签名兼容。
+				const disconnectArgs = ble && typeof ble.appConfigureSampleRate === 'function' ? [identifier] : []
+				const res = this.isAndroid() ? await this.callWatchPlugin('disconnectDevice', disconnectArgs) :
+					await this.callWatchPlugin('disConnectDevice', [
+						[identifier]
+					])
+				if (this._watchDisposed || deviceId !== identifier) return
+				if (res.code === 0) this.onDisconnectSuccess()
+				else if (this.isCurrentWatchRequest(generation, deviceId)) {
+					this._uniBleDisconnecting = false
+					this.apiV2Ready = wasReady && (!this.isAndroid() || this.isAndroidBleReady(this
+						.getNativeConnectState()))
+					if (this.apiV2Ready) this.startUniBleNotify()
+					if (this.apiV2Ready) this.startApiV2HealthEvents()
+					this.appendLog(res.message || '断开连接失败，请重试')
+					uni.hideLoading()
 				}
-				ble.disConnectDevice(identifier, (res) => {
-					this.onDisconnectSuccess()
-				})
 			},
 			deviceInfoItemClick(index) {
 				console.log('deviceInfoItemClick.index:' + index)
@@ -1506,6 +2398,61 @@
 <style lang="scss">
 	.page {
 		width: 100vw;
+	}
+
+	.health-monitor-settings {
+		margin: 20rpx;
+		padding: 24rpx;
+		border: 1px solid #dce4ed;
+		border-radius: 16rpx;
+		background: #fff;
+		font-size: 28rpx;
+	}
+
+	.health-monitor-settings .row {
+		margin: 16rpx 0;
+		padding: 0;
+		align-items: center;
+		gap: 12rpx;
+	}
+
+	.health-monitor-settings button {
+		margin: 0 0 0 auto;
+	}
+
+	.monitor-interval {
+		width: 90rpx;
+		padding: 8rpx 12rpx;
+		border: 1px solid #dce4ed;
+		border-radius: 8rpx;
+	}
+
+	.monitor-message {
+		display: block;
+		font-size: 24rpx;
+		color: #65758a;
+	}
+
+	.broadcast-data {
+		display: flex;
+		flex-direction: column;
+		margin: 15px 10px;
+		padding: 12px;
+		background: #f0f6ff;
+		color: #003366;
+		font-size: 12px;
+		line-height: 1.8;
+		word-break: break-all;
+	}
+
+	.broadcast-values {
+		display: flex;
+		flex-direction: column;
+		margin: 6px 0;
+	}
+
+	.broadcast-parse-error {
+		color: #9a5900;
 	}
 
 	.row {

@@ -4,7 +4,7 @@
 			:syncArmCuffBp="armCuffHomeBp" :syncWatchBp="watchHomeBp"
 			:syncLowPressure="lowPressure" :syncPulse="pulse" :syncPulseTime="pulsetime" :syncSpo2="xueyang"
 			:syncSpo2Time="xueyangtimes" :syncList="list" @measure-link="$emit('measure-link', $event)"
-			@xueya-tap="$emit('xueya-tap')" @bmi-tap="$emit('bmi-tap', $event)" />
+			@manual-bp-reported="$emit('manual-bp-reported')" @xueya-tap="$emit('xueya-tap')" @bmi-tap="$emit('bmi-tap', $event)" />
 	</view>
 </template>
 

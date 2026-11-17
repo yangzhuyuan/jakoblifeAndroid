@@ -58,7 +58,7 @@
 						<uni-icons type="right" size="16" color="#C5CED9" />
 					</view>
 					<view class="menu-divider"></view>
-					<view class="menu-row" @click="watcahupdate()">
+					<!-- <view class="menu-row" @click="watcahupdate()">
 						<view class="menu-icon-box menu-icon-blue">
 							<uni-icons type="gear" size="20" color="#FFFFFF" />
 						</view>
@@ -69,7 +69,7 @@
 						</view>
 						<uni-icons type="right" size="16" color="#C5CED9" />
 					</view>
-					<view class="menu-divider"></view>
+					<view class="menu-divider"></view> -->
 					<view class="menu-row" @click="Text_content4()">
 						<view class="menu-icon-box menu-icon-blue">
 							<uni-icons type="list" size="20" color="#FFFFFF" />

@@ -1,0 +1,83 @@
+Compiled from "YcUniAppPluginECG.java"
+public class com.android.bluetooth.ycSdkPlugin.YcUniAppPluginECG {
+  public com.android.bluetooth.ycSdkPlugin.YcUniAppPluginECG();
+    Code:
+       0: aload_0
+       1: invokespecial #2                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void startECGMeasurement(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: ldc           #3                  // String YcUniAppPluginECG
+       2: ldc           #4                  // String startECGMeasurement
+       4: invokestatic  #5                  // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+       7: pop
+       8: invokestatic  #6                  // Method com/yucheng/ycbtsdk/AITools.getInstance:()Lcom/yucheng/ycbtsdk/AITools;
+      11: invokevirtual #7                  // Method com/yucheng/ycbtsdk/AITools.init:()Lcom/yucheng/ycbtsdk/AITools;
+      14: pop
+      15: ldc           #3                  // String YcUniAppPluginECG
+      17: ldc           #8                  // String YCBTClient.appEcgTestStart
+      19: invokestatic  #5                  // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+      22: pop
+      23: new           #9                  // class com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG$1
+      26: dup
+      27: aload_0
+      28: invokespecial #10                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG$1."<init>":(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+      31: new           #11                 // class com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG$2
+      34: dup
+      35: aload_0
+      36: invokespecial #12                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG$2."<init>":(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+      39: invokestatic  #13                 // Method com/yucheng/ycbtsdk/YCBTClient.appEcgTestStart:(Lcom/yucheng/ycbtsdk/response/BleDataResponse;Lcom/yucheng/ycbtsdk/response/BleRealDataResponse;)V
+      42: return
+
+  public static void stopECGMeasurement(io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: ldc           #3                  // String YcUniAppPluginECG
+       2: ldc           #14                 // String stopECGMeasurement
+       4: invokestatic  #5                  // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+       7: pop
+       8: new           #15                 // class com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG$3
+      11: dup
+      12: aload_0
+      13: invokespecial #16                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG$3."<init>":(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+      16: invokestatic  #17                 // Method com/yucheng/ycbtsdk/YCBTClient.appEcgTestEnd:(Lcom/yucheng/ycbtsdk/response/BleDataResponse;)V
+      19: return
+
+  public static void getECGResult(java.lang.Object, io.dcloud.feature.uniapp.bridge.UniJSCallback);
+    Code:
+       0: ldc           #3                  // String YcUniAppPluginECG
+       2: ldc           #18                 // String getECGResult
+       4: invokestatic  #5                  // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+       7: pop
+       8: invokestatic  #6                  // Method com/yucheng/ycbtsdk/AITools.getInstance:()Lcom/yucheng/ycbtsdk/AITools;
+      11: new           #19                 // class com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG$4
+      14: dup
+      15: aload_1
+      16: invokespecial #20                 // Method com/android/bluetooth/ycSdkPlugin/YcUniAppPluginECG$4."<init>":(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;)V
+      19: invokevirtual #21                 // Method com/yucheng/ycbtsdk/AITools.getAIDiagnosisResult:(Lcom/yucheng/ycbtsdk/response/BleAIDiagnosisResponse;)V
+      22: return
+
+  private static void callBack(io.dcloud.feature.uniapp.bridge.UniJSCallback, com.alibaba.fastjson.JSONObject, java.lang.Boolean);
+    Code:
+       0: aload_0
+       1: ifnull        28
+       4: aload_2
+       5: invokevirtual #22                 // Method java/lang/Boolean.booleanValue:()Z
+       8: ifeq          21
+      11: aload_0
+      12: aload_1
+      13: invokeinterface #23,  2           // InterfaceMethod io/dcloud/feature/uniapp/bridge/UniJSCallback.invokeAndKeepAlive:(Ljava/lang/Object;)V
+      18: goto          28
+      21: aload_0
+      22: aload_1
+      23: invokeinterface #24,  2           // InterfaceMethod io/dcloud/feature/uniapp/bridge/UniJSCallback.invoke:(Ljava/lang/Object;)V
+      28: return
+
+  static void access$000(io.dcloud.feature.uniapp.bridge.UniJSCallback, com.alibaba.fastjson.JSONObject, java.lang.Boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokestatic  #1                  // Method callBack:(Lio/dcloud/feature/uniapp/bridge/UniJSCallback;Lcom/alibaba/fastjson/JSONObject;Ljava/lang/Boolean;)V
+       6: return
+}

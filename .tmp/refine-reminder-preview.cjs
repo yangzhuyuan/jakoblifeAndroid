@@ -1,0 +1,10 @@
+const fs=require('node:fs');
+const file='.tmp/health-reminder-preview.cjs';
+let text=fs.readFileSync(file,'utf8');
+text=text.replace("${Object.values(parts).map(x=>x.css).join('\\n')}</style>","${Object.values(parts).map(x=>x.css).join('\\n')} .save-button,.bp-save{width:100%} ${mode==='bp'?'.nav{background:#f3faff;color:#101820}':''}</style>");
+text=text.replace("times:['08:00','09:00','20:00']","times:['09:00']");
+text=text.replace('<script src="/vue.js"></script>', '<script src="/vue.js"></script><script src="/ucharts.js"></script>');
+text=text.replace("if(url.endsWith('/pressure'))return {code:200,data:[]}","if(url.endsWith('/pressure'))return {code:200,data:state==='report'?Array.from({length:7},(_,i)=>{const day=new Date();day.setDate(day.getDate()-6+i);return {dateTime:localReminderDate(day),object:{details:[{highPressure:145-i,lowPressure:90-i/2}]}}}):[]}");
+text=text.replace("Vue.component('qiun-data-charts',{template:'<div>Chart surface</div>'});",`Vue.component('qiun-data-charts',{props:['type','opts','chartData'],template:'<canvas ref="canvas" style="width:100%;height:220px"></canvas>',mounted(){this.draw()},watch:{chartData(){this.draw()}},methods:{draw(){this.$nextTick(()=>{const canvas=this.$refs.canvas;canvas.width=canvas.clientWidth;canvas.height=220;new uCharts({...this.opts,type:this.type,context:canvas.getContext('2d'),width:canvas.width,height:220,categories:this.chartData.categories,series:this.chartData.series,animation:false});})}}});`);
+text=text.replace("if(url.pathname==='/uniicons.ttf')", "if(url.pathname==='/ucharts.js'){res.setHeader('Content-Type','application/javascript');return res.end(read('uni_modules/qiun-data-charts/js_sdk/u-charts/u-charts.js').replace('export default uCharts;',''));}\n if(url.pathname==='/uniicons.ttf')");
+fs.writeFileSync(file,text);

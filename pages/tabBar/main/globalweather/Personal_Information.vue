@@ -128,7 +128,7 @@
 
 		<!-- 提交按钮 -->
 		<view class="button-group">
-			<button class="btn-submit" @click="submitForm">{{$t('提交并保存')}}</button>
+			<button class="btn-submit" :loading="saving" :disabled="saving || loadingProfile" @click="submitForm">{{$t('提交并保存')}}</button>
 			<button class="btn-reset" @click="resetForm">{{$t('重置')}}</button>
 		</view>
 
@@ -144,6 +144,8 @@
 
 <script>
 	import WeightConverter from '../../../api/unitls/weightConverter.js';
+	// heightunit 仅用于换算本地腰围；基础资料和计算指标不写入缓存。
+	const LOCAL_REPORT_FIELDS = ['waist', 'takingMedicine', 'medicineType', 'medicineTime', 'diagnosisDate', 'heightunit']
 	export default {
 		data() {
 			return {
@@ -171,6 +173,11 @@
 				showMetrics: false,
 				showPreview: false,
 				storageKey: 'userHealthReport', // 本地存储的key
+				profileBirthTime: '',
+				profileBodyValues: {},
+				profileLoaded: false,
+				loadingProfile: false,
+				saving: false,
 				type: "",
 			}
 		},
@@ -181,39 +188,40 @@
 		},
 		onShow() {
 			let that = this
+			if (that.saving) return
 			uni.setNavigationBarTitle({
 				title: that.$t("个人信息")
 			})
-			that.refreshDisplayUnits()
+			// 基础资料每次从接口读取，不回填旧缓存或上次页面中的值。
+			for (const field of ['name', 'gender', 'age', 'height', 'weight']) that.form[field] = ''
+			that.profileBirthTime = ''
+			that.syncBodyValuesToCurrentUnits()
+			that.calculateMetrics()
 			that.loadSleepData()
-			that.$get(that.$url_APP_IP + that.$url_getInfo, {}, {
+			that.loadingProfile = true
+			that.profileLoaded = false
+			that.profileBodyValues = {}
+			return that.$get(that.$url_APP_IP + that.$url_getInfo, {}, {
 				'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 				'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
 			}).then(getInfo => {
 				if (getInfo.code === 200) {
-					if (!that.form.gender) {
-						that.form.gender = getInfo.data.sex === '0' ? that.getsex(that.$t('男')) : that.getsex(that
-							.$t('女'))
+					const profile = getInfo.data || {}
+					that.profileLoaded = true
+					that.form.name = profile.nickName || profile.userName || ''
+					that.form.gender = String(profile.sex) === '0' ? that.$t('男') :
+						String(profile.sex) === '1' ? that.$t('女') : ''
+					for (const field of ['height', 'weight']) {
+						const metric = Number(profile[field])
+						if (!Number.isFinite(metric) || metric <= 0) continue
+						const imperial = field === 'height' ? that.isImperialHeight() : that.isImperialWeight()
+						that.form[field] = imperial ? (field === 'height' ?
+							WeightConverter.cmToInch(metric) : WeightConverter.kgToLb(metric)) : metric
+						that.profileBodyValues[field] = { metric, imperial, display: String(that.form[field]) }
 					}
-					if (!that.form.height) {
-						that.form.height = that.isImperialHeight() ?
-							WeightConverter.cmToInch(getInfo.data.height) : getInfo.data.height
-					}
-					if (!that.form.weight) {
-						that.form.weight = that.isImperialWeight() ?
-							WeightConverter.kgToLb(getInfo.data.weight) : getInfo.data.weight
-					}
-					that.syncBodyValuesToCurrentUnits()
-					if (!that.form.age) {
-						const birth = new Date(getInfo.data.birthTime);
-						const today = new Date();
-						let age = today.getFullYear() - birth.getFullYear();
-						const monthDiff = today.getMonth() - birth.getMonth();
-						if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
-							age--;
-						}
-						that.form.age = age;
-					}
+					that.profileBirthTime = profile.birthTime || ''
+					const age = that.ageFromBirthTime(that.profileBirthTime)
+					that.form.age = age === null ? '' : age
 					that.calculateMetrics()
 				} else {
 					uni.showToast({
@@ -221,7 +229,10 @@
 						icon: 'none'
 					})
 				}
-			})
+			}).catch(() => {
+				// 接口失败也不回填基础资料缓存，仍保留本地的腰围、用药等补充信息。
+				that.calculateMetrics()
+			}).finally(() => { that.loadingProfile = false })
 		},
 		computed: {
 			hasSleepData() {
@@ -286,6 +297,36 @@
 			}
 		},
 		methods: {
+			parseBirthTime(value) {
+				const match = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})/)
+				if (!match) return null
+				const birth = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+				return birth.getFullYear() === Number(match[1]) && birth.getMonth() === Number(match[2]) - 1 &&
+					birth.getDate() === Number(match[3]) ? birth : null
+			},
+			ageFromBirthTime(value) {
+				const birth = this.parseBirthTime(value), today = new Date()
+				if (!birth || birth > today) return null
+				const beforeBirthday = today.getMonth() < birth.getMonth() ||
+					(today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate())
+				return today.getFullYear() - birth.getFullYear() - (beforeBirthday ? 1 : 0)
+			},
+			birthTimeForAge(age) {
+				const format = date => [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'),
+					String(date.getDate()).padStart(2, '0')].join('-')
+				const today = new Date(), original = this.parseBirthTime(this.profileBirthTime)
+				if (original && this.ageFromBirthTime(this.profileBirthTime) === age) return format(original)
+				// 年龄无法确定唯一生日：优先保留原月日；没有生日时用今天的月日推算。
+				const basis = original && original <= today ? original : today
+				const makeDate = (year, month, day) => new Date(year, month,
+					Math.min(day, new Date(year, month + 1, 0).getDate()))
+				for (const year of [today.getFullYear() - age, today.getFullYear() - age - 1]) {
+					const birth = makeDate(year, basis.getMonth(), basis.getDate())
+					if (this.ageFromBirthTime(format(birth)) === age) return format(birth)
+				}
+				// 闰日边界无法保留原月日时，使用当日月日确保重新计算的年龄一致。
+				return format(makeDate(today.getFullYear() - age, today.getMonth(), today.getDate()))
+			},
 
 			getsex(sex) {
 				if (sex === "男" || sex === "Male") {
@@ -329,18 +370,20 @@
 				})
 			},
 			isImperialHeight() {
-				return uni.getStorageSync("danwei1") === 0
+				return String(uni.getStorageSync("danwei1")) === '0'
 			},
 			isImperialWeight() {
-				return uni.getStorageSync("danwei2") === 1
+				return String(uni.getStorageSync("danwei2")) === '1'
 			},
 			isImperialHeightLabel(unitLabel) {
+				if (unitLabel == null || unitLabel === '') return this.isImperialHeight()
 				if (unitLabel === 0 || unitLabel === '0') return true
 				if (unitLabel === 1 || unitLabel === '1') return false
 				const metricLabels = ['cm', '厘米', this.$t('厘米')]
 				return !metricLabels.includes(unitLabel)
 			},
 			isImperialWeightLabel(unitLabel) {
+				if (unitLabel == null || unitLabel === '') return this.isImperialWeight()
 				if (unitLabel === 1 || unitLabel === '1') return true
 				if (unitLabel === 0 || unitLabel === '0') return false
 				const metricLabels = ['kg', '千克', this.$t('千克')]
@@ -361,7 +404,6 @@
 					this.form[field] = savedIsImperial ?
 						WeightConverter.lbToKg(value) :
 						WeightConverter.kgToLb(value)
-					this.form.weightunit = this.weightunit
 					return true
 				}
 
@@ -371,9 +413,6 @@
 				this.form[field] = savedIsImperial ?
 					WeightConverter.inchToCm(value) :
 					WeightConverter.cmToInch(value)
-				if (field === 'height') {
-					this.form.heightunit = this.heightunit
-				}
 				return true
 			},
 			syncBodyValuesToCurrentUnits() {
@@ -406,18 +445,23 @@
 				}
 			},
 
-			// 从本地存储加载数据
+			localReportData(source) {
+				const data = {}
+				for (const field of LOCAL_REPORT_FIELDS) {
+					if (Object.prototype.hasOwnProperty.call(source, field)) data[field] = source[field]
+				}
+				return data
+			},
+			// 只加载接口暂不支持的补充信息，并清理旧版缓存中的基础资料。
 			loadFromStorage() {
 				try {
 					const savedData = uni.getStorageSync(this.storageKey)
-					if (savedData) {
-						// 合并保存的数据到form
-						this.form = Object.assign({}, this.form, savedData)
+					if (savedData && typeof savedData === 'object') {
+						const localData = this.localReportData(savedData)
+						this.form = Object.assign({}, this.form, localData)
 						this.syncBodyValuesToCurrentUnits()
-
-						// 如果有身高体重数据，自动计算指标
-						if (this.form.height && this.form.weight) {
-							this.calculateMetrics()
+						if (Object.keys(savedData).some(key => !LOCAL_REPORT_FIELDS.includes(key))) {
+							uni.setStorageSync(this.storageKey, localData)
 						}
 					}
 				} catch (e) {
@@ -425,10 +469,10 @@
 				}
 			},
 
-			// 保存到本地存储
+			// 基础资料已保存到服务器，本地仅保存补充信息。
 			saveToStorage() {
 				try {
-					uni.setStorageSync(this.storageKey, this.form)
+					uni.setStorageSync(this.storageKey, this.localReportData(this.form))
 					return true
 				} catch (e) {
 					console.error('保存到本地失败：', e)
@@ -490,6 +534,8 @@
 
 					this.showMetrics = true
 				} else {
+					this.bmi = 0
+					this.bmiStatus = ''
 					this.showMetrics = false
 				}
 
@@ -503,10 +549,18 @@
 					} else {
 						this.whtrStatus = this.$t('代谢风险')
 					}
+				} else {
+					this.whtr = 0
+					this.whtrStatus = ''
 				}
 			},
 
-			submitForm() {
+			async submitForm() {
+				if (this.saving || this.loadingProfile) return
+				if (!this.profileLoaded) {
+					uni.showToast({ title: this.$t('获取数据失败'), icon: 'none' })
+					return
+				}
 				// 表单验证
 				if (!this.form.name) {
 					uni.showToast({
@@ -522,7 +576,8 @@
 					})
 					return
 				}
-				if (!this.form.age) {
+				const age = Number(this.form.age)
+				if (this.form.age === '' || !Number.isInteger(age) || age < 0 || age > 150) {
 					uni.showToast({
 						title: this.$t('请输入年龄'),
 						icon: 'none'
@@ -532,6 +587,38 @@
 				this.refreshDisplayUnits()
 				this.form.heightunit = this.heightunit
 				this.form.weightunit = this.weightunit
+				const body = this.toMetricBodyValues()
+				const data = {
+					nickName: this.form.name,
+					sex: this.getsex(this.form.gender) === this.$t('男') ? '0' : '1',
+					birthTime: this.birthTimeForAge(age)
+				}
+				for (const field of ['height', 'weight']) {
+					if (!Number.isFinite(body[field]) || body[field] <= 0) continue
+					const saved = this.profileBodyValues[field]
+					const imperial = field === 'height' ? this.isImperialHeight() : this.isImperialWeight()
+					// 未修改的英制显示值沿用接口原值，避免显示舍入改变服务器中的厘米/千克。
+					data[field] = saved && saved.imperial === imperial && saved.display === String(this.form[field]) ?
+						saved.metric : body[field]
+				}
+				this.saving = true
+				uni.showLoading({ mask: true })
+				try {
+					// 仅更新个人资料，不调用 Unitdata，不改单位设置或压力指数开关。
+					const res = await this.$post(this.$url_APP_IP + this.$url_update_info, data, {
+						'Authorization': 'Bearer ' + uni.getStorageSync('token'),
+						'content-type': 'application/json;charset=UTF-8'
+					})
+					if (!res || res.code !== 200) throw new Error(res && res.msg || this.$t('保存失败'))
+					this.profileBirthTime = data.birthTime
+				} catch (error) {
+					uni.showToast({ title: error && error.message || this.$t('保存失败'), icon: 'none' })
+					return
+				} finally {
+					this.saving = false
+					uni.hideLoading()
+				}
+				this.calculateMetrics()
 				// 保存到本地存储
 				const saveSuccess = this.saveToStorage()
 				if (saveSuccess) {

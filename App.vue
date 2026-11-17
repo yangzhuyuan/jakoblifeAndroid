@@ -1,4 +1,8 @@
 <script>
+	import { startMedicationNotifications, refreshMedicationNotifications } from '@/pages/tabBar/main/Reminders/api/medicationNotifications.js';
+	// 暂停开启提醒时主动启动保活；提醒排程仍独立运行。
+	// import { MEDICATION_KEEPALIVE_CHANGED } from '@/pages/tabBar/main/Reminders/api/reminderKeepAliveState.js';
+	import { startHealthReminderRuntime } from '@/pages/tabBar/main/Reminders/api/healthReminderRuntime.js';
 	import { hasAnyBoundDevice, DEVICE_BINDING_STATE_CHANGED } from '@/pages/api/deviceBindingState.js';
 	import {
 		mapState,
@@ -81,7 +85,10 @@
 			}, 1000)
 			// #endif
 			const activeUrl = refreshActiveAppBaseUrl(Vue)
+			startMedicationNotifications(this)
+			startHealthReminderRuntime(this)
 			uni.$on(DEVICE_BINDING_STATE_CHANGED, this.syncDeviceKeepAlive)
+			// uni.$on(MEDICATION_KEEPALIVE_CHANGED, () => this.syncDeviceKeepAlive(hasAnyBoundDevice()))
 			this.syncDeviceKeepAlive(hasAnyBoundDevice())
 			syncTimezoneSignature()
 			startTimezoneWatch(() => {
@@ -161,6 +168,7 @@
 			uni.$emit('APP_SCREEN_AWAKE', true)
 			// 配置域名
 			that.getBaseUrl();
+			refreshMedicationNotifications(this)
 			this.syncDeviceKeepAlive(hasAnyBoundDevice())
 			// #ifdef APP-PLUS
 			if (uni.getSystemInfoSync().platform === 'android') {
@@ -449,6 +457,7 @@
 					// 3. 版本变化 → 强制登出
 					if (this.compareVersion(currentVersion, lastVersion) !== 0) {
 						// 清除所有登录态（token、用户信息等）
+						uni.$emit('MEDICATION_REMINDER_LOGOUT')
 						uni.removeStorageSync("token")
 						uni.removeStorageSync("URL_APP_IP")
 						// 保存新版本号

@@ -1,0 +1,639 @@
+Compiled from "SourceFile"
+public class com.yucheng.ycbtsdk.AITools {
+  private static com.yucheng.ycbtsdk.AITools aiTools;
+
+  private java.util.List<java.lang.Integer> hearts;
+
+  private java.util.List<java.lang.Float> rris;
+
+  private int hrv;
+
+  private int mode;
+
+  private com.yucheng.ycbtsdk.response.BleAIDiagnosisHRVNormResponse response;
+
+  private com.yucheng.ycbtsdk.AITools();
+    Code:
+       0: aload_0
+       1: dup
+       2: dup2
+       3: invokespecial #23                 // Method java/lang/Object."<init>":()V
+       6: new           #25                 // class java/util/ArrayList
+       9: dup
+      10: astore_0
+      11: invokespecial #26                 // Method java/util/ArrayList."<init>":()V
+      14: aload_0
+      15: putfield      #28                 // Field hearts:Ljava/util/List;
+      18: new           #25                 // class java/util/ArrayList
+      21: dup
+      22: astore_0
+      23: invokespecial #26                 // Method java/util/ArrayList."<init>":()V
+      26: aload_0
+      27: putfield      #30                 // Field rris:Ljava/util/List;
+      30: invokevirtual #34                 // Method init:()Lcom/yucheng/ycbtsdk/AITools;
+      33: pop
+      34: return
+
+  public static synchronized com.yucheng.ycbtsdk.AITools getInstance();
+    Code:
+       0: getstatic     #37                 // Field aiTools:Lcom/yucheng/ycbtsdk/AITools;
+       3: ifnonnull     16
+       6: new           #5                  // class com/yucheng/ycbtsdk/AITools
+       9: dup
+      10: invokespecial #38                 // Method "<init>":()V
+      13: putstatic     #37                 // Field aiTools:Lcom/yucheng/ycbtsdk/AITools;
+      16: getstatic     #37                 // Field aiTools:Lcom/yucheng/ycbtsdk/AITools;
+      19: areturn
+
+  public com.yucheng.ycbtsdk.AITools init();
+    Code:
+       0: aload_0
+       1: dup
+       2: dup2
+       3: sipush        250
+       6: iconst_0
+       7: invokevirtual #42                 // Method initHeart:(IZ)I
+      10: pop
+      11: invokevirtual #45                 // Method initAIData:()V
+      14: invokestatic  #49                 // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.init:()V
+      17: getfield      #28                 // Field hearts:Ljava/util/List;
+      20: invokeinterface #54,  1           // InterfaceMethod java/util/List.clear:()V
+      25: getfield      #30                 // Field rris:Ljava/util/List;
+      28: invokeinterface #54,  1           // InterfaceMethod java/util/List.clear:()V
+      33: getstatic     #37                 // Field aiTools:Lcom/yucheng/ycbtsdk/AITools;
+      36: areturn
+
+  public com.yucheng.ycbtsdk.AITools setMode(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #58                 // Field mode:I
+       5: getstatic     #37                 // Field aiTools:Lcom/yucheng/ycbtsdk/AITools;
+       8: areturn
+
+  public com.yucheng.ycbtsdk.AITools setInitialValue(int);
+    Code:
+       0: iload_1
+       1: invokestatic  #62                 // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.setInitialValue:(I)V
+       4: getstatic     #37                 // Field aiTools:Lcom/yucheng/ycbtsdk/AITools;
+       7: areturn
+
+  public java.util.List<java.lang.Integer> ecgRealWaveFiltering(byte[]);
+    Code:
+       0: aload_1
+       1: dup
+       2: dup
+       3: arraylength
+       4: dup
+       5: istore_1
+       6: newarray       byte
+       8: astore_2
+       9: arraylength
+      10: istore_3
+      11: iconst_0
+      12: aload_2
+      13: iconst_0
+      14: iload_3
+      15: invokestatic  #71                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      18: iconst_0
+      19: istore_3
+      20: new           #25                 // class java/util/ArrayList
+      23: dup
+      24: astore        4
+      26: invokespecial #26                 // Method java/util/ArrayList."<init>":()V
+      29: new           #25                 // class java/util/ArrayList
+      32: dup
+      33: astore        5
+      35: invokespecial #26                 // Method java/util/ArrayList."<init>":()V
+      38: iload_3
+      39: iconst_2
+      40: iadd
+      41: dup
+      42: istore        6
+      44: iload_1
+      45: if_icmpge     256
+      48: aload_0
+      49: aload_2
+      50: iload_3
+      51: baload
+      52: sipush        255
+      55: iand
+      56: aload_2
+      57: iload         6
+      59: aload_2
+      60: iload_3
+      61: iconst_1
+      62: iadd
+      63: baload
+      64: sipush        255
+      67: iand
+      68: istore        6
+      70: baload
+      71: sipush        255
+      74: iand
+      75: iload         6
+      77: swap
+      78: aload         4
+      80: aload         5
+      82: invokestatic  #77                 // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.praseData:(IIILjava/util/List;Ljava/util/List;)V
+      85: iinc          3, 3
+      88: invokevirtual #81                 // Method getRri:()F
+      91: dup
+      92: fstore        6
+      94: aload_0
+      95: invokevirtual #84                 // Method getHrv:()F
+      98: fstore        7
+     100: fconst_0
+     101: fcmpl
+     102: ifeq          239
+     105: aload_0
+     106: getfield      #30                 // Field rris:Ljava/util/List;
+     109: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+     114: ifeq          146
+     117: fload         6
+     119: aload_0
+     120: getfield      #30                 // Field rris:Ljava/util/List;
+     123: dup
+     124: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+     129: iconst_1
+     130: isub
+     131: invokeinterface #92,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     136: checkcast     #94                 // class java/lang/Float
+     139: invokevirtual #97                 // Method java/lang/Float.floatValue:()F
+     142: fcmpl
+     143: ifeq          239
+     146: aload_0
+     147: dup
+     148: dup
+     149: getfield      #28                 // Field hearts:Ljava/util/List;
+     152: ldc           #98                 // float 60000.0f
+     154: fload         6
+     156: fdiv
+     157: f2i
+     158: invokestatic  #104                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     161: invokeinterface #108,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     166: pop
+     167: getfield      #30                 // Field rris:Ljava/util/List;
+     170: fload         6
+     172: invokestatic  #111                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+     175: invokeinterface #108,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     180: pop
+     181: getfield      #113                // Field response:Lcom/yucheng/ycbtsdk/response/BleAIDiagnosisHRVNormResponse;
+     184: ifnull        221
+     187: aload_0
+     188: getfield      #30                 // Field rris:Ljava/util/List;
+     191: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+     196: iconst_3
+     197: if_icmplt     221
+     200: aload_0
+     201: getfield      #113                // Field response:Lcom/yucheng/ycbtsdk/response/BleAIDiagnosisHRVNormResponse;
+     204: aload_0
+     205: getfield      #30                 // Field rris:Ljava/util/List;
+     208: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+     213: invokestatic  #117                // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.healthNormCallBack:(I)Lcom/yucheng/ycbtsdk/bean/HealthNormBean;
+     216: invokeinterface #123,  2          // InterfaceMethod com/yucheng/ycbtsdk/response/BleAIDiagnosisHRVNormResponse.onAIDiagnosisResponse:(Lcom/yucheng/ycbtsdk/bean/HealthNormBean;)V
+     221: invokestatic  #128                // Method com/yucheng/ycbtsdk/core/YCBTClientImpl.getInstance:()Lcom/yucheng/ycbtsdk/core/YCBTClientImpl;
+     224: iconst_3
+     225: fload         6
+     227: invokevirtual #132                // Method com/yucheng/ycbtsdk/core/YCBTClientImpl.jniCallback:(IF)V
+     230: invokestatic  #128                // Method com/yucheng/ycbtsdk/core/YCBTClientImpl.getInstance:()Lcom/yucheng/ycbtsdk/core/YCBTClientImpl;
+     233: iconst_4
+     234: fload         7
+     236: invokevirtual #132                // Method com/yucheng/ycbtsdk/core/YCBTClientImpl.jniCallback:(IF)V
+     239: fload         7
+     241: fconst_0
+     242: fcmpl
+     243: ifeq          38
+     246: aload_0
+     247: fload         7
+     249: f2i
+     250: putfield      #134                // Field hrv:I
+     253: goto          38
+     256: aload_0
+     257: getfield      #58                 // Field mode:I
+     260: aload         4
+     262: invokestatic  #138                // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.perECGData:(ILjava/util/List;)Ljava/util/List;
+     265: areturn
+
+  public java.util.HashMap<java.lang.String, java.util.List<java.lang.Integer>> ecgRealWaveFilteringMap(byte[]);
+    Code:
+       0: aload_1
+       1: dup
+       2: dup
+       3: arraylength
+       4: dup
+       5: istore_1
+       6: newarray       byte
+       8: astore_2
+       9: arraylength
+      10: istore_3
+      11: iconst_0
+      12: aload_2
+      13: iconst_0
+      14: iload_3
+      15: invokestatic  #71                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      18: iconst_0
+      19: istore_3
+      20: new           #25                 // class java/util/ArrayList
+      23: dup
+      24: astore        4
+      26: invokespecial #26                 // Method java/util/ArrayList."<init>":()V
+      29: new           #25                 // class java/util/ArrayList
+      32: dup
+      33: astore        5
+      35: invokespecial #26                 // Method java/util/ArrayList."<init>":()V
+      38: iload_3
+      39: iconst_2
+      40: iadd
+      41: dup
+      42: istore        6
+      44: iload_1
+      45: if_icmpge     256
+      48: aload_0
+      49: aload_2
+      50: iload_3
+      51: baload
+      52: sipush        255
+      55: iand
+      56: aload_2
+      57: iload         6
+      59: aload_2
+      60: iload_3
+      61: iconst_1
+      62: iadd
+      63: baload
+      64: sipush        255
+      67: iand
+      68: istore        6
+      70: baload
+      71: sipush        255
+      74: iand
+      75: iload         6
+      77: swap
+      78: aload         4
+      80: aload         5
+      82: invokestatic  #77                 // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.praseData:(IIILjava/util/List;Ljava/util/List;)V
+      85: iinc          3, 3
+      88: invokevirtual #81                 // Method getRri:()F
+      91: dup
+      92: fstore        6
+      94: aload_0
+      95: invokevirtual #84                 // Method getHrv:()F
+      98: fstore        7
+     100: fconst_0
+     101: fcmpl
+     102: ifeq          239
+     105: aload_0
+     106: getfield      #30                 // Field rris:Ljava/util/List;
+     109: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+     114: ifeq          146
+     117: fload         6
+     119: aload_0
+     120: getfield      #30                 // Field rris:Ljava/util/List;
+     123: dup
+     124: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+     129: iconst_1
+     130: isub
+     131: invokeinterface #92,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     136: checkcast     #94                 // class java/lang/Float
+     139: invokevirtual #97                 // Method java/lang/Float.floatValue:()F
+     142: fcmpl
+     143: ifeq          239
+     146: aload_0
+     147: dup
+     148: dup
+     149: getfield      #28                 // Field hearts:Ljava/util/List;
+     152: ldc           #98                 // float 60000.0f
+     154: fload         6
+     156: fdiv
+     157: f2i
+     158: invokestatic  #104                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     161: invokeinterface #108,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     166: pop
+     167: getfield      #30                 // Field rris:Ljava/util/List;
+     170: fload         6
+     172: invokestatic  #111                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+     175: invokeinterface #108,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     180: pop
+     181: getfield      #113                // Field response:Lcom/yucheng/ycbtsdk/response/BleAIDiagnosisHRVNormResponse;
+     184: ifnull        221
+     187: aload_0
+     188: getfield      #30                 // Field rris:Ljava/util/List;
+     191: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+     196: iconst_3
+     197: if_icmplt     221
+     200: aload_0
+     201: getfield      #113                // Field response:Lcom/yucheng/ycbtsdk/response/BleAIDiagnosisHRVNormResponse;
+     204: aload_0
+     205: getfield      #30                 // Field rris:Ljava/util/List;
+     208: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+     213: invokestatic  #117                // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.healthNormCallBack:(I)Lcom/yucheng/ycbtsdk/bean/HealthNormBean;
+     216: invokeinterface #123,  2          // InterfaceMethod com/yucheng/ycbtsdk/response/BleAIDiagnosisHRVNormResponse.onAIDiagnosisResponse:(Lcom/yucheng/ycbtsdk/bean/HealthNormBean;)V
+     221: invokestatic  #128                // Method com/yucheng/ycbtsdk/core/YCBTClientImpl.getInstance:()Lcom/yucheng/ycbtsdk/core/YCBTClientImpl;
+     224: iconst_3
+     225: fload         6
+     227: invokevirtual #132                // Method com/yucheng/ycbtsdk/core/YCBTClientImpl.jniCallback:(IF)V
+     230: invokestatic  #128                // Method com/yucheng/ycbtsdk/core/YCBTClientImpl.getInstance:()Lcom/yucheng/ycbtsdk/core/YCBTClientImpl;
+     233: iconst_4
+     234: fload         7
+     236: invokevirtual #132                // Method com/yucheng/ycbtsdk/core/YCBTClientImpl.jniCallback:(IF)V
+     239: fload         7
+     241: fconst_0
+     242: fcmpl
+     243: ifeq          38
+     246: aload_0
+     247: fload         7
+     249: f2i
+     250: putfield      #134                // Field hrv:I
+     253: goto          38
+     256: new           #143                // class java/util/HashMap
+     259: dup
+     260: dup
+     261: aload_0
+     262: swap
+     263: dup
+     264: invokespecial #144                // Method java/util/HashMap."<init>":()V
+     267: ldc           #146                // String originalData
+     269: aload         5
+     271: invokevirtual #150                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     274: pop
+     275: getfield      #58                 // Field mode:I
+     278: aload         4
+     280: invokestatic  #138                // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.perECGData:(ILjava/util/List;)Ljava/util/List;
+     283: ldc           #152                // String data
+     285: swap
+     286: invokevirtual #150                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     289: pop
+     290: areturn
+
+  public void ecgRealWaveFiltering(java.util.List<java.lang.Integer>);
+    Code:
+       0: new           #25                 // class java/util/ArrayList
+       3: dup
+       4: astore_2
+       5: invokespecial #26                 // Method java/util/ArrayList."<init>":()V
+       8: iconst_0
+       9: istore_3
+      10: iload_3
+      11: aload_1
+      12: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+      17: if_icmpge     200
+      20: aload_0
+      21: aload_1
+      22: iload_3
+      23: invokeinterface #92,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      28: checkcast     #100                // class java/lang/Integer
+      31: invokevirtual #157                // Method java/lang/Integer.intValue:()I
+      34: aload_2
+      35: invokestatic  #161                // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.parseData:(ILjava/util/List;)V
+      38: invokevirtual #81                 // Method getRri:()F
+      41: dup
+      42: fstore        4
+      44: aload_0
+      45: invokevirtual #84                 // Method getHrv:()F
+      48: fstore        5
+      50: fconst_0
+      51: fcmpl
+      52: ifeq          180
+      55: aload_0
+      56: getfield      #30                 // Field rris:Ljava/util/List;
+      59: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+      64: ifeq          96
+      67: fload         4
+      69: aload_0
+      70: getfield      #30                 // Field rris:Ljava/util/List;
+      73: dup
+      74: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+      79: iconst_1
+      80: isub
+      81: invokeinterface #92,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      86: checkcast     #94                 // class java/lang/Float
+      89: invokevirtual #97                 // Method java/lang/Float.floatValue:()F
+      92: fcmpl
+      93: ifeq          180
+      96: aload_0
+      97: dup
+      98: dup
+      99: getfield      #28                 // Field hearts:Ljava/util/List;
+     102: ldc           #98                 // float 60000.0f
+     104: fload         4
+     106: fdiv
+     107: f2i
+     108: invokestatic  #104                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     111: invokeinterface #108,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     116: pop
+     117: getfield      #30                 // Field rris:Ljava/util/List;
+     120: fload         4
+     122: invokestatic  #111                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+     125: invokeinterface #108,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     130: pop
+     131: getfield      #113                // Field response:Lcom/yucheng/ycbtsdk/response/BleAIDiagnosisHRVNormResponse;
+     134: ifnull        171
+     137: aload_0
+     138: getfield      #30                 // Field rris:Ljava/util/List;
+     141: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+     146: iconst_3
+     147: if_icmplt     171
+     150: aload_0
+     151: getfield      #113                // Field response:Lcom/yucheng/ycbtsdk/response/BleAIDiagnosisHRVNormResponse;
+     154: aload_0
+     155: getfield      #30                 // Field rris:Ljava/util/List;
+     158: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+     163: invokestatic  #117                // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.healthNormCallBack:(I)Lcom/yucheng/ycbtsdk/bean/HealthNormBean;
+     166: invokeinterface #123,  2          // InterfaceMethod com/yucheng/ycbtsdk/response/BleAIDiagnosisHRVNormResponse.onAIDiagnosisResponse:(Lcom/yucheng/ycbtsdk/bean/HealthNormBean;)V
+     171: invokestatic  #128                // Method com/yucheng/ycbtsdk/core/YCBTClientImpl.getInstance:()Lcom/yucheng/ycbtsdk/core/YCBTClientImpl;
+     174: iconst_3
+     175: fload         4
+     177: invokevirtual #132                // Method com/yucheng/ycbtsdk/core/YCBTClientImpl.jniCallback:(IF)V
+     180: fload         5
+     182: fconst_0
+     183: fcmpl
+     184: ifeq          194
+     187: aload_0
+     188: fload         5
+     190: f2i
+     191: putfield      #134                // Field hrv:I
+     194: iinc          3, 1
+     197: goto          10
+     200: aload_0
+     201: getfield      #58                 // Field mode:I
+     204: aload_2
+     205: invokestatic  #138                // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.perECGData:(ILjava/util/List;)Ljava/util/List;
+     208: pop
+     209: return
+
+  public int getHeart();
+    Code:
+       0: aload_0
+       1: getfield      #28                 // Field hearts:Ljava/util/List;
+       4: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+       9: ifne          14
+      12: iconst_0
+      13: ireturn
+      14: aload_0
+      15: getfield      #28                 // Field hearts:Ljava/util/List;
+      18: dup
+      19: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+      24: iconst_2
+      25: idiv
+      26: invokeinterface #92,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      31: checkcast     #100                // class java/lang/Integer
+      34: invokevirtual #157                // Method java/lang/Integer.intValue:()I
+      37: ireturn
+
+  public int getHRV();
+    Code:
+       0: aload_0
+       1: getfield      #134                // Field hrv:I
+       4: ireturn
+
+  public void setDangerDataSize();
+    Code:
+       0: invokestatic  #166                // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.setDangerDataSize:()V
+       3: return
+
+  public java.util.List<java.lang.Integer> aicheck();
+    Code:
+       0: invokestatic  #171                // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.aicheck:()Ljava/util/List;
+       3: areturn
+
+  public com.yucheng.ycbtsdk.bean.HealthNormBean getHealthNorm();
+    Code:
+       0: aload_0
+       1: getfield      #30                 // Field rris:Ljava/util/List;
+       4: invokeinterface #88,  1           // InterfaceMethod java/util/List.size:()I
+       9: invokestatic  #117                // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.healthNormCallBack:(I)Lcom/yucheng/ycbtsdk/bean/HealthNormBean;
+      12: areturn
+
+  public void setAIDiagnosisHRVNormResponse(com.yucheng.ycbtsdk.response.BleAIDiagnosisHRVNormResponse);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #113                // Field response:Lcom/yucheng/ycbtsdk/response/BleAIDiagnosisHRVNormResponse;
+       5: return
+
+  public void getAIDiagnosisResult(com.yucheng.ycbtsdk.response.BleAIDiagnosisResponse);
+    Code:
+       0: aload_1
+       1: invokestatic  #180                // Method com/yucheng/ycbtsdk/utils/AIPraseDataUtil.getAiResult:(Lcom/yucheng/ycbtsdk/response/BleAIDiagnosisResponse;)V
+       4: return
+
+  public int initHeart(int, boolean);
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: iload_1
+       4: iload_2
+       5: invokevirtual #186                // Method com/yucheng/ycbtsdk/core/AIData.initHeart:(IZ)I
+       8: ireturn
+
+  public int makeValue(int);
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: iload_1
+       4: invokevirtual #190                // Method com/yucheng/ycbtsdk/core/AIData.makeValue:(I)I
+       7: ireturn
+
+  public float getRri();
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: invokevirtual #191                // Method com/yucheng/ycbtsdk/core/AIData.getRri:()F
+       6: freturn
+
+  public float getHrv();
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: invokevirtual #192                // Method com/yucheng/ycbtsdk/core/AIData.getHrv:()F
+       6: freturn
+
+  public int initGps();
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: invokevirtual #195                // Method com/yucheng/ycbtsdk/core/AIData.initGps:()I
+       6: ireturn
+
+  public double[] makeGps(double, double);
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: dload_1
+       4: dload_3
+       5: invokevirtual #199                // Method com/yucheng/ycbtsdk/core/AIData.makeGps:(DD)[D
+       8: areturn
+
+  public float freeGps();
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: invokevirtual #202                // Method com/yucheng/ycbtsdk/core/AIData.freeGps:()F
+       6: freturn
+
+  public void initAIData();
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: invokevirtual #203                // Method com/yucheng/ycbtsdk/core/AIData.initAIData:()V
+       6: return
+
+  public int parsonAIData(int);
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: iload_1
+       4: invokevirtual #206                // Method com/yucheng/ycbtsdk/core/AIData.parsonAIData:(I)I
+       7: ireturn
+
+  public com.yucheng.ycbtsdk.bean.AIDataBean getAIResult();
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: invokevirtual #210                // Method com/yucheng/ycbtsdk/core/AIData.getAIResult:()Lcom/yucheng/ycbtsdk/bean/AIDataBean;
+       6: areturn
+
+  public com.yucheng.ycbtsdk.bean.AIRealDataBean getAIECGResult();
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: invokevirtual #214                // Method com/yucheng/ycbtsdk/core/AIData.getAIECGResult:()Lcom/yucheng/ycbtsdk/bean/AIRealDataBean;
+       6: areturn
+
+  public com.yucheng.ycbtsdk.bean.ImageBean getBmpSize(byte[]);
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: aload_1
+       4: invokevirtual #218                // Method com/yucheng/ycbtsdk/core/AIData.getBmpSize:([B)Lcom/yucheng/ycbtsdk/bean/ImageBean;
+       7: areturn
+
+  public com.yucheng.ycbtsdk.bean.ImageBean getCompressionBmpSize(byte[]);
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: aload_1
+       4: invokevirtual #221                // Method com/yucheng/ycbtsdk/core/AIData.getCompressionBmpSize:([B)Lcom/yucheng/ycbtsdk/bean/ImageBean;
+       7: areturn
+
+  public byte[] toBmp565(byte[], int, boolean);
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: aload_1
+       4: iload_2
+       5: iload_3
+       6: invokevirtual #225                // Method com/yucheng/ycbtsdk/core/AIData.toBmp565:([BIZ)[B
+       9: areturn
+
+  public byte[] toBmp565Thumb(byte[], int, boolean);
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: aload_1
+       4: iload_2
+       5: iload_3
+       6: invokevirtual #228                // Method com/yucheng/ycbtsdk/core/AIData.toBmp565Thumb:([BIZ)[B
+       9: areturn
+
+  public boolean modifyBinFile(byte[], byte[], byte[], byte[], int, int, byte, byte, byte);
+    Code:
+       0: invokestatic  #185                // Method com/yucheng/ycbtsdk/core/AIData.getInstance:()Lcom/yucheng/ycbtsdk/core/AIData;
+       3: aload_1
+       4: aload_2
+       5: aload_3
+       6: aload         4
+       8: iload         5
+      10: iload         6
+      12: iload         7
+      14: iload         8
+      16: iload         9
+      18: invokevirtual #232                // Method com/yucheng/ycbtsdk/core/AIData.modifyBinFile:([B[B[B[BIIBBB)Z
+      21: ireturn
+}

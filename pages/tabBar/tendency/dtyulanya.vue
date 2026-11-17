@@ -676,6 +676,7 @@
 </template>
 
 <script>
+	import { excludeBPReaderDevices } from '@/pages/api/bpReaderDevice.js';
 	import {
 		urlToBase64,
 		pathToBase64
@@ -1142,6 +1143,7 @@
 					},
 					success(res) {
 						if (res.data.code == 200) {
+							res.data.rows = excludeBPReaderDevices(res.data.rows);
 							let deviceSnlist = []
 							if (res.data.rows.length > 0) {
 								deviceSnlist.push(uni.getStorageSync("userid"))

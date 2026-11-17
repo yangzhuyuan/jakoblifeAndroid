@@ -1,0 +1,57 @@
+✔ BP settings are opt-in, save independently and disabling retains times without touching medication (4.2581ms)
+✔ BP rejects overlapping active times and invalid dates before writing, but allows disjoint weekdays (1.8001ms)
+✔ notification history, checks and schedules use distinct server records, replay is idempotent (2.137ms)
+✔ actual BP measurement is day-scoped, survives manual undo, and does not check the next day (1.5042ms)
+✔ out-of-order retries cannot restore an older manual completion after undo (2.4971ms)
+✔ legacy grouped checks flatten using latest per-medicine status (1.6901ms)
+✔ BP and medication keepalive owners are independent and account-scoped (1.9702ms)
+✔ runtime acknowledges a native action only after both check and history server saves succeed (3.2923ms)
+✔ account switch during a pending event sync never acknowledges or saves for the new account (7.4681ms)
+✔ runtime detects a real same-day BP record and cancels that day through a native measured action (2.6524ms)
+✔ historical, incomplete and absent BP data do not cancel today (6.2368ms)
+✔ logout removes only BP keepalive ownership and suppresses late measurement callbacks (2.0068ms)
+✔ successful BP upload observation preserves request semantics and excludes unrelated/failed/old readings (2.8195ms)
+✔ BP page starts disabled without writing defaults and adds a non-overlapping time (1.8155ms)
+✔ BP page saves edited time/repeat settings separately; failed save keeps edits available (1.8972ms)
+✔ BP page cannot write a previously loaded account after account/server changes (1.4245ms)
+✔ new account has no default checked rows or enabled analysis and performs no writes (3.7651ms)
+✔ 8 AM completion is restored from the server, 9 AM is independent and next day is unchecked (2.0974ms)
+✔ BP checks, medication checks, analysis and both schedules never overwrite each other (2.2359ms)
+✔ later checks retain other same-day history, while a failed save does not claim completion (1.4436ms)
+✔ weekly reminders respect local weekday and simultaneous medicines share a time-specific group (1.3256ms)
+✔ account change rejects stale settings and cannot write prior check records to another user (1.3356ms)
+✔ medication keepalive has its own account-scoped owner and is cleared on disable/logout (1.3275ms)
+✔ a server change while loading checks cannot write a stale completion (1.4696ms)
+✔ effect chart uses real daily records and keeps missing days empty instead of inventing improvement (1.7299ms)
+✔ the visible dashboard changes at the next minute without server polling and stops its clock when hidden (4.2615ms)
+0 0 { detail: { value: [ 8, 0 ] } }
+0 1 { detail: { value: [ 20, 30 ] } }
+0 0 { detail: { value: [ 2, 30 ] } }
+0 0 { detail: { value: [ 2 ] } }
+0 0 { detail: { value: [ 0, 0 ] } }
+0 0 { detail: { value: [ 0, 5 ] } }
+0 0 { detail: { value: [ 23, 59 ] } }
+✔ new settings use the scan endpoints and headers with only their own dataType (4.1059ms)
+✔ saving then leaving still persists the independently stored analysis choice (2.6214ms)
+✔ iOS capacity and sound permission warnings preserve server saves and explain the required action (4.0748ms)
+✔ superseded iOS sync does not mark the newer notification schedule as failed (1.4119ms)
+✔ saving edits, disabled schedules and an empty list replaces only the medication configuration (1.4862ms)
+✔ invalid fields never reach the save endpoint (1.6642ms)
+✔ failed, malformed or unrelated server reads cannot become an editable empty configuration (5.6754ms)
+✔ a failed initial load can be retried without dropping server records (1.5192ms)
+✔ page creates schedules, edits times/days, saves and reloads the server result (3.1687ms)
+✔ time selection keeps both columns and rejects the reported hour-only value (2.1102ms)
+✔ confirming midnight replaces 08:00 and survives save, notification sync and reopening (2.0697ms)
+✔ invalid forms and server failures retain unsaved edits and do not claim success (2.8376ms)
+✔ rapid save taps send once and editing is locked until completion (0.9592ms)
+✔ account changes reject stale loads and prevent writes with previous credentials (0.8778ms)
+✔ a late save after leaving, account switching or server switching cannot update the page (3.2346ms)
+✔ a changed server cannot receive a save and logged-out visits issue no requests (5.7285ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116.4079

@@ -1,0 +1,178 @@
+--- a/src/main/java/com/example/KeepAlivesdkplugin/KeepAliveService.java
++++ b/src/main/java/com/example/KeepAlivesdkplugin/KeepAliveService.java
+@@ -32,6 +32,7 @@
+                     | ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK;
+ 
+     private boolean foregroundStarted = false;
++    private boolean foregroundStartFailed = false;
+ 
+     // 防止频繁重启
+     private static long lastDestroyTime = 0;
+@@ -71,7 +72,8 @@
+     public void onCreate() {
+         super.onCreate();
+         mainHandler = new Handler(Looper.getMainLooper());
+-        createNotificationChannel();
++        // Fulfil startForegroundService before location, wake locks or restart scheduling.
++        if (!startInitialForeground()) return;
+         // ========== 新增：初始化定位管理类 ==========
+         locationManagerHelper = LocationManagerHelper.getInstance(this);
+         initLocationCallback();
+@@ -82,7 +84,6 @@
+         // 获取定位唤醒锁（防止CPU休眠）
+         acquireLocationWakeLock();
+         startScreenWakeTimerIfNeeded();
+-        ensureForegroundStarted(null, null, null, false);
+         ensureKeepAliveChain();
+         restoreLocationKeepAliveState();
+         startNightWatchIfNeeded();
+@@ -359,6 +360,10 @@
+ 
+     @Override
+     public int onStartCommand(Intent intent, int flags, int startId) {
++        if (foregroundStartFailed) {
++            stopSelf();
++            return START_NOT_STICKY;
++        }
+         boolean fromAlarm = intent != null && intent.getBooleanExtra("from_alarm", false);
+         boolean fromBoot = intent != null && intent.getBooleanExtra("from_boot", false);
+         boolean fromJob = intent != null && intent.getBooleanExtra("from_job", false);
+@@ -376,7 +381,9 @@
+                 content = getString(R.string.night_keep_alive_content);
+             }
+         }
+-        ensureForegroundStarted(title, content, icon, fromAlarm);
++        if (!ensureForegroundStarted(title, content, icon, fromAlarm)) {
++            return START_NOT_STICKY;
++        }
+         if (intent != null && "ACTION_STOP_SERVICE".equals(intent.getAction())) {
+             Log.d(TAG, "收到停止服务请求");
+             KeepAliveHelper.setKeepAliveEnabled(this, false);
+@@ -435,27 +442,66 @@
+     /**
+      * 必须在 5 秒内调用，避免系统杀死未展示通知的前台服务
+      */
+-    private void ensureForegroundStarted(String title, String content, String icon, boolean fromAlarm) {
+-        if (title == null) {
+-            title = getString(R.string.application_running);
+-        }
+-        if (content == null) {
+-            content = getString(R.string.running);
+-        }
++    private boolean startInitialForeground() {
+         try {
++            createNotificationChannel();
++            // Keep the existing localized text, app icon and notification tap action.
++            return ensureForegroundStarted(null, null, null, false);
++        } catch (Exception e) {
++            stopAfterForegroundFailure(e);
++            return false;
++        }
++    }
++
++    private void promoteToForeground(Notification notification) {
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
++            ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPES);
++        } else {
++            startForeground(NOTIFICATION_ID, notification);
++        }
++        foregroundStarted = true;
++    }
++
++    private void stopAfterForegroundFailure(Exception error) {
++        foregroundStartFailed = true;
++        foregroundStarted = false;
++        Log.e(TAG, "Foreground promotion failed; stopping service without restart", error);
++        // A failed attempt must not overwrite the user's saved keepalive preferences.
++        // Stop this instance only; existing recovery paths may retry when Android allows it.
++        stopSelf();
++        try {
++            io.dcloud.feature.uniapp.UniSDKInstance instance =
++                    KeepAliveModuleHolder.getInstance().getCurrentInstance();
++            if (instance != null) {
++                java.util.Map<String, Object> data = new java.util.HashMap<>();
++                data.put("id", Long.toString(System.nanoTime()));
++                data.put("message", error.toString());
++                instance.fireGlobalEventCallback("onKeepAliveForegroundFailed", data);
++            }
++        } catch (Exception callbackError) {
++            Log.w(TAG, "Unable to report foreground failure to JS", callbackError);
++        }
++    }
++
++    private boolean ensureForegroundStarted(String title, String content, String icon, boolean fromAlarm) {
++        try {
++            if (title == null) {
++                title = getString(R.string.application_running);
++            }
++            if (content == null) {
++                content = getString(R.string.running);
++            }
+             Notification notification = buildNotification(title, content, icon, fromAlarm);
+-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+-                ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPES);
+-            } else {
+-                startForeground(NOTIFICATION_ID, notification);
+-            }
+-            foregroundStarted = true;
++            // Every start command must fulfil a fresh startForegroundService request.
++            promoteToForeground(notification);
+             Log.d(TAG, "前台服务通知已展示: " + title);
++            return true;
+         } catch (Exception e) {
+-            Log.e(TAG, "启动前台服务失败: " + e.getMessage());
+-            refreshKeepAliveChainsDebounced();
+-        }
+-    }
++            stopAfterForegroundFailure(e);
++            return false;
++        }
++    }
++
+     /**
+      * 多重保活：闹钟链 + JobScheduler（服务存活时自动维持）
+      */
+@@ -655,10 +701,19 @@
+ 
+     @Override
+     public void onDestroy() {
+-        // 保存定位保活状态，以便下次启动时恢复
+-        saveLocationKeepAliveState(enableLocationKeepAlive);
+-        // ========== 新增：停止定位保活 ==========
+-        stopLocationKeepAlive();
++        if (foregroundStartFailed) {
++            // Startup may fail before saved location state has been restored. Do not
++            // replace that preference with the default false or recreate a failed notification.
++            if (mainHandler != null) mainHandler.removeCallbacksAndMessages(null);
++            if (locationManagerHelper != null && enableLocationKeepAlive) {
++                locationManagerHelper.stopLocationKeepAlive();
++            }
++            enableLocationKeepAlive = false;
++        } else {
++            // 保存定位保活状态，以便下次启动时恢复
++            saveLocationKeepAliveState(enableLocationKeepAlive);
++            stopLocationKeepAlive();
++        }
+         // 释放唤醒锁
+         releaseLocationWakeLock();
+         stopScreenWakeTimer();
+@@ -669,6 +724,8 @@
+         // ====================================
+         super.onDestroy();
+         Log.d(TAG, "前台服务已销毁");
++
++        if (foregroundStartFailed) return;
+ 
+         // 防频繁重启机制
+         long currentTime = System.currentTimeMillis();
+@@ -716,6 +773,10 @@
+ 
+     @Override
+     public void onTaskRemoved(Intent rootIntent) {
++        if (foregroundStartFailed) {
++            super.onTaskRemoved(rootIntent);
++            return;
++        }
+         Log.d(TAG, "应用被划掉，准备重启服务并刷新保活链");
+ 
+         KeepAliveScheduler.scheduleServiceRestart(this, 500L);

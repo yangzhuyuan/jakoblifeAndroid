@@ -1,0 +1,119 @@
+✖ 90-second protocol completion wait is not overlapped by a new start at 12 seconds (7.2616ms)
+✖ positive start ACK arms one completion watch after startup settles (2.9895ms)
+✖ a failed protocol operation returns to the slot retry owner instead of nesting three more starts (9.4722ms)
+✖ completion during startup does not restart measuring state or training UI (2.8798ms)
+✔ cold boot: stale sendwatch=1 recovers with schedules off (5.4701ms)
+✔ cold boot: stale sendwatch="1" recovers with schedules off (3.3239ms)
+✔ cold cleanup retains real BPW1/BPW6 sessions, live schedules, and warm-start behavior (31.6565ms)
+✔ cold cleanup keeps an unbound device disabled and restores a standalone after-BP orphan (6.4714ms)
+✔ BPW6 scheduled start followed by missing completion recovers at the existing watchdog timeout (3.8381ms)
+✔ schedule cleanup cannot clear another active measurement or transfer (36.4466ms)
+✖ scheduled BPW6 completion without a start ACK still reads data on 0x4B success=true (3.4174ms)
+✖ scheduled BPW6 completion without a start ACK still reads data on 0x4B success=false (3.24ms)
+✔ restarted BPW6 completion restores button after empty without a scheduler watchdog (11.2592ms)
+✔ restarted BPW6 completion restores button after read-error without a scheduler watchdog (6.4831ms)
+✔ restarted BPW6 completion restores button after invalid-samples without a scheduler watchdog (6.2585ms)
+✔ restarted BPW6 completion restores button after upload-error without a scheduler watchdog (6.4352ms)
+✔ restarted BPW6 completion restores button after upload-rejected without a scheduler watchdog (6.2343ms)
+✔ restarted BPW6 completion restores button after success without a scheduler watchdog (6.409ms)
+✔ restarted BPW6 start ACK 73 gets one existing five-minute completion timeout (6.4458ms)
+✔ restarted BPW6 start ACK 74 gets one existing five-minute completion timeout (6.1825ms)
+✔ normal startup paths retain their existing completion watchers and UI behavior (48.3517ms)
+✔ orphan completion fallback preserves another measurement, transfer, upload, or cloud wait (40.9065ms)
+✔ recovered completion continues reading/uploading once and invalidates the old timeout (6.7628ms)
+✔ BPW1 late ACK after cold cleanup cannot disable an idle bound watch without a recovery timer (7.0183ms)
+✔ BPW1 normal scheduled, immediate, after-BP and transfer ACKs retain busy state and original timers (39.3695ms)
+✔ BPW1 orphan ACK preserves BPW6 measurement, transfer and cloud wait without creating another timer (25.4918ms)
+✔ BPW1 card heart rate and ordinary blood pressure ACKs retain their original enabled button (12.7419ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 21
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 399.3117
+
+✖ failing tests:
+
+test at tests\bpw6-scheduled-start.test.cjs:58:1
+✖ 90-second protocol completion wait is not overlapped by a new start at 12 seconds (7.2616ms)
+  AssertionError [ERR_ASSERTION]: must wait for the first protocol operation to settle
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bpw6-scheduled-start.test.cjs:63:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bpw6-scheduled-start.test.cjs:72:1
+✖ positive start ACK arms one completion watch after startup settles (2.9895ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bpw6-scheduled-start.test.cjs:76:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\bpw6-scheduled-start.test.cjs:83:1
+✖ a failed protocol operation returns to the slot retry owner instead of nesting three more starts (9.4722ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(error)
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bpw6-scheduled-start.test.cjs:90:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\bpw6-scheduled-start.test.cjs:96:1
+✖ completion during startup does not restart measuring state or training UI (2.8798ms)
+  TypeError: Cannot read properties of undefined (reading 'waitedComplete')
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bpw6-scheduled-start.test.cjs:102:32)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\emotion-button-recovery.test.cjs:169:3
+✖ scheduled BPW6 completion without a start ACK still reads data on 0x4B success=true (3.4174ms)
+  TypeError: this.endBpw6QxScheduledMeasureIfNeeded is not a function
+      at Object.handleBPW6PPGCommand (evalmachine.<anonymous>:318:12)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:176:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\emotion-button-recovery.test.cjs:169:3
+✖ scheduled BPW6 completion without a start ACK still reads data on 0x4B success=false (3.24ms)
+  TypeError: this.endBpw6QxScheduledMeasureIfNeeded is not a function
+      at Object.handleBPW6PPGCommand (evalmachine.<anonymous>:407:12)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:176:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)

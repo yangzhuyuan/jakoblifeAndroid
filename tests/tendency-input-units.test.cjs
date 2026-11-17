@@ -137,7 +137,7 @@ test('the ruler emits the displayed inches and submission converts them to cm', 
     .replace('export default', 'module.exports ='), context);
   const component = context.module.exports;
   const ruler = Object.assign({ min: 0, max: page.circumferenceRulerMax, multiple: 10, point: 1,
-    defaultValue: page.circumferenceRulerValue(page.xw_value), $emit: (event, value) => page.xw_handleChange(value)
+    defaultValue: page.circumferenceRulerValue(page.xw_value), $emit: (event, value) => { if (event === 'change') page.xw_value = value; }
   }, component.data(), component.methods);
   component.created.call(ruler);
   assert.equal(ruler.number, 394);

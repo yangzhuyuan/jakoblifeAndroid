@@ -136,6 +136,7 @@
 </template>
 
 <script>
+	import { excludeBPReaderDevices } from '@/pages/api/bpReaderDevice.js';
 	export default {
 		data() {
 			return {
@@ -329,6 +330,7 @@
 					'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
 				}).then(res => {
 					if (res.code == 200) {
+						res.rows = excludeBPReaderDevices(res.rows);
 						if (res.rows !== "") {
 							for (let i = 0; res.rows.length > i; i++) {
 								if (res.rows[i].deviceTypeId === "11") {

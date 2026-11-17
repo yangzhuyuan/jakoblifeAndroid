@@ -58,6 +58,24 @@
 			}
 		},
 		{
+			"path": "pages/tabBar/main/Reminders/MedicationReminder",
+			"style": {
+				"navigationBarTitleText": "健康提醒",
+				"navigationBarBackgroundColor": "#008DFF",
+				"navigationBarTextStyle": "white",
+				"backgroundColor": "#EFF8FF"
+			}
+		},
+		{
+			"path": "pages/tabBar/my/JakoblifeShop",
+			"style": {
+				"navigationBarTitleText": "Jakoblife 商城",
+				"navigationBarBackgroundColor": "#2298F7",
+				"navigationBarTextStyle": "white",
+				"backgroundColor": "#F4F7FC"
+			}
+		},
+		{
 			"path": "pages/login/login_land",
 			"style": {
 				"navigationBarTitleText": "登录",
@@ -1056,6 +1074,33 @@
 				"navigationBarTitleText": "Util",
 				"navigationBarBackgroundColor": "#EEF5FB",
 				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/BPMeasurement",
+			"style": {
+				"navigationBarTitleText": "测量血压",
+				"navigationBarBackgroundColor": "#2298F7",
+				"navigationBarTextStyle": "white",
+				"backgroundColor": "#F5FAFD"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/BPReader",
+			"style": {
+				"navigationBarTitleText": "扫描血压",
+				"navigationBarBackgroundColor": "#DAEBFC",
+				"navigationBarTextStyle": "black",
+				"backgroundColor": "#EAF4FE"
+			}
+		},
+		{
+			"path": "pages/tabBar/main/bp-live-scan",
+			"style": {
+				"navigationBarTitleText": "实时扫描",
+				"navigationBarBackgroundColor": "#111111",
+				"navigationBarTextStyle": "white",
+				"backgroundColor": "#111111"
 			}
 		}
 

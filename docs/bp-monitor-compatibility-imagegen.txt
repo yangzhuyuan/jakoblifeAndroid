@@ -1,0 +1,6 @@
+Tool: built-in image_gen.imagegen
+Use case: text-localization
+Source: static/image/bp-monitor-compatibility-en.png
+Output: static/image/bp-monitor-compatibility-zh.png
+
+Use case: text-localization. Edit target: the attached blood-pressure-monitor compatibility card. Create its Simplified Chinese version for an existing mobile app. Change only the promotional English heading and caption beneath the devices. Preserve the four blood pressure monitors exactly: their shapes, positions, screens, digits, buttons, lighting, shadows, and any text printed on the devices. Preserve the pale blue rounded card, overall composition, original approximately 310:259 aspect ratio and margins. Replace the blue bold centered heading 'Works with most blood pressure monitors' with the exact Simplified Chinese text '适用于大多数血压计', using a crisp clean Chinese sans-serif, centered in the same heading region. Replace the gray centered caption 'Supports Omron, iHealth, Beurer and other brands.' with the exact text '支持 Omron、iHealth、Beurer 等品牌。', wrapping into two centered lines if needed. Keep brand names Omron, iHealth and Beurer unchanged as proper names. Do not add any new text, logos, objects, decorations or borders. No transparency. Preserve the original visual style; render the replacement Chinese typography sharply and legibly.

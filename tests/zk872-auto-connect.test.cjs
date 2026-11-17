@@ -22,6 +22,7 @@ function openManagementWifi(file, item) {
       showToast: options => prompts.push(options)
     }
   };
+  vm.runInNewContext(read('pages/api/bpReaderDevice.js').replace(/export /g, ''), context);
   vm.runInNewContext(vueScript(file), context);
   const page = { $t: key => key, connectedBleMacSet: {} };
   for (const [key, method] of Object.entries(context.module.exports.methods)) page[key] = method.bind(page);

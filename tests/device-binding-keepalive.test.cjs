@@ -8,14 +8,14 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const flush = () => new Promise(resolve => setImmediate(resolve));
 const noop = () => {};
 
-function setup(extra = {}) {
+function setup(extra = {}, deferred = []) {
   const storage = new Map(Object.entries({ token: 'account-a', URL_APP_IP: 'https://example.invalid', ...extra }));
   const events = new Map(), emitted = [], calls = [], timers = new Map();
   let timerId = 0;
   const plugin = new Proxy({}, { get: (_, name) => (...args) => {
     calls.push({ name, args });
     const callback = args.at(-1);
-    if (name !== 'init' && name !== 'startLocationKeepAlive' && typeof callback === 'function') callback({ code: 0 });
+    if (name !== 'init' && name !== 'startLocationKeepAlive' && !deferred.includes(name) && typeof callback === 'function') callback({ code: 0 });
   } });
   const uni = {
     getStorageSync: key => storage.get(key) ?? '',
@@ -33,11 +33,13 @@ function setup(extra = {}) {
     clearTimeout: id => timers.delete(id), clearInterval: id => timers.delete(id),
     module: { exports: {} }
   });
-  vm.runInContext(read('pages/api/deviceBindingState.js').replace(/export /g, ''), context);
+  vm.runInContext(read('pages/api/bpReaderDevice.js').replace(/export /g, ''), context);
+  vm.runInContext(read('pages/api/deviceBindingState.js').replace(/^import .*\r?\n/m, '').replace(/export /g, ''), context);
   const binding = vm.runInContext('({ hasAnyBoundDevice, getDeviceBindingContext, recordBoundDevices, markDeviceBound, recordDeviceUnbound })', context);
   function manager() {
+	context.hasMedicationReminderKeepAlive = context.hasMedicationReminderKeepAlive || (() => false);
     vm.runInContext(read('nativeplugins/KeepAlivesdkplugin/keepAliveManager.js')
-      .replace(/^import .*;\r?\n/m, '').replace('export default keepAliveManagerInstance;', 'module.exports = keepAliveManagerInstance;'), context);
+      .replace(/^import\s+\{[\s\S]*?\}\s+from\s+['"][^'"]+['"];?\r?\n/gm, '').replace('export default keepAliveManagerInstance;', 'module.exports = keepAliveManagerInstance;'), context);
     const result = context.module.exports;
     result.checkAndGuideNotificationPermission = noop;
     result._buildKeepAliveNotificationPayload = () => ({ title: 'test', content: 'test', isNight: false });
@@ -169,6 +171,129 @@ test('rebinding restores the alarm listener and ignores the previous init callba
   assert.equal([...h.timers.values()].filter(t => t.interval).length, 1);
 });
 
+test('synchronous native callbacks still start foreground service during initialization', () => {
+  const h = setup();
+  h.binding.markDeviceBound();
+  const ka = h.manager();
+  ka.init();
+  h.calls.find(c => c.name === 'init').args[1]({ code: 0 });
+  assert.equal(ka.isRunning, true);
+  assert.equal(h.calls.filter(c => c.name === 'startKeepAlive').length, 1);
+});
+
+test('night initialization retains the original notification/start sequence', () => {
+  const h = setup();
+  h.binding.markDeviceBound();
+  const ka = h.manager();
+  ka._isNightHour = () => true;
+  ka._buildKeepAliveNotificationPayload = () => ({ title: 'test', content: 'night', isNight: true });
+  ka.init();
+  h.calls.find(c => c.name === 'init').args[1]({ code: 0 });
+  assert.equal(ka.nightMode, true);
+  assert.equal(h.calls.filter(c => c.name === 'startKeepAlive').length, 2);
+  assert.equal([...h.timers.values()].filter(t => t.interval).length, 1);
+});
+
+test('last-device cleanup never starts a service through the native location-stop command', () => {
+  const h = setup({ keepAlive_location_keepalive_enabled: true });
+  h.binding.markDeviceBound();
+  const ka = h.manager();
+  ka.init();
+  h.calls.find(c => c.name === 'init').args[1]({ code: 0 });
+  h.binding.recordBoundDevices([]);
+  h.calls.length = 0;
+  ka.stopForNoBoundDevice();
+  ka.stopForNoBoundDevice();
+  assert.equal(h.calls.filter(c => c.name === 'stopLocationKeepAlive').length, 0);
+  assert.equal(h.calls.filter(c => c.name === 'startKeepAlive').length, 0);
+  assert.ok(h.calls.some(c => c.name === 'stopKeepAlive'));
+  assert.equal(ka.isRunning, false);
+  assert.equal(h.storage.get('keepAlive_location_keepalive_enabled'), true);
+});
+
+test('delayed init cleanup cannot start a service after stop or replace a newer initialization', () => {
+  const h = setup({}, ['stopNightKeepAlive']);
+  h.binding.markDeviceBound();
+  const ka = h.manager();
+  ka.init();
+  h.calls.find(c => c.name === 'init').args[1]({ code: 0 });
+  const oldCleanup = h.calls.find(c => c.name === 'stopNightKeepAlive').args[0];
+  ka.stop();
+  ka.init();
+  h.calls.filter(c => c.name === 'init').at(-1).args[1]({ code: 0 });
+  oldCleanup({ code: 0 });
+  assert.equal(h.calls.filter(c => c.name === 'startKeepAlive').length, 0);
+  h.calls.filter(c => c.name === 'stopNightKeepAlive').at(-1).args[0]({ code: 0 });
+  assert.equal(h.calls.filter(c => c.name === 'startKeepAlive').length, 1);
+});
+
+test('foreground failure clears runtime state, preserves preferences and permits later recovery', async () => {
+  const h = setup({ keepAlive_location_keepalive_enabled: true });
+  h.binding.markDeviceBound();
+  const ka = h.manager();
+  ka.init();
+  h.calls.find(c => c.name === 'init').args[1]({ code: 0 });
+  const oldRestore = [...h.timers.values()].find(t => t.ms === 5000).fn;
+  const callCount = h.calls.length;
+  h.uni.$emit('onKeepAliveForegroundFailed', { id: 'failure-1', message: 'system rejected foreground' });
+  oldRestore();
+  assert.equal(ka.getStatus().isRunning, false);
+  assert.equal(h.storage.get('keepAlive_location_keepalive_enabled'), true);
+  assert.equal(ka.locationKeepAliveEnabled, true);
+  assert.equal(ka._locationKeepAliveSuspended, true);
+  assert.equal(h.calls.length, callCount, 'failure must not start/stop native services in a loop');
+  assert.equal([...h.timers.values()].filter(t => t.interval).length, 0);
+  ka.ensureRunningForAppTimers();
+  assert.equal(h.calls.filter(c => c.name === 'init').length, 2);
+  h.calls.filter(c => c.name === 'init').at(-1).args[1]({ code: 0 });
+  const recovery = ka.ensureLocationRunning();
+  await flush();
+  h.calls.filter(c => c.name === 'startLocationKeepAlive').at(-1).args[0]({ code: 0 });
+  assert.equal((await recovery).success, true);
+  assert.equal(ka.isRunning, true);
+  assert.equal(ka._locationKeepAliveSuspended, false);
+});
+
+for (const entry of ['startLocationKeepAlive', 'ensureLocationRunning']) {
+  test('late location callback cannot report running after foreground failure: ' + entry, async () => {
+    const h = setup();
+    h.binding.markDeviceBound();
+    const ka = h.manager();
+    const pending = ka[entry]();
+    await flush();
+    const callback = h.calls.find(c => c.name === 'startLocationKeepAlive').args[0];
+    h.uni.$emit('onKeepAliveForegroundFailed', { id: 'failure-2', message: 'failure' });
+    callback({ code: 0 });
+    assert.equal((await pending).success, false);
+    assert.equal(ka.isRunning, false);
+    assert.equal(ka._locationKeepAliveSuspended, true);
+    assert.equal(h.calls.filter(c => c.name === 'startKeepAlive').length, 0);
+  });
+}
+
+test('duplicate native failure events do not invalidate a newer recovery attempt', () => {
+  const h = setup();
+  h.binding.markDeviceBound();
+  const ka = h.manager();
+  h.uni.$emit('onKeepAliveForegroundFailed', { id: 'duplicate', message: 'failure' });
+  ka.init();
+  const callback = h.calls.find(c => c.name === 'init').args[1];
+  h.uni.$emit('onKeepAliveForegroundFailed', { id: 'duplicate', message: 'failure' });
+  callback({ code: 0 });
+  assert.equal(ka.isRunning, true);
+});
+
+test('standalone location stop retains its native command and normal notification updates', async () => {
+  const h = setup({ keepAlive_location_keepalive_enabled: true });
+  h.binding.markDeviceBound();
+  const ka = h.manager();
+  assert.equal((await ka.stopLocationKeepAlive()).success, true);
+  assert.equal(h.calls.filter(c => c.name === 'stopLocationKeepAlive').length, 1);
+  assert.equal(h.storage.get('keepAlive_location_keepalive_enabled'), false);
+  ka.updateNotification();
+  assert.equal(h.calls.filter(c => c.name === 'startKeepAlive').length, 1);
+});
+
 test('unbound location entry skips permissions and pending permission completion cannot start it', async () => {
   const h = setup();
   const ka = h.manager();
@@ -212,6 +337,63 @@ test('late native location-start callback cannot enable location keepalive after
   assert.equal((await pending).success, false);
   assert.equal(h.storage.get('keepAlive_location_keepalive_enabled'), undefined);
   assert.ok(h.calls.some(c => c.name === 'stopLocationKeepAlive'));
+});
+
+test('last watch unbind stops native/location services, clears location config, and blocks lifecycle restarts', () => {
+  const h = setup({ keepAlive_location_keepalive_enabled: true, keepAlive_location_update_interval: 60000,
+    keepAlive_location_last_known: { latitude: 1 }, appQX: '1', tongzhi: '1' });
+  const rows = [{ deviceSn: 'watch', deviceModelId: '30001' }, { deviceSn: 'meter', deviceModelId: '10005' }];
+  h.binding.recordBoundDevices(rows);
+  const ka = h.manager();
+  h.context.keepAliveManager = ka;
+  const app = methods('App.vue', ['syncDeviceKeepAlive'], h.context);
+  h.uni.$on('DEVICE_BINDING_STATE_CHANGED', app.syncDeviceKeepAlive.bind(app));
+  h.binding.recordDeviceUnbound('watch', rows);
+  assert.ok(h.calls.some(c => c.name === 'stopKeepAlive'));
+  assert.ok(h.calls.some(c => c.name === 'releaseWakeLock'));
+  assert.equal(ka.isRunning, false);
+  assert.equal(ka.locationKeepAliveEnabled, false);
+  assert.equal(ka.lastLocation, null);
+  for (const key of ['keepAlive_location_keepalive_enabled', 'keepAlive_location_update_interval', 'keepAlive_location_last_known']) {
+    assert.equal(h.storage.has(key), false);
+  }
+  assert.equal(h.storage.get('appQX'), '1');
+  assert.equal(h.storage.get('tongzhi'), '1');
+  h.calls.length = 0;
+  h.binding.recordBoundDevices([rows[1]]);
+  ka.init(); ka.ensureRunningForAppTimers(); ka.onAppShow(); ka.onAppHide();
+  assert.equal(h.calls.length, 0);
+});
+
+test('enabled reminders alone no longer start keepalive on startup, foreground, background or wake', () => {
+  const h = setup({ keepAlive_location_keepalive_enabled: true });
+  h.context.hasMedicationReminderKeepAlive = () => true;
+  h.binding.recordBoundDevices([]);
+  const ka = h.manager();
+  assert.equal(ka.shouldKeepAliveForAppTimers(), false, 'medication must not enable the App watch/location timer branch');
+  ka.init(); ka.ensureRunningForAppTimers(); ka.onAppShow(); ka.onAppHide(); ka.onWakeUp();
+  assert.equal(ka.isRunning, false);
+  assert.equal(h.calls.length, 0);
+  assert.equal(h.timers.size, 0);
+  assert.equal(h.emitted.some(e => /RECONNECT/.test(e.name)), false);
+});
+
+test('bound devices still start keepalive; after last-watch unbind reminders cannot retain the service', () => {
+  const h = setup({ keepAlive_location_keepalive_enabled: true });
+  h.context.hasMedicationReminderKeepAlive = () => true;
+  const rows = [{ deviceSn: 'watch', deviceModelId: '30001' }];
+  h.binding.recordBoundDevices(rows);
+  const ka = h.manager();
+  assert.equal(ka.shouldKeepAliveForAppTimers(), false, 'even with a bound watch, medication alone must not enable automatic location');
+  ka.init(); h.calls.find(c => c.name === 'init').args.at(-1)({ code: 0 });
+  assert.equal(ka.isRunning, true);
+  h.calls.length = 0;
+  h.binding.recordDeviceUnbound('watch', rows);
+  ka.stopForNoBoundDevice();
+  assert.equal(ka.isRunning, false);
+  assert.ok(h.calls.some(c => c.name === 'stopKeepAlive'));
+  assert.equal(h.calls.some(c => c.name === 'startKeepAlive'), false);
+  assert.equal(h.storage.has('keepAlive_location_keepalive_enabled'), false);
 });
 
 function mockAlarms(h) {

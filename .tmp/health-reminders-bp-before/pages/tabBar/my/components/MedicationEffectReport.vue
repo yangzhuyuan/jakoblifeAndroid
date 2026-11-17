@@ -1,0 +1,60 @@
+<template>
+	<view class="effect-report">
+		<view class="effect-heading"><text class="effect-title">{{ hrt('report') }}</text><picker :range="[hrt('days7'), hrt('days30')]" :value="days === 30 ? 1 : 0" @change="$emit('days-change', Number($event.detail.value) ? 30 : 7)"><view class="range-pill">{{ hrt(days === 30 ? 'days30' : 'days7') }}⌄</view></picker></view>
+		<view v-if="!enabled || loading || failed || !trend.enough" class="effect-empty" @click="failed && loadTrend()">
+			<uni-icons type="bars" size="40" color="#89b9e1" /><text class="effect-empty-title">{{ hrt(!enabled ? 'analysisOff' : loading ? 'loading' : failed ? 'loadFailed' : 'noData') }}</text><text>{{ hrt('noDataIntro') }}</text>
+		</view>
+		<view v-else>
+			<view class="effect-summary"><text class="effect-summary-title">{{ hrt('trend') }}</text><text>{{ hrt('trendNote') }}</text></view>
+			<view class="effect-chart"><qiun-data-charts type="line" canvas-id="medicationEffectTrend" :canvas2d="false" :inScrollView="true" :animation="false" :opts="chartOptions" :chartData="chartData" /></view>
+			<text class="delta-caption">{{ hrt('changed') }}</text>
+			<view class="effect-deltas"><view v-for="item in deltas" :key="item.key"><text class="delta-arrow">{{ item.value < 0 ? '↓' : item.value > 0 ? '↑' : '—' }}</text><view><text>{{ hrt(item.key) }}</text><text class="delta-value">{{ item.value > 0 ? '+' : '' }}{{ item.value }} mmHg</text></view></view></view>
+		</view>
+	</view>
+</template>
+<script>
+import { medicationEffectTrend } from '@/pages/api/medicationEffectTrend.js'
+import { localReminderDate } from '@/pages/api/healthReminders.js'
+import { healthReminderText } from '@/pages/api/healthReminderText.js'
+export default {
+	props: { enabled: Boolean, days: { type: Number, default: 7 }, refreshKey: { type: Number, default: 0 } },
+	data() { return { rows: [], loading: false, failed: false } },
+	computed: {
+		trend() { return medicationEffectTrend(this.rows, this.days) },
+		deltas() { return [{ key: 'systolic', value: this.trend.highChange }, { key: 'diastolic', value: this.trend.lowChange }] },
+		chartData() { return { categories: this.trend.points.map(p => p.date.slice(5)), series: [
+			{ name: this.hrt('systolic') + ' (mmHg)', data: this.trend.points.map(p => p.high), connectNulls: false },
+			{ name: this.hrt('diastolic') + ' (mmHg)', data: this.trend.points.map(p => p.low), connectNulls: false }] } },
+		chartOptions() { return { color: ['#008cff', '#24c436'], padding: [20, 8, 0, 0], dataLabel: false, enableScroll: false,
+			legend: { position: 'top', fontSize: 10 }, xAxis: { disableGrid: true, labelCount: this.days === 30 ? 5 : 7 },
+			yAxis: { gridType: 'solid', data: [{ unit: 'mmHg' }] }, extra: { line: { type: 'straight', width: 2 } } } }
+	},
+	mounted() { this.loadTrend() }, beforeDestroy() { this._disposed = true },
+	watch: { enabled() { this.loadTrend() }, days() { this.loadTrend() }, refreshKey() { this.loadTrend() } },
+	methods: {
+		hrt(key) { return healthReminderText(this, key) },
+		async loadTrend() {
+			const generation = this._generation = (this._generation || 0) + 1
+			if (!this.enabled) { this.rows = []; this.loading = false; return }
+			const token = uni.getStorageSync('token'), userId = uni.getStorageSync('userid'), base = this.$url_APP_IP
+			if (!token || !userId) return
+			const current = () => !this._disposed && generation === this._generation && token === uni.getStorageSync('token') && userId === uni.getStorageSync('userid') && base === this.$url_APP_IP
+			const start = new Date(); start.setDate(start.getDate() - this.days + 1)
+			this.loading = true; this.failed = false
+			try {
+				const result = await this.$post(base + this.$url_query_log_v2, { deviceSn: [userId], dataType: 'pressure',
+					slaveList: [{ slaveSn: '0', register: 'highPressure' }, { slaveSn: '0', register: 'lowPressure' }],
+					startTime: localReminderDate(start) + ' 00:00:00', endTime: localReminderDate(new Date()) + ' 23:59:59'
+				}, { Authorization: 'Bearer ' + token, 'content-type': 'application/json;charset=UTF-8' })
+				if (!current()) return
+				if (!result || result.code !== 200) throw new Error('BP read failed')
+				this.rows = Array.isArray(result.data) ? result.data : Array.isArray(result.rows) ? result.rows : []
+			} catch (e) { if (current()) this.failed = true }
+			finally { if (current()) this.loading = false }
+		}
+	}
+}
+</script>
+<style scoped>
+.effect-report{margin-top:16px;border:1px solid #d8eaf8;border-radius:21px;background:linear-gradient(#e8f4ff,#fff 45%);padding:13px 11px;box-shadow:0 3px 9px #dbe9f4}.effect-heading{display:flex;align-items:center;gap:7px;font-weight:700;font-size:16px;color:#101d39}.effect-title{flex:1;min-width:0}.range-pill{white-space:nowrap;border:1px solid #c0dfff;border-radius:16px;padding:5px 9px;font-size:12px;background:#ddebff}.effect-summary{background:#eef9ef;border-radius:13px;padding:12px;margin-top:12px;font-size:12px;color:#33583b;line-height:1.5}.effect-summary-title{display:block;color:#217a30;font-size:17px;font-weight:700;margin-bottom:3px}.effect-chart{height:220px;margin-top:10px}.effect-empty{min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:10px;color:#7a8c9f;padding:18px;font-size:13px;line-height:1.6}.effect-empty-title{font-weight:700;font-size:16px}.effect-deltas{display:flex;gap:9px;margin-top:8px}.effect-deltas>view{flex:1;display:flex;align-items:center;gap:8px;padding:10px 6px;border:1px solid #e1ebf0;border-radius:12px;font-size:12px}.delta-arrow{color:#198642;font-size:30px}.delta-value{display:block;font-weight:700;color:#1c2a3c;font-size:15px;margin-top:4px}.delta-caption{display:block;text-align:center;color:#8b98a7;font-size:11px}
+</style>

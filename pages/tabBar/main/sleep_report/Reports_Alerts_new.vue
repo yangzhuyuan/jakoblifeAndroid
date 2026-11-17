@@ -123,10 +123,12 @@
 	import {
 		startGlobalQxBleAlignedSchedule,
 		stopGlobalQxBleAlignedSchedule,
+		syncQxWatchUnbindReset,
 		ensureQxBleKeepAliveForBackground,
 		isQxBleAppInForeground,
 		QX_EMOTION_BPW6_KEY
 	} from '@/pages/api/qxBleAlignedSchedule.js'
+	import { isWatchKeepAliveStopped } from '@/pages/api/deviceBindingState.js'
 	import {
 		detectQxManufacturerType,
 		getQxManualGuideI18nKey,
@@ -225,14 +227,18 @@
 				const data = {
 					dataType: 'QX_DATA'
 				}
-				this.$get(this.$url_APP_IP + '/prod-api/device/data/list', data, {
+				return syncQxWatchUnbindReset().then(() => this.$get(this.$url_APP_IP + '/prod-api/device/data/list', data, {
 					Authorization: 'Bearer ' + uni.getStorageSync('token'),
 					'content-type': 'application/json'
-				}).then(res => {
+				})).then(res => {
 					// console.log('获取情绪定时测量配置', res)
 					if (res.code !== 200 || !res.rows || !res.rows.length || !res.rows[0].data) return
 					const row = this.parseQxDataRow(res.rows[0].data)
 					if (!row) return
+					if (isWatchKeepAliveStopped()) {
+						row.SWITCH_QX = false
+						row.SWITCH_QX_EMOTION = false
+					}
 					if (row.starttime != null && row.starttime !== '') {
 						this.time1 = this.normalizeTimePicker(String(row.starttime))
 						uni.setStorageSync('starttime', this.time1)
@@ -548,24 +554,20 @@
 					data: this.formatDatacard([postData])
 				}
 				console.log('editData', editData)
-				this.$post(this.$url_APP_IP + '/prod-api/device/data/editData', editData, {
+				return syncQxWatchUnbindReset().then(() => this.$post(this.$url_APP_IP + '/prod-api/device/data/editData', editData, {
 					'Authorization': 'Bearer ' + uni.getStorageSync('token'),
 					'content-type': 'application/json'
-				}).then(res => {
+				})).then(res => {
 					if (res.code === 200) {
 						uni.showToast({
 							title: this.$t('保存成功'),
-							icon: 'none'
+							icon: 'none',
+							duration: 1500
 						})
 						if (!this.switchHER && !this.switchEmotion) {
 							uni.removeStorageSync('sendwatch')
 						}
 						this.afterQxSavedStartBleSchedule()
-						// setTimeout(() => {
-						// 	uni.switchTab({
-						// 		url: '/pages/tabBar/main/Main'
-						// 	})
-						// }, 50)
 					} else {
 						uni.showToast({
 							title: this.$t('失败'),

@@ -14,6 +14,9 @@
 
 		<view class="summary-row">
 			<view class="weight-card current-card" @click="$emit('new-latest')">
+				<view class="current-edit" @click.stop="$emit('body-measure-click')">
+					<uni-icons type="compose" size="18" color="#3298F7"></uni-icons>
+				</view>
 				<view class="scale-icon-wrap">
 					<image src="../../../static/icons/6.png" class="scale-icon" mode="aspectFit" />
 				</view>
@@ -211,6 +214,10 @@
 			BasicDrag
 		},
 		props: {
+			refreshing: {
+				type: Boolean,
+				default: false
+			},
 			tabActive: {
 				type: Boolean,
 				default: false
@@ -339,7 +346,7 @@
 				immediate: true,
 				handler(val) {
 					this.cacheWeightKgFromDisplay(val, 'latestWeightKgFallback', this.newweightKG)
-					if (this.tabActive) {
+					if (this.tabActive && !this.refreshing) {
 						this.fetchTodayTrend()
 					}
 				}
@@ -397,6 +404,7 @@
 				return this.trendLoaded && !this.hasTrendData
 			},
 			displayLatestWeight() {
+				const latestWeight = this.Latest_weight
 				const kg = uni.getStorageSync('weightkg')
 				if (this.isValidWeightNum(kg)) {
 					return this.formatWeightFromKg(Number(kg), this.newweightKG)
@@ -404,7 +412,7 @@
 				if (this.isValidWeightNum(this.latestWeightKgFallback)) {
 					return this.formatWeightFromKg(this.latestWeightKgFallback, this.newweightKG)
 				}
-				return this.Latest_weight
+				return latestWeight
 			},
 			displayInitialWeight() {
 				if (this.isValidWeightNum(this.initialWeightKg)) {
@@ -583,7 +591,7 @@
 				}
 				throw new Error(res.msg || '体脂数据查询失败')
 			},
-			async fetchTodayTrend() {
+			async fetchTodayTrend(isCurrent) {
 				const userId = uni.getStorageSync('userid')
 				if (!userId) {
 					this.trendLoaded = true
@@ -596,13 +604,15 @@
 						end
 					} = this.getTodayRange()
 					const rawData = await this.queryBodyFatData([userId], start, end)
+					if (isCurrent && !isCurrent()) return
 					this.trendRawData = rawData
 					this.buildTrendChart(rawData)
 				} catch (error) {
+					if (isCurrent) throw error
 					console.error('当天体重趋势查询失败:', error)
 					this.buildTrendChart([])
 				} finally {
-					this.trendLoaded = true
+					if (!isCurrent || isCurrent()) this.trendLoaded = true
 				}
 			}
 		}
@@ -689,10 +699,22 @@
 	}
 
 	.current-card {
+		position: relative;
 		padding: 14px 12px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
+	}
+
+	.current-edit {
+		position: absolute;
+		top: 6px;
+		right: 6px;
+		width: 32px;
+		height: 32px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 	}
 
 	.scale-icon-wrap {
