@@ -34,7 +34,16 @@ export function normalizeBloodPressureSettings(value = {}) {
 		if (slots.has(key)) throw new Error('Duplicate BP reminder time')
 		slots.add(key)
 	}
-	return { version: 1, enabled, reminders, ...(value.medicationConfigured === true ? { medicationConfigured: true } : {}) }
+	let medicationRestore
+	if (value.medicationRestore !== undefined) {
+		const restore = value.medicationRestore
+		if (!restore || typeof restore.enabled !== 'boolean' || !Array.isArray(restore.reminders) || restore.reminders.length > MAX_BP_REMINDERS ||
+			restore.reminders.some(item => !item || !ids.has(item.id) || typeof item.enabled !== 'boolean') ||
+			new Set(restore.reminders.map(item => item.id)).size !== restore.reminders.length) throw new Error('Invalid BP medication restore')
+		medicationRestore = { enabled: restore.enabled, reminders: restore.reminders.map(item => ({ id: item.id, enabled: item.enabled })) }
+	}
+	return { version: 1, enabled, reminders, ...(value.medicationConfigured === true ? { medicationConfigured: true } : {}),
+		...(medicationRestore ? { medicationRestore } : {}) }
 }
 
 export function activeBloodPressureReminders(settings, name = 'Measure blood pressure') {

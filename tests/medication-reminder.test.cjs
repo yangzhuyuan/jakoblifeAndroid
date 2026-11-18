@@ -226,24 +226,26 @@ for(const locale of ['zh-CN','en-US'])test(locale+': auto BP reminders select cu
     h.state.modal=undefined;await h.page.saveHealthSettings();
     assert.equal(h.state.modal,undefined);assert.equal(h.state.bpSaves,1,'repeated save must not duplicate BP reminders');
     h.page.reminders[0].times=['09:00'];await h.page.saveHealthSettings();
-    assert.equal(h.state.modal.content,messages[locale].健康提醒用药测量时间差);assert.equal(h.state.bpSaves,1);
+    assert.equal(h.state.modal,undefined);assert.equal(h.state.bpSaves,2);
+    assert.deepEqual(h.state.bpSaved.reminders.map(row=>row.times[0]),['08:30','10:00']);
   }
 });
 
-for(const confirm of [true,false])test('BP mismatch '+(confirm?'confirm adds medication BP times then navigates':'ignore saves without navigation')+', preserving manual BP',async()=>{
+for(const [times,added] of [[['08:20'],['10:30']],[['09:00'],['08:00']],[['08:20','09:00'],[]],[['07:59','10:31'],['08:00','10:30']]])test('existing BP '+times.join('/')+' directly fills only missing windows without confirmation or navigation',async()=>{
   const h=setup();await h.page.loadReminders();h.page.reminders=[{...sample(),times:['08:30']}];h.page.analysisLoaded=true;
-  const original={enabled:true,reminders:[bpSample('08:20')]};linkedBPStore(h,original);
+  const original={enabled:true,reminders:times.map((time,i)=>({...bpSample(time),id:'manual-'+i}))};
+  const store=linkedBPStore(h,original);
   await h.page.saveHealthSettings();
   assert.equal(h.state.posts,1);assert.deepEqual(JSON.parse(h.state.rows[0].data).reminders[0].times,['08:30']);
-  assert.equal(h.state.bpSaves,undefined);assert.equal(h.state.bpRefreshes,0);assert.equal(h.state.deviceQueries,0);
-  assert.equal(h.state.modal.content,'健康提醒用药测量时间差');assert.equal(h.state.modal.showCancel,true);
-  assert.equal(h.state.modal.confirmText,'确定');assert.equal(h.state.modal.cancelText,'健康提醒忽略');
-  await h.state.modal.success({confirm,cancel:!confirm});
-  if(confirm){
-    assert.equal(h.state.bpSaves,1);assert.deepEqual(h.state.bpSaved.reminders[0],original.reminders[0]);
-    assert.deepEqual(h.state.bpSaved.reminders.map(row=>row.times[0]),['08:20','08:00','10:30']);
-  } else assert.equal(h.state.bpSaves,undefined);
-  assert.deepEqual(h.state.redirects,confirm?['/pages/tabBar/main/Reminders/MedicationReminder?view=bp']:[]);
+  assert.equal(h.state.bpSaves,added.length?1:undefined);assert.equal(h.state.bpRefreshes,added.length?1:0);
+  assert.equal(h.state.deviceQueries,0);assert.equal(h.state.modal,undefined);
+  const saved=await store.loadBloodPressure();
+  assert.deepEqual(saved.reminders.slice(0,times.length),original.reminders);
+  assert.deepEqual(saved.reminders.slice(times.length).map(row=>row.times[0]),added);
+  await h.page.saveHealthSettings();assert.equal(h.state.bpSaves,added.length?1:undefined);
+  h.page.reminders=[];await h.page.saveHealthSettings();
+  assert.deepEqual((await store.loadBloodPressure()).reminders,original.reminders);
+  assert.deepEqual(h.state.redirects,[]);
   assert.equal(h.page.saving,false);
 });
 
@@ -270,6 +272,36 @@ test('matching manual pre-dose and post-dose reminders remain entirely manual wi
   assert.equal(h.state.bpSaves,undefined);assert.deepEqual(await store.loadBloodPressure(),original);
 });
 
+for(const master of [true,false]) for(const action of ['disable','delete']) test(action+' medication restores reused unchecked BP rows and master='+master,async()=>{
+  const h=setup();await h.page.loadReminders();h.page.reminders=[sample()];h.page.analysisLoaded=true;
+  const original={enabled:master,reminders:[bpSample('07:30',false),{...bpSample('10:00',false),id:'post'},{...bpSample('18:00'),id:'other'}]};
+  linkedBPStore(h,original);await h.page.saveHealthSettings();
+  assert.equal(h.state.bpSaves,1);assert.equal(h.state.bpSaved.reminders.length,3);
+  assert.deepEqual(h.state.bpSaved.reminders.map(row=>row.enabled),[true,true,master]);
+  await h.page.saveHealthSettings();assert.equal(h.state.bpSaves,1);
+  if(action==='delete')h.page.reminders=[];else h.page.reminders[0].enabled=false;
+  await h.page.saveHealthSettings();
+  assert.deepEqual(h.state.bpSaved.reminders,original.reminders);assert.equal(h.state.bpSaved.enabled,master);
+  assert.equal(h.state.bpSaved.medicationRestore,undefined);assert.equal(h.state.bpRefreshes,2);
+});
+
+for(const duplicateTime of ['08:30','11:00']) test('saving medication replaces an old automatic '+duplicateTime+' duplicate with the original unchecked row',async()=>{
+  const h=setup();await h.page.loadReminders();h.page.reminders=[{...sample(),times:['09:00'],weekdays:[1,2,3,4,5,6,7]}];h.page.analysisLoaded=true;
+  const original=[bpSample(duplicateTime,false),{...bpSample('12:00',false),id:'manual-noon'}];
+  const generated=['08:30','11:00'].map(time=>({...bpSample(time),id:'bp-med-'+time.replace(':',''),source:'medication',medicationLinks:[{id:'med-1',weekdays:[1,2,3,4,5,6,7]}]}));
+  linkedBPStore(h,{enabled:true,reminders:[...original,...generated]});
+  await h.page.saveHealthSettings();
+  assert.equal(h.state.bpSaves,1);assert.equal(h.state.bpRefreshes,1);
+  assert.equal(h.state.bpSaved.reminders.length,3);
+  assert.deepEqual(h.state.bpSaved.reminders[0],{...original[0],enabled:true});
+  assert.equal(h.state.bpSaved.reminders.filter(row=>row.times[0]===duplicateTime).length,1);
+  assert.equal(h.state.modal,undefined);assert.equal(h.state.deviceQueries,0);
+  await h.page.saveHealthSettings();assert.equal(h.state.bpSaves,1,'reconciled settings need no further writes');
+  h.page.reminders[0].enabled=false;await h.page.saveHealthSettings();
+  assert.deepEqual(h.state.bpSaved.reminders,original);assert.equal(h.state.bpSaved.enabled,false);
+  assert.equal(h.state.bpSaved.medicationRestore,undefined);
+});
+
 test('matching pre-dose reminder fills only missing post-dose weekdays and preserves manual post-dose ownership',async()=>{
   const h=setup();await h.page.loadReminders();h.page.reminders=[sample()];h.page.analysisLoaded=true;
   const original={enabled:true,reminders:[bpSample(),{...bpSample('10:00'),id:'manual-post',weekdays:[1]}]};
@@ -294,32 +326,34 @@ test('failed post-dose backfill keeps manual settings and saved medication and r
   assert.deepEqual(await store.loadBloodPressure(),original);assert.equal(h.state.modal.content,'健康提醒用药测量设置失败');
 });
 
-test('confirmation rereads manual BP edits made while the dialog was open before building medication times',async()=>{
+test('failure retry rereads manual BP edits before building missing medication times',async()=>{
   const h=setup();await h.page.loadReminders();h.page.reminders=[sample()];h.page.analysisLoaded=true;
-  const store=linkedBPStore(h,{enabled:true,reminders:[bpSample('08:20')]});await h.page.saveHealthSettings();
+  const store=linkedBPStore(h,{enabled:true,reminders:[bpSample('08:20')]});h.state.failBPSave=true;
+  await h.page.saveHealthSettings();h.state.failBPSave=false;
   const newer={enabled:true,reminders:[bpSample('08:20'),{...bpSample('18:45',false),id:'manual-later',sound:'alarm'}]};
   await store.saveBloodPressure(newer);await h.state.modal.success({confirm:true});
   assert.deepEqual(h.state.bpSaved.reminders.slice(0,2),newer.reminders);
-  assert.deepEqual(h.state.bpSaved.reminders.slice(2).map(row=>row.times[0]),['07:30','10:00']);
+  assert.deepEqual(h.state.bpSaved.reminders.slice(2).map(row=>row.times[0]),['07:30']);
   assert.equal(h.state.redirects.length,1);
 });
 
-test('confirmation waits for BP save and prevents duplicate confirmation or medication saves before navigation',async()=>{
+test('direct BP backfill waits for save and prevents duplicate medication saves without navigation',async()=>{
   const h=setup();await h.page.loadReminders();h.page.reminders=[sample()];h.page.analysisLoaded=true;
-  linkedBPStore(h,{enabled:true,reminders:[bpSample('08:20')]});await h.page.saveHealthSettings();
+  linkedBPStore(h,{enabled:true,reminders:[bpSample('08:20')]});
   let release;h.state.waitBPSave=new Promise(resolve=>{release=resolve});
-  const pending=h.state.modal.success({confirm:true});await flush();
+  const pending=h.page.saveHealthSettings();await flush();
   assert.equal(h.page.saving,true);assert.equal(h.state.redirects.length,0);
-  await h.state.modal.success({confirm:true});await h.page.saveHealthSettings();
+  await h.page.saveHealthSettings();
   assert.equal(h.state.posts,1);release();await pending;
-  assert.equal(h.state.bpSaves,1);assert.equal(h.state.redirects.length,1);assert.equal(h.page.saving,false);
+  assert.equal(h.state.bpSaves,1);assert.equal(h.state.redirects.length,0);assert.equal(h.page.saving,false);
+  assert.equal(h.state.modal,undefined);
 });
 
-for(const change of ['account','server','leave'])test('navigation confirmation guards '+change+' during BP save',async()=>{
+for(const change of ['account','server','leave'])test('direct BP backfill guards '+change+' during BP save',async()=>{
   const h=setup();await h.page.loadReminders();h.page.reminders=[sample()];h.page.analysisLoaded=true;
-  linkedBPStore(h,{enabled:true,reminders:[bpSample('08:20')]});await h.page.saveHealthSettings();
+  linkedBPStore(h,{enabled:true,reminders:[bpSample('08:20')]});
   let release;h.state.waitBPSave=new Promise(resolve=>{release=resolve});
-  const pending=h.state.modal.success({confirm:true});await flush();
+  const pending=h.page.saveHealthSettings();await flush();
   if(change==='account')h.storage.set('token','other');
   if(change==='server')h.page.$url_APP_IP='https://other.invalid';
   if(change==='leave')h.page._disposed=true;
@@ -366,9 +400,10 @@ test('leaving during successful BP save still synchronizes saved reminders, with
   assert.equal(h.state.bpSaves,1);assert.equal(h.state.bpRefreshes,1);assert.equal(h.state.modal,undefined);
 });
 
-test('an old mismatch dialog cannot navigate after account/server/page changes or a later save',async()=>{
+test('an old failure dialog cannot navigate after account/server/page changes or a later save',async()=>{
   for(const change of ['account','server','leave','save']){
     const h=setup(),store=linkedBPStore(h,{enabled:true,reminders:[bpSample('08:20')]});
+    h.state.failBPSave=true;
     await h.page.showBloodPressureSuggestion([sample()],store,h.page.$url_APP_IP);const modal=h.state.modal;
     if(change==='account')h.storage.set('token','other');
     if(change==='server')h.page.$url_APP_IP='https://other.invalid';

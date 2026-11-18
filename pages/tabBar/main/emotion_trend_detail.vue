@@ -63,6 +63,7 @@
 			}
 		},
 		onLoad() {
+			this._disposed = false
 			const cached = uni.getStorageSync('emotion_trend_detail') || {}
 			this.types_index = Number(cached.types_index || 0)
 			this.types_array = cached.types_array || []
@@ -81,9 +82,54 @@
 				title: this.$t('AI健康趋势分析')
 			})
 		},
+		onUnload() {
+			this._disposed = true
+		},
 		methods: {
-			onTypeChange(e) {
-				this.types_index = Number(e.detail.value || 0)
+			getMainVm() {
+				const pages = getCurrentPages() || []
+				for (let i = pages.length - 1; i >= 0; i--) {
+					const page = pages[i]
+					const route = (page && (page.route || page.$page && page.$page.fullPath)) || ''
+					if (String(route).indexOf('pages/tabBar/main/Main') !== -1) return page.$vm || page
+				}
+				return null
+			},
+			syncFromMain(main) {
+				const snapshot = JSON.parse(JSON.stringify({
+					types_index: main.types_index,
+					types_array: main.types_array,
+					chartDataPPG: main.chartDataPPG,
+					optsPPG: main.optsPPG,
+					chartDataPPG2: main.chartDataPPG2,
+					optsPPG2: main.optsPPG2,
+					Indicatorlist: main.Indicatorlist
+				}))
+				Object.assign(this, snapshot)
+				try {
+					uni.setStorageSync('emotion_trend_detail', snapshot)
+				} catch (error) {
+					console.error('emotion_trend_detail storage failed', error)
+				}
+			},
+			async onTypeChange(e) {
+				const index = Number(e.detail.value)
+				if (!Number.isInteger(index) || index < 0 || index >= this.types_array.length) return
+				const main = this.getMainVm()
+				if (!main || typeof main.types_change !== 'function') return
+				this.types_index = index
+				const request = this._trendRequest = (this._trendRequest || 0) + 1
+				const current = () => !this._disposed && this._trendRequest === request
+				try {
+					const pending = main.types_change(e, current, () => this.syncFromMain(main))
+					this.syncFromMain(main)
+					const results = await pending
+					if (!current() || !results) return
+					this.syncFromMain(main)
+					if (results.some(success => !success)) uni.showToast({ title: this.$t('请求失败'), icon: 'none' })
+				} catch (error) {
+					if (current()) console.error('emotion_trend_detail sync failed', error)
+				}
 			}
 		}
 	}

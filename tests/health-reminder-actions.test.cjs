@@ -389,6 +389,66 @@ test('automatic ownership survives real server save/load and simply opening or s
   await h.store.saveBloodPressure(disabled);assert.equal((await h.store.loadBloodPressure()).enabled,false);
 });
 
+for(const master of [true,false]) test('reused unchecked BP rows restore after server persistence and reopening, master='+master,async()=>{
+  const h=setup(),original={...bp,enabled:master,reminders:[{...bp.reminders[0],times:['08:30'],enabled:false},bp.reminders[1]]};
+  await h.store.saveBloodPressure(original);
+  const linked=h.api.createMedicationBPSettings([med],await h.store.loadBloodPressure());
+  await h.store.saveBloodPressure(linked);const {page}=bpPage(h);await page.load();await page.save();
+  assert.deepEqual(plain(await h.store.loadBloodPressure()),plain(linked));
+  const restored=h.api.removeInactiveMedicationBP([],await h.store.loadBloodPressure());
+  await h.store.saveBloodPressure(restored);await page.load();
+  assert.deepEqual(plain(page.settings.reminders),original.reminders);assert.equal(page.settings.enabled,master);
+  assert.equal(page.settings.medicationRestore,undefined);
+  await h.runtime.refresh();
+  const scheduled=JSON.parse(h.calls.filter(call=>call.method==='replaceBP').at(-1).args.reminders);
+  assert.deepEqual(scheduled.filter(row=>row.enabled).map(row=>row.id),master?['bp20']:[]);
+});
+
+for(const action of ['master','row','off','time','weekday','everyday','sound','remove']) test('manual '+action+' of a reused row is preserved when medication is removed',async()=>{
+  const h=setup(),original={...bp,enabled:false,reminders:[{...bp.reminders[0],times:['08:30'],enabled:false},bp.reminders[1]]};
+  await h.store.saveBloodPressure(h.api.createMedicationBPSettings([med],original));
+  const {page}=bpPage(h);await page.load();const first=page.settings.reminders[0];
+  if(action==='master')page.setEnabled(true);
+  if(action==='row'){page.toggleReminder(first);page.toggleReminder(first);}
+  if(action==='off')page.toggleReminder(first);
+  if(action==='time')page.setTime(0,{detail:{value:[8,40]}});
+  if(action==='weekday')page.toggleDay(first,7);
+  if(action==='everyday')page.setEveryday(first);
+  if(action==='sound')page.setSound(0,{detail:{value:1}});
+  if(action==='remove')page.remove(0);
+  await page.save();const saved=await h.store.loadBloodPressure();
+  assert.equal(saved.reminders.some(row=>row.id==='bp8'),action!=='remove');
+  const restored=h.api.removeInactiveMedicationBP([],saved)||saved;
+  if(action!=='remove') assert.deepEqual(plain(restored.reminders.find(row=>row.id==='bp8')),plain(saved.reminders.find(row=>row.id==='bp8')));
+  else assert.equal(restored.reminders.some(row=>row.id==='bp8'),false);
+  assert.equal(restored.enabled,!['off','remove'].includes(action));
+});
+
+test('malformed restoration metadata is rejected before BP storage writes',()=>{
+  const h=setup();
+  for(const restore of [null,{enabled:'false',reminders:[]},{enabled:false,reminders:[{id:'missing',enabled:false}]},{enabled:false,reminders:[{id:'bp8',enabled:0}]},{enabled:false,reminders:[{id:'bp8',enabled:false},{id:'bp8',enabled:true}]}]){
+    assert.throws(()=>h.store.saveBloodPressure({...bp,medicationRestore:restore}),/Invalid BP medication restore/);
+  }
+  assert.equal(h.calls.length,0);
+});
+
+test('new manually added BP times keep the master enabled after borrowed rows are restored',async()=>{
+  const h=setup(),original={...bp,enabled:false,reminders:[{...bp.reminders[0],times:['08:30'],enabled:false},bp.reminders[1]]};
+  await h.store.saveBloodPressure(h.api.createMedicationBPSettings([med],original));
+  const {page}=bpPage(h);await page.load();page.add('16:00');await page.save();
+  const restored=h.api.removeInactiveMedicationBP([],await h.store.loadBloodPressure());
+  assert.equal(restored.enabled,true);
+  assert.deepEqual(plain(restored.reminders.filter(row=>row.enabled).map(row=>row.times[0])),['16:00']);
+});
+
+test('manually switching off BP master still allows medication shutdown to restore borrowed checkboxes',async()=>{
+  const h=setup(),original={...bp,reminders:[{...bp.reminders[0],times:['08:30'],enabled:false},bp.reminders[1]]};
+  await h.store.saveBloodPressure(h.api.createMedicationBPSettings([med],original));
+  const {page}=bpPage(h);await page.load();page.setEnabled(false);await page.save();
+  const restored=h.api.removeInactiveMedicationBP([],await h.store.loadBloodPressure());
+  assert.equal(restored.enabled,false);assert.deepEqual(plain(restored.reminders),original.reminders);
+});
+
 test('deleted automatic BP rows stay absent after reopening and native refresh cancels the empty plan',async()=>{
   const h=setup();await h.store.saveBloodPressure(h.api.createMedicationBPSettings([med],{enabled:false,reminders:[]}));
   const reduced=h.api.removeInactiveMedicationBP([] ,await h.store.loadBloodPressure());
@@ -404,7 +464,7 @@ test('updating automatic times preserves manual rows through server persistence 
   await h.store.saveBloodPressure(manual);
   const automatic=h.api.createMedicationBPSettings([{...med,times:['08:30']}],await h.store.loadBloodPressure());
   await h.store.saveBloodPressure(automatic);const {page}=bpPage(h);await page.load();
-  assert.deepEqual(plain(page.settings.reminders.map(row=>row.times[0])),['08:20','08:00','10:30']);
+  assert.deepEqual(plain(page.settings.reminders.map(row=>row.times[0])),['08:20','10:30']);
   await page.save();await h.store.saveBloodPressure(h.api.removeInactiveMedicationBP([],await h.store.loadBloodPressure()));
   await page.load();assert.equal(page.settings.enabled,true);
   assert.deepEqual(plain(page.settings.reminders),manual.reminders);

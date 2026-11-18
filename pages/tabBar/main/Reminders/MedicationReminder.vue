@@ -477,9 +477,8 @@
 				if (!current()) return false
 				const hasBloodPressure = settings.enabled && settings.reminders.some(item => item.enabled)
 				if (hasBloodPressure) {
-					if (medicationBPNeedsAdjustment(reminders, settings)) return settingsPrompt('健康提醒用药测量时间差')
-					// 已有用药前30分钟的提醒仍需检查用药后2小时，缺少时自动补齐。
-					if (!medicationBPNeedsAdjustment(reminders, settings, 120)) return false
+					// 药前30分钟内、药后2小时内已有提醒就沿用；缺哪一侧直接补哪一侧。
+					if (!medicationBPNeedsAdjustment(reminders, settings) && !medicationBPNeedsAdjustment(reminders, settings, 120)) return false
 				}
 				try {
 					const value = createMedicationBPSettings(reminders, settings)

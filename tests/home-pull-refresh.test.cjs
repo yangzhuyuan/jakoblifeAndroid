@@ -34,7 +34,7 @@ function setup(index = 1) {
   const page = vm.runInContext('({' + extract(main, [
     'onHomePullScroll', 'onHomePullTouchStart', 'onHomePullTouchMove', 'onHomePullTouchEnd',
     'onHomePullRefresh', 'stopHomePullRefresh', 'refreshHomeWeightData', 'swtichSwiper',
-    'ppgresultslist', 'ppgresultslist2', 'ppgresultslist3', 'cardlist2',
+    'ppgresultslist', 'ppgresultslist2', 'ppgresultslist3', 'updateEmptyPpgMarkLines', 'cardlist2',
     'processWeightData', 'findValue', 'getRegisterVal'
   ]) + '})', context);
   Object.assign(page, {

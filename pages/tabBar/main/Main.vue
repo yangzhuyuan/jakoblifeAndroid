@@ -1531,7 +1531,7 @@
 				/** Status01 到达墙钟（等首包用；≠ lastPktAt） */
 				bpw1PpgStatus01At: 0,
 				bpw1PpgTransferDeadline: 0,
-				types_index: Number(uni.getStorageSync("types_index") || 0),
+				types_index: Number(uni.getStorageSync("emotion_types_index") || 0),
 				types_array: [this.$t("心情指数"), this.$t("抑郁风险评分"), this.$t("压力指数"), this.$t("疲劳指数"), this.$t("恢复指数")],
 				sleep_alertdisabled: true,
 				sleep_alertid: 0,
@@ -21606,6 +21606,28 @@
 					}]
 				}
 			},
+			// 空图也使用所选指标的阈值；保留四个位置，兼容有数据时的更新逻辑。
+			updateEmptyPpgMarkLines(recordId, optionsKey) {
+				const configs = [
+					[[8, '积极愉悦2', '#41EB08', 145], [6, '平静稳定2', '#3298F7', 115], [4, '轻微压力2', '#FF6B6B', 83], [0, '明显压力2', '#D8D8D6', 122]],
+					[[8, '较高风险2', '#FF6B6B', 70], [5, '中等风险2', '#3298F7', 90], [0, '较低风险2', '#D8D8D6', 70]],
+					[[5, '压力大2', '#FF6B6B', 85], [0, '压力小2', '#D8D8D6', 85]],
+					[[5, '疲劳度高2', '#FF6B6B', 125], [0, '疲劳度低2', '#D8D8D6', 120]],
+					[[5, '恢复快2', '#FF6B6B', 100], [0, '恢复慢2', '#D8D8D6', 100]]
+				]
+				const config = configs[recordId] || configs[0]
+				const data = Array.from({ length: 4 }, (_, index) => {
+					const [value = 0, label = '', lineColor = '#D8D8D6', offsetX = 60] = config[index] || []
+					return {
+						value, lineColor, showLabel: !!label, labelText: label ? this.$t(label) : '', labelAlign: 'left',
+						labelOffsetX: Language === 'zh-Hans' || Language === 'zh-Hant' ? 60 : offsetX,
+						labelFontColor: '#D8D8D6', labelOffsetY: -15, labelBgOpacity: -0.8,
+						borderWidth: 0, borderColor: 'transparent', borderRadius: 4, padding: [4, 8, 4, 8]
+					}
+				})
+				const options = this[optionsKey]
+				this[optionsKey] = { ...options, extra: { ...options.extra, markLine: { ...options.extra.markLine, data } } }
+			},
 			//获取当天情绪数据图表数据
 			ppgresultslist(recordId, isCurrent) {
 				recordId = Number(recordId) || 0
@@ -22835,14 +22857,8 @@
 								.data[3].padding = [4,
 									8, 4, 8
 								]
-						} else if (recordId === 1) {
-							// 抑郁风险空数据处理...
-						} else if (recordId === 2) {
-							// 压力指数空数据处理...
-						} else if (recordId === 3) {
-							// 疲劳指数空数据处理...
-						} else if (recordId === 4) {
-							// 恢复指数空数据处理...
+						} else {
+							this.updateEmptyPpgMarkLines(recordId, 'optsPPG')
 						}
 					}
 				})
@@ -24932,6 +24948,8 @@
 							this.optsPPG2.extra
 								.markLine.data[3]
 								.padding = [4, 8, 4, 8]
+						} else {
+							this.updateEmptyPpgMarkLines(recordId, 'optsPPG2')
 						}
 					}
 				})
@@ -26667,14 +26685,29 @@
 				})
 			},
 			// 情绪类型切换
-			types_change(e) {
-				this.types_index = Number(e.detail
-					.value) || 0
-				this.ppgresultslist(this.types_index)
-				this.ppgresultslist2(this.types_index)
-				this.ppgresultslist3(this.types_index)
-				uni.setStorageSync("types_index", this
-					.types_index)
+			types_change(e, isCurrent, onChartUpdated) {
+				const index = this.types_index = Number(e.detail.value) || 0
+				const request = this._emotionTypeRequest = (this._emotionTypeRequest || 0) + 1
+				const token = uni.getStorageSync('token'), userId = uni.getStorageSync('userid'), base = this.$url_APP_IP
+				const current = () => this._emotionTypeRequest === request && this.types_index === index &&
+					token === uni.getStorageSync('token') && userId === uni.getStorageSync('userid') && base === this.$url_APP_IP &&
+					(!isCurrent || isCurrent())
+				this.chartDataPPG = this.getEmptyPpgChartData()
+				this.chartDataPPG2 = this.getEmptyPpgChartData()
+				// 情绪指标独立保存，避免覆盖趋势/健康汇总使用的设备类型。
+				uni.setStorageSync('emotion_types_index', index)
+				// 每张图完成后立即同步，完整结果仍返回给调用方；过期请求不更新。
+				return Promise.all([
+					this.ppgresultslist(index, current),
+					this.ppgresultslist2(index, current),
+					this.ppgresultslist3(index, current)
+				].map((task, taskIndex) => task.then(() => {
+					if (taskIndex < 2 && current() && onChartUpdated) onChartUpdated()
+					return true
+				}, error => {
+					if (current()) console.warn('[Emotion] 类型切换查询失败', error)
+					return false
+				}))).then(results => current() ? results : null)
 			},
 			// 综合健康指数说明
 			health_Explanation() {

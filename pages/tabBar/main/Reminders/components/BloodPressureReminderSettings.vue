@@ -162,16 +162,27 @@
 		methods: {
 			markManual(item) {
 				if (isMedicationBloodPressureReminder(item)) this.$set(item, 'source', 'manual')
+				const restore = this.settings.medicationRestore
+				if (restore) {
+					restore.reminders = restore.reminders.filter(row => row.id !== item.id)
+					if (item.enabled && !restore.enabled) {
+						// An explicit manual enable takes ownership of the master and its current selection.
+						restore.reminders = restore.reminders.filter(row => this.settings.reminders.some(current => current.id === row.id && current.enabled))
+						restore.enabled = true
+					}
+				}
 			},
 			setEnabled(enabled) {
 				if (this.saving) return
 				this.settings.enabled = enabled
+				if (enabled) delete this.settings.medicationRestore
+				else if (this.settings.medicationRestore) this.settings.medicationRestore.enabled = false
 				if (enabled) this.settings.reminders.filter(item => item.enabled).forEach(item => this.markManual(item))
 			},
 			toggleReminder(item) {
 				if (this.saving) return
 				item.enabled = !item.enabled
-				if (item.enabled) this.markManual(item)
+				if (item.enabled || (this.settings.medicationRestore && this.settings.medicationRestore.reminders.some(row => row.id === item.id))) this.markManual(item)
 			},
 			setEveryday(item) {
 				if (this.saving) return
@@ -278,6 +289,7 @@
 					times: [typeof time === 'string' ? time : nextTime],
 					weekdays: [1, 2, 3, 4, 5, 6, 7]
 				})
+				this.markManual(this.settings.reminders[this.settings.reminders.length - 1])
 			},
 			setTime(index, event) {
 				const value = event.detail.value;
@@ -295,6 +307,7 @@
 			},
 			remove(index) {
 				if (!this.saving) {
+					if (this.settings.medicationRestore) this.settings.medicationRestore.reminders = this.settings.medicationRestore.reminders.filter(row => row.id !== this.settings.reminders[index].id)
 					this.settings.reminders.splice(index, 1);
 					this.expanded = -1
 				}
