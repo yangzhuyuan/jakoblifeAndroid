@@ -1,0 +1,963 @@
+TAP version 13
+# Subtest: 1 day report excludes unconfirmed and out-of-window readings from all report statistics
+ok 1 - 1 day report excludes unconfirmed and out-of-window readings from all report statistics
+  ---
+  duration_ms: 10.743
+  type: 'test'
+  ...
+# Subtest: 3 day report excludes unconfirmed and out-of-window readings from all report statistics
+ok 2 - 3 day report excludes unconfirmed and out-of-window readings from all report statistics
+  ---
+  duration_ms: 4.2073
+  type: 'test'
+  ...
+# Subtest: 7 day report excludes unconfirmed and out-of-window readings from all report statistics
+ok 3 - 7 day report excludes unconfirmed and out-of-window readings from all report statistics
+  ---
+  duration_ms: 4.1267
+  type: 'test'
+  ...
+# Subtest: undone never supplies a confirmed dose
+ok 4 - undone never supplies a confirmed dose
+  ---
+  duration_ms: 1.7465
+  type: 'test'
+  ...
+# Subtest: snoozed never supplies a confirmed dose
+ok 5 - snoozed never supplies a confirmed dose
+  ---
+  duration_ms: 1.6787
+  type: 'test'
+  ...
+# Subtest: explicitly_missed never supplies a confirmed dose
+ok 6 - explicitly_missed never supplies a confirmed dose
+  ---
+  duration_ms: 1.4624
+  type: 'test'
+  ...
+# Subtest: reminded never supplies a confirmed dose
+ok 7 - reminded never supplies a confirmed dose
+  ---
+  duration_ms: 1.1794
+  type: 'test'
+  ...
+# Subtest: confirmation must match dose date, time and every medication ID; BP acknowledgements cannot substitute
+ok 8 - confirmation must match dose date, time and every medication ID; BP acknowledgements cannot substitute
+  ---
+  duration_ms: 6.8936
+  type: 'test'
+  ...
+# Subtest: window boundaries and incomplete pairs do not admit unrelated readings
+not ok 9 - window boundaries and incomplete pairs do not admit unrelated readings
+  ---
+  duration_ms: 4.8586
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-confirmed-window.test.cjs:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    -   '16:00:00',
+    -   '16:29:59',
+        '16:30:00',
+    -   '16:59:59',
+    -   '17:00:00',
+        '18:30:00',
+    -   '19:30:00'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '16:00:00'
+    1: '16:29:59'
+    2: '16:30:00'
+    3: '16:59:59'
+    4: '17:00:00'
+    5: '18:30:00'
+    6: '19:30:00'
+  actual:
+    0: '16:30:00'
+    1: '18:30:00'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-confirmed-window.test.cjs:60:35)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: an in-window nonselected risk remains visible, while out-of-window risk does not affect the medication report
+not ok 10 - an in-window nonselected risk remains visible, while out-of-window risk does not affect the medication report
+  ---
+  duration_ms: 1.6258
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-confirmed-window.test.cjs:66:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-confirmed-window.test.cjs:69:69)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: multi-day denominators include only confirmed paired days
+ok 11 - multi-day denominators include only confirmed paired days
+  ---
+  duration_ms: 2.1339
+  type: 'test'
+  ...
+# Subtest: a midnight confirmed window includes its previous-day pre-dose reading in the same report day
+ok 12 - a midnight confirmed window includes its previous-day pre-dose reading in the same report day
+  ---
+  duration_ms: 2.2509
+  type: 'test'
+  ...
+# Subtest: 17:00 dose picks the closest reading around 16:30 and 19:00, including the earlier half of the pre-dose window
+ok 13 - 17:00 dose picks the closest reading around 16:30 and 19:00, including the earlier half of the pre-dose window
+  ---
+  duration_ms: 7.2527
+  type: 'test'
+  ...
+# Subtest: IANA measurementTimezone supplies the original clock for matching after the phone travels
+ok 14 - IANA measurementTimezone supplies the original clock for matching after the phone travels
+  ---
+  duration_ms: 2.244
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: sustained clear reduction reaches the actual report and displayed assessment
+ok 15 - document multiday matrix: sustained clear reduction reaches the actual report and displayed assessment
+  ---
+  duration_ms: 18.6975
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: before and after controlled reaches the actual report and displayed assessment
+ok 16 - document multiday matrix: before and after controlled reaches the actual report and displayed assessment
+  ---
+  duration_ms: 12.5173
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: partially controlled reaches the actual report and displayed assessment
+ok 17 - document multiday matrix: partially controlled reaches the actual report and displayed assessment
+  ---
+  duration_ms: 11.5216
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: response with insufficient control reaches the actual report and displayed assessment
+ok 18 - document multiday matrix: response with insufficient control reaches the actual report and displayed assessment
+  ---
+  duration_ms: 12.4936
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: no clear response reaches the actual report and displayed assessment
+ok 19 - document multiday matrix: no clear response reaches the actual report and displayed assessment
+  ---
+  duration_ms: 14.2391
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: persistent rise reaches the actual report and displayed assessment
+ok 20 - document multiday matrix: persistent rise reaches the actual report and displayed assessment
+  ---
+  duration_ms: 13.9288
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: inconsistent days reaches the actual report and displayed assessment
+ok 21 - document multiday matrix: inconsistent days reaches the actual report and displayed assessment
+  ---
+  duration_ms: 14.5418
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: excessive drop reaches the actual report and displayed assessment
+ok 22 - document multiday matrix: excessive drop reaches the actual report and displayed assessment
+  ---
+  duration_ms: 13.3743
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: one low day reaches the actual report and displayed assessment
+ok 23 - document multiday matrix: one low day reaches the actual report and displayed assessment
+  ---
+  duration_ms: 15.3683
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: repeated low days reaches the actual report and displayed assessment
+ok 24 - document multiday matrix: repeated low days reaches the actual report and displayed assessment
+  ---
+  duration_ms: 11.9122
+  type: 'test'
+  ...
+# Subtest: without a personal target the document ideal reference range has exact boundaries and independent risk checks
+ok 25 - without a personal target the document ideal reference range has exact boundaries and independent risk checks
+  ---
+  duration_ms: 13.429
+  type: 'test'
+  ...
+# Subtest: current reminder time anchors matching even if confirmation or explicit intake differs; records remain unchanged
+ok 26 - current reminder time anchors matching even if confirmation or explicit intake differs; records remain unchanged
+  ---
+  duration_ms: 3.6918
+  type: 'test'
+  ...
+# Subtest: each phase selects exactly the closest reading, including deterministic equal-distance ties
+ok 27 - each phase selects exactly the closest reading, including deterministic equal-distance ties
+  ---
+  duration_ms: 3.7375
+  type: 'test'
+  ...
+# Subtest: confirmed window includes -60/0/+90/+150 minutes and excludes readings one second outside
+ok 28 - confirmed window includes -60/0/+90/+150 minutes and excludes readings one second outside
+  ---
+  duration_ms: 9.8974
+  type: 'test'
+  ...
+# Subtest: same-time medications share one pair; disabled times, weekdays, other devices and AI cannot supply a pair
+ok 29 - same-time medications share one pair; disabled times, weekdays, other devices and AI cannot supply a pair
+  ---
+  duration_ms: 8.0041
+  type: 'test'
+  ...
+# Subtest: a reading equidistant between two different medication slots is not reused or assigned arbitrarily
+ok 30 - a reading equidistant between two different medication slots is not reused or assigned arbitrarily
+  ---
+  duration_ms: 4.96
+  type: 'test'
+  ...
+# Subtest: midnight pair can include a pre-dose reading from the preceding recorded calendar date
+ok 31 - midnight pair can include a pre-dose reading from the preceding recorded calendar date
+  ---
+  duration_ms: 2.2509
+  type: 'test'
+  ...
+# Subtest: document multiday matrix uses only paired days and reference attainment without a personal target
+ok 32 - document multiday matrix uses only paired days and reference attainment without a personal target
+  ---
+  duration_ms: 18.9117
+  type: 'test'
+  ...
+# Subtest: a nonselected severe reading still raises an independent warning instead of disappearing in nearest-only matching
+ok 33 - a nonselected severe reading still raises an independent warning instead of disappearing in nearest-only matching
+  ---
+  duration_ms: 1.5209
+  type: 'test'
+  ...
+# Subtest: report shows document conclusion, reference-range basis and a clear no-matching-pair message in all languages
+ok 34 - report shows document conclusion, reference-range basis and a clear no-matching-pair message in all languages
+  ---
+  duration_ms: 28.9063
+  type: 'test'
+  ...
+# Subtest: 1-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+ok 35 - 1-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 13.5719
+  type: 'test'
+  ...
+# Subtest: 1-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+not ok 36 - 1-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 12.9828
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-document-rules.test.cjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '有降压反应，但控制不足'
+    - '有反应，但控制不足'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '有反应，但控制不足'
+  actual: '有降压反应，但控制不足'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-document-rules.test.cjs:158:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 1-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+not ok 37 - 1-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 1.9085
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-document-rules.test.cjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'UNCLASSIFIED'
+    - 'PARTIAL_RESPONSE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'PARTIAL_RESPONSE'
+  actual: 'UNCLASSIFIED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-document-rules.test.cjs:150:81)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 1-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+not ok 38 - 1-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 11.0763
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-document-rules.test.cjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '未观察到明显降压反应'
+    - '未观察到明显反应'
+             ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '未观察到明显反应'
+  actual: '未观察到明显降压反应'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-document-rules.test.cjs:158:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 1-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+ok 39 - 1-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 12.3673
+  type: 'test'
+  ...
+# Subtest: 1-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+ok 40 - 1-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 12.0409
+  type: 'test'
+  ...
+# Subtest: 1-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+not ok 41 - 1-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 14.4769
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-document-rules.test.cjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '可能存在过度降压'
+    - '注意下降过多'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '注意下降过多'
+  actual: '可能存在过度降压'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-document-rules.test.cjs:158:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 1-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+ok 42 - 1-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 9.1998
+  type: 'test'
+  ...
+# Subtest: 1-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+ok 43 - 1-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 11.5978
+  type: 'test'
+  ...
+# Subtest: 1-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+ok 44 - 1-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 9.1736
+  type: 'test'
+  ...
+# Subtest: 3-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+ok 45 - 3-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 9.8419
+  type: 'test'
+  ...
+# Subtest: 3-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+not ok 46 - 3-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.593
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-document-rules.test.cjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '有降压反应，但控制不足'
+    - '有反应，但控制不足'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '有反应，但控制不足'
+  actual: '有降压反应，但控制不足'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-document-rules.test.cjs:158:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 3-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+not ok 47 - 3-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 3.3481
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-document-rules.test.cjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'UNCLASSIFIED'
+    - 'PARTIAL_RESPONSE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'PARTIAL_RESPONSE'
+  actual: 'UNCLASSIFIED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-document-rules.test.cjs:150:81)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 3-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+not ok 48 - 3-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 7.9281
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-document-rules.test.cjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '未观察到明显降压反应'
+    - '未观察到明显反应'
+             ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '未观察到明显反应'
+  actual: '未观察到明显降压反应'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-document-rules.test.cjs:158:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 3-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+ok 49 - 3-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 9.1244
+  type: 'test'
+  ...
+# Subtest: 3-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+ok 50 - 3-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 7.1383
+  type: 'test'
+  ...
+# Subtest: 3-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+not ok 51 - 3-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 12.8746
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-document-rules.test.cjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '可能存在过度降压'
+    - '注意下降过多'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '注意下降过多'
+  actual: '可能存在过度降压'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-document-rules.test.cjs:158:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 3-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+ok 52 - 3-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 13.0497
+  type: 'test'
+  ...
+# Subtest: 3-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+ok 53 - 3-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 7.685
+  type: 'test'
+  ...
+# Subtest: 3-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+ok 54 - 3-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 11.2487
+  type: 'test'
+  ...
+# Subtest: 7-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+ok 55 - 7-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.1147
+  type: 'test'
+  ...
+# Subtest: 7-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+not ok 56 - 7-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 9.2094
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-document-rules.test.cjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '有降压反应，但控制不足'
+    - '有反应，但控制不足'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '有反应，但控制不足'
+  actual: '有降压反应，但控制不足'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-document-rules.test.cjs:158:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 7-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+not ok 57 - 7-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 2.5926
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-document-rules.test.cjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'UNCLASSIFIED'
+    - 'PARTIAL_RESPONSE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'PARTIAL_RESPONSE'
+  actual: 'UNCLASSIFIED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-document-rules.test.cjs:150:81)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 7-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+not ok 58 - 7-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 11.153
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-document-rules.test.cjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '未观察到明显降压反应'
+    - '未观察到明显反应'
+             ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '未观察到明显反应'
+  actual: '未观察到明显降压反应'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-document-rules.test.cjs:158:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 7-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+ok 59 - 7-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.1291
+  type: 'test'
+  ...
+# Subtest: 7-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+ok 60 - 7-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 11.7418
+  type: 'test'
+  ...
+# Subtest: 7-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+not ok 61 - 7-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 9.5106
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-document-rules.test.cjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '可能存在过度降压'
+    - '注意下降过多'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '注意下降过多'
+  actual: '可能存在过度降压'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-document-rules.test.cjs:158:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 7-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+ok 62 - 7-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 9.4058
+  type: 'test'
+  ...
+# Subtest: 7-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+ok 63 - 7-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.7339
+  type: 'test'
+  ...
+# Subtest: 7-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+ok 64 - 7-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 9.1718
+  type: 'test'
+  ...
+# Subtest: persistent low on multiple paired days stays the multiday recurrent-low conclusion, with severe BP taking priority
+ok 65 - persistent low on multiple paired days stays the multiday recurrent-low conclusion, with severe BP taking priority
+  ---
+  duration_ms: 5.7164
+  type: 'test'
+  ...
+# Subtest: 1-day report never compares a 14:10 reading with a 17:00 dose
+ok 66 - 1-day report never compares a 14:10 reading with a 17:00 dose
+  ---
+  duration_ms: 3.7375
+  type: 'test'
+  ...
+# Subtest: 3-day report never compares a 14:10 reading with a 17:00 dose
+ok 67 - 3-day report never compares a 14:10 reading with a 17:00 dose
+  ---
+  duration_ms: 5.6146
+  type: 'test'
+  ...
+# Subtest: 7-day report never compares a 14:10 reading with a 17:00 dose
+ok 68 - 7-day report never compares a 14:10 reading with a 17:00 dose
+  ---
+  duration_ms: 11.0482
+  type: 'test'
+  ...
+# Subtest: document change thresholds include large drops and post-minus-pre deltas
+ok 69 - document change thresholds include large drops and post-minus-pre deltas
+  ---
+  duration_ms: 0.3607
+  type: 'test'
+  ...
+# Subtest: reference bands remain distinct from personal targets and uncovered matrix combinations stay unclassified
+not ok 70 - reference bands remain distinct from personal targets and uncovered matrix combinations stay unclassified
+  ---
+  duration_ms: 0.2288
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-document-rules.test.cjs:205:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'UNCLASSIFIED'
+    - 'GOOD_RESPONSE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'GOOD_RESPONSE'
+  actual: 'UNCLASSIFIED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-document-rules.test.cjs:212:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: report UI exposes only paired changes and shows the matched post-dose mean on paired days
+ok 71 - report UI exposes only paired changes and shows the matched post-dose mean on paired days
+  ---
+  duration_ms: 4.9823
+  type: 'test'
+  ...
+# Subtest: BP confirmations are deduplicated, undo-aware and never create BP readings or medication pairs
+ok 72 - BP confirmations are deduplicated, undo-aware and never create BP readings or medication pairs
+  ---
+  duration_ms: 3.046
+  type: 'test'
+  ...
+# Subtest: existing valid pairs and source requirements do not change when BP reminder confirmations are supplied
+ok 73 - existing valid pairs and source requirements do not change when BP reminder confirmations are supplied
+  ---
+  duration_ms: 2.1733
+  type: 'test'
+  ...
+# Subtest: confirmation-only report and daily detail acknowledge BP completion without claiming numeric data
+ok 74 - confirmation-only report and daily detail acknowledge BP completion without claiming numeric data
+  ---
+  duration_ms: 13.7246
+  type: 'test'
+  ...
+# Subtest: V2 prioritizes a confirmed doctor target and otherwise uses the document reference range
+ok 75 - V2 prioritizes a confirmed doctor target and otherwise uses the document reference range
+  ---
+  duration_ms: 0.1835
+  type: 'test'
+  ...
+# Subtest: decrease is pre minus post with exact thresholds and opposite-direction handling
+ok 76 - decrease is pre minus post with exact thresholds and opposite-direction handling
+  ---
+  duration_ms: 0.2314
+  type: 'test'
+  ...
+# Subtest: daily matrix covers all ten specified cases without inventing scores
+not ok 77 - daily matrix covers all ten specified cases without inventing scores
+  ---
+  duration_ms: 0.9462
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-observation-assessment.test.cjs:76:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'UNCLASSIFIED'
+    - 'PARTIAL_RESPONSE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'PARTIAL_RESPONSE'
+  actual: 'UNCLASSIFIED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-observation-assessment.test.cjs:84:9)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: V2 seven-day example is computed from actual fixtures: 151/94, 133/83, 18/11, 4/7
+ok 78 - V2 seven-day example is computed from actual fixtures: 151/94, 133/83, 18/11, 4/7
+  ---
+  duration_ms: 1.089
+  type: 'test'
+  ...
+# Subtest: 3- and 7-day 80%/50%/60% boundaries use the actual denominator
+ok 79 - 3- and 7-day 80%/50%/60% boundaries use the actual denominator
+  ---
+  duration_ms: 0.7724
+  type: 'test'
+  ...
+# Subtest: stable control, absent response, persistent rise and direction changes have separate conclusions
+ok 80 - stable control, absent response, persistent rise and direction changes have separate conclusions
+  ---
+  duration_ms: 0.3666
+  type: 'test'
+  ...
+# Subtest: risk priority overrides good average values and repeated low BP is counted by day
+ok 81 - risk priority overrides good average values and repeated low BP is counted by day
+  ---
+  duration_ms: 0.8434
+  type: 'test'
+  ...
+# Subtest: days without measurements are missing and excluded from rates, and one day is not called a multiday trend
+ok 82 - days without measurements are missing and excluded from rates, and one day is not called a multiday trend
+  ---
+  duration_ms: 0.9538
+  type: 'test'
+  ...
+# Subtest: unknown dose time, source, regimen or medication status cannot fabricate valid assessment days
+ok 83 - unknown dose time, source, regimen or medication status cannot fabricate valid assessment days
+  ---
+  duration_ms: 12.6893
+  type: 'test'
+  ...
+# Subtest: AI and separate devices are not pooled; invalid and out-of-window readings do not affect statistics
+ok 84 - AI and separate devices are not pooled; invalid and out-of-window readings do not affect statistics
+  ---
+  duration_ms: 1.0583
+  type: 'test'
+  ...
+# Subtest: an unpaired measurement day has a daily summary while only paired days contribute to medication metrics
+ok 85 - an unpaired measurement day has a daily summary while only paired days contribute to medication metrics
+  ---
+  duration_ms: 0.3436
+  type: 'test'
+  ...
+# Subtest: measurements before a real regimen change are excluded from the current medication report
+ok 86 - measurements before a real regimen change are excluded from the current medication report
+  ---
+  duration_ms: 0.4722
+  type: 'test'
+  ...
+# Subtest: assessment component distinguishes measured days, missing days and paired days in its existing report
+ok 87 - assessment component distinguishes measured days, missing days and paired days in its existing report
+  ---
+  duration_ms: 8.8122
+  type: 'test'
+  ...
+# Subtest: calendar labels follow translated weekdays and device wording never upgrades unknown or AI sources
+ok 88 - calendar labels follow translated weekdays and device wording never upgrades unknown or AI sources
+  ---
+  duration_ms: 10.4174
+  type: 'test'
+  ...
+# Subtest: unconfirmed observations are excluded without comparing daily means
+ok 89 - unconfirmed observations are excluded without comparing daily means
+  ---
+  duration_ms: 0.4372
+  type: 'test'
+  ...
+# Subtest: unpaired readings never produce a rise, drop, stability or inconsistency comparison
+ok 90 - unpaired readings never produce a rise, drop, stability or inconsistency comparison
+  ---
+  duration_ms: 0.4164
+  type: 'test'
+  ...
+# Subtest: a single reading, simultaneous values, invalid quality and separate sources do not fabricate record changes
+ok 91 - a single reading, simultaneous values, invalid quality and separate sources do not fabricate record changes
+  ---
+  duration_ms: 0.5422
+  type: 'test'
+  ...
+# Subtest: effect results expose V2 direction without hiding it behind unknown targets, and preserve risk and stable-control conclusions
+not ok 92 - effect results expose V2 direction without hiding it behind unknown targets, and preserve risk and stable-control conclusions
+  ---
+  duration_ms: 9.3627
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-observation-assessment.test.cjs:257:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '血压轻度下降' !== '部分降压反应'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '部分降压反应'
+  actual: '血压轻度下降'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-observation-assessment.test.cjs:272:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: coadministered drugs share one pair, boundary crossings and equal-distance ambiguities are excluded
+ok 93 - coadministered drugs share one pair, boundary crossings and equal-distance ambiguities are excluded
+  ---
+  duration_ms: 0.2364
+  type: 'test'
+  ...
+# Subtest: component translations resolve for all static and dynamic states in four languages without 100-point UI
+ok 94 - component translations resolve for all static and dynamic states in four languages without 100-point UI
+  ---
+  duration_ms: 10.8193
+  type: 'test'
+  ...
+1..94
+# tests 94
+# suites 0
+# pass 77
+# fail 17
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 542.0892

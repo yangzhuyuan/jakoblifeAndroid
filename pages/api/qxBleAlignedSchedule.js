@@ -1790,8 +1790,7 @@ function getLocalMinuteOfDay(date = new Date()) {
 }
 
 /** 设备本地某时刻对应的 UTC 毫秒时间戳 */
-function buildLocalTimestampMs(year, month, day, minuteOfDay, refDate = new Date()) {
-	const offsetMin = getDeviceTimezoneOffsetMinutes(refDate)
+function buildLocalTimestampMs(year, month, day, minuteOfDay, refDate = new Date(), offsetMin = getDeviceTimezoneOffsetMinutes(refDate)) {
 	const h = Math.floor(minuteOfDay / 60)
 	const m = minuteOfDay % 60
 	return Date.UTC(year, month - 1, day, h, m, 0) - offsetMin * 60000
@@ -3588,6 +3587,9 @@ function getNextAlignedSlotDate(now, t1, t2, intervalMin, earliest = null) {
 		day
 	} = parseLocalYMDFromDate(now)
 	const alignOff = clockAlignOffsetMin(s, I)
+	// All candidates use the same reference instant. Read its native offset once
+	// per calculation, rather than once per elapsed slot. The next call reads anew.
+	const offsetMin = getDeviceTimezoneOffsetMinutes(now)
 
 	if (e > s) {
 		const firstM = s + alignOff
@@ -3598,7 +3600,7 @@ function getNextAlignedSlotDate(now, t1, t2, intervalMin, earliest = null) {
 				day
 			} : addLocalDays(year, month, day, dAdd)
 			for (let m = firstM; m <= e; m += I) {
-				const candTs = buildLocalTimestampMs(dParts.year, dParts.month, dParts.day, m, now)
+				const candTs = buildLocalTimestampMs(dParts.year, dParts.month, dParts.day, m, now, offsetMin)
 				if (candTs >= nowTs) return new Date(candTs)
 			}
 		}
@@ -3612,7 +3614,7 @@ function getNextAlignedSlotDate(now, t1, t2, intervalMin, earliest = null) {
 			month,
 			day
 		} : addLocalDays(year, month, day, dAdd)
-		const startTs = buildLocalTimestampMs(dParts.year, dParts.month, dParts.day, s, now)
+		const startTs = buildLocalTimestampMs(dParts.year, dParts.month, dParts.day, s, now, offsetMin)
 		for (let off = alignOff; off <= span; off += I) {
 			const candTs = startTs + off * 60000
 			if (candTs >= nowTs) return new Date(candTs)

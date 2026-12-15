@@ -1,0 +1,307 @@
+{
+  "files": 294,
+  "usedKeys": 1633,
+  "counts": {
+    "zh-CN": 2099,
+    "en-US": 2099,
+    "ar": 2118,
+    "es": 2118
+  },
+  "missing": [
+    {
+      "key": "定位服务未开启",
+      "at": [
+        "pages/Bind/Bing_page/Bind_page_2.vue:443"
+      ]
+    },
+    {
+      "key": "权限已获取",
+      "at": [
+        "pages/Bind/Bing_page/Bind_page_2.vue:460"
+      ]
+    },
+    {
+      "key": "权限未获取",
+      "at": [
+        "pages/Bind/Bing_page/Bind_page_2.vue:467"
+      ]
+    },
+    {
+      "key": "注册失败",
+      "at": [
+        "pages/login/true_register.vue:281"
+      ]
+    },
+    {
+      "key": "加载失败，请稍后重试",
+      "at": [
+        "pages/service/Service_Agreement.vue:121",
+        "pages/service/Usage_agreement.vue:150"
+      ]
+    },
+    {
+      "key": "请先关闭快捷监测模式",
+      "at": [
+        "pages/tabBar/main/globalweather/custom_index.vue:362",
+        "pages/tabBar/main/globalweather/custom_index.vue:408",
+        "pages/tabBar/main/globalweather/custom_index.vue:504"
+      ]
+    },
+    {
+      "key": "已达最大时段数量",
+      "at": [
+        "pages/tabBar/main/globalweather/custom_index.vue:369"
+      ]
+    },
+    {
+      "key": "正在发送配置，请稍后再试",
+      "at": [
+        "pages/tabBar/main/globalweather/custom_index.vue:428"
+      ]
+    },
+    {
+      "key": "配置验证失败（时间重叠或无效）",
+      "at": [
+        "pages/tabBar/main/globalweather/custom_index.vue:656"
+      ]
+    },
+    {
+      "key": "最低",
+      "at": [
+        "pages/tabBar/main/globalweather/day_monitoring_report_7.vue:1432"
+      ]
+    },
+    {
+      "key": "生成时间",
+      "at": [
+        "pages/tabBar/main/globalweather/day_monitoring_report_7.vue:1435"
+      ]
+    },
+    {
+      "key": "导出报告",
+      "at": [
+        "pages/tabBar/main/globalweather/day_monitoring_report_7.vue:299",
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:253"
+      ]
+    },
+    {
+      "key": "生成PDF",
+      "at": [
+        "pages/tabBar/main/globalweather/day_monitoring_report_7.vue:303",
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:257"
+      ]
+    },
+    {
+      "key": "PDF报告预览",
+      "at": [
+        "pages/tabBar/main/globalweather/day_monitoring_report_7.vue:318",
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:272"
+      ]
+    },
+    {
+      "key": "正在生成PDF...",
+      "at": [
+        "pages/tabBar/main/globalweather/day_monitoring_report_7.vue:328",
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:281"
+      ]
+    },
+    {
+      "key": "生成报告中...",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1074"
+      ]
+    },
+    {
+      "key": "生成PDF中...",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1092"
+      ]
+    },
+    {
+      "key": "生成PDF失败",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1111",
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1222"
+      ]
+    },
+    {
+      "key": "未找到页面内容",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1122"
+      ]
+    },
+    {
+      "key": "读取文件失败",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1184"
+      ]
+    },
+    {
+      "key": "获取文件失败",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1190"
+      ]
+    },
+    {
+      "key": "解析响应失败",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1225"
+      ]
+    },
+    {
+      "key": "上传失败",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1228"
+      ]
+    },
+    {
+      "key": "24小时血压监测报告",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1252"
+      ]
+    },
+    {
+      "key": "24小时平均血压",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1353"
+      ]
+    },
+    {
+      "key": "图片生成可能不完整，请重试",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1517"
+      ]
+    },
+    {
+      "key": "图片加载失败",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1525"
+      ]
+    },
+    {
+      "key": "血压报告",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1541",
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1549",
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1565"
+      ]
+    },
+    {
+      "key": "开始下载",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1544",
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1552"
+      ]
+    },
+    {
+      "key": "保存中...",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1560",
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1600"
+      ]
+    },
+    {
+      "key": "已保存到相册",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1574",
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1605"
+      ]
+    },
+    {
+      "key": "保存到相册失败",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1579"
+      ]
+    },
+    {
+      "key": "图片处理失败",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1594"
+      ]
+    },
+    {
+      "key": "图片已保存",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1641"
+      ]
+    },
+    {
+      "key": "H5端请使用下载功能保存PDF",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1659"
+      ]
+    },
+    {
+      "key": "准备分享...",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:1672"
+      ]
+    },
+    {
+      "key": "保存到本地",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:287"
+      ]
+    },
+    {
+      "key": "分享PDF",
+      "at": [
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue:289"
+      ]
+    },
+    {
+      "key": "获取数据失败",
+      "at": [
+        "pages/tabBar/main/globalweather/Personal_Information.vue:561",
+        "pages/tabBar/main/score/score.vue:161",
+        "pages/tabBar/my/My.vue:259"
+      ]
+    },
+    {
+      "key": "遥控测试功能只支持在手表上使用，请确认手表已连接",
+      "at": [
+        "pages/tabBar/main/Main.vue:25953"
+      ]
+    },
+    {
+      "key": "链接无效",
+      "at": [
+        "pages/tabBar/my/vidohelp/Webview4.vue:40"
+      ]
+    },
+    {
+      "key": "血压手表绑定问题",
+      "at": [
+        "pages/tabBar/my/Watch_Guide.vue:29"
+      ]
+    },
+    {
+      "key": "",
+      "at": [
+        "pages/tabBar/tendency/dtyulanya.vue:258"
+      ]
+    },
+    {
+      "key": "确定要删除这条详细记录吗？",
+      "at": [
+        "pages/tabBar/tendency/historecal/BloodPressureList.vue:605"
+      ]
+    },
+    {
+      "key": "这里是使用帮助信息",
+      "at": [
+        "pages/tabBar/tendency/Historical_record.vue:672"
+      ]
+    },
+    {
+      "key": "删除失败",
+      "at": [
+        "pages/tabBar/tendency/Historical_record.vue:1137",
+        "pages/tabBar/tendency/Historical_record.vue:1144"
+      ]
+    }
+  ],
+  "hardcodedCount": 127,
+  "dynamicCount": 7,
+  "untranslatedCount": 1
+}

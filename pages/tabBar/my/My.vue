@@ -114,6 +114,8 @@
 	</view>
 </template>
 <script>
+	import { HEALTH_INVITATION_MESSAGES_ENABLED, listHealthInvitations } from '../../api/healthInvitations.js';
+	import { scheduleTabRefresh, cancelTabRefresh } from '@/pages/api/unitls/tabRefresh.js';
 	import {
 		mapState,
 		mapMutations
@@ -144,6 +146,7 @@
 			return {
 				statusBarHeight: uni.getSystemInfoSync().statusBarHeight || 0,
 				timsdpad: null,
+				healthInvitationMessagesEnabled: HEALTH_INVITATION_MESSAGES_ENABLED,
 				avatar: '',
 				msg: true,
 				username: this.$t('未登录'),
@@ -218,6 +221,11 @@
 			]
 		},
 		onShow() {
+			this._myPageVisible = true;
+			this._legacyPendingCount = 0;
+			this._healthPendingCount = 0;
+			this._myPageRevision = (this._myPageRevision || 0) + 1;
+			this.stopMyProfilePolling();
 			const token = uni.getStorageSync("token");
 			if (!token) {
 				uni.redirectTo({
@@ -225,31 +233,49 @@
 				});
 				return;
 			}
-			this.getInfoUser()
+			scheduleTabRefresh(this, () => this.getInfoUser());
 			uni.$off('REQUEST_DEVICE_HISTORY_SYNC_DONE', this.onHistorySyncDone)
 			uni.$on('REQUEST_DEVICE_HISTORY_SYNC_DONE', this.onHistorySyncDone)
 		},
 		onHide() {
-			if (this.timsdpad) {
-				clearInterval(this.timsdpad);
-				this.timsdpad = null;
-			}
-			clearTimeout(this._historySyncTimer)
-			this._historySyncTimer = null
-			this._historySyncing = false
-			try {
-				uni.hideLoading()
-			} catch (e) {}
-			uni.$off('REQUEST_DEVICE_HISTORY_SYNC_DONE', this.onHistorySyncDone)
+			cancelTabRefresh(this);
+			this.stopMyPageRefresh();
+		},
+		onUnload() {
+			cancelTabRefresh(this);
+			this.stopMyPageRefresh();
 		},
 		methods: {
 			...mapMutations(['getInfo']),
+			stopMyProfilePolling() {
+				if (this.timsdpad) clearInterval(this.timsdpad);
+				this.timsdpad = null;
+			},
+			stopMyPageRefresh() {
+				this._myPageVisible = false;
+				this._myPageRevision = (this._myPageRevision || 0) + 1;
+				this.stopMyProfilePolling();
+				this._myPendingRequest = null;
+				clearTimeout(this._historySyncTimer);
+				this._historySyncTimer = null;
+				this._historySyncing = false;
+				try { uni.hideLoading(); } catch (e) {}
+				uni.$off('REQUEST_DEVICE_HISTORY_SYNC_DONE', this.onHistorySyncDone);
+			},
+			myRequestGuard() {
+				const revision = this._myPageRevision;
+				const token = uni.getStorageSync('token'), user = uni.getStorageSync('userid'), base = this.$url_APP_IP;
+				return () => this._myPageVisible && revision === this._myPageRevision &&
+					token === uni.getStorageSync('token') && user === uni.getStorageSync('userid') && base === this.$url_APP_IP;
+			},
 			// 发起请求获取用户信息
 			getInfoUser() {
-				this.$get(this.$url_APP_IP + this.$url_getInfo, {}, {
+				const isCurrent = this.myRequestGuard();
+				return this.$get(this.$url_APP_IP + this.$url_getInfo, {}, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				}).then(res => {
+					if (!isCurrent()) return;
 					switch (res.code) {
 						case 200:
 							this.handleUserInfo(res.data);
@@ -273,33 +299,47 @@
 			},
 			// 处理用户信息
 			handleUserInfo(data) {
+				if (!this._myPageVisible) return;
+				this.stopMyProfilePolling();
+				const isCurrent = this.myRequestGuard();
 				this.avatar = data.avatar || "/static/page_icon/app_icon_all.jpg";
 				this.username = data.nickName || data.userName || "未登录";
 				this.getInfo(data);
 				this.pending(data);
-				this.timsdpad = setInterval(res => {
+				const timer = setInterval(() => {
+					if (!isCurrent()) {
+						clearInterval(timer);
+						if (this.timsdpad === timer) this.timsdpad = null;
+						return;
+					}
 					this.pending(data);
-				}, 8000)
+				}, 8000);
+				this.timsdpad = timer;
 			},
 			//获取待处理分享请求列表
 			pending(datainfo) {
+				const isCurrent = this.myRequestGuard();
+				if (!isCurrent() || (this._myPendingRequest && this._myPendingRequest.isCurrent())) return;
+				const request = { isCurrent };
+				this._myPendingRequest = request;
 				const data = {
 					receiverId: datainfo.userId
 				}
-				this.$post(this.$url_APP_IP + this.$url_pending, data, {
-					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
-					'content-type': 'application/x-www-form-urlencoded;' //自定义请求头信息
-				}).then(pending => {
-					switch (pending.code) {
-						case 200:
-							if (pending.data.length === 0) {
-								this.msg = true;
-							} else {
-								this.msg = this.getpendinglenth >= pending.data.length;
-							}
-							break
-					}
-				})
+                return Promise.all([
+                    this.$post(this.$url_APP_IP + this.$url_pending, data, {
+                        'Authorization': 'Bearer ' + uni.getStorageSync("token"),
+                        'content-type': 'application/x-www-form-urlencoded;'
+                    }).then(value => value.code === 200 && Array.isArray(value.data) ? value.data : null).catch(() => null),
+                    this.healthInvitationMessagesEnabled ? listHealthInvitations(this.$url_APP_IP).catch(() => null) : []
+                ]).then(([legacy, invites]) => {
+                    if (!isCurrent()) return;
+                    if (legacy !== null) this._legacyPendingCount = legacy.length;
+                    if (invites !== null) this._healthPendingCount = invites.length;
+                    const count = (this._legacyPendingCount || 0) + (this._healthPendingCount || 0);
+                    this.msg = count === 0 || this.getpendinglenth >= count;
+                }).finally(() => {
+					if (this._myPendingRequest === request) this._myPendingRequest = null;
+				});
 			},
 			//消息
 			Historical_record() {

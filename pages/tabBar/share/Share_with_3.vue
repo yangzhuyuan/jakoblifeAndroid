@@ -62,7 +62,7 @@
 					userType: "01",
 					searchValue: this.searchValue
 				}
-				// console.log(data)
+				console.log(data)
 				this.$get(this.$url_APP_IP + "/prod-api/system/user/list", data, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;'

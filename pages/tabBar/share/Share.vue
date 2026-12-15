@@ -83,6 +83,10 @@
 </template>
 
 <script>
+	import {
+		scheduleTabRefresh,
+		cancelTabRefresh
+	} from '@/pages/api/unitls/tabRefresh.js';
 	import SwitchComponent from "../../../components/sharevue/SwitchComponent.vue";
 	import UserInfo from "../../../components/sharevue/UserInfo.vue";
 	import SharedData from "../../../components/sharevue/SharedData.vue";
@@ -107,14 +111,17 @@
 		},
 
 		onHide() {
+			cancelTabRefresh(this);
 			this.clearTimer();
 		},
 		onUnload() {
+			cancelTabRefresh(this);
 			this.clearTimer();
 		},
 
 		onShow() {
-			this.startTimer();
+			this.clearTimer();
+			scheduleTabRefresh(this, () => this.startTimer());
 		},
 
 		methods: {
@@ -152,7 +159,13 @@
 				if (previous && previous.mode === mode && previous.token === token &&
 					previous.userId === userId && previous.baseUrl === baseUrl) return;
 				this.cancelShareRequest();
-				const pending = { mode, token, userId, baseUrl, task: null };
+				const pending = {
+					mode,
+					token,
+					userId,
+					baseUrl,
+					task: null
+				};
 				this._shareRequest = pending;
 				const isCurrent = () => this._sharePollActive && this._shareRequest === pending &&
 					(this.show1 ? 'share' : 'receiver') === mode &&
@@ -161,14 +174,20 @@
 				pending.task = uni.request({
 					url: baseUrl + (mode === 'share' ? this.$url_share_list : this.$url_receiver_list),
 					method: 'POST',
-					data: mode === 'share' ? { shareId: userId } : { receiverId: userId },
+					data: mode === 'share' ? {
+						shareId: userId
+					} : {
+						receiverId: userId
+					},
 					header: {
 						Authorization: 'Bearer ' + token,
 						'content-type': 'application/x-www-form-urlencoded;'
 					},
 					timeout: 15000,
 					success: (res) => {
-						if (!isCurrent() || res.statusCode !== 200 || !res.data || res.data.code !== 200) return;
+						// console.log('refreshShareList success', res);
+						if (!isCurrent() || res.statusCode !== 200 || !res.data || res.data.code !== 200)
+							return;
 						this.swiperlist = Array.isArray(res.data.data) ? res.data.data : [];
 						this.shareShow = this.swiperlist.length === 0;
 					},

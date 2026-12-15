@@ -1,6 +1,6 @@
 <template>
 	<view class="page-wrap">
-		<HealthSummaryPanel ref="panel" :embedded="false" />
+		<HealthSummaryPanel ref="panel" :embedded="false" :tabActive="panelActive" />
 	</view>
 </template>
 
@@ -8,10 +8,12 @@
 	import HealthSummaryPanel from './Health_Summary_Panel.vue'
 
 	export default {
+		data() { return { panelActive: false } },
 		components: {
 			HealthSummaryPanel
 		},
 		onShow() {
+			this.panelActive = true
 			uni.setNavigationBarTitle({
 				title: this.$t('健康摘要')
 			});
@@ -20,7 +22,9 @@
 					this.$refs.panel.refreshData()
 				}
 			})
-		}
+		},
+		onHide() { this.panelActive = false },
+		onUnload() { this.panelActive = false }
 	}
 </script>
 

@@ -1,0 +1,41 @@
+✔ BP confirmations are deduplicated, undo-aware and never create BP readings or medication pairs (3.9299ms)
+✔ existing valid pairs and source requirements do not change when BP reminder confirmations are supplied (2.9926ms)
+✔ confirmation-only report and daily detail acknowledge BP completion without claiming numeric data (17.8557ms)
+✔ V2 uses a confirmed doctor target; missing targets never use a default control threshold (0.1883ms)
+✔ decrease is pre minus post with exact thresholds and opposite-direction handling (0.3074ms)
+✔ daily matrix covers all ten specified cases without inventing scores (0.312ms)
+✔ V2 seven-day example is computed from actual fixtures: 151/94, 133/83, 18/11, 4/7 (1.1709ms)
+✔ 3- and 7-day 80%/50%/60% boundaries use the actual denominator (0.9093ms)
+✔ stable control, absent response, persistent rise and direction changes have separate conclusions (0.5801ms)
+✔ risk priority overrides good average values and repeated low BP is counted by day (1.2022ms)
+✔ days without measurements are missing and excluded from rates, and one day is not called a multiday trend (0.9856ms)
+✔ unknown dose time, source, regimen or medication status cannot fabricate valid assessment days (0.704ms)
+✔ AI and separate devices are not pooled; invalid and out-of-window readings do not affect statistics (10.4882ms)
+✔ an unpaired measurement day has a daily summary while only paired days contribute to medication metrics (1.0742ms)
+✔ measurements before a real regimen change remain in daily summaries but not medication metrics (0.7321ms)
+✔ assessment component distinguishes measured days, missing days and paired days in its existing report (9.0284ms)
+✔ calendar labels follow translated weekdays and device wording never upgrades unknown or AI sources (11.6616ms)
+✔ unpaired observations compare daily means without becoming medication-response data (0.3309ms)
+✔ within-day record changes handle rises, stable values and opposite directions without paired efficacy claims (0.4664ms)
+✔ a single reading, simultaneous values, invalid quality and separate sources do not fabricate record changes (0.3264ms)
+✔ effect results expose V2 direction without hiding it behind unknown targets, and preserve risk and stable-control conclusions (11.9418ms)
+✔ coadministered drugs share one pair, boundary crossings and equal-distance ambiguities are excluded (0.3685ms)
+✔ component translations resolve for all static and dynamic states in four languages without 100-point UI (14.4655ms)
+✔ target save normalizes numeric input and records user confirmation without granting clinician review (4.1771ms)
+✔ updating or clearing a target preserves medication reminders and their historical version snapshots (1.0815ms)
+✔ an existing target from another source is preserved when only reminder settings are saved (0.4224ms)
+✔ invalid values and an unconfirmed target fail before any write (1.2367ms)
+✔ target save failures and account changes cannot replace a saved plan (1.5328ms)
+✔ 1-day reports use the saved user-entered clinician advice and only paired days in the rate (27.892ms)
+✔ 3-day reports use the saved user-entered clinician advice and only paired days in the rate (8.7854ms)
+✔ 7-day reports use the saved user-entered clinician advice and only paired days in the rate (5.6377ms)
+✔ without a personal target low and severe BP stay flagged without inventing a zero target rate (6.2866ms)
+✔ target fields start blank, invalidate confirmation on edit, clear explicitly and respect saving state (21.9021ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 247.6755

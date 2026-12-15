@@ -1,0 +1,588 @@
+TAP version 13
+# Subtest: home camera opens the selection page and manual input opens the existing popup without a photo access check
+not ok 1 - home camera opens the selection page and manual input opens the existing popup without a photo access check
+  ---
+  duration_ms: 3.6953
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\bp-measurement-entry.test.cjs:78:1'
+  failureType: 'testCodeFailure'
+  error: 'HealthReminderCard is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:11:4
+    Script.runInContext (node:vm:149:12)
+    Object.runInContext (node:vm:301:6)
+    instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+    setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:79:13)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: manual entry retains its request values and date, resets the popup and refreshes home (今天)
+not ok 2 - manual entry retains its request values and date, resets the popup and refreshes home (今天)
+  ---
+  duration_ms: 1.6317
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\bp-measurement-entry.test.cjs:90:3'
+  failureType: 'testCodeFailure'
+  error: 'HealthReminderCard is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:11:4
+    Script.runInContext (node:vm:149:12)
+    Object.runInContext (node:vm:301:6)
+    instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+    setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:91:15)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+  ...
+# Subtest: manual entry retains its request values and date, resets the popup and refreshes home (2026-10-20)
+not ok 3 - manual entry retains its request values and date, resets the popup and refreshes home (2026-10-20)
+  ---
+  duration_ms: 0.9903
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\bp-measurement-entry.test.cjs:90:3'
+  failureType: 'testCodeFailure'
+  error: 'HealthReminderCard is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:11:4
+    Script.runInContext (node:vm:149:12)
+    Object.runInContext (node:vm:301:6)
+    instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+    setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:91:15)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+  ...
+# Subtest: missing manual readings do not submit and a rejected report keeps the popup values for correction
+not ok 4 - missing manual readings do not submit and a rejected report keeps the popup values for correction
+  ---
+  duration_ms: 1.0971
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\bp-measurement-entry.test.cjs:117:1'
+  failureType: 'testCodeFailure'
+  error: 'HealthReminderCard is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:11:4
+    Script.runInContext (node:vm:149:12)
+    Object.runInContext (node:vm:301:6)
+    instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+    setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:118:13)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+  ...
+# Subtest: manual kPa entry follows number/string settings and submits converted mmHg values
+not ok 5 - manual kPa entry follows number/string settings and submits converted mmHg values
+  ---
+  duration_ms: 1.3396
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\bp-measurement-entry.test.cjs:135:1'
+  failureType: 'testCodeFailure'
+  error: 'HealthReminderCard is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:11:4
+    Script.runInContext (node:vm:149:12)
+    Object.runInContext (node:vm:301:6)
+    instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+    setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:137:15)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+  ...
+# Subtest: unit setting changes retain original readings and edits after conversion use the edited values
+not ok 6 - unit setting changes retain original readings and edits after conversion use the edited values
+  ---
+  duration_ms: 0.9602
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\bp-measurement-entry.test.cjs:153:1'
+  failureType: 'testCodeFailure'
+  error: 'HealthReminderCard is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:11:4
+    Script.runInContext (node:vm:149:12)
+    Object.runInContext (node:vm:301:6)
+    instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+    setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:154:13)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+  ...
+# Subtest: unit setting changes convert partially entered readings and do not fill empty fields
+not ok 7 - unit setting changes convert partially entered readings and do not fill empty fields
+  ---
+  duration_ms: 1.0547
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\bp-measurement-entry.test.cjs:174:1'
+  failureType: 'testCodeFailure'
+  error: 'HealthReminderCard is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:11:4
+    Script.runInContext (node:vm:149:12)
+    Object.runInContext (node:vm:301:6)
+    instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+    setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:176:15)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+  ...
+# Subtest: each opening follows current settings and converts any saved draft
+not ok 8 - each opening follows current settings and converts any saved draft
+  ---
+  duration_ms: 1.1593
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\bp-measurement-entry.test.cjs:192:1'
+  failureType: 'testCodeFailure'
+  error: 'HealthReminderCard is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:11:4
+    Script.runInContext (node:vm:149:12)
+    Object.runInContext (node:vm:301:6)
+    instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+    setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:193:13)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+  ...
+# Subtest: invalid manual readings cannot be submitted or reinterpreted after settings change
+not ok 9 - invalid manual readings cannot be submitted or reinterpreted after settings change
+  ---
+  duration_ms: 1.2587
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\bp-measurement-entry.test.cjs:206:1'
+  failureType: 'testCodeFailure'
+  error: 'HealthReminderCard is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:11:4
+    Script.runInContext (node:vm:149:12)
+    Object.runInContext (node:vm:301:6)
+    instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+    setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:214:15)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+  ...
+# Subtest: manual input submits equal or reversed pressures without swapping values, including kPa conversion
+not ok 10 - manual input submits equal or reversed pressures without swapping values, including kPa conversion
+  ---
+  duration_ms: 1.039
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\bp-measurement-entry.test.cjs:227:1'
+  failureType: 'testCodeFailure'
+  error: 'HealthReminderCard is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:11:4
+    Script.runInContext (node:vm:149:12)
+    Object.runInContext (node:vm:301:6)
+    instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+    setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:233:15)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+  ...
+# Subtest: manual settings and photo units retain their conversions while photo-only pressure ordering stays enforced
+not ok 11 - manual settings and photo units retain their conversions while photo-only pressure ordering stays enforced
+  ---
+  duration_ms: 2.4068
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\bp-measurement-entry.test.cjs:246:1'
+  failureType: 'testCodeFailure'
+  error: 'HealthReminderCard is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:11:4
+    Script.runInContext (node:vm:149:12)
+    Object.runInContext (node:vm:301:6)
+    instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+    setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:257:15)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+  ...
+# Subtest: online device lists exclude photo SN regardless of server model, while watch identity remains unchanged
+ok 12 - online device lists exclude photo SN regardless of server model, while watch identity remains unchanged
+  ---
+  duration_ms: 18.9494
+  type: 'test'
+  ...
+# Subtest: a photo-only account has no BLE target, no watch measurement and no shared hardware SN
+ok 13 - a photo-only account has no BLE target, no watch measurement and no shared hardware SN
+  ---
+  duration_ms: 13.8213
+  type: 'test'
+  ...
+# Subtest: photo-only and empty accounts never enter monitoring with a default or stale watch count
+ok 14 - photo-only and empty accounts never enter monitoring with a default or stale watch count
+  ---
+  duration_ms: 63.5317
+  type: 'test'
+  ...
+# Subtest: monitoring uses real BPW1/BPW6 bindings even when BLE permission is off or photo devices coexist
+ok 15 - monitoring uses real BPW1/BPW6 bindings even when BLE permission is off or photo devices coexist
+  ---
+  duration_ms: 100.3248
+  type: 'test'
+  ...
+# Subtest: offline reconnect and online/offline service matching never select a photo device
+ok 16 - offline reconnect and online/offline service matching never select a photo device
+  ---
+  duration_ms: 13.7204
+  type: 'test'
+  ...
+# Subtest: legacy hardware caches are cleaned without changing third-party identity or real watch data
+ok 17 - legacy hardware caches are cleaned without changing third-party identity or real watch data
+  ---
+  duration_ms: 13.2925
+  type: 'test'
+  ...
+# Subtest: watch SN fallback rejects photo SN and recovers the real watch from its binding
+ok 18 - watch SN fallback rejects photo SN and recovers the real watch from its binding
+  ---
+  duration_ms: 13.4989
+  type: 'test'
+  ...
+# Subtest: a photo SN cannot be written by hardware selection or serialized into watch binding commands
+ok 19 - a photo SN cannot be written by hardware selection or serialized into watch binding commands
+  ---
+  duration_ms: 12.8644
+  type: 'test'
+  ...
+# Subtest: physical reports reject photo SN before reading sensor data, caching or uploading
+ok 20 - physical reports reject photo SN before reading sensor data, caching or uploading
+  ---
+  duration_ms: 13.5459
+  type: 'test'
+  ...
+# Subtest: photo-only binding does not enable background keepalive or keep it enabled after last watch unbind
+ok 21 - photo-only binding does not enable background keepalive or keep it enabled after last watch unbind
+  ---
+  duration_ms: 13.1479
+  type: 'test'
+  ...
+# Subtest: third-party rows do not select or clear the watch in the trend page
+ok 22 - third-party rows do not select or clear the watch in the trend page
+  ---
+  duration_ms: 13.3157
+  type: 'test'
+  ...
+# Subtest: cold boot: stale sendwatch=1 recovers with schedules off
+ok 23 - cold boot: stale sendwatch=1 recovers with schedules off
+  ---
+  duration_ms: 6.1509
+  type: 'test'
+  ...
+# Subtest: cold boot: stale sendwatch="1" recovers with schedules off
+ok 24 - cold boot: stale sendwatch="1" recovers with schedules off
+  ---
+  duration_ms: 3.8742
+  type: 'test'
+  ...
+# Subtest: cold cleanup retains real BPW1/BPW6 sessions, live schedules, and warm-start behavior
+ok 25 - cold cleanup retains real BPW1/BPW6 sessions, live schedules, and warm-start behavior
+  ---
+  duration_ms: 32.0904
+  type: 'test'
+  ...
+# Subtest: cold cleanup keeps an unbound device disabled and restores a standalone after-BP orphan
+ok 26 - cold cleanup keeps an unbound device disabled and restores a standalone after-BP orphan
+  ---
+  duration_ms: 6.4023
+  type: 'test'
+  ...
+# Subtest: BPW6 scheduled start followed by missing completion recovers at the existing watchdog timeout
+ok 27 - BPW6 scheduled start followed by missing completion recovers at the existing watchdog timeout
+  ---
+  duration_ms: 3.8364
+  type: 'test'
+  ...
+# Subtest: schedule cleanup cannot clear another active measurement or transfer
+ok 28 - schedule cleanup cannot clear another active measurement or transfer
+  ---
+  duration_ms: 37.7877
+  type: 'test'
+  ...
+# Subtest: scheduled BPW6 completion without a start ACK still reads data on 0x4B success=true
+ok 29 - scheduled BPW6 completion without a start ACK still reads data on 0x4B success=true
+  ---
+  duration_ms: 3.2931
+  type: 'test'
+  ...
+# Subtest: scheduled BPW6 completion without a start ACK still reads data on 0x4B success=false
+ok 30 - scheduled BPW6 completion without a start ACK still reads data on 0x4B success=false
+  ---
+  duration_ms: 3.3418
+  type: 'test'
+  ...
+# Subtest: scheduled completion fallback ignores pre-stop replies, transfers and another device session
+ok 31 - scheduled completion fallback ignores pre-stop replies, transfers and another device session
+  ---
+  duration_ms: 25.5348
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after empty without a scheduler watchdog
+ok 32 - restarted BPW6 completion restores button after empty without a scheduler watchdog
+  ---
+  duration_ms: 10.3798
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after read-error without a scheduler watchdog
+ok 33 - restarted BPW6 completion restores button after read-error without a scheduler watchdog
+  ---
+  duration_ms: 6.5952
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after invalid-samples without a scheduler watchdog
+ok 34 - restarted BPW6 completion restores button after invalid-samples without a scheduler watchdog
+  ---
+  duration_ms: 6.5125
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after upload-error without a scheduler watchdog
+ok 35 - restarted BPW6 completion restores button after upload-error without a scheduler watchdog
+  ---
+  duration_ms: 6.8422
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after upload-rejected without a scheduler watchdog
+ok 36 - restarted BPW6 completion restores button after upload-rejected without a scheduler watchdog
+  ---
+  duration_ms: 6.252
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after success without a scheduler watchdog
+ok 37 - restarted BPW6 completion restores button after success without a scheduler watchdog
+  ---
+  duration_ms: 6.3933
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 start ACK 73 gets one existing five-minute completion timeout
+ok 38 - restarted BPW6 start ACK 73 gets one existing five-minute completion timeout
+  ---
+  duration_ms: 7.9545
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 start ACK 74 gets one existing five-minute completion timeout
+ok 39 - restarted BPW6 start ACK 74 gets one existing five-minute completion timeout
+  ---
+  duration_ms: 6.6106
+  type: 'test'
+  ...
+# Subtest: normal startup paths retain their existing completion watchers and UI behavior
+ok 40 - normal startup paths retain their existing completion watchers and UI behavior
+  ---
+  duration_ms: 50.333
+  type: 'test'
+  ...
+# Subtest: orphan completion fallback preserves another measurement, transfer, upload, or cloud wait
+ok 41 - orphan completion fallback preserves another measurement, transfer, upload, or cloud wait
+  ---
+  duration_ms: 43.47
+  type: 'test'
+  ...
+# Subtest: recovered completion continues reading/uploading once and invalidates the old timeout
+ok 42 - recovered completion continues reading/uploading once and invalidates the old timeout
+  ---
+  duration_ms: 7.3221
+  type: 'test'
+  ...
+# Subtest: BPW1 late ACK after cold cleanup cannot disable an idle bound watch without a recovery timer
+ok 43 - BPW1 late ACK after cold cleanup cannot disable an idle bound watch without a recovery timer
+  ---
+  duration_ms: 7.3573
+  type: 'test'
+  ...
+# Subtest: BPW1 normal scheduled, immediate, after-BP and transfer ACKs retain busy state and original timers
+ok 44 - BPW1 normal scheduled, immediate, after-BP and transfer ACKs retain busy state and original timers
+  ---
+  duration_ms: 39.5306
+  type: 'test'
+  ...
+# Subtest: BPW1 orphan ACK preserves BPW6 measurement, transfer and cloud wait without creating another timer
+ok 45 - BPW1 orphan ACK preserves BPW6 measurement, transfer and cloud wait without creating another timer
+  ---
+  duration_ms: 26.8715
+  type: 'test'
+  ...
+# Subtest: BPW1 card heart rate and ordinary blood pressure ACKs retain their original enabled button
+ok 46 - BPW1 card heart rate and ordinary blood pressure ACKs retain their original enabled button
+  ---
+  duration_ms: 13.4722
+  type: 'test'
+  ...
+# Subtest: BPW1: history wait expires after 20s + 12s and queues one watch PPG command
+ok 47 - BPW1: history wait expires after 20s + 12s and queues one watch PPG command
+  ---
+  duration_ms: 18.7397
+  type: 'test'
+  ...
+# Subtest: BPW1: normal delay and early history completion retain their original timing
+ok 48 - BPW1: normal delay and early history completion retain their original timing
+  ---
+  duration_ms: 26.563
+  type: 'test'
+  ...
+# Subtest: BPW1: pressure switched off during the delay restores buttons without a false start
+ok 49 - BPW1: pressure switched off during the delay restores buttons without a false start
+  ---
+  duration_ms: 26.5121
+  type: 'test'
+  ...
+# Subtest: BPW1: timed-out history does not bypass an active immediate/transfer/scheduled measurement
+ok 50 - BPW1: timed-out history does not bypass an active immediate/transfer/scheduled measurement
+  ---
+  duration_ms: 51.9915
+  type: 'test'
+  ...
+# Subtest: BPW1: direct after-BP requests still wait for history; immediate and scheduled starts still work
+ok 51 - BPW1: direct after-BP requests still wait for history; immediate and scheduled starts still work
+  ---
+  duration_ms: 42.0448
+  type: 'test'
+  ...
+# Subtest: BPW1: foreground recovery and its delayed retry preserve the original after-BP deadline
+ok 52 - BPW1: foreground recovery and its delayed retry preserve the original after-BP deadline
+  ---
+  duration_ms: 16.6867
+  type: 'test'
+  ...
+# Subtest: BPW1: direct foreground reconnect does not close while waiting, collecting, or transferring
+ok 53 - BPW1: direct foreground reconnect does not close while waiting, collecting, or transferring
+  ---
+  duration_ms: 51.0465
+  type: 'test'
+  ...
+# Subtest: BPW1: cloud-only, expired, and disconnected sessions still allow pending recovery
+ok 54 - BPW1: cloud-only, expired, and disconnected sessions still allow pending recovery
+  ---
+  duration_ms: 84.1129
+  type: 'test'
+  ...
+# Subtest: BPW1: completing or timing out the protected measurement releases the queued recovery
+ok 55 - BPW1: completing or timing out the protected measurement releases the queued recovery
+  ---
+  duration_ms: 28.7904
+  type: 'test'
+  ...
+# Subtest: BPW1: stalled transfer retains its existing recovery timeout
+ok 56 - BPW1: stalled transfer retains its existing recovery timeout
+  ---
+  duration_ms: 15.1086
+  type: 'test'
+  ...
+# Subtest: BPW1: failed after-BP upload retries the same payload and polls once on success
+ok 57 - BPW1: failed after-BP upload retries the same payload and polls once on success
+  ---
+  duration_ms: 15.1569
+  type: 'test'
+  ...
+# Subtest: BPW1: three failed after-BP requests stop retrying and restore buttons
+ok 58 - BPW1: three failed after-BP requests stop retrying and restore buttons
+  ---
+  duration_ms: 13.4447
+  type: 'test'
+  ...
+# Subtest: BPW1: normal upload and business/aborted failures do not retry
+ok 59 - BPW1: normal upload and business/aborted failures do not retry
+  ---
+  duration_ms: 61.852
+  type: 'test'
+  ...
+# Subtest: BPW1: retries stop if account changes or page is destroyed
+ok 60 - BPW1: retries stop if account changes or page is destroyed
+  ---
+  duration_ms: 36.9421
+  type: 'test'
+  ...
+# Subtest: BPW1: immediate and scheduled uploads retain single-request behavior
+ok 61 - BPW1: immediate and scheduled uploads retain single-request behavior
+  ---
+  duration_ms: 49.4368
+  type: 'test'
+  ...
+# Subtest: BPW6: failed after-BP upload retries the same payload and polls once on success
+ok 62 - BPW6: failed after-BP upload retries the same payload and polls once on success
+  ---
+  duration_ms: 13.3366
+  type: 'test'
+  ...
+# Subtest: BPW6: three failed after-BP requests stop retrying and restore buttons
+ok 63 - BPW6: three failed after-BP requests stop retrying and restore buttons
+  ---
+  duration_ms: 13.0372
+  type: 'test'
+  ...
+# Subtest: BPW6: normal upload and business/aborted failures do not retry
+ok 64 - BPW6: normal upload and business/aborted failures do not retry
+  ---
+  duration_ms: 58.135
+  type: 'test'
+  ...
+# Subtest: BPW6: retries stop if account changes or page is destroyed
+ok 65 - BPW6: retries stop if account changes or page is destroyed
+  ---
+  duration_ms: 33.8935
+  type: 'test'
+  ...
+# Subtest: BPW6: immediate and scheduled uploads retain single-request behavior
+ok 66 - BPW6: immediate and scheduled uploads retain single-request behavior
+  ---
+  duration_ms: 45.3235
+  type: 'test'
+  ...
+# Subtest: BPW6: muted after-BP UI still retries based on the measurement marker
+ok 67 - BPW6: muted after-BP UI still retries based on the measurement marker
+  ---
+  duration_ms: 13.3597
+  type: 'test'
+  ...
+1..67
+# tests 67
+# suites 0
+# pass 56
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 815.2158

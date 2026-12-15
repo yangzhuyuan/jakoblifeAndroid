@@ -21,6 +21,7 @@
 		<uni-popup ref="examplePopup" type="center" :mask-click="true">
 			<view class="example-popup">
 				<view class="example-popup-title">{{$t('定时测量操作示例')}}</view>
+				<view v-if="$isAddedLocale" class="localized-guide-caption">{{ $t('系统示例图说明') }}</view>
 				<scroll-view scroll-y class="example-scroll">
 					<view v-for="(group, groupIndex) in exampleGroups" :key="groupIndex" class="example-group">
 						<view class="example-group-title">{{$t(group.titleKey)}}</view>

@@ -1,3 +1,16 @@
+let androidTimeZoneBridge = null
+let androidTimeZoneClass = null
+
+function getAndroidTimeZoneClass() {
+	// Cache only the Java class proxy. Read getDefault()/getOffset() on every
+	// call so system timezone changes and historical DST offsets stay live.
+	if (!androidTimeZoneClass || androidTimeZoneBridge !== plus.android) {
+		androidTimeZoneClass = plus.android.importClass('java.util.TimeZone')
+		androidTimeZoneBridge = plus.android
+	}
+	return androidTimeZoneClass
+}
+
 export function formatGMTOffset(offsetMinutes) {
 	const sign = offsetMinutes >= 0 ? '+' : '-';
 	const absMinutes = Math.abs(offsetMinutes);
@@ -11,9 +24,9 @@ export function getGMTTimezoneStrict() {
 	// #ifdef APP-PLUS
 	try {
 		if (plus.os.name === 'Android') {
-			const TimeZone = plus.android.importClass('java.util.TimeZone');
+			const TimeZone = getAndroidTimeZoneClass();
 			const tz = TimeZone.getDefault();
-			const offsetMs = tz.getRawOffset() + tz.getDSTSavings();
+		const offsetMs = tz.getOffset(Date.now());
 			return formatGMTOffset(Math.round(offsetMs / 60000));
 		}
 		if (plus.os.name === 'iOS') {
@@ -33,7 +46,7 @@ export function getDeviceTimeZone() {
 	// #ifdef APP-PLUS
 	try {
 		if (plus.os.name === 'Android') {
-			const TimeZone = plus.android.importClass('java.util.TimeZone');
+			const TimeZone = getAndroidTimeZoneClass();
 			return TimeZone.getDefault().getID() || '';
 		}
 		if (plus.os.name === 'iOS') {
@@ -59,6 +72,9 @@ const CHINA_OFFSET_MINUTES = 8 * 60
 let cachedTimezoneSignature = ''
 let timezoneWatchTimer = null
 let timezoneWatchCallbacks = []
+let timezoneWatchSignature = ''
+let timezoneWatchReceiver = null
+let timezoneWatchActivity = null
 
 function pad2(value) {
 	return String(value).padStart(2, '0')
@@ -69,16 +85,24 @@ export function getDeviceTimezoneOffsetMinutes(date = new Date()) {
 	// #ifdef APP-PLUS
 	try {
 		if (plus.os.name === 'Android') {
-			const TimeZone = plus.android.importClass('java.util.TimeZone')
+			const TimeZone = getAndroidTimeZoneClass()
 			const tz = TimeZone.getDefault()
 			return Math.round(tz.getOffset(date.getTime()) / 60000)
 		}
 		if (plus.os.name === 'iOS') {
 			const NSTimeZone = plus.ios.importClass('NSTimeZone')
 			const localTz = NSTimeZone.localTimeZone()
-			const secondsFromGMT = plus.ios.invoke(localTz, 'secondsFromGMT') || 0
-			plus.ios.deleteObject(localTz)
-			return Math.round(secondsFromGMT / 60)
+			let nativeDate
+			try {
+				nativeDate = plus.ios.invoke('NSDate', 'dateWithTimeIntervalSince1970:', date.getTime() / 1000)
+				const secondsFromGMT = nativeDate && plus.ios.invoke(localTz, 'secondsFromGMTForDate:', nativeDate)
+				if (typeof secondsFromGMT === 'number' && Number.isFinite(secondsFromGMT)) {
+					return Math.round(secondsFromGMT / 60)
+				}
+			} finally {
+				if (nativeDate) plus.ios.deleteObject(nativeDate)
+				plus.ios.deleteObject(localTz)
+			}
 		}
 	} catch (e) {}
 	// #endif
@@ -87,6 +111,18 @@ export function getDeviceTimezoneOffsetMinutes(date = new Date()) {
 
 /** 时区签名，用于检测系统时区是否变更 */
 export function getTimezoneSignature() {
+	// 同一次检查只读一个原生时区对象，不缓存跨检查的结果。
+	// #ifdef APP-PLUS
+	try {
+		if (plus.os.name === 'Android') {
+			const TimeZone = getAndroidTimeZoneClass()
+			const tz = TimeZone.getDefault()
+			const zone = tz.getID() || ''
+			const offset = Math.round(tz.getOffset(Date.now()) / 60000)
+			return [zone, offset, formatGMTOffset(offset)].join('|')
+		}
+	} catch (e) {}
+	// #endif
 	return [
 		getDeviceTimeZone(),
 		getDeviceTimezoneOffsetMinutes(),
@@ -114,8 +150,78 @@ export function checkTimezoneChanged() {
 	return true
 }
 
+function ensureTimezoneReceiver() {
+	// #ifdef APP-PLUS
+	if (timezoneWatchReceiver || !timezoneWatchTimer) return
+	try {
+		if (plus.os.name !== 'Android') return
+		const activity = plus.android.runtimeMainActivity()
+		const IntentFilter = plus.android.importClass('android.content.IntentFilter')
+		const filter = new IntentFilter('android.intent.action.TIMEZONE_CHANGED')
+		const receiver = plus.android.implements('io.dcloud.android.content.BroadcastReceiver', {
+			onReceive: () => refreshTimezoneWatch()
+		})
+		try { activity.registerReceiver(receiver, filter, 2) }
+		catch (e) { activity.registerReceiver(receiver, filter) }
+		timezoneWatchActivity = activity
+		timezoneWatchReceiver = receiver
+	} catch (e) {}
+	// #endif
+}
+
+/** 原生通知、返回前台和轮询共用同一个签名，避免重复刷新或被其它检查消耗掉变化。 */
+export function refreshTimezoneWatch() {
+	ensureTimezoneReceiver()
+	const signature = getTimezoneSignature()
+	rememberDeviceTimezone(signature.split('|')[0])
+	const changed = timezoneWatchSignature && timezoneWatchSignature !== signature
+	timezoneWatchSignature = signature
+	if (!changed) return false
+	cachedTimezoneSignature = signature
+	// 沿用页面已有事件名称，报告、历史、趋势和提醒一起刷新。
+	try { uni.$emit('HEALTH_REMINDER_TIMEZONE_CHANGED') }
+	catch (e) { console.warn('[timezone] change event', e) }
+	timezoneWatchCallbacks.slice().forEach(cb => {
+		try { cb(signature) }
+		catch (e) { console.warn('[timezone] watch callback', e) }
+	})
+	return true
+}
+
+// Retain a change observed in this runtime even after the watcher saves its new
+// current zone. A fresh app runtime compares against the latest persisted zone.
+const phoneTimezoneChanges = new WeakMap()
+
+export function getLastSavedDeviceTimezone(storage = uni, current = getDeviceTimeZone()) {
+	try {
+		const change = phoneTimezoneChanges.get(storage)
+		if (change && change.current === current) return change.previous
+		return (storage.getStorageSync('measurementPhoneTimezoneHistory') || {}).current || ''
+	} catch (e) { return '' }
+}
+
+/** The actual change observed on this launch, not an older saved alternative. */
+export function getDeviceTimezoneChange(storage = uni, current = getDeviceTimeZone()) {
+	rememberDeviceTimezone(current, storage)
+	const change = phoneTimezoneChanges.get(storage)
+	return change && change.current === current && change.previous ? { ...change } : null
+}
+
+// Keep the last different phone zone as a choice when a change needs confirmation.
+export function rememberDeviceTimezone(zone, storage = uni) {
+	try {
+		const saved = storage.getStorageSync('measurementPhoneTimezoneHistory') || {}
+		if (!zone || saved.current === zone) return saved
+		const revision = Number.isSafeInteger(saved.revision) ? saved.revision + 1 : 1
+		const next = { current: zone, previous: saved.current || '', revision }
+		if (saved.current) phoneTimezoneChanges.set(storage, next)
+		storage.setStorageSync('measurementPhoneTimezoneHistory', next)
+		return next
+	} catch (e) { return { current: zone, previous: '' } }
+}
+
 /**
- * 监听系统时区变更（App 前台运行期间）
+ * 监听系统时区变更：Android 原生通知即时触发，轮询作为兼容兜底。
  * @param {Function} callback 时区变更时回调
  * @param {number} intervalMs 轮询间隔，默认 30 秒
  */
@@ -123,23 +229,8 @@ export function startTimezoneWatch(callback, intervalMs = 30000) {
 	if (typeof callback === 'function' && !timezoneWatchCallbacks.includes(callback)) {
 		timezoneWatchCallbacks.push(callback)
 	}
-	if (timezoneWatchTimer) {
-		return
-	}
-	syncTimezoneSignature()
-	timezoneWatchTimer = setInterval(() => {
-		if (!checkTimezoneChanged()) {
-			return
-		}
-		const signature = getTimezoneSignature()
-		timezoneWatchCallbacks.slice().forEach((cb) => {
-			try {
-				cb(signature)
-			} catch (e) {
-				console.warn('[timezone] watch callback', e)
-			}
-		})
-	}, intervalMs)
+	if (!timezoneWatchTimer) timezoneWatchTimer = setInterval(refreshTimezoneWatch, intervalMs)
+	refreshTimezoneWatch()
 }
 
 export function stopTimezoneWatch(callback) {
@@ -154,6 +245,11 @@ export function stopTimezoneWatch(callback) {
 	if (timezoneWatchTimer) {
 		clearInterval(timezoneWatchTimer)
 		timezoneWatchTimer = null
+	}
+	if (timezoneWatchReceiver) {
+		try { timezoneWatchActivity.unregisterReceiver(timezoneWatchReceiver) } catch (e) {}
+		timezoneWatchReceiver = null
+		timezoneWatchActivity = null
 	}
 }
 
@@ -276,17 +372,9 @@ export function isChinaTimezone(date = new Date()) {
 	return getDeviceTimezoneOffsetMinutes(date) === CHINA_OFFSET_MINUTES
 }
 
-/**
- * 报告就绪日（中国日历 YYYY-MM-DD）——国内原逻辑
- * 永远按中国时间；当天凌晨 1 点前报告尚未就绪，用前一天
- */
+/** 兼容旧函数名：报告就绪日统一按手机当地 07:00 切换。 */
 export function resolveChinaReportReadyYmd(now = new Date()) {
-	const chinaNow = getChinaTimeAllJSON(now)
-	const chinaHour = Number(chinaNow.YMDHMS.slice(11, 13))
-	if (chinaHour < 1) {
-		return getChinaTimeAllJSON(new Date(now.getTime() - 24 * 60 * 60 * 1000)).YMD
-	}
-	return chinaNow.YMD
+	return resolveLocalReportReadyYmd(now)
 }
 
 /** 国内监测报告于 07:00 切换日期；24 小时为 06:00–06:00，7 天保留 08:00–21:05。 */
@@ -329,39 +417,25 @@ export function isChinaEarlyMorningHour(now = new Date()) {
 	return Number(getChinaTimeAllJSON(now).YMDHMS.slice(11, 13)) < 1
 }
 
-/**
- * 国外 24 小时监测结束日（手机本地日历 YYYY-MM-DD）
- * 未过「本地次日」的中国 01:00 → 本地昨天
- *   例：手机 6 号、尚未过中国 7 号 01:00 → 结束日 5 号（监测时间/列表 4–5，接口仍传 6）
- * 已过 → 本地今天（监测时间/列表 5–6）
- * 24 小时 / 7 天监测显示用；无感勿走此函数
- */
+/** 手机当地报告就绪日：07:00 前取前一天，07:00 起取当天；与接口批次日分开。 */
+export function resolveLocalReportReadyYmd(now = new Date()) {
+	const local = getLocalTimeAllJSON(now)
+	return Number(local.YMDHMS.slice(11, 13)) < 7 ? shiftCalendarDay(local.YMD, -1) : local.YMD
+}
+
+/** 国外 24 小时 / 7 天监测范围与当地已就绪批次使用同一天。 */
 export function resolveAbroadHour24EndYmd(now = new Date()) {
-	const localYmd = getLocalTimeAllJSON(now).YMD
-	const nextLocalYmd = shiftCalendarDay(localYmd, 1)
-	const thresholdMs = new Date(`${nextLocalYmd}T01:00:00+08:00`).getTime()
-	if (!Number.isFinite(thresholdMs) || now.getTime() >= thresholdMs) {
-		return localYmd
-	}
-	return shiftCalendarDay(localYmd, -1)
+	return resolveLocalReportReadyYmd(now)
 }
 
-/**
- * 国外监测结束日（手机本地日历 YYYY-MM-DD）——7 天/无感
- * 仅中国 00:00–00:59（且中国日历已比本地晚一天）额外往前一天；过了 01:00 恢复本地今天
- */
+/** 无感报告保留两个完整自然日，截止于当地批次日的前一天。 */
 export function resolveAbroadMonitorEndYmd(now = new Date()) {
-	const localYmd = getLocalTimeAllJSON(now).YMD
-	const chinaNow = getChinaTimeAllJSON(now)
-	if (chinaNow.YMD > localYmd && isChinaEarlyMorningHour(now)) {
-		return shiftCalendarDay(localYmd, -1)
-	}
-	return localYmd
+	return shiftCalendarDay(resolveLocalReportReadyYmd(now), -1)
 }
 
-/** 国外且处于中国 00:00–00:59：无数据时可把 profDate 回退一天 */
-export function canFallbackAbroadProfDate(now = new Date()) {
-	return !isChinaTimezone(now) && isChinaEarlyMorningHour(now)
+/** 已按当地 07:00 选择批次；空报告不再按北京时间额外回退，以免混用日期。 */
+export function canFallbackAbroadProfDate() {
+	return false
 }
 
 export function hasRetVarListPayload(res) {
@@ -372,20 +446,37 @@ export function hasRetVarListPayload(res) {
 	return raw != null && String(raw).trim() !== ''
 }
 
-/**
- * 监测/无感接口 profDate：
- * 国内、国外都按中国就绪日——本地 5 号且中国已过 6 号 01:00 传 6 号；
- * 中国 6 号 00:00–00:59（未过凌晨 1 点）传 5 号
- */
+/** 明细接口日期：手机当地 07:00 前传前一天，07:00 起传当天。 */
 export function resolveReportProfYmd(now = new Date()) {
-	return resolveChinaReportReadyYmd(now)
+	return resolveLocalReportReadyYmd(now)
+}
+
+/** 汇总沿用本次已选明细日期，保留历史选择及加载时的当地 07:00 边界。 */
+export function resolveFinalReportProfYmd(detailProfDate, now = new Date()) {
+	const batch = String(detailProfDate || '').trim().slice(0, 10)
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(batch)) return resolveLocalReportReadyYmd(now)
+	return batch
+}
+
+/** 连续报告国内沿用原规则；国外历史日不偏移，今天按当地 07:00 选择日期。 */
+export function resolveContinuousReportProfYmd(selectedYmd, now = new Date()) {
+	const local = getLocalTimeAllJSON(now)
+	let selected = String(selectedYmd || '').slice(0, 10)
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(selected)) selected = local.YMD
+	if (!isChinaTimezone(now)) {
+		if (selected === local.YMD) return resolveReportProfYmd(now)
+		return selected
+	}
+	const beforeReady = local.YMDHMS.slice(11) < '07:00:00'
+	if (selected === local.YMD && beforeReady) selected = shiftCalendarDay(selected, -1)
+	const next = shiftCalendarDay(selected, 1)
+	return next < local.YMD || (next === local.YMD && !beforeReady) ? next : selected
 }
 
 /**
  * 信息补充页「报告日期」跳转参数：
  * 国内选 D → 已过「D+1 日 07:00」则传 D+1，否则仍传 D；选今天时使用最新就绪报告日。
- * 国外仍按中国「D+1 日 01:00」换算，未到时传 D。
- * 例（其他时区）：洛杉矶选 21 号，中国已过 22 号 01:00 → 传 22；未过 → 传 21。
+ * 国外选择当地批次日期，不再加一天；尚未就绪的日期取最新已就绪批次。
  * @param {string} localDateYmd 界面所选本地日期 YYYY-MM-DD
  * @param {Date} [now]
  * @returns {string} YYYY-MM-DD
@@ -395,10 +486,13 @@ export function resolveChinaReportDateFromLocal(localDateYmd, now = new Date()) 
 	const selected = String(localDateYmd || '').trim().slice(0, 10)
 	const dateYmd = /^\d{4}-\d{2}-\d{2}$/.test(selected) ? selected : localToday
 	const chinaRange = resolveChinaMonitorReportRange(1, now)
+	if (!chinaRange) {
+		const readyYmd = resolveLocalReportReadyYmd(now)
+		return dateYmd > readyYmd ? readyYmd : dateYmd
+	}
 	if (chinaRange && dateYmd === localToday) return chinaRange.profYmd
 	const nextDay = addOneCalendarDay(dateYmd)
-	// 国内 07:00、国外保持中国 01:00 的报告就绪门槛。
-	const thresholdMs = new Date(`${nextDay}T${chinaRange ? '07' : '01'}:00:00+08:00`).getTime()
+	const thresholdMs = new Date(`${nextDay}T07:00:00+08:00`).getTime()
 	if (!Number.isFinite(thresholdMs)) {
 		return dateYmd
 	}

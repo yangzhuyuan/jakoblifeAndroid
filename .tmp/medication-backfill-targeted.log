@@ -1,0 +1,120 @@
+✔ watch before and watch after pair at 11:20 despite later confirmation (25.0701ms)
+✔ watch before and cuff after pair at 11:20 despite later confirmation (1.9342ms)
+✔ watch before and scan after pair at 11:20 despite later confirmation (1.4124ms)
+✔ watch before and manual after pair at 11:20 despite later confirmation (1.3268ms)
+✔ watch before and legacy after pair at 11:20 despite later confirmation (1.7936ms)
+✔ cuff before and watch after pair at 11:20 despite later confirmation (1.2656ms)
+✔ cuff before and cuff after pair at 11:20 despite later confirmation (2.499ms)
+✔ cuff before and scan after pair at 11:20 despite later confirmation (2.6037ms)
+✔ cuff before and manual after pair at 11:20 despite later confirmation (1.2485ms)
+✔ cuff before and legacy after pair at 11:20 despite later confirmation (1.2541ms)
+✔ scan before and watch after pair at 11:20 despite later confirmation (0.8982ms)
+✔ scan before and cuff after pair at 11:20 despite later confirmation (0.8256ms)
+✔ scan before and scan after pair at 11:20 despite later confirmation (0.8638ms)
+✔ scan before and manual after pair at 11:20 despite later confirmation (0.8918ms)
+✔ scan before and legacy after pair at 11:20 despite later confirmation (0.9223ms)
+✔ manual before and watch after pair at 11:20 despite later confirmation (1.4839ms)
+✔ manual before and cuff after pair at 11:20 despite later confirmation (0.9688ms)
+✔ manual before and scan after pair at 11:20 despite later confirmation (2.2079ms)
+✔ manual before and manual after pair at 11:20 despite later confirmation (3.4805ms)
+✔ manual before and legacy after pair at 11:20 despite later confirmation (1.5989ms)
+✔ legacy before and watch after pair at 11:20 despite later confirmation (1.4776ms)
+✔ legacy before and cuff after pair at 11:20 despite later confirmation (1.9ms)
+✔ legacy before and scan after pair at 11:20 despite later confirmation (0.8956ms)
+✔ legacy before and manual after pair at 11:20 despite later confirmation (0.8438ms)
+✔ legacy before and legacy after pair at 11:20 despite later confirmation (1.6378ms)
+✔ selection still prefers target through the following half-hour across every source (3.1973ms)
+✔ unconfirmed still prevents a valid pair across sources (1.613ms)
+✔ wrong-id still prevents a valid pair across sources (0.7569ms)
+✔ undone still prevents a valid pair across sources (0.5426ms)
+✔ disabled still prevents a valid pair across sources (0.3142ms)
+✔ confirmation-before-save still prevents a valid pair across sources (0.6899ms)
+✔ outside-window still prevents a valid pair across sources (0.875ms)
+✔ invalid-number still prevents a valid pair across sources (0.9914ms)
+✔ invalid-quality still prevents a valid pair across sources (1.1959ms)
+✔ device-error still prevents a valid pair across sources (1.1778ms)
+✔ unconfirmed-scan still prevents a valid pair across sources (1.0984ms)
+✔ conflicting-id still prevents a valid pair across sources (0.8954ms)
+✔ the source-specific assessment outside reminder mode retains its original grouping (2.8688ms)
+✔ 4 days combine changing sources with the original seven-day gate (12.2271ms)
+✔ 5 days combine changing sources with the original seven-day gate (12.3672ms)
+✔ 7 days combine changing sources with the original seven-day gate (34.1424ms)
+✔ unselected in-window watch risks still appear in the daily assessment (0.9357ms)
+✔ daily and weekly source labels resolve in all locales without a fabricated device (20.4174ms)
+✔ 1-day report accepts the confirmed 11:20 dose saved at 12:48 (22.4601ms)
+✔ 3-day report accepts the confirmed 11:20 dose saved at 12:48 (3.5944ms)
+✔ 7-day report accepts the confirmed 11:20 dose saved at 12:48 (2.487ms)
+✔ server history and saved checks deduplicate while preserving the original scheduled time (1.7688ms)
+✔ unconfirmed cannot create a retrospective pair (1.0587ms)
+✔ wrong-id cannot create a retrospective pair (0.9936ms)
+✔ wrong-time cannot create a retrospective pair (0.939ms)
+✔ wrong-date cannot create a retrospective pair (1.3697ms)
+✔ before-save cannot create a retrospective pair (1.0759ms)
+✔ undone cannot create a retrospective pair (0.916ms)
+✔ future cannot create a retrospective pair (1.4995ms)
+✔ disabled cannot create a retrospective pair (0.9219ms)
+✖ all medication items in a retrospective time slot must be confirmed (5.5477ms)
+✔ an originally effective snapshot wins over the later snapshot without duplicate or ambiguous pairs (3.5407ms)
+✔ change-time retains the confirmed backfill with its saved time (2.7342ms)
+✔ disable retains the confirmed backfill with its saved time (3.2165ms)
+✔ remove retains the confirmed backfill with its saved time (1.7003ms)
+✔ retrospective confirmation can use an earlier report date while preserving the measurement clocks (0.9308ms)
+✔ seven-day summary uses the restored daily assessment and retains its five-day minimum (7.8014ms)
+✔ other report modes retain the original effective-time restriction (2.0281ms)
+✔ backfill explanation is conditional and resolves in all supported languages (16.6251ms)
+✔ Los Angeles four readings pair with two confirmations despite late status and drug metadata edits (40.52ms)
+✔ enabled reminders override old manual statuses; disabled reminders keep the saved historical results (18.0404ms)
+✔ 3-day statistics survive late metadata edits, disabling and reenabling reminders (13.7752ms)
+✔ 7-day statistics survive late metadata edits, disabling and reenabling reminders (13.5511ms)
+✔ each occurrence still needs confirmation; an undo removes only that occurrence (7.986ms)
+✔ editing a time after confirmation keeps the earlier scheduled anchor and does not duplicate the pair (11.2225ms)
+✔ disabled intervals and confirmations preceding reminder creation cannot acquire a pair (3.1119ms)
+✔ pre-dose BP may precede the reminder save if the confirmed dose belongs to the enabled snapshot (2.028ms)
+✔ enabled legacy reminders need no manual regimen start to match confirmed dose windows (2.0657ms)
+✔ closing a legacy plan preserves confirmed pairs from its saved pre-close snapshot (1.8755ms)
+✔ saved reminder mode derives status from switches and retains drug data and earlier snapshots (6.4163ms)
+✔ boxed manual status and drug fields are commented out of the active template (1.1824ms)
+✔ 1-day report keeps Nov30 at 14:00 and Dec1 at 13:20 (29.0946ms)
+✔ 3-day report keeps Nov30 at 14:00 and Dec1 at 13:20 (4.692ms)
+✔ 7-day report keeps Nov30 at 14:00 and Dec1 at 13:20 (6.3239ms)
+✔ old and new confirmation times cannot confirm the other schedule (6.3612ms)
+✔ undoing a historical dose removes just its old pair (2.6543ms)
+✔ a same-day edit after the old dose preserves its later post-dose reading (1.8298ms)
+✔ effective boundary is inclusive for the new schedule and exclusive for the old one (2.5123ms)
+✔ cross-midnight old pair survives a time-only edit during its post-dose window (1.8752ms)
+✔ saving a new time repeatedly never replaces older valid pairs with the newest clock (2.8284ms)
+✔ a genuine dose change still keeps the current-regimen boundary (1.998ms)
+✔ disabled current reminder cannot suppress historical confirmed doses (1.7445ms)
+✔ historical windows retain later-side priority, one reading per phase and range limits (2.0992ms)
+✔ historical schedule mode uses the same report UI and localized matching explanation (23.9546ms)
+ℹ tests 89
+ℹ suites 0
+ℹ pass 88
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 279.93
+
+✖ failing tests:
+
+test at tests\medication-confirmed-backfill.test.cjs:77:1
+✖ all medication items in a retrospective time slot must be confirmed (5.5477ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-confirmed-backfill.test.cjs:79:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

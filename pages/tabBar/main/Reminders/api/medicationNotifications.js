@@ -57,7 +57,9 @@ export function createMedicationNotifications({ storage, plugin, getBaseUrl, get
 			...item, name: text.name === null ? item.name : text.name
 		}))
 		onRemindersChanged(normalized, current)
-		await call('replace', { scope: current.scope, reminders: JSON.stringify(normalized), title: text.title })
+		// Only omit dosage from notification copies; retain the saved medication data.
+		const notificationReminders = normalized.map(item => ({ ...item, dose: '' }))
+		await call('replace', { scope: current.scope, reminders: JSON.stringify(notificationReminders), title: text.title })
 		if (appliedRevision === revision && same(account(), current)) {
 			lastReminders = normalized
 			lastText = JSON.stringify(text)

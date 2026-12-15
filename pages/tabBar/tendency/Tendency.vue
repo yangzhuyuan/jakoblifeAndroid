@@ -1,5 +1,7 @@
 <template>
 	<view class="pagedsismj">
+		<MeasurementTimezoneConfirm ref="measurementTimezoneConfirm" :active="measurementZoneActive"
+			:base-url="$url_APP_IP" />
 		<view class="pagedsismj_2">
 			<view class="title_time">
 				<view v-if="WEEK" class="button_time_1" @tap="button_WEEK">{{$t('周')}}</view>
@@ -596,6 +598,35 @@
 </template>
 <script>
 	import {
+		scheduleTabRefresh,
+		cancelTabRefresh
+	} from '@/pages/api/unitls/tabRefresh.js';
+	import MeasurementTimezoneConfirm from '../main/MeasurementTimezoneConfirm.vue';
+	import {
+		uploadPeripheralMeasurement
+	} from '@/pages/api/unitls/measurementTimezoneConfirmation.js';
+	import {
+		manualMeasurementTimestamp,
+		measurementUploadFields,
+		parseServerMeasurementTime,
+		formatMeasurementTime,
+		measurementClock
+	} from '@/pages/api/unitls/measurementTime.js';
+	import {
+		localRangeToChinaQueryRange
+	} from '@/pages/api/unitls/monitorReport.js';
+	import {
+		reportRequestGuard,
+		invalidateReportRequests
+	} from '@/pages/api/unitls/reportTimezone.js';
+	import {
+		parsePhoneMeasurementTime
+	} from '@/pages/api/unitls/measurementTime.js'
+	import {
+		deferUncertainMeasurementTime,
+		resolveHistoricalMeasurement
+	} from '@/pages/api/unitls/measurementProvenance.js'
+	import {
 		isBPReaderDeviceSn,
 		excludeBPReaderDevices
 	} from '@/pages/api/bpReaderDevice.js';
@@ -604,30 +635,25 @@
 		mapMutations
 	} from 'vuex'
 	import {
-		isInChinaByIP
-	} from '../../api/isInChinaByIP.js';
-	import {
-		getLocalTimeAllJSON
+		getLocalTimeAllJSON,
+		getTimezoneSignature,
+		shiftCalendarDay
 	} from '../../api/unitls/timezone.js';
 	import WeightConverter from '../../api/unitls/weightConverter.js';
+	import {
+		clearManualCircumferences,
+		initCircumferenceRulers,
+		readCircumferenceCm,
+		switchCircumferenceInputs
+	} from '../../api/unitls/circumferenceInput.js'
 	import {
 		classifyBloodPressure
 	} from '../../api/unitls/bloodPressureLevel.js';
 	const platformres = uni.getSystemInfoSync();
-	// 获取本地日期时间
-	const now = new Date();
-	const year = now.getFullYear();
-	const month = (now.getMonth() + 1).toString().padStart(2, '0');
-	const day = now.getDate().toString().padStart(2, '0');
-	// 格式：yyyy/mm/dd
-	const dateSlash = `${year}/${month}/${day}`;
-	// 格式：yyyy/mm
-	const monthSlash = `${year}/${month}`;
-	// 格式：yyyy
-	const yearSlash = `${year}`;
-	// 格式：yyyy-mm-dd 23:59:59
-	const dateTimeEnd = `${year}-${month}-${day} 23:59:59`;
 	export default {
+		components: {
+			MeasurementTimezoneConfirm
+		},
 		computed: {
 			...mapState(['info', 'bianhuadata', 'TenddeviceSn']),
 			circumferenceUnit() {
@@ -642,21 +668,20 @@
 		},
 		data() {
 			// 获取本地时间
-			const now = new Date();
-			const year = now.getFullYear();
-			const month = (now.getMonth() + 1).toString().padStart(2, '0');
-			const day = now.getDate().toString().padStart(2, '0');
-			const hours = String(now.getHours()).padStart(2, '0');
-			const minutes = String(now.getMinutes()).padStart(2, '0');
-			const seconds = String(now.getSeconds()).padStart(2, '0');
-			const localDate =
-				`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+			const local = getLocalTimeAllJSON();
+			const [year, month, day, hours, minutes, seconds] = local.YMDHMS.split(/[- :]/);
+			const localDate = local.YMD;
 			const dateSlash = `${year}/${month}/${day}`;
 			const monthSlash = `${year}/${month}`;
 			const yearSlash = `${year}`;
 			const dateTimeEnd = `${year}-${month}-${day} 23:59:59`;
 			return {
-				types_index: uni.getStorageSync("types_index"),
+				trendFollowToday: {
+					week: true,
+					month: true,
+					year: true
+				},
+				types_index: Number(uni.getStorageSync("types_index")),
 				types_array: [this.$t("手表"), this.$t("血压计"), this.$t("体重")],
 				endtimesss: localDate,
 				datass: `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`,
@@ -668,6 +693,7 @@
 				xiongwei: "",
 				yaowei: "",
 				tunwei: "",
+				measurementZoneActive: false,
 				shangtunwei: "",
 				datuiwei: "",
 				xiaotuiwei: "",
@@ -837,7 +863,6 @@
 				timeLevel: 0,
 				startTime: this.GetTime(7, localDate + ' 00:00:00'),
 				endTime: localDate + ' 23:59:59',
-				loact: '',
 				arrrylist: [],
 				tempBuffer: 0,
 				quotient: 0,
@@ -850,6 +875,7 @@
 				bloodUnitIndex: 0,
 				weightUnitIndex: 0,
 				circumferenceUnitIndex: 1,
+				circumferenceSourceCm: {},
 				bpMinMaxRaw: null,
 				bpMonthAvgRaw: null,
 				weightDayRaw: null,
@@ -862,14 +888,19 @@
 
 		onLoad() {
 			uni.$on('UNIT_SETTINGS_CHANGED', this.syncUnitSettings);
+			uni.$on('HEALTH_REMINDER_TIMEZONE_CHANGED', this.onTrendTimezoneChanged);
+			uni.$on('APP_SCREEN_AWAKE', this.onTrendScreenAwake);
 		},
 
 		onUnload() {
+			cancelTabRefresh(this);
+			this._trendVisible = false;
+			invalidateReportRequests(this);
+			this.clearTimer();
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.onTrendTimezoneChanged);
+			uni.$off('APP_SCREEN_AWAKE', this.onTrendScreenAwake);
 			uni.$off('UNIT_SETTINGS_CHANGED', this.syncUnitSettings);
-			if (this._trendReshowTimer) {
-				clearTimeout(this._trendReshowTimer);
-				this._trendReshowTimer = null;
-			}
+			this.cancelTrendChartReshow();
 		},
 
 		onNavigationBarButtonTap(e) {
@@ -879,17 +910,19 @@
 		},
 
 		onHide() {
+			cancelTabRefresh(this);
+			this.measurementZoneActive = false;
+			this._trendVisible = false;
+			invalidateReportRequests(this);
 			this.clearTimer()
-			if (this._trendReshowTimer) {
-				clearTimeout(this._trendReshowTimer);
-				this._trendReshowTimer = null;
-			}
+			this.cancelTrendChartReshow();
 		},
 		onShow() {
+			this.measurementZoneActive = true;
+			this._trendVisible = true;
 			uni.setNavigationBarTitle({
 				title: this.$t('趋势')
 			})
-			this.syncUnitSettings()
 			switch (this.types_index) {
 				case 0:
 					this.slaveSn = "3"
@@ -908,20 +941,96 @@
 					uni.setStorageSync("types_index", this.types_index)
 					break
 			}
-			isInChinaByIP().then(isInChina => {
-				const location = isInChina ? "境内" : "境外";
-				this.loact = location;
-				this.messs()
-				this.tendtimer = setInterval(res => {
+			this.syncUnitSettings();
+			this.refreshTrendTimezone(false);
+			this.clearTimer();
+			scheduleTabRefresh(this, () => {
+				if (!(this.tendentypes ? this.bpChartReshow : this.weightChartReshow)) this.nudgeTrendCharts();
+				this.messs();
+				this.tendtimer = setInterval(() => {
 					if (this.bianhuadata !== 0) {
-						this.messs()
-						this.setbanhua(0)
+						this.messs();
+						this.setbanhua(0);
 					}
-				}, 2000)
+				}, 2000);
 			});
 		},
 
 		methods: {
+			onTrendTimezoneChanged() {
+				if (this._trendVisible) this.refreshTrendTimezone();
+			},
+			onTrendScreenAwake(awake) {
+				if (awake !== false) this.onTrendTimezoneChanged();
+			},
+			refreshTrendTimezone(reload = true) {
+				const local = getLocalTimeAllJSON();
+				const key = getTimezoneSignature() + '|' + local.YMD;
+				if (this._trendCalendarKey === key) return;
+				this._trendCalendarKey = key;
+				invalidateReportRequests(this);
+				this.endtimesss = local.YMD;
+				this.datass = local.YMDHMS.replace(' ', 'T');
+				this.showTotal_date = local.MD;
+				for (const [period, display, selected, length] of [
+						['week', 'date_0', 'date_00', 10],
+						['month', 'date_1', 'date_11', 7],
+						['year', 'date_2', 'date_22', 4]
+					]) {
+					if (!this.trendFollowToday[period]) continue;
+					this[display] = local.YMD.slice(0, length).replace(/-/g, '/');
+					this[selected] = local.YMD + ' 23:59:59';
+				}
+				const day = this.dateFormat(this.WEEK ? this.date_00 : this.MON ? this.date_11 : this.date_22).slice(0,
+					10);
+				this.startTime = (this.WEEK ? shiftCalendarDay(day, -6) : this.MON ? day.slice(0, 7) + '-01' : day.slice(0,
+					4) + '-01-01') + ' 00:00:00';
+				this.endTime = (this.WEEK ? day : this.MON ? this.trendMonthEnd(day) : day.slice(0, 4) + '-12-31') +
+					' 23:59:59';
+				this.trendRawCache = {
+					dataMap: {},
+					weightMap: {},
+					dateList: this.trendDateList(this.startTime, this.endTime)
+				};
+				this.bpMonthAvgRaw = this.bpMinMaxRaw = this.weightAvgRaw = this.weightDayRaw = null;
+				for (const field of ['Systolic_blood_pressure', 'Diastolic_blood_pressure', 'Mean_value', 'bmi',
+						'weight_value', 'level_weight', 'max_weight', 'min_weight', 'avg_weight'
+					]) this[field] = '--';
+				for (const prefix of ['lately', 'average', 'Maximum', 'Minimum']) {
+					for (const field of ['Blood_pressure', 'Systolic_blood_pressure', 'Diastolic_blood_pressure', 'pulse'])
+						this[prefix + '_' + field] = '--';
+				}
+				this.renderTrendCharts(this.trendRawCache);
+				if (reload) this.queryDevices();
+			},
+			trendMonthEnd(value) {
+				const [year, month] = String(value).slice(0, 7).split('-').map(Number);
+				return new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10);
+			},
+			trendDateList(start, end) {
+				const days = [];
+				for (let date = String(start).slice(0, 10);
+					/^\d{4}-\d{2}-\d{2}$/.test(date) && date <= String(end).slice(0, 10); date = shiftCalendarDay(date, 1)
+				) {
+					const [year, month, day] = date.split('-').map(Number);
+					days.push({
+						dateStr: date,
+						year,
+						month,
+						day,
+						fullDate: new Date(date + 'T00:00:00Z')
+					});
+				}
+				return days;
+			},
+			trendRequestGuard() {
+				const current = reportRequestGuard(this);
+				const selection = () => JSON.stringify([this.startTime, this.endTime, this.types_index, this.data_type,
+					this.aggregateType
+				]);
+				const selected = selection();
+				return () => this._trendVisible !== false && current() && selected === selection();
+			},
 
 			...mapMutations(['getInfo', 'setbanhua', 'setTenddeviceSn']),
 
@@ -932,6 +1041,11 @@
 			syncUnitSettings() {
 				this.bloodUnitIndex = this.normalizeUnitIndex(uni.getStorageSync('Blood'));
 				this.syncMeasurementInputUnits();
+				const displayKey = JSON.stringify([this.bloodUnitIndex, this.weightUnitIndex,
+					this.$i18n && this.$i18n.locale, this.$t('收缩压'), this.$t('舒张压'), this.$t('体重')
+				]);
+				if (this._trendDisplayKey === displayKey) return;
+				this._trendDisplayKey = displayKey;
 				this.Blood = this.bloodUnitIndex === 0 ? 'mmHg' : 'kPa';
 				this.xeuyaopts = Object.assign({}, this.xeuyaopts, {
 					yAxis: Object.assign({}, this.xeuyaopts.yAxis, {
@@ -954,19 +1068,13 @@
 			// 输入框保存当前显示单位；切换设置时同时换算尚未提交的数值。
 			syncMeasurementInputUnits() {
 				const weightUnit = this.normalizeUnitIndex(uni.getStorageSync('danwei2'));
-				const circumferenceUnit = this.normalizeUnitIndex(uni.getStorageSync('danwei1'));
+				const circumferenceUnit = String(uni.getStorageSync('danwei1')) === '0' ? 0 : 1;
 				if (weightUnit !== this.weightUnitIndex) {
 					this.tizhong = this.convertMeasurementInput(this.tizhong, value => weightUnit === 1 ?
 						WeightConverter.kgToLb(value) : WeightConverter.lbToKg(value));
 				}
 				if (circumferenceUnit !== this.circumferenceUnitIndex) {
-					const fields = ['xiongwei', 'yaowei', 'tunwei', 'shangtunwei', 'datuiwei', 'xiaotuiwei',
-						'xw_value', 'yw_value', 'tw_value', 'stw_value', 'dtw_value', 'xtw_value'
-					];
-					fields.forEach(field => {
-						this[field] = this.convertMeasurementInput(this[field], value => circumferenceUnit === 0 ?
-							WeightConverter.cmToInch(value) : WeightConverter.inchToCm(value));
-					});
+					switchCircumferenceInputs(this, circumferenceUnit === 0 ? 'inch' : 'cm');
 				}
 				this.weightUnitIndex = weightUnit;
 				this.circumferenceUnitIndex = circumferenceUnit;
@@ -982,9 +1090,8 @@
 				return Math.max(0, Math.min(this.circumferenceRulerMax, Math.round(display * 10)));
 			},
 			// 六围接口仍使用 cm，英寸仅用于弹窗显示和输入。
-			circumferenceToCm(value) {
-				return this.circumferenceUnitIndex === 0 ?
-					this.convertMeasurementInput(value, number => WeightConverter.inchToCm(number)) : value;
+			circumferenceToCm(field) {
+				return readCircumferenceCm(this, field);
 			},
 			formatBpValue(val) {
 				if (val == null || val === '') return '-';
@@ -1015,7 +1122,7 @@
 				if (this.isKgWeightUnit()) {
 					return Number(value.toFixed(1));
 				}
-				return WeightConverter.kgToLb(value, 1);
+				return WeightConverter.formatLbFromKg(value);
 			},
 			applyUnitDisplay() {
 				if (this.bpMinMaxRaw) this.applyBpMinMaxDisplay(this.bpMinMaxRaw);
@@ -1053,11 +1160,12 @@
 				this.Diastolic_blood_pressure = this.formatBpValue(data.avg.lowPressure);
 			},
 			applyWeightDayDisplay(data) {
-				if (!data) return;
-				this.level_weight = data.level;
-				this.max_weight = this.formatWeightValue(data.max);
-				this.min_weight = this.formatWeightValue(data.min);
-				this.avg_weight = this.formatWeightValue(data.avg);
+				const stats = data || {};
+				const display = value => value == null || value === '' ? '--' : this.formatWeightValue(value);
+				this.level_weight = stats.level || '--';
+				this.max_weight = display(stats.max);
+				this.min_weight = display(stats.min);
+				this.avg_weight = display(stats.avg);
 			},
 			applyWeightAvgDisplay(data) {
 				if (!data) return;
@@ -1102,13 +1210,13 @@
 				}
 				if (this.MON) {
 					const startLabel = `${dateList[0].month}/${dateList[0].day}`;
-					const today = new Date();
+					const today = new Date(getLocalTimeAllJSON().YMD + 'T00:00:00Z');
 					const queryEndYear = dateList[dateList.length - 1].year;
 					const queryEndMonth = dateList[dateList.length - 1].month;
 					const queryEndDay = dateList[dateList.length - 1].day;
 					let endLabel;
-					if (queryEndYear === today.getFullYear() && queryEndMonth === (today.getMonth() + 1)) {
-						endLabel = `${today.getMonth() + 1}/${today.getDate()}`;
+					if (queryEndYear === today.getUTCFullYear() && queryEndMonth === (today.getUTCMonth() + 1)) {
+						endLabel = `${today.getUTCMonth() + 1}/${today.getUTCDate()}`;
 					} else {
 						endLabel = `${queryEndMonth}/${queryEndDay}`;
 					}
@@ -1121,12 +1229,12 @@
 				}
 				const startYear = dateList[0].year;
 				const startMonth = dateList[0].month.toString().padStart(2, '0');
-				const today = new Date();
+				const today = new Date(getLocalTimeAllJSON().YMD + 'T00:00:00Z');
 				const queryEndYear = dateList[dateList.length - 1].year;
 				const queryEndMonth = dateList[dateList.length - 1].month.toString().padStart(2, '0');
 				let endLabel;
-				if (queryEndYear === today.getFullYear() && queryEndYear === startYear) {
-					endLabel = `${(today.getMonth() + 1).toString().padStart(2, '0')}`;
+				if (queryEndYear === today.getUTCFullYear() && queryEndYear === startYear) {
+					endLabel = `${(today.getUTCMonth() + 1).toString().padStart(2, '0')}`;
 				} else {
 					endLabel = `${queryEndMonth}`;
 				}
@@ -1160,17 +1268,29 @@
 					})
 				});
 			},
-			nudgeTrendCharts() {
-				this.bpChartReshow = false;
-				this.weightChartReshow = false;
+			cancelTrendChartReshow() {
+				this._trendReshowGeneration = (this._trendReshowGeneration || 0) + 1;
+				this._trendReshowPending = false;
 				if (this._trendReshowTimer) {
 					clearTimeout(this._trendReshowTimer);
 					this._trendReshowTimer = null;
 				}
+			},
+			nudgeTrendCharts() {
+				if (this._trendReshowPending) return;
+				this.cancelTrendChartReshow();
+				this.bpChartReshow = false;
+				this.weightChartReshow = false;
+				if (this._trendVisible === false) return;
+				this._trendReshowPending = true;
+				const generation = this._trendReshowGeneration;
 				// 等容器完成布局后再 reshow，避免量到 0 宽高 / Not Found 刷屏
 				this.$nextTick(() => {
+					if (generation !== this._trendReshowGeneration) return;
 					this._trendReshowTimer = setTimeout(() => {
+						if (generation !== this._trendReshowGeneration) return;
 						this._trendReshowTimer = null;
+						this._trendReshowPending = false;
 						// 只唤醒当前可见图表，避免对未挂载实例触发无效查询
 						if (this.tendentypes) {
 							this.bpChartReshow = true;
@@ -1196,7 +1316,7 @@
 					const weightKg = weightMap.get(item.dateStr);
 					weightData.push(weightKg != null ? this.formatWeightChartValue(weightKg) : null);
 				});
-				this.chartData = {
+				const chartData = {
 					categories: categories.slice(),
 					series: [{
 						legendShape: '#FC7F41',
@@ -1214,14 +1334,21 @@
 						showSymbol: true
 					}]
 				};
-				this.chartData2 = {
+				const chartData2 = {
 					categories: categories.slice(),
 					series: [{
 						legendShape: '#3298F7',
 						name: this.$t('体重'),
+						format: this.isKgWeightUnit() ? '' : 'weightLb',
 						data: weightData.slice()
 					}]
 				};
+				const mode = JSON.stringify([this.tendentypes, this.Blood, this.weightUnitIndex]);
+				if (this._trendRenderedMode === mode && JSON.stringify(this.chartData) === JSON.stringify(chartData) &&
+					JSON.stringify(this.chartData2) === JSON.stringify(chartData2)) return;
+				this._trendRenderedMode = mode;
+				this.chartData = chartData;
+				this.chartData2 = chartData2;
 				this.updateTrendChartYAxis(highData, lowData, weightData);
 				this.nudgeTrendCharts();
 			},
@@ -1232,6 +1359,8 @@
 				}
 			},
 			messs() {
+				const isCurrent = reportRequestGuard(this);
+				const selectedType = this.types_index;
 				const token = uni.getStorageSync("token");
 				if (!token) {
 					uni.redirectTo({
@@ -1243,6 +1372,7 @@
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				}).then(res => {
+					if (!isCurrent() || this._trendVisible === false || selectedType !== this.types_index) return;
 					if (res.code !== 200) return;
 					if (!res.data.email && !res.data.phonenumber) {
 						uni.reLaunch({
@@ -1256,7 +1386,7 @@
 			},
 
 			types_change(e) {
-				this.types_index = e.detail.value
+				this.types_index = Number(e.detail.value)
 				switch (this.types_index) {
 					case 0:
 						this.slaveSn = "3"
@@ -1289,10 +1419,7 @@
 				}
 				if (e.show) {
 					this.syncMeasurementInputUnits()
-					const fields = ['xw_value', 'yw_value', 'tw_value', 'stw_value', 'dtw_value', 'xtw_value']
-					fields.forEach(field => {
-						this[field] = (this.circumferenceRulerValue(this[field]) / 10).toFixed(1)
-					})
+					initCircumferenceRulers(this)
 					this.tihziRulerReady = 0
 					const mountNext = () => {
 						if (this.tihziRulerReady < 6) {
@@ -1386,17 +1513,22 @@
 			//用户在app手动上报重量数据
 			fat_scale_tz() {
 				let that = this;
-				const now = new Date();
-				let timestamp = Math.floor(new Date(that.birthday2 == that.$t('今天') ?
-					`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}` :
-					that.birthday2).getTime() / 1000);
+				const timestamp = this.birthday2 === this.$t('今天') ? manualMeasurementTimestamp() :
+					parsePhoneMeasurementTime(this.birthday2 + ' 00:00:00');
+				if (!Number.isFinite(timestamp)) {
+					uni.showToast({
+						title: this.$t('失败'),
+						icon: 'none'
+					});
+					return;
+				}
 				let data = {
-					deviceSn: uni.getStorageSync("deviceSn"),
+					deviceSn: uni.getStorageSync("userid"),
 					slaveSn: "0",
 					slaveData: {
 						weight: that.isKgWeightUnit() ? that.tizhong : WeightConverter.lbToKg(that.tizhong)
 					},
-					time: timestamp
+					...measurementUploadFields(timestamp)
 				}
 				console.log("手动上报体重数据", data)
 				that.$post(that.$url_APP_IP + that.$url_fat_scale, data, {
@@ -1412,9 +1544,7 @@
 							icon: 'none'
 						})
 						that.$refs.tizhong_popup.close()
-						let str = localDate + ' 00:00:00'
-						let end = localDate + " 23:59:59"
-						that.query_weight_day(str, end)
+						that.refreshWeightStats()
 					} else {
 						uni.showToast({
 							title: that.$t("失败"),
@@ -1437,10 +1567,15 @@
 			//用户在app手动上报六围数据
 			fat_scale() {
 				let that = this;
-				const now = new Date();
-				let timestamp = Math.floor(new Date(that.birthday111 == that.$t('今天') ?
-					`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}` :
-					that.birthday111).getTime() / 1000);
+				const timestamp = parsePhoneMeasurementTime((this.birthday111 === this.$t('今天') ? formatMeasurementTime(
+					Date.now()).slice(0, 10) : this.birthday111) + ' 00:00:00');
+				if (!Number.isFinite(timestamp)) {
+					uni.showToast({
+						title: this.$t('失败'),
+						icon: 'none'
+					});
+					return;
+				}
 				uni.request({
 					url: that.$url_APP_IP + that.$url_fat_scale,
 					method: 'POST',
@@ -1452,21 +1587,19 @@
 							//目标体重 
 							goal_weight: '',
 							//胸围    
-							chest_circumference: that.circumferenceToCm(that.xiongwei),
+							chest_circumference: that.circumferenceToCm('xiongwei'),
 							//腰围   
-							waistline: that.circumferenceToCm(that.yaowei),
+							waistline: that.circumferenceToCm('yaowei'),
 							//臀围   
-							hipline: that.circumferenceToCm(that.tunwei),
+							hipline: that.circumferenceToCm('tunwei'),
 							//上臂围   
-							biceps_circumference: that.circumferenceToCm(that.shangtunwei),
+							biceps_circumference: that.circumferenceToCm('shangtunwei'),
 							//大腿围  
-							thigh_circumference: that.circumferenceToCm(that.datuiwei),
+							thigh_circumference: that.circumferenceToCm('datuiwei'),
 							//小腿围   
-							calf_circumference: that.circumferenceToCm(that.xiaotuiwei),
+							calf_circumference: that.circumferenceToCm('xiaotuiwei'),
 						},
-						time: timestamp,
-						measurementTs: that.UTCdatatime().timestampSec,
-						measurementTimezone: that.getTimeAllJSON().YMDHMS,
+						...measurementUploadFields(timestamp),
 					},
 					header: {
 						'Authorization': 'Bearer ' + uni.getStorageSync("token"),
@@ -1475,17 +1608,7 @@
 					success: function(res) {
 						if (res.data.code == 200) {
 							that.birthday111 = that.$t('今天')
-							that.xiongwei = ''
-							//腰围   
-							that.yaowei = ''
-							//臀围   
-							that.tunwei = ''
-							//上臂围   
-							that.shangtunwei = ''
-							//大腿围 
-							that.datuiwei = ''
-							//小腿围   
-							that.xiaotuiwei = ''
+							clearManualCircumferences(that)
 
 							uni.showToast({
 								title: res.data.msg,
@@ -1504,10 +1627,15 @@
 			//用户在app手动上报六围数据
 			fat_scale_1() {
 				let that = this;
-				const now = new Date();
-				let timestamp = Math.floor(new Date(that.birthday1 == that.$t('今天') ?
-					`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}` :
-					that.birthday1).getTime() / 1000);
+				const timestamp = parsePhoneMeasurementTime((this.birthday1 === this.$t('今天') ? formatMeasurementTime(Date
+					.now()).slice(0, 10) : this.birthday1) + ' 00:00:00');
+				if (!Number.isFinite(timestamp)) {
+					uni.showToast({
+						title: this.$t('失败'),
+						icon: 'none'
+					});
+					return;
+				}
 				uni.request({
 					url: that.$url_APP_IP + that.$url_fat_scale,
 					method: 'POST',
@@ -1519,19 +1647,19 @@
 							//目标体重 
 							goal_weight: '',
 							//胸围    
-							chest_circumference: that.circumferenceToCm(that.xw_value),
+							chest_circumference: that.circumferenceToCm('xw_value'),
 							//腰围   
-							waistline: that.circumferenceToCm(that.yw_value),
+							waistline: that.circumferenceToCm('yw_value'),
 							//臀围   
-							hipline: that.circumferenceToCm(that.tw_value),
+							hipline: that.circumferenceToCm('tw_value'),
 							//上臂围   
-							biceps_circumference: that.circumferenceToCm(that.stw_value),
+							biceps_circumference: that.circumferenceToCm('stw_value'),
 							//大腿围  
-							thigh_circumference: that.circumferenceToCm(that.dtw_value),
+							thigh_circumference: that.circumferenceToCm('dtw_value'),
 							//小腿围   
-							calf_circumference: that.circumferenceToCm(that.xtw_value),
+							calf_circumference: that.circumferenceToCm('xtw_value'),
 						},
-						time: timestamp
+						...measurementUploadFields(timestamp)
 					},
 					header: {
 						'Authorization': 'Bearer ' + uni.getStorageSync("token"),
@@ -1589,7 +1717,7 @@
 						message
 					}
 					of measurements) {
-					if (!value) {
+					if (value == null || String(value).trim() === '' || !Number.isFinite(Number(value))) {
 						uni.showToast({
 							title: message,
 							icon: 'none'
@@ -1599,47 +1727,32 @@
 				}
 				this.fat_scale();
 			},
+			// 手动记录和秤测记录按账号统计，今日体重始终使用手机本地日期。
+			refreshWeightStats() {
+				if (this._trendVisible === false || this.types_index !== 2) return
+				const today = getLocalTimeAllJSON().YMD
+				this.query_weight_day(today + ' 00:00:00', today + ' 23:59:59')
+				this.get_trend_data(this.startTime, this.endTime)
+				this.query_weight_avg(this.startTime, this.endTime)
+			},
 			//获取已绑定的设备
 			queryDevices() {
+				if (this.types_index === 2) this.refreshWeightStats()
+				const isCurrent = this.trendRequestGuard();
 				this.$post(this.$url_APP_IP + this.$url_queryDevices, {}, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				}).then(res => {
+					if (!isCurrent()) return;
 					if (res.code === 200) {
 						res.rows = excludeBPReaderDevices(res.rows);
 						uni.stopPullDownRefresh(); // 停止下拉刷新动画
-						if (!res.rows || res.rows.length === 0) {
-							uni.getStorageInfo({
-								success(types_index) {
-									const typesIndex = types_index.keys.includes("types_index") ? uni
-										.getStorageSync("types_index") : 0;
-									this.tendentypes = typesIndex === 0 || typesIndex === 1;
-									if (!types_index.keys.includes("types_index")) {
-										uni.setStorageSync("types_index", 0);
-									}
-								}
-							});
-							switch (this.types_index) {
-								case 0:
-									this.get_trend_data(this.startTime, this.endTime)
-									this.query_month_avg(this.startTime, this.endTime)
-									this.query_minmax(this.startTime, this.endTime)
-									break
-								case 1:
-									this.get_trend_data(this.startTime, this.endTime)
-									this.query_month_avg(this.startTime, this.endTime)
-									this.query_minmax(this.startTime, this.endTime)
-									break
-								case 2:
-									this.get_trend_data(this.startTime, this.endTime)
-									this.query_weight_avg(this.startTime, this.endTime)
-									let str = localDate + ' 00:00:00'
-									let end = localDate + " 23:59:59"
-									this.query_weight_day(str, end)
-									break
-							}
-						} else {
+						if (res.rows && res.rows.length) {
 							this.aaaa(res.rows);
+						} else if (this.types_index !== 2) {
+							this.get_trend_data(this.startTime, this.endTime)
+							this.query_month_avg(this.startTime, this.endTime)
+							this.query_minmax(this.startTime, this.endTime)
 						}
 					}
 				})
@@ -1725,7 +1838,7 @@
 						case 2:
 							this.tendentypes = false
 							if (rows[i].deviceTypeId == "11") {
-								this.get_device_info(rows[i].deviceSn)
+								this.setTenddeviceSn(rows[i].deviceSn)
 								const TestUniPlugin = uni.requireNativePlugin("DCTestUniPlugin-TestModule");
 								TestUniPlugin.startScan("", (callback) => {
 									clearInterval(this.heartbeatInterval1)
@@ -1754,11 +1867,8 @@
 								.lbToKg(parsedData.weight) : parsedData.weight),
 						adc: parsedData.adc
 					},
-					time: parsedData.createTime
 				}
-				this.$post(this.$url_APP_IP + this.$url_jakoblife_fat_scale, data, {
-					'content-type': 'application/json;charset=UTF-8'
-				}).then(res => {
+				return uploadPeripheralMeasurement(this, data, parsedData.createTime).then(res => {
 					if (res.code === 500) {
 						uni.showToast({
 							title: res.msg,
@@ -1766,7 +1876,9 @@
 						})
 						return
 					}
-					this.get_device_info(deviceSn)
+					if (res.code === 200 && !res.duplicateSkipped && this.types_index === 2) this
+						.refreshWeightStats()
+					return res;
 				})
 			},
 			//平均按钮
@@ -1787,12 +1899,8 @@
 					const weekEnd = this.dateFormat(this.date_00).slice(0, 10) + ' 23:59:59';
 					setPeriod(weekStart, weekEnd);
 				} else if (this.MON) {
-					const nowDate = new Date(this.date_11);
-					const fullYear = nowDate.getFullYear();
-					const month = nowDate.getMonth() + 1; // getMonth 方法返回 0-11，代表1-12月
-					const endOfMonth = new Date(fullYear, month, 0).getDate(); // 获取本月最后一天
 					const monthStart = this.dateFormat(this.date_11).slice(0, 7) + '-01 00:00:00';
-					const monthEnd = this.dateFormat(this.date_11).slice(0, 7) + '-' + endOfMonth + ' 23:59:59';
+					const monthEnd = this.trendMonthEnd(this.dateFormat(this.date_11)) + ' 23:59:59';
 					setPeriod(monthStart, monthEnd);
 				} else if (this.YEAR) {
 					const yearStart = this.dateFormat(this.date_22).slice(0, 4) + '-01-01 00:00:00';
@@ -1818,12 +1926,8 @@
 					const weekEnd = this.dateFormat(this.date_00).slice(0, 10) + ' 23:59:59';
 					setPeriod(weekStart, weekEnd);
 				} else if (this.MON) {
-					const nowDate = new Date(this.date_11);
-					const fullYear = nowDate.getFullYear();
-					const month = nowDate.getMonth() + 1; // getMonth 方法返回 0-11，代表1-12月
-					const endOfMonth = new Date(fullYear, month, 0).getDate(); // 获取本月最后一天
 					const monthStart = this.dateFormat(this.date_11).slice(0, 7) + '-01 00:00:00';
-					const monthEnd = this.dateFormat(this.date_11).slice(0, 7) + '-' + endOfMonth + ' 23:59:59';
+					const monthEnd = this.trendMonthEnd(this.dateFormat(this.date_11)) + ' 23:59:59';
 					setPeriod(monthStart, monthEnd);
 				} else if (this.YEAR) {
 					const yearStart = this.dateFormat(this.date_22).slice(0, 4) + '-01-01 00:00:00';
@@ -1844,6 +1948,7 @@
 			//获取设备基础信息
 			get_device_info(deviceSn) {
 				if (isBPReaderDeviceSn(deviceSn)) return;
+				const isCurrent = this.trendRequestGuard();
 				const data = {
 					deviceSn: deviceSn
 				}
@@ -1851,6 +1956,7 @@
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/x-www-form-urlencoded'
 				}).then(res => {
+					if (!isCurrent()) return;
 					if (res.code == 200) {
 						switch (this.types_index) {
 							case 0:
@@ -1927,30 +2033,6 @@
 								// 	this.Minimum_pulse = "--"
 								// }
 								break
-							case 2:
-								// if (res.data.deviceTypeId === "11") {
-								this.setTenddeviceSn(deviceSn)
-								this.get_trend_data(this.startTime, this.endTime)
-								this.query_weight_avg(this.startTime, this.endTime)
-								let str = localDate + ' 00:00:00'
-								let end = localDate + " 23:59:59"
-								this.query_weight_day(str, end)
-								// } else {
-								// 	this.setTenddeviceSn("")
-								// 	this.chartData.categories = []
-								// 	this.chartData.series[0].data = []
-								// 	this.chartData.series[1].data = []
-								// 	this.chartData2.categories = []
-								// 	this.chartData2.series[0].data = []
-								// 	this.Mean_value = "--"
-								// 	this.bmi = "--"
-								// 	this.weight_value = "--"
-								// 	this.level_weight = "--"
-								// 	this.max_weight = "--"
-								// 	this.min_weight = "--"
-								// 	this.avg_weight = "--"
-								// }
-								break
 						}
 					} else if (res.code == 500) {
 						return
@@ -1988,6 +2070,9 @@
 			},
 			//数据趋势
 			get_trend_data(startTime, endTime) {
+				const isCurrent = this.trendRequestGuard();
+				const range = localRangeToChinaQueryRange(startTime, endTime);
+				if (!range) return;
 				let data = {
 					deviceSn: uni.getStorageSync("userid"),
 					timeLevel: this.timeLevel,
@@ -2004,8 +2089,8 @@
 							register: "weight"
 						}
 					],
-					startTime: startTime,
-					endTime: endTime,
+					startTime: range.start,
+					endTime: range.end,
 					aggregateType: this.aggregateType
 				}
 				// console.log("【get_trend_data】", data)
@@ -2013,22 +2098,14 @@
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				}).then(res => {
+					if (!isCurrent()) return;
 					// console.log("【get_trend_datares】", res)
 					if (res.code == 200) {
-						// 清空数据
-						this.chartData.categories = []
-						this.chartData.series[0].data = [] // 高压
-						this.chartData.series[1].data = [] // 低压
-						this.chartData2.categories = []
-						this.chartData2.series[0].data = [] // 体重
 						// ========== 辅助函数 ==========
-						const timestampToDateStr = (timestamp) => {
-							let date = new Date(parseInt(timestamp))
-							let year = date.getFullYear()
-							let month = (date.getMonth() + 1).toString().padStart(2, '0')
-							let day = date.getDate().toString().padStart(2, '0')
-							return `${year}-${month}-${day}`
-						}
+						const clock = measurementClock();
+						const timestampToDateStr = timestamp => /^\d{4}-\d{2}-\d{2}$/.test(String(timestamp)) ?
+							String(timestamp) : formatMeasurementTime(parseServerMeasurementTime(timestamp), clock)
+							.slice(0, 10);
 						// ========== 处理血压数据 ==========
 						let dataMap = new Map()
 						if (res.data.highPressure) {
@@ -2057,33 +2134,7 @@
 							})
 						}
 
-						// 2. 解析查询的起止日期
-						let startDate = new Date(startTime)
-						let endDate = new Date(endTime)
-
-						// 计算时间跨度（天数）
-						let timeSpan = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1
-						// 3. 生成日期数组
-						let dateList = []
-						let currentDate = new Date(startDate)
-
-						while (currentDate <= endDate) {
-							let year = currentDate.getFullYear()
-							let month = currentDate.getMonth() + 1
-							let day = currentDate.getDate()
-							let dateStr =
-								`${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`
-
-							dateList.push({
-								dateStr: dateStr,
-								year: year,
-								month: month,
-								day: day,
-								fullDate: new Date(currentDate)
-							})
-
-							currentDate.setDate(currentDate.getDate() + 1)
-						}
+						const dateList = this.trendDateList(startTime, endTime);
 
 						let weightMap = new Map()
 						if (res.data.weight && res.data.weight.length > 0) {
@@ -2149,20 +2200,24 @@
 
 			//血压计统计每日平均值计算总最大最小值
 			query_month_avg(startTime, endTime) {
+				const isCurrent = this.trendRequestGuard();
+				const range = localRangeToChinaQueryRange(startTime, endTime);
+				if (!range) return;
 				let data = {
 					deviceSn: uni.getStorageSync("userid"),
 					slaveList: [{
 						slaveSn: this.slaveSn,
 						register: "highPressure"
 					}, ],
-					startTime: startTime,
-					endTime: endTime,
+					startTime: range.start,
+					endTime: range.end,
 				}
 				// console.log("【血压计统计每日平均值计算总最大最小值data】", data)
 				this.$post(this.$url_APP_IP + this.$url_query_month_avg, data, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				}).then(res => {
+					if (!isCurrent()) return;
 					// console.log("【血压计统计每日平均值计算总最大最小值res】", res)
 					if (res.code == 200) {
 						this.bpMonthAvgRaw = res.data
@@ -2182,6 +2237,9 @@
 			},
 			//血压计最高最低平均数值
 			query_minmax(startTime, endTime) {
+				const isCurrent = this.trendRequestGuard();
+				const range = localRangeToChinaQueryRange(startTime, endTime);
+				if (!range) return;
 				let data = {
 					deviceSn: uni.getStorageSync("userid"),
 					dataType: "min",
@@ -2189,13 +2247,14 @@
 						slaveSn: this.slaveSn,
 						register: "highPressure"
 					}, ],
-					startTime: startTime,
-					endTime: endTime,
+					startTime: range.start,
+					endTime: range.end,
 				}
 				this.$post(this.$url_APP_IP + this.$url_query_minmax, data, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				}).then(res => {
+					if (!isCurrent()) return;
 					if (res.code == 200) {
 						this.bpMinMaxRaw = res.data
 						this.applyBpMinMaxDisplay(res.data)
@@ -2231,15 +2290,19 @@
 			},
 			//体脂秤统计最近1周/月平均体重、bmi、变化速度
 			query_weight_avg(startTime, endTime) {
+				const isCurrent = this.trendRequestGuard();
+				const range = localRangeToChinaQueryRange(startTime, endTime);
+				if (!range) return;
 				let data = {
 					deviceSn: uni.getStorageSync("userid"),
-					startTime: startTime,
-					endTime: endTime,
+					startTime: range.start,
+					endTime: range.end,
 				}
 				this.$post(this.$url_APP_IP + this.$url_query_weight_avg, data, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				}).then(res => {
+					if (!isCurrent()) return;
 					if (res.code == 200) {
 						this.weightAvgRaw = res.data
 						this.applyWeightAvgDisplay(res.data)
@@ -2258,24 +2321,27 @@
 			},
 			//体脂秤计算当天最高/最低/平均体重和肥胖等级
 			query_weight_day(startTime, endTime) {
+				// 切换图表周期不影响今日统计。保存后的新请求优先于之前的查询。
+				const isCurrent = reportRequestGuard(this);
+				const range = localRangeToChinaQueryRange(startTime, endTime);
+				if (!range) return;
+				const requestId = this._weightDayRequestId = (this._weightDayRequestId || 0) + 1;
 				let data = {
 					deviceSn: uni.getStorageSync("userid"),
-					startTime: startTime,
-					endTime: endTime,
+					startTime: range.start,
+					endTime: range.end,
 				}
+				console.log("【体脂秤计算当天最高/最低/平均体重和肥胖等级data】", data)
 				this.$post(this.$url_APP_IP + this.$url_query_weight_day, data, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				}).then(res => {
-					if (res.code == 200) {
-						this.weightDayRaw = res.data
-						this.applyWeightDayDisplay(res.data)
-					} else if (res.code == 500) {
-						this.weightDayRaw = null
-						this.level_weight = "--"
-						this.max_weight = "--"
-						this.min_weight = "--"
-						this.avg_weight = "--"
+					console.log("【体脂秤计算当天最高/最低/平均体重和肥胖等级res】", res)
+					if (requestId !== this._weightDayRequestId || this._trendVisible === false ||
+						this.types_index !== 2 || !isCurrent()) return;
+					if (res.code == 200 || res.code == 500) {
+						this.weightDayRaw = res.code == 200 ? res.data : null
+						this.applyWeightDayDisplay(this.weightDayRaw)
 					} else {
 						uni.showToast({
 							title: res.msg,
@@ -2286,10 +2352,12 @@
 			},
 			//时间戳转时间
 			formatDate(value) {
-				const data = new Date(value);
-				const month = data.getMonth() + 1;
-				const day = data.getDate();
-				const year = data.getFullYear();
+				const ymd = /^\d{4}-\d{2}-\d{2}$/.test(String(value)) ? String(value) : formatMeasurementTime(
+					parseServerMeasurementTime(value)).slice(0, 10);
+				const data = new Date(ymd + 'T00:00:00Z');
+				const month = data.getUTCMonth() + 1;
+				const day = data.getUTCDate();
+				const year = data.getUTCFullYear();
 				const hours = data.getHours();
 				const minutes = data.getMinutes();
 				const seconds = data.getSeconds();
@@ -2335,6 +2403,7 @@
 				};
 			},
 			bindDateChange1(e) {
+				this.trendFollowToday.week = e.detail.value.slice(0, 10) === getLocalTimeAllJSON().YMD.slice(0, 10);
 				this.date_0 = e.detail.value.replace(/-/g, "/");
 				this.date_00 = e.detail.value;
 				const formattedDate = this.dateFormat(this.date_00).slice(0, 10);
@@ -2348,14 +2417,11 @@
 				this.query_weight_avg(weekStart, weekEnd);
 			},
 			bindDateChange2(e) {
+				this.trendFollowToday.month = e.detail.value.slice(0, 7) === getLocalTimeAllJSON().YMD.slice(0, 7);
 				this.date_1 = e.detail.value.slice(0, 7).replace("-", "/");
 				this.date_11 = e.detail.value;
-				const nowDate = new Date(this.date_11);
-				const fullYear = nowDate.getFullYear();
-				const month = nowDate.getMonth() + 1; // getMonth 方法返回 0-11，代表1-12月
-				const endOfMonth = new Date(fullYear, month, 0).getDate(); // 获取本月最后一天
 				const monthStart = this.dateFormat(this.date_11).slice(0, 7) + '-01 00:00:00';
-				const monthEnd = this.dateFormat(this.date_11).slice(0, 7) + '-' + endOfMonth + ' 23:59:59';
+				const monthEnd = this.trendMonthEnd(this.dateFormat(this.date_11)) + ' 23:59:59';
 				this.startTime = monthStart;
 				this.endTime = monthEnd;
 				this.get_trend_data(monthStart, monthEnd);
@@ -2364,6 +2430,7 @@
 				this.query_weight_avg(monthStart, monthEnd);
 			},
 			bindDateChange3(e) {
+				this.trendFollowToday.year = e.detail.value.slice(0, 4) === getLocalTimeAllJSON().YMD.slice(0, 4);
 				this.date_2 = e.detail.value.slice(0, 4);
 				this.date_22 = e.detail.value;
 				const yearStart = this.dateFormat(this.date_22).slice(0, 4) + '-01-01 00:00:00';
@@ -2380,37 +2447,16 @@
 			},
 			//当前时间
 			dateFormat(time) {
-				let date = new Date(time);
-				let year = date.getFullYear();
-				// 在日期格式中，月份是从0开始的，因此要加0，使用三元表达式在小于10的前面加0，以达到格式统一  如 09:11:05
-				let month = date.getMonth() + 1 < 10 ? "0" + (date.getMonth() + 1) : date.getMonth() + 1;
-				let day = date.getDate() < 10 ? "0" + date.getDate() : date.getDate();
-				let hours = date.getHours() < 10 ? "0" + date.getHours() : date.getHours();
-				let minutes = date.getMinutes() < 10 ? "0" + date.getMinutes() : date.getMinutes();
-				let seconds = date.getSeconds() < 10 ? "0" + date.getSeconds() : date.getSeconds();
-				// 拼接
-				return year + "-" + month + "-" + day + " " + hours + ":" + minutes + ":" + seconds;
+				const match = /^(\d{4})[-/](\d{1,2})(?:[-/](\d{1,2}))?(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/.exec(
+					String(time || ''));
+				if (match) return match[1] + '-' + match[2].padStart(2, '0') + '-' + (match[3] || '01').padStart(2, '0') +
+					' ' + (match[4] || '00').padStart(2, '0') + ':' + (match[5] || '00') + ':' + (match[6] || '00');
+				if (/^\d{4}$/.test(String(time))) return time + '-01-01 00:00:00';
+				return formatMeasurementTime(parsePhoneMeasurementTime(time));
 			},
 			GetTime(day_ID, date_riqi) {
-				var date = new Date(date_riqi);
-				var base = Date.parse(date); // 转换为时间戳
-				var year = date.getFullYear(); //获取当前年份
-				var mon = date.getMonth() + 1; //获取当前月份
-				var day = date.getDate(); //获取当前日
-				var oneDay = 24 * 3600 * 1000
-				let hours = date.getHours() < 10 ? "0" + date.getHours() : date.getHours();
-				let minutes = date.getMinutes() < 10 ? "0" + date.getMinutes() : date.getMinutes();
-				let seconds = date.getSeconds() < 10 ? "0" + date.getSeconds() : date.getSeconds();
-				var daytimeArr = []
-				for (var i = 1; i < day_ID; i++) { //前七天的时间
-					var now = new Date(base -= oneDay);
-					var myear = now.getFullYear();
-					var month = now.getMonth() + 1;
-					var mday = now.getDate()
-					daytimeArr.push([myear, month >= 10 ? month : '0' + month, mday >= 10 ? mday : '0' + mday]
-						.join('-'))
-				}
-				return daytimeArr[day_ID - 2] + " " + hours + ":" + minutes + ":" + seconds
+				const calendar = this.dateFormat(date_riqi);
+				return shiftCalendarDay(calendar.slice(0, 10), 1 - day_ID) + calendar.slice(10);
 			},
 			button_WEEK() {
 				this.WEEK = true;
@@ -2434,12 +2480,8 @@
 				this.YEAR = false;
 				this.data_type = 1;
 				this.timeLevel = 0;
-				const nowDate = new Date(this.date_11);
-				const fullYear = nowDate.getFullYear();
-				const month = nowDate.getMonth() + 1; // getMonth 方法返回 0-11，代表1-12月
-				const endOfMonth = new Date(fullYear, month, 0).getDate(); // 获取本月最后一天
 				const monthStart = this.dateFormat(this.date_11).slice(0, 7) + '-01 00:00:00';
-				const monthEnd = this.dateFormat(this.date_11).slice(0, 7) + '-' + endOfMonth + ' 23:59:59';
+				const monthEnd = this.trendMonthEnd(this.dateFormat(this.date_11)) + ' 23:59:59';
 				this.startTime = monthStart;
 				this.endTime = monthEnd;
 				this.get_trend_data(monthStart, monthEnd);

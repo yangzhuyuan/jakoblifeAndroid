@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: device local clock to absolute time: Asia/Shanghai 2026-11-27 17:05:02
+ok 1 - device local clock to absolute time: Asia/Shanghai 2026-11-27 17:05:02
+  ---
+  duration_ms: 23.8522
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-27 17:05:02
+ok 2 - device local clock to absolute time: America/Los_Angeles 2026-11-27 17:05:02
+  ---
+  duration_ms: 9.1071
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-07-27 17:05:02
+ok 3 - device local clock to absolute time: America/Los_Angeles 2026-07-27 17:05:02
+  ---
+  duration_ms: 8.8598
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/New_York 2026-11-27 17:05:02
+ok 4 - device local clock to absolute time: America/New_York 2026-11-27 17:05:02
+  ---
+  duration_ms: 8.9226
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: Asia/Kathmandu 2026-11-27 17:05:02
+ok 5 - device local clock to absolute time: Asia/Kathmandu 2026-11-27 17:05:02
+  ---
+  duration_ms: 8.8439
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: Pacific/Kiritimati 2026-11-27 17:05:02
+ok 6 - device local clock to absolute time: Pacific/Kiritimati 2026-11-27 17:05:02
+  ---
+  duration_ms: 8.2997
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-01 01:30:00
+ok 7 - device local clock to absolute time: America/Los_Angeles 2026-11-01 01:30:00
+  ---
+  duration_ms: 8.8873
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-03-08 02:30:00
+ok 8 - device local clock to absolute time: America/Los_Angeles 2026-03-08 02:30:00
+  ---
+  duration_ms: 8.5508
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-01 03:00:00
+ok 9 - device local clock to absolute time: America/Los_Angeles 2026-11-01 03:00:00
+  ---
+  duration_ms: 8.366
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-03-08 03:00:00
+ok 10 - device local clock to absolute time: America/Los_Angeles 2026-03-08 03:00:00
+  ---
+  duration_ms: 8.2353
+  type: 'test'
+  ...
+# Subtest: native zone is honored even when WebView Date retains its old timezone
+ok 11 - native zone is honored even when WebView Date retains its old timezone
+  ---
+  duration_ms: 8.715
+  type: 'test'
+  ...
+# Subtest: invalid dates do not silently overflow; missing measurement time uses current absolute clock
+ok 12 - invalid dates do not silently overflow; missing measurement time uses current absolute clock
+  ---
+  duration_ms: 8.0115
+  type: 'test'
+  ...
+# Subtest: card dates use local day for seconds, milliseconds, ISO, and server Beijing strings
+ok 13 - card dates use local day for seconds, milliseconds, ISO, and server Beijing strings
+  ---
+  duration_ms: 8.7233
+  type: 'test'
+  ...
+# Subtest: Chinese card dates are unchanged
+ok 14 - Chinese card dates are unchanged
+  ---
+  duration_ms: 8.5958
+  type: 'test'
+  ...
+# Subtest: query range is translated to server zone; midnight split and same-device day merge follow phone time
+ok 15 - query range is translated to server zone; midnight split and same-device day merge follow phone time
+  ---
+  duration_ms: 9.4223
+  type: 'test'
+  ...
+# Subtest: different devices stay separate, and one Beijing day can become two local days
+ok 16 - different devices stay separate, and one Beijing day can become two local days
+  ---
+  duration_ms: 8.8683
+  type: 'test'
+  ...
+# Subtest: same range covers 23-hour and 25-hour DST days, including fractional-hour zones
+ok 17 - same range covers 23-hour and 25-hour DST days, including fractional-hour zones
+  ---
+  duration_ms: 8.2815
+  type: 'test'
+  ...
+# Subtest: domestic history and unrelated endpoints keep original options and responses
+ok 18 - domestic history and unrelated endpoints keep original options and responses
+  ---
+  duration_ms: 15.8456
+  type: 'test'
+  ...
+# Subtest: query errors are forwarded unchanged
+ok 19 - query errors are forwarded unchanged
+  ---
+  duration_ms: 8.5081
+  type: 'test'
+  ...
+# Subtest: converted history preserves time for upload deduplication and does not match unrelated Beijing clock
+ok 20 - converted history preserves time for upload deduplication and does not match unrelated Beijing clock
+  ---
+  duration_ms: 10.1421
+  type: 'test'
+  ...
+# Subtest: medication report consumes converted day and absolute instant together
+ok 21 - medication report consumes converted day and absolute instant together
+  ---
+  duration_ms: 9.3733
+  type: 'test'
+  ...
+# Subtest: Watch_Historical_data preserves the measured instant when replayed in America/Los_Angeles
+ok 22 - Watch_Historical_data preserves the measured instant when replayed in America/Los_Angeles
+  ---
+  duration_ms: 9.1651
+  type: 'test'
+  ...
+# Subtest: Watch_Historical_data preserves the measured instant when replayed in Asia/Shanghai
+ok 23 - Watch_Historical_data preserves the measured instant when replayed in Asia/Shanghai
+  ---
+  duration_ms: 8.2622
+  type: 'test'
+  ...
+# Subtest: jakoblife_fat_scale22 preserves the measured instant when replayed in America/Los_Angeles
+ok 24 - jakoblife_fat_scale22 preserves the measured instant when replayed in America/Los_Angeles
+  ---
+  duration_ms: 9.2135
+  type: 'test'
+  ...
+# Subtest: jakoblife_fat_scale22 preserves the measured instant when replayed in Asia/Shanghai
+ok 25 - jakoblife_fat_scale22 preserves the measured instant when replayed in Asia/Shanghai
+  ---
+  duration_ms: 8.3131
+  type: 'test'
+  ...
+# Subtest: history export callback wrappers are connected and normal requests use the same adapter
+ok 26 - history export callback wrappers are connected and normal requests use the same adapter
+  ---
+  duration_ms: 0.4447
+  type: 'test'
+  ...
+# Subtest: BPW6 Bp history pipeline keeps original measurement instant and dedup: true
+ok 27 - BPW6 Bp history pipeline keeps original measurement instant and dedup: true
+  ---
+  duration_ms: 20.9363
+  type: 'test'
+  ...
+# Subtest: BPW6 Bp history pipeline keeps original measurement instant and dedup: false
+ok 28 - BPW6 Bp history pipeline keeps original measurement instant and dedup: false
+  ---
+  duration_ms: 30.2483
+  type: 'test'
+  ...
+# Subtest: BPW6 Hr history pipeline keeps original measurement instant and dedup: true
+ok 29 - BPW6 Hr history pipeline keeps original measurement instant and dedup: true
+  ---
+  duration_ms: 30.9165
+  type: 'test'
+  ...
+# Subtest: BPW6 Hr history pipeline keeps original measurement instant and dedup: false
+ok 30 - BPW6 Hr history pipeline keeps original measurement instant and dedup: false
+  ---
+  duration_ms: 32.7091
+  type: 'test'
+  ...
+# Subtest: the shared request module converts history without changing headers, failure behavior or other request data
+ok 31 - the shared request module converts history without changing headers, failure behavior or other request data
+  ---
+  duration_ms: 8.9631
+  type: 'test'
+  ...
+# Subtest: a request retains its timezone if the phone changes zones before the response arrives
+ok 32 - a request retains its timezone if the phone changes zones before the response arrives
+  ---
+  duration_ms: 8.5748
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-11-27
+ok 33 - date-only history export includes the whole local day: America/Los_Angeles 2026-11-27
+  ---
+  duration_ms: 8.8223
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-03-08
+ok 34 - date-only history export includes the whole local day: America/Los_Angeles 2026-03-08
+  ---
+  duration_ms: 9.3356
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-11-01
+ok 35 - date-only history export includes the whole local day: America/Los_Angeles 2026-11-01
+  ---
+  duration_ms: 8.4389
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: Asia/Kathmandu 2026-11-27
+ok 36 - date-only history export includes the whole local day: Asia/Kathmandu 2026-11-27
+  ---
+  duration_ms: 8.3454
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: Pacific/Kiritimati 2026-11-27
+ok 37 - date-only history export includes the whole local day: Pacific/Kiritimati 2026-11-27
+  ---
+  duration_ms: 8.2544
+  type: 'test'
+  ...
+# Subtest: domestic date-only exports keep their original date parameters
+ok 38 - domestic date-only exports keep their original date parameters
+  ---
+  duration_ms: 8.1209
+  type: 'test'
+  ...
+# Subtest: an explicit ISO offset is retained even when the phone is in another zone
+ok 39 - an explicit ISO offset is retained even when the phone is in another zone
+  ---
+  duration_ms: 7.9018
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 502.4249

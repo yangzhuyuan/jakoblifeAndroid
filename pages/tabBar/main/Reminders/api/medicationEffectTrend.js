@@ -1,7 +1,7 @@
 import { localReminderDate, reminderOccurrences } from './healthReminders.js'
 
 export function measurementTime(row, detail) {
-	const value = detail.time == null ? detail.dateTime : detail.time
+	const value = detail.displayMeasuredAt || (detail.time == null ? detail.dateTime : detail.time)
 	if (typeof value === 'number' || /^\d{10}(?:\d{3})?$/.test(String(value))) {
 		const at = Number(value)
 		return at > 0 ? (at < 1e12 ? at * 1000 : at) : NaN

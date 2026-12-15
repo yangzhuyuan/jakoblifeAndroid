@@ -1,4 +1,6 @@
 import { hasAnyBoundDevice } from '../deviceBindingState.js'
+import { recordDeviceClock, captureMeasurementStart } from '../unitls/measurementProvenance.js'
+import { getLocalTimeAllJSON } from '../unitls/timezone.js'
 // protocol/u16pro-ble-manager.js
 import {
 	BLE_UUID,
@@ -11,19 +13,10 @@ import {
 	U16ProProtocol
 } from './u16pro-protocol.js'
 import Messages from '../language.js'
+import { getAppLocale } from '../appLocale.js'
 
 function resolveI18nLocale() {
-	const lan = uni.getLocale()
-	switch (lan) {
-		case 'en':
-		case 'en-US':
-			return 'en-US'
-		case 'zh-Hans':
-		case 'zh-Hant':
-			return 'zh-CN'
-		default:
-			return 'en-US'
-	}
+	return getAppLocale()
 }
 
 function t(key) {
@@ -1411,19 +1404,16 @@ class U16ProBLEManager {
 			if (value !== null && value > 0) {
 				const offsetSeconds = i * intervalSeconds
 				const actualTimestamp = packetStartTimestamp + offsetSeconds
-				const date = new Date(actualTimestamp * 1000)
 				const dataItem = {
 					timestamp: actualTimestamp,
 					value: value,
-					timeStr: `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`,
+					timeStr: U16ProProtocol.timestampToDate(actualTimestamp).formatted.slice(11, 16),
 					packetIndex: data.packetIndex,
 					indexInPacket: i,
 				}
 				if (i === lastValidIndex) {
-					const updateDate = new Date()
 					dataItem.updateTime = Date.now()
-					dataItem.updateTimeStr =
-						`${updateDate.getFullYear()}-${String(updateDate.getMonth() + 1).padStart(2, '0')}-${String(updateDate.getDate()).padStart(2, '0')} ${String(updateDate.getHours()).padStart(2, '0')}:${String(updateDate.getMinutes()).padStart(2, '0')}:${String(updateDate.getSeconds()).padStart(2, '0')}`
+					dataItem.updateTimeStr = getLocalTimeAllJSON(new Date(dataItem.updateTime)).YMDHMS
 				}
 				this.readingState.hrBuffer.push(dataItem)
 			}
@@ -1570,8 +1560,8 @@ class U16ProBLEManager {
 		if (!dayStart) {
 			return null
 		}
-		const now = new Date()
-		const localMinutes = now.getHours() * 60 + now.getMinutes()
+		const local = getLocalTimeAllJSON().YMDHMS.slice(11).split(':').map(Number)
+		const localMinutes = local[0] * 60 + local[1]
 		const slotIndex = Math.floor(localMinutes / intervalMin)
 		return {
 			dayStart,
@@ -1793,11 +1783,13 @@ class U16ProBLEManager {
 		}
 
 		const skipUpload = !!(found && found.skipUpload) || wasSeedOnly || needRetry
+		const realtime = wasRealtime && !skipUpload
 		if (this.callbacks.onHRHistory) {
 			this.callbacks.onHRHistory({
 				list: uniqueList,
 				allList: uniqueList,
 				latestRealtime,
+				realtime,
 				skipUpload,
 				completed: true,
 				totalCount: uniqueList.length,
@@ -1834,6 +1826,7 @@ class U16ProBLEManager {
 			type: 'heartRate',
 			allList: uniqueList,
 			latestRealtime,
+			realtime,
 			skipUpload
 		}
 	}
@@ -2119,13 +2112,14 @@ class U16ProBLEManager {
 		} else {
 			startHour = 9 + (data.packetIndex - 2) * 14
 		}
+		const receivedTime = this.getCurrentTime()
 		data.spo2Data.forEach((item) => {
 			const hour = startHour + item.index
 			if (hour >= 24) return
 			const itemTimestamp = baseTimestamp + hour * 3600
 			this.state.spO2List.push({
 				timestamp: itemTimestamp,
-				date: this.getCurrentTime(),
+				date: receivedTime,
 				spO2: item.value,
 				hour: hour,
 				packetIndex: data.packetIndex,
@@ -2178,14 +2172,7 @@ class U16ProBLEManager {
 
 	//时间格式YYYY-MM-DD hh:mm:ss
 	getCurrentTime() {
-		const now = new Date();
-		const year = now.getFullYear();
-		const month = String(now.getMonth() + 1).padStart(2, '0');
-		const day = String(now.getDate()).padStart(2, '0');
-		const hours = String(now.getHours()).padStart(2, '0');
-		const minutes = String(now.getMinutes()).padStart(2, '0');
-		const seconds = String(now.getSeconds()).padStart(2, '0');
-		return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+		return getLocalTimeAllJSON().YMDHMS;
 	}
 
 	/**
@@ -2539,8 +2526,11 @@ class U16ProBLEManager {
 	 * 4.1 设置时间
 	 */
 	async setTime(date = new Date(), lang = 0, deviceId) {
+		const clock = captureMeasurementStart(date)
 		const packet = U16ProProtocol.buildSetTime(date, lang)
-		return this.sendCommand(packet, deviceId)
+		const result = await this.sendCommand(packet, deviceId)
+		recordDeviceClock(deviceId || this.deviceId, clock.measurementTs, clock.measurementTimezone)
+		return result
 	}
 
 	/**
@@ -2642,11 +2632,10 @@ class U16ProBLEManager {
 
 				packet = U16ProProtocol.buildReadHRHistoryEncoded(timestampOrEncoded)
 
-				// 使用UTC计算基准时间戳，避免时区问题
+				// 编码日期按手机原生时区取当天零点
 				const fullYear = 2000 + year
 				// 本地时间0点
-				const localDate = new Date(fullYear, month - 1, day)
-				baseTimestamp = Math.floor(localDate.getTime() / 1000)
+				baseTimestamp = U16ProProtocol.dateToTimestamp(`${fullYear}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`)
 
 				console.log(
 					`编码日期: ${fullYear}-${month.toString().padStart(2,'0')}-${day.toString().padStart(2,'0')}`
@@ -2659,10 +2648,7 @@ class U16ProBLEManager {
 				}
 
 				packet = U16ProProtocol.buildReadHRHistory(timestampOrEncoded)
-				const date = new Date(timestampOrEncoded * 1000)
-				// 本地时间当天0点
-				const localDate = new Date(date.getFullYear(), date.getMonth(), date.getDate())
-				baseTimestamp = Math.floor(localDate.getTime() / 1000)
+				baseTimestamp = U16ProProtocol.dateToTimestamp(U16ProProtocol.timestampToDate(timestampOrEncoded).formatted.slice(0, 10))
 			}
 
 			// 验证packet生成成功
@@ -2717,13 +2703,12 @@ class U16ProBLEManager {
 			}
 		}
 		// 协议：时间戳对应「一整天」；必须用本地当天 0 点，禁止用 now-90min（槽位错位、对比噪声）
-		const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-		const timestamp = Math.floor(today.getTime() / 1000)
+		const timestamp = U16ProProtocol.dateToTimestamp(now)
 		console.log('【心率历史】请求当天数据', {
 			realtime,
 			seedOnly,
 			dayStart: timestamp,
-			dayStartKey: `${today.getFullYear()}-${today.getMonth()+1}-${today.getDate()} 00:00`
+			dayStartKey: getLocalTimeAllJSON(now).YMD000000
 		})
 		return this.readHRHistory(timestamp, deviceId)
 	}

@@ -1,0 +1,28 @@
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: FATAL EXCEPTION: main
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: Process: com.work.jakob, PID: 21775
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: java.lang.RuntimeException: android.app.ForegroundServiceStartNotAllowedException: startForegroundService() not allowed due to mAllowStartForeground false: service com.work.jakob/com.example.KeepAlivesdkplugin.KeepAliveService
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.app.job.JobServiceEngine$JobHandler.handleMessage(JobServiceEngine.java:125)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:114)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:206)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:296)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9205)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:591)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1027)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: Caused by: android.app.ForegroundServiceStartNotAllowedException: startForegroundService() not allowed due to mAllowStartForeground false: service com.work.jakob/com.example.KeepAlivesdkplugin.KeepAliveService
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.app.ForegroundServiceStartNotAllowedException$1.createFromParcel(ForegroundServiceStartNotAllowedException.java:54)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.app.ForegroundServiceStartNotAllowedException$1.createFromParcel(ForegroundServiceStartNotAllowedException.java:50)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.os.Parcel.readParcelableInternal(Parcel.java:4809)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.os.Parcel.readParcelable(Parcel.java:4777)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3040)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.os.Parcel.createException(Parcel.java:3029)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3012)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:2954)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.app.IActivityManager$Stub$Proxy.startService(IActivityManager.java:5377)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:2028)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.app.ContextImpl.startForegroundService(ContextImpl.java:2004)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.content.ContextWrapper.startForegroundService(ContextWrapper.java:822)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at com.example.KeepAlivesdkplugin.KeepAliveJobService.onStartJob(KeepAliveJobService.java:32)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.app.job.JobService$1.onStartJob(JobService.java:68)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	at android.app.job.JobServiceEngine$JobHandler.handleMessage(JobServiceEngine.java:121)
+12-02 19:55:08.017 21775 21775 E AndroidRuntime: 	... 7 more

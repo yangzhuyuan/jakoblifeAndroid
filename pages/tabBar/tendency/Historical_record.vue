@@ -23,7 +23,8 @@
 
 		<!-- 日期选择 -->
 		<view class="date-container">
-			<week-fold-calendar v-if="isCalendarView" @change="onDateChange" allow-future default-view-type="week" />
+			<week-fold-calendar v-if="isCalendarView" :value="currentDate" :today="localToday"
+				@change="onDateChange" allow-future default-view-type="week" />
 			<view v-else class="month-selector">
 				<view class="date-help" @click="showHelp">{{$t("帮助")}}</view>
 				<view class="date-controls">
@@ -78,6 +79,9 @@
 </template>
 
 <script>
+	import { requestMeasurementHistory, measurementTimestamp, parseServerMeasurementTime } from '@/pages/api/unitls/measurementTime.js'
+	import { getLocalTimeAllJSON, getTimezoneSignature } from '@/pages/api/unitls/timezone.js'
+	import { localizeExportHeader } from '@/pages/api/exportLocale.js'
 	import BloodPressureList from '../tendency/historecal/BloodPressureList.vue';
 	import BloodPressurePopup from '../tendency/historecal/BloodPressurePopup.vue';
 	import BodyFatList from '../tendency/historecal/BodyFatList.vue';
@@ -101,12 +105,8 @@
 		},
 
 		data() {
-			const now = new Date();
-			const year = now.getFullYear();
-			const month = (now.getMonth() + 1).toString().padStart(2, '0');
-			const day = now.getDate().toString().padStart(2, '0');
-			const currentMonth = `${year}-${month}`;
-			const today = `${year}-${month}-${day}`; // 本地日期，不是 UTC
+			const today = getLocalTimeAllJSON().YMD;
+			const currentMonth = today.slice(0, 7);
 			return {
 				// 常量定义
 				ITEM_TYPES: {
@@ -122,6 +122,8 @@
 				currentView: 'calendar',
 				currentMonth: currentMonth,
 				currentDate: today,
+				localToday: today,
+				historyTimezone: getTimezoneSignature(),
 
 				// 数据状态
 				loading: false,
@@ -182,10 +184,57 @@
 		},
 
 		onShow() {
-			this.initPage();
+			this._historyVisible = true;
+			this.syncHistoryDate();
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshHistoryTimezone);
+			uni.$on('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshHistoryTimezone);
+			uni.$off('APP_SCREEN_AWAKE', this.onHistoryAwake);
+			uni.$on('APP_SCREEN_AWAKE', this.onHistoryAwake);
+			return this.initPage();
+		},
+		onHide() {
+			this.stopHistoryRefresh();
+		},
+		onUnload() {
+			this.stopHistoryRefresh();
 		},
 
 		methods: {
+			syncHistoryDate() {
+				const today = getLocalTimeAllJSON().YMD;
+				const timezone = getTimezoneSignature();
+				if (today === this.localToday && timezone === this.historyTimezone) return false;
+				// Follow today when it was selected; preserve an explicitly browsed historical day/month.
+				if (this.currentDate === this.localToday) this.currentDate = today;
+				if (this.currentMonth === this.localToday.slice(0, 7)) this.currentMonth = today.slice(0, 7);
+				this.localToday = today;
+				this.historyTimezone = timezone;
+				this.swipeList = [];
+				return true;
+			},
+			refreshHistoryTimezone() {
+				if (!this._historyVisible || !this.syncHistoryDate() || this._historyDevicesLoading) return;
+				return this.deviceSn.length ? this.fetchData() : this.queryDevices();
+			},
+			onHistoryAwake(awake) {
+				if (awake) return this.refreshHistoryTimezone();
+			},
+			stopHistoryRefresh() {
+				this._historyVisible = false;
+				this._historyRequestId = (this._historyRequestId || 0) + 1;
+				this._historyDevicesId = (this._historyDevicesId || 0) + 1;
+				this._historyDevicesLoading = false;
+				this.loading = false;
+				uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshHistoryTimezone);
+				uni.$off('APP_SCREEN_AWAKE', this.onHistoryAwake);
+			},
+			historyAccountKey() {
+				return JSON.stringify([this.$url_APP_IP, uni.getStorageSync('userid'), uni.getStorageSync('token')]);
+			},
+			historyRequestKey() {
+				return JSON.stringify([this.historyAccountKey(), getTimezoneSignature(), this.currentItemType,
+					this.currentView, this.currentDateRange, this.deviceSn]);
+			},
 			// 初始化商品列表（确保在onLoad中调用）
 			initGoodsList() {
 				this.goodsList = [{
@@ -232,17 +281,6 @@
 
 				console.log("当前项目类型:", this.currentItemType);
 
-				const noDataItems = [
-					this.ITEM_TYPES.ECG,
-					this.ITEM_TYPES.BLOOD_SUGAR
-				];
-
-				if (noDataItems.includes(this.currentItemType)) {
-					console.log("切换到无数据项目");
-					this.swipeList = [];
-					return;
-				}
-
 				await this.fetchData();
 			},
 
@@ -254,6 +292,7 @@
 
 			// 日期变化
 			async onDateChange(e) {
+				if (!e || !e.date || e.date === this.currentDate) return;
 				this.currentDate = e.date;
 				await this.fetchData();
 			},
@@ -271,9 +310,15 @@
 
 			// 数据获取
 			async fetchData() {
+				const requestId = this._historyRequestId = (this._historyRequestId || 0) + 1;
+				const key = this.historyRequestKey();
+				const isCurrent = () => this._historyVisible !== false && requestId === this._historyRequestId &&
+					key === this.historyRequestKey();
+				this.swipeList = [];
 				if (!this.deviceSn.length) {
 					console.log("没有设备信息，无法获取数据");
 					this.swipeList = [];
+					this.loading = false;
 					return;
 				}
 
@@ -285,19 +330,20 @@
 					} = this.currentDateRange;
 					switch (this.currentItemType) {
 						case this.ITEM_TYPES.BLOOD_PRESSURE:
-							await this.queryBloodPressureData(this.deviceSn, start, end);
+							await this.queryBloodPressureData(this.deviceSn, start, end, isCurrent);
 							break;
 						case this.ITEM_TYPES.BLOOD_OXYGEN:
-							await this.queryOxygenData(this.deviceSn, start, end);
+							await this.queryOxygenData(this.deviceSn, start, end, isCurrent);
 							break;
 						case this.ITEM_TYPES.BODY_FAT:
-							await this.queryBodyFatData(this.deviceSn, start, end);
+							await this.queryBodyFatData(this.deviceSn, start, end, isCurrent);
 							break;
 						default:
 							this.swipeList = [];
 							break;
 					}
 				} catch (error) {
+					if (!isCurrent()) return;
 					console.error('数据获取失败:', error);
 					uni.showToast({
 						title: this.$t('数据获取失败'),
@@ -305,17 +351,24 @@
 					});
 					this.swipeList = [];
 				} finally {
-					this.loading = false;
+					if (isCurrent()) this.loading = false;
 				}
 			},
 
 			// 查询设备
 			async queryDevices() {
+				const requestId = this._historyDevicesId = (this._historyDevicesId || 0) + 1;
+				const account = this.historyAccountKey();
+				const isCurrent = () => this._historyVisible !== false && requestId === this._historyDevicesId &&
+					account === this.historyAccountKey();
+				this._historyDevicesLoading = true;
 				this.loading = true;
 				try {
 					const res = await this.$post(this.$url_APP_IP + this.$url_queryDevices, {}, {
 						'Authorization': 'Bearer ' + uni.getStorageSync("token")
 					});
+					if (!isCurrent()) return;
+					this._historyDevicesLoading = false;
 					if (res.code === 200 && res.rows && res.rows.length > 0) {
 						this.deviceSn = [];
 						this.deviceSn.push(uni.getStorageSync("userid"))
@@ -332,18 +385,18 @@
 						await this.fetchData();
 					}
 				} catch (error) {
+					if (!isCurrent()) return;
+					this._historyDevicesLoading = false;
 					console.error('设备查询失败:', error);
 					this.deviceSn = [];
 					this.deviceSn.push(uni.getStorageSync("userid"))
 					this.swipeList = [];
 					await this.fetchData();
-				} finally {
-					this.loading = false;
 				}
 			},
 
 			// 血压数据查询
-			async queryBloodPressureData(deviceSn, startTime, endTime) {
+			async queryBloodPressureData(deviceSn, startTime, endTime, isCurrent = () => true) {
 				const data = {
 					deviceSn,
 					// deviceSn: [
@@ -371,6 +424,7 @@
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				});
+				if (!isCurrent()) return;
 				if (res.code === 200) {
 					console.log("血压数据查询成功:", res);
 					this.processBloodPressureData(res.data || []);
@@ -379,7 +433,7 @@
 				}
 			},
 			// 血氧数据查询
-			async queryOxygenData(deviceSn, startTime, endTime) {
+			async queryOxygenData(deviceSn, startTime, endTime, isCurrent = () => true) {
 				const data = {
 					deviceSn,
 					dataType: "pressure",
@@ -395,6 +449,7 @@
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				});
+				if (!isCurrent()) return;
 				console.log("【原始血氧数据】:", res);
 				if (res.code === 200) {
 					this.processBloodOxygenData(res.data || []);
@@ -404,7 +459,7 @@
 			},
 
 			// 体脂数据查询
-			async queryBodyFatData(deviceSn, startTime, endTime) {
+			async queryBodyFatData(deviceSn, startTime, endTime, isCurrent = () => true) {
 				const data = {
 					deviceSn,
 					dataType: "weight",
@@ -420,6 +475,7 @@
 				const res = await this.$post(this.$url_APP_IP + this.$url_query_log_v2, data, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token")
 				});
+				if (!isCurrent()) return;
 				// console.log("【原始体脂数据】:", res, uni.getStorageSync("token"));
 				if (res.code === 200) {
 
@@ -429,13 +485,40 @@
 				}
 			},
 
+			// 仅调整显示顺序：日期分组、组内测量记录均从早到晚。
+			sortHistoryByTime(data) {
+				const dateTimestamp = value => {
+					const date = String(value || '').trim();
+					return parseServerMeasurementTime(/^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(date) ? date + ' 00:00:00' : date);
+				};
+				const detailTimestamp = (row, detail) => {
+					// Prefer the final display clock after timezone handling; keep all source fields unchanged.
+					const time = String(detail.time || detail.dateTime || '').trim();
+					const displayedAt = parseServerMeasurementTime(/^\d{1,2}:/.test(time) ? String(row.dateTime || '').slice(0, 10) + ' ' + time : time);
+					if (Number.isFinite(displayedAt)) return displayedAt;
+					for (const value of [detail.displayMeasuredAt, detail.measured_at_utc, detail.measuredAt, detail.timestamp, detail.time]) {
+						const timestamp = measurementTimestamp(value);
+						if (Number.isFinite(timestamp)) return timestamp;
+					}
+					return NaN;
+				};
+				const compareTime = (a, b) => (Number.isFinite(a) ? a : Infinity) - (Number.isFinite(b) ? b : Infinity) || 0;
+				return data.map(item => ({
+					...item,
+					object: {
+						...item.object,
+						details: [...(item.object.details || [])].sort((a, b) => compareTime(detailTimestamp(item, a), detailTimestamp(item, b)))
+					}
+				})).sort((a, b) => compareTime(dateTimestamp(a.dateTime), dateTimestamp(b.dateTime)));
+			},
+
 			// 处理血压数据
 			processBloodPressureData(data) {
 				if (!data || data.length === 0) {
 					this.swipeList = [];
 					return;
 				}
-				this.swipeList = data.map(item => ({
+				this.swipeList = this.sortHistoryByTime(data.map(item => ({
 					...item,
 					object: {
 						...item.object,
@@ -444,7 +527,7 @@
 							this.calculateBloodPressureLevel(detail, true)
 						)
 					}
-				}));
+				})));
 			},
 
 			getOxygenValue(data) {
@@ -483,7 +566,7 @@
 					this.swipeList = [];
 					return;
 				}
-				this.swipeList = data.map(item => {
+				this.swipeList = this.sortHistoryByTime(data.map(item => {
 					const details = (item.object?.details || []).map(detail =>
 						this.calculateBloodOxygenLevel(detail, true)
 					);
@@ -498,7 +581,7 @@
 							details
 						}
 					};
-				});
+				}));
 			},
 			// 处理体脂数据
 			processBodyFatData(data) {
@@ -506,7 +589,7 @@
 					this.swipeList = [];
 					return;
 				}
-				this.swipeList = data.map(item => ({
+				this.swipeList = this.sortHistoryByTime(data.map(item => ({
 					...item,
 					object: {
 						...item.object,
@@ -515,7 +598,7 @@
 							this.calculateBodyFatLevel(detail, true)
 						)
 					}
-				}));
+				})));
 			},
 
 			// 计算血压等级（正常需双条件；其余优先收缩压，未命中再看舒张压）
@@ -705,7 +788,7 @@
 
 			query_log_v2s(deviceSn, startTime, endTime) {
 				let that = this
-				uni.request({
+				requestMeasurementHistory({
 					url: that.$url_APP_IP + that.$url_query_log_v2,
 					method: 'POST',
 					data: {
@@ -809,6 +892,7 @@
 									'<tr><td style="text-align: center">Date</td><td style="text-align: center">Equipment model</td><td style="text-align: center">Equipment sn</td><td style="text-align: center">Average SBP/mmHg</td><td style="text-align: center">Average DBP/mmHg</td><td style="text-align: center">Average Pulse/BPM</td><td style="text-align: center">Time</td><td style="text-align: center">SBP/mmHg</td><td style="text-align: center">DBP/mmHg</td><td style="text-align: center">Pulse/BPM</td></tr>'
 							}
 							// 循环遍历，每行加入tr标签，每个单元格加td标签
+							str = localizeExportHeader(str, key => that.$t(key), lan)
 							for (let i = 0; i < jsonData.length; i++) {
 								str += '<tr>'
 								for (let item in jsonData[i]) {
@@ -846,7 +930,7 @@
 			//历史记录V2 - 血氧
 			query_log_v23s(deviceSn, startTime, endTime) {
 				let that = this
-				uni.request({
+				requestMeasurementHistory({
 					url: that.$url_APP_IP + that.$url_query_log_v2,
 					method: 'POST',
 					data: {
@@ -889,6 +973,7 @@
 								str =
 									'<tr><td style="text-align: center">日期</td><td style="text-align: center">型号</td><td style="text-align: center">设备sn</td><td style="text-align: center">平均血氧/%</td><td style="text-align: center">时间</td><td style="text-align: center">血氧/%</td></tr>'
 							}
+							str = localizeExportHeader(str, key => that.$t(key), lan)
 							for (let i = 0; i < jsonData.length; i++) {
 								str += '<tr>'
 								for (let item in jsonData[i]) {
@@ -922,7 +1007,7 @@
 			//历史记录V2 - 体脂
 			query_log_v22s(deviceSn, startTime, endTime) {
 				let that = this
-				uni.request({
+				requestMeasurementHistory({
 					url: that.$url_APP_IP + that.$url_query_log_v2,
 					method: 'POST',
 					data: {
@@ -1007,6 +1092,7 @@
 								str =
 									'<tr><td style="text-align: center">Date</td><td style="text-align: center">Model number</td><td style="text-align: center">Equipment sn</td><td style="text-align: center">Average weight/kg</td><td style="text-align: center">Average BMI</td><td style="text-align: center">Time</td><td style="text-align: center">Weight/kg</td><td style="text-align: center">BMI</td></tr>'
 							}
+							str = localizeExportHeader(str, key => that.$t(key), lan)
 							for (let i = 0; i < jsonData.length; i++) {
 								str += '<tr>'
 								for (let item in jsonData[i]) {

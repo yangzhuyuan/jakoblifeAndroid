@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const root = path.join(__dirname, '../pages/tabBar/main/Reminders/api');
 const context = vm.createContext({});
 for (const file of ['bloodPressureReminder.js', 'medicationBloodPressure.js']) {
-  vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8').replace(/^import[^\n]+\n/gm, '').replace(/\bexport /g, ''), context);
+  vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8').replace(/^\s*import[\s\S]*?from\s+['"][^'"]+['"];?/gm, '').replace(/\bexport /g, ''), context);
 }
 const { createMedicationBPSettings: build, medicationBPNeedsAdjustment: mismatch, removeInactiveMedicationBP: disable } = vm.runInContext('({createMedicationBPSettings,medicationBPNeedsAdjustment,removeInactiveMedicationBP})', context);
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -199,13 +199,13 @@ test('previously disabled automatic rows are deleted too, without deleting disab
   assert.deepEqual(plain(disable([],generated)).reminders,[bp('17:00',[7],false)]);
 });
 
-test('rebuilding preserves manual rows and reuses automatic times still within the required window',()=>{
+test('rebuilding preserves manual rows and moves automatic times to the new medication offsets',()=>{
   const manual=bp('08:20',[1,3,7]);
   const settings={...plain(build([medication(['07:00'],[1,3,7])],empty())),reminders:[]};
   settings.reminders=[manual,...plain(build([medication(['07:00'],[1,3,7])],empty())).reminders];
   const result=plain(build([medication(['08:30'],[1,3,7])],settings));
   assert.deepEqual(result.reminders[0],manual);
-  assert.deepEqual(result.reminders.map(row=>row.times[0]),['08:20','09:00']);
+  assert.deepEqual(result.reminders.map(row=>row.times[0]),['08:20','10:30']);
   assert.deepEqual(plain(disable([],result)).reminders,[manual]);
 });
 
@@ -249,16 +249,77 @@ test('nearby coverage crosses midnight and the weekly boundary in both direction
   assert.deepEqual(result.reminders.map(row=>[row.times[0],row.weekdays]),[['00:30',[1]],['23:40',[7]]]);
 });
 
-test('reused automatic times preserve IDs, sounds and shared ownership when another side is filled',()=>{
-  const first=medication(['08:00'],[1,3],true,'a'),second=medication(['08:20'],[3,5],true,'b');
+test('unchanged automatic times preserve IDs, sounds and shared ownership when weekdays are added',()=>{
+  const first=medication(['08:00'],[1,3],true,'a'),second=medication(['08:00'],[3,5],true,'b');
   const original=plain(build([first],empty()));original.reminders[1].sound='alarm';
   const result=plain(build([first,second],original));
   const post=result.reminders.find(row=>row.times[0]==='10:00');
   assert.equal(post.id,original.reminders[1].id);assert.equal(post.sound,'alarm');
-  assert.deepEqual(post.medicationLinks,[{id:'a',weekdays:[1,3]},{id:'b',weekdays:[3]}]);
+  assert.deepEqual(post.medicationLinks,[{id:'a',weekdays:[1,3]},{id:'b',weekdays:[3,5]}]);
   const remaining=plain(disable([second],result));
-  assert.deepEqual(remaining.reminders.find(row=>row.times[0]==='10:00').weekdays,[3]);
+  assert.deepEqual(remaining.reminders.find(row=>row.times[0]==='10:00').weekdays,[3,5]);
   assert.deepEqual(plain(disable([],remaining)).reminders,[]);
+});
+
+for(const legacy of [false,true]) for(const time of ['08:03','07:57']) test('automatic BP follows medication time '+time+', legacy='+legacy,()=>{
+  const original=plain(build([medication(['08:00'],[1,3,7])],empty()));
+  if(legacy) original.reminders.forEach(row=>{delete row.source;delete row.medicationLinks;});
+  const meds=[medication([time],[1,3,7])],before=plain(original);
+  assert.equal(mismatch(meds,original),true);
+  assert.equal(mismatch(meds,original,120),true);
+  const result=plain(build(meds,original));
+  const expected=time==='08:03'?['07:33','10:03']:['07:27','09:57'];
+  assert.deepEqual(result.reminders.map(row=>row.times[0]),expected);
+  assert.ok(result.reminders.every(row=>row.source==='medication'));
+  assert.deepEqual(original,before);
+  assert.equal(mismatch(meds,result),false);assert.equal(mismatch(meds,result,120),false);
+  assert.deepEqual(plain(build(meds,result)),result);
+});
+
+test('moving medication into another medication time removes obsolete automatic reminders',()=>{
+  const first=medication(['08:00'],[1],true,'a'),second=medication(['08:03'],[1],true,'b');
+  const original=plain(build([first,second],empty())),meds=[{...first,times:['08:03']},second];
+  assert.equal(mismatch(meds,original),true);
+  const result=plain(build(meds,original));
+  assert.deepEqual(result.reminders.map(row=>row.times[0]),['07:33','10:03']);
+  assert.ok(result.reminders.every(row=>row.medicationLinks.length===2));
+  assert.equal(disable([second],result).reminders.length,2);
+});
+
+test('moving one medication separates shared automatic times and preserves the unchanged medication',()=>{
+  const first=medication(['08:00'],[1],true,'a'),second=medication(['08:00'],[1],true,'b');
+  const original=plain(build([first,second],empty()));
+  const result=plain(build([{...first,times:['08:03']},second],original));
+  assert.deepEqual(result.reminders.map(row=>row.times[0]),['07:30','07:33','10:00','10:03']);
+  assert.deepEqual(plain(disable([second],result)).reminders,plain(build([second],empty())).reminders);
+});
+
+test('swapping medication times updates automatic ownership even when all times remain covered',()=>{
+  const first=medication(['08:00'],[1],true,'a'),second=medication(['08:03'],[1],true,'b');
+  const original=plain(build([first,second],empty()));
+  const meds=[{...first,times:second.times},{...second,times:first.times}];
+  assert.equal(mismatch(meds,original),true);
+  const result=plain(build(meds,original));
+  assert.equal(mismatch(meds,result),false);assert.equal(mismatch(meds,result,120),false);
+  assert.deepEqual(plain(disable([meds[0]],result)).reminders.map(row=>row.times[0]),['07:33','10:03']);
+});
+
+test('nearby manual reminders including manually adopted generated IDs keep their original times',()=>{
+  for(const manual of [bp('07:30',[1]),{...bp('07:30',[1],true,'bp-med-0730'),source:'manual'}]){
+    const original=plain(build([medication(['08:00'],[1])],{enabled:true,reminders:[manual]}));
+    const meds=[medication(['07:57'],[1])],result=plain(build(meds,original));
+    assert.deepEqual(result.reminders[0],manual);
+    assert.deepEqual(result.reminders.map(row=>row.times[0]),['07:30','09:57']);
+    assert.equal(mismatch(meds,result),false);assert.equal(mismatch(meds,result,120),false);
+    assert.deepEqual(plain(disable([],result)).reminders,[manual]);
+  }
+});
+
+test('time edits across midnight move automatic weekdays across the Sunday/Monday boundary',()=>{
+  const original=plain(build([medication(['00:29'],[1])],empty())),meds=[medication(['00:32'],[1])];
+  assert.equal(mismatch(meds,original),true);
+  const result=plain(build(meds,original));
+  assert.deepEqual(result.reminders.map(row=>[row.times[0],row.weekdays]),[['00:02',[1]],['02:32',[1]]]);
 });
 
 test('manual slots covering part or all of an automatic time keep ownership and prevent duplicates',()=>{

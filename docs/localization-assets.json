@@ -1,0 +1,44 @@
+{
+  "tool": "Built-in image_gen (text-localization edits)",
+  "assets": [
+    {
+      "source": "static/image/jakoblife-shop-banner-en.jpg",
+      "output": "static/image/jakoblife-shop-banner-es.png",
+      "prompt": "Edit target: existing JakobLife store banner. Text-localization only, preserve original blue background, product photos, all device screen numbers, logo, overall banner proportions. Replace English marketing text with exact Spanish: heading 'Tienda de salud JakobLife'; subtitle 'Dispositivos inteligentes para tu salud y la de tu familia'; button 'Ver productos ›'. Ensure crisp legible typography within same text area, resize text as needed, no cropped text. Do not add new claims or alter products. Deliver single full banner, no borders."
+    },
+    {
+      "source": "static/image/jakoblife-shop-banner-en.jpg",
+      "output": "static/image/jakoblife-shop-banner-ar.png",
+      "prompt": "Edit target: existing JakobLife store banner. Text-localization only, preserve original blue background, product photos, all device screen numbers, logo, overall banner proportions. Replace English marketing text with exact Arabic, correctly joined Arabic glyphs and right-to-left text: heading 'متجر JakobLife للصحة'; subtitle 'أجهزة صحية ذكية لك ولعائلتك'; button 'اكتشف المنتجات'. Right align Arabic within existing text area and resize as needed, keep photos unmoved/unmirrored. Ensure crisp legible typography, no cropped text. Do not add new claims or alter products. Deliver single full banner, no borders."
+    },
+    {
+      "source": "static/image/bp-monitor-compatibility-en-hd.png",
+      "output": "static/image/bp-monitor-compatibility-es-hd.png",
+      "prompt": "Text-localization edit of this JakobLife product banner. Preserve all product photos, Jakoblife logo, blue/white design, device screens and numbers, original proportions. Replace English promotional text with exact Spanish, adjusting typography for fit: top slogan '¡Un seguimiento de la salud más fácil, rápido y completo!'; subheading '¡Servicio de IA GRATIS!'; three lower columns: 'Más cómodo' with 'Seguimiento y registro automáticos'; 'Más rápido' with 'Sincronización y análisis inteligente'; 'Más completo' with 'Presión arterial, pulso, sueño y más'; button 'Ir a la tienda ›'. Crisp readable text with no overlaps/cropping. Keep original products unchanged and unmirrored. Single banner."
+    },
+    {
+      "source": "static/image/bp-monitor-compatibility-en-hd.png",
+      "output": "static/image/bp-monitor-compatibility-ar-hd.png",
+      "prompt": "Text-localization edit of this JakobLife product banner. Preserve all product photos, Jakoblife logo, blue/white design, device screens/numbers and original proportions. Replace English marketing with exact Arabic, joined RTL glyphs, adjust font for fit: top slogan 'متابعة صحية أسهل وأسرع وأكثر شمولاً!'; subheading 'خدمة الذكاء الاصطناعي مجاناً!'; three lower columns: 'أكثر راحة' with 'متابعة وتسجيل تلقائي'; 'أسرع' with 'مزامنة البيانات وتحليل ذكي'; 'أكثر شمولاً' with 'ضغط الدم والنبض والنوم والمزيد'; button 'انتقل إلى المتجر'. Crisp legible Arabic with no overlap/crop. Keep product photos unchanged and unmirrored. Single banner."
+    }
+  ],
+  "guides": "Actual watch/system screenshots are retained, with localized explanatory captions. Firmware menu text is not changed by the app.",
+  "contentFallback": "Production and QA share Spanish/Arabic CMS IDs 1168–1199 through pages/api/articleLocale.js. Each environment has 16 nonempty translations based on existing production Chinese sources and 16 reserved empty records where the Chinese source is empty or test-only. Privacy uses 1174/1175 and service agreements use 1176/1177, including Android first-launch policy links. All 48 original Chinese/English records are unchanged. See docs/cms-article-locales.json for the verified shared mapping and hashes.",
+  "validation": {
+    "existingChineseEnglishEntriesUnchanged": 2099,
+    "entriesPerNewLanguageIncludingPreviouslyHardcodedLabels": 2118,
+    "localeTestsPassed": 9,
+    "reminderAndDeviceRegressionTestsPassed": 136,
+    "changedVueFilesCompiled": 8,
+    "fullSuitePassed": 1112,
+    "fullSuiteFailed": 46,
+    "fullSuiteFailureExamples": [
+      "HealthReminderCard/getLocalTimeAllJSON missing in test contexts",
+      "Missing artifacts/ios-bp-missing-export-fix-20261112/excludeBPReaderDevices.txt",
+      "Medication test import stripping produces invalid code",
+      "Existing account deletion, timezone and ZK reconnect assertions"
+    ],
+    "deviceRuntimeVerified": false,
+    "translationReview": "Offline initial translation with manual review of key terminology, reminder/report flows and medical numeric values; not a certified native-language medical review."
+  }
+}

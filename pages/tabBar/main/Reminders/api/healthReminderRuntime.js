@@ -1,4 +1,5 @@
-import { createHealthReminderStore, HEALTH_REMINDERS_CHANGED, flattenReminderChecks } from './healthReminders.js'
+import { createHealthReminderStore, HEALTH_REMINDERS_CHANGED, flattenReminderChecks, reminderEventTime } from './healthReminders.js'
+import { refreshTimezoneWatch } from '@/pages/api/unitls/timezone.js'
 import { activeBloodPressureReminders } from './bloodPressureReminder.js'
 import { healthNotificationCall, medicationNotificationAccount, medicationNotificationStatus } from './medicationNotifications.js'
 import { healthReminderText } from './healthReminderText.js'
@@ -8,10 +9,27 @@ import { createBPReminderPrompts } from './bpReminderMeasurement.js'
 let runtime = null
 export function createHealthReminderRuntime(vm) {
 	let jobs = Promise.resolve(), signature = '', timer = null, active = true, supported = false
+	function checkTimezone() {
+		refreshTimezoneWatch()
+	}
 	const account = () => medicationNotificationAccount(vm)
 	const identity = value => [value.baseUrl, value.userId, value.token].join('|')
 	const store = () => createHealthReminderStore({ baseUrl: vm.$url_APP_IP, get: (...a) => vm.$get(...a), post: (...a) => vm.$post(...a), storage: uni })
 	const serial = fn => { const task = jobs.catch(() => {}).then(fn); jobs = task; return task }
+	const background = new Map()
+	const coalesce = (kind, fn) => {
+		const captured = identity(account()), key = kind + '|' + captured
+		if (background.has(key)) return background.get(key)
+		const task = serial(() => {
+			// Merge waiting polls only. Once work starts, allow one queued follow-up
+			// so a newly saved setting/confirmation is not hidden by an older refresh.
+			if (background.get(key) === task) background.delete(key)
+			return captured === identity(account()) ? fn() : undefined
+		})
+			.finally(() => { if (background.get(key) === task) background.delete(key) })
+		background.set(key, task)
+		return task
+	}
 	const native = (method, args) => healthNotificationCall(vm, method, args)
 	const prompts = createBPReminderPrompts(vm, { account, store, isActive: () => active,
 		dismiss: event => native('dismissHealthReminder', { event: JSON.stringify(event) }),
@@ -58,17 +76,20 @@ export function createHealthReminderRuntime(vm) {
 		await native('syncHealthChecks', { checks: JSON.stringify(flattenReminderChecks(dashboard.checks)) })
 	}
 	const service = {
-		refresh: () => serial(refreshNow),
-		flush: () => serial(flush),
+		refresh: () => coalesce('refresh', refreshNow),
+		flush: () => coalesce('flush', flush),
 		async perform(slot, action) {
 			const captured = identity(account()), saved = store()
+			const at = Date.now(), timing = reminderEventTime(at)
 			const assertCurrent = () => {
 				if (identity(account()) !== captured || !saved.isCurrent()) throw new Error('Reminder account changed')
 			}
 			const manual = action === 'completed' || action === 'undone'
 			return serial(async () => {
 				assertCurrent()
-				const at = Date.now(), event = { id: 'manual-' + at.toString(36) + '-' + Math.random().toString(36).slice(2),
+				const event = { ...timing, actionTimestampCaptured: true,
+					...(slot.kind === 'medication' && action === 'completed' ? { confirmedAt: at } : {}),
+					id: 'manual-' + at.toString(36) + '-' + Math.random().toString(36).slice(2),
 					at, kind: slot.kind, action, date: slot.date, time: slot.time, scheduledAt: slot.at,
 					itemIds: slot.items.map(item => item.id), label: slot.kind === 'bp' ? healthReminderText(vm, 'measure') : slot.label || healthReminderText(vm, 'take') }
 				let status = {}, nativeAccepted = false
@@ -95,17 +116,19 @@ export function createHealthReminderRuntime(vm) {
 		},
 		start() {
 			if (timer) return
-			uni.$on('APP_SCREEN_AWAKE', awake => { active = awake; if (awake) service.refresh().catch(() => {}) })
+			uni.$on('APP_SCREEN_AWAKE', awake => { active = awake; if (awake) { checkTimezone(); service.refresh().catch(() => {}) } })
 			uni.$on('HEALTH_REMINDER_DEVICES_CHANGED', () => service.refresh().catch(() => {}))
 			const logout = () => { prompts.reset(); signature = ''; supported = false; setBloodPressureReminderKeepAlive(null, null) }
 			uni.$on('MEDICATION_REMINDER_LOGOUT', logout)
 			uni.$on('APP_LOGOUT', logout)
 			timer = setInterval(() => {
 				if (!active) return
+				checkTimezone()
 				const owner = account(), next = identity(owner)
 				if (next !== signature) { prompts.reset(); signature = next; service.refresh().catch(() => {}) }
 				else if (owner.token) service.flush().catch(() => {})
 			}, 10000)
+			checkTimezone()
 			signature = identity(account()); service.refresh().catch(() => {})
 		}
 	}

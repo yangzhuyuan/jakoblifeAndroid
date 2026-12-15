@@ -9,7 +9,7 @@
 				<view style="display: flex;justify-content: space-between;align-items: center;margin-top: 20px;">
 					<image :src="appicon" style="width: 95px; height: 35px;"></image>
 					<view style="color: #040000;font-size: 20px; font-weight: 500;">{{$t("动态血压监测报告")}}</view>
-					<view style="font-size: 14px; font-weight: 400; color: black;">{{pacitime}}</view>
+					<view style="font-size: 14px; font-weight: 400; color: black;">{{pacidata}}</view>
 				</view>
 				<view style="margin-top: 10px; text-align: center; font-size:11.5px; font-weight: 600; color:#3298F7; ">
 					{{$t("请注意")}}
@@ -386,7 +386,7 @@
 					<view class="listitemall">
 						<view style="width: 12%;text-align: center;">{{$t("中位数")}}</view>
 						<view class="listitemall_2">
-							<view class="itemall">{{zhongweishu_SSY_b}}</view>
+							<view class="itemall">{{zhongweishu_SZY_b}}</view>
 							<view class="itemall_1">{{zhongweishu_SSY_b}}</view>
 							<view class="itemall_1">{{zhongweishu_pulse_b}}</view>
 						</view>
@@ -643,8 +643,8 @@
 										:src="item.type=='0'? soudong:wuxiao">
 									</image>{{index}}
 								</view> -->
-								<view class="cell" :style="item.rowBlue ? 'color: #FFFFFF;' : ''">{{item.date}}</view>
-								<view class="cell" :style="item.rowBlue ? 'color: #FFFFFF;' : ''">{{item.time}}</view>
+								<view class="cell" :style="item.rowBlue ? 'color: #FFFFFF;' : ''">{{item.detailDate}}</view>
+								<view class="cell" :style="item.rowBlue ? 'color: #FFFFFF;' : ''">{{item.detailClock}}</view>
 								<view class="cell" :style="item.rowBlue ? 'color: #FFFFFF;' : ''">
 									{{item.highPressure||'-/-'}}
 								</view>
@@ -685,6 +685,10 @@
 		mapState,
 		mapMutations
 	} from 'vuex'; //全局挂载
+	import { invalidateReportRequests, reportRequestGuard } from '@/pages/api/unitls/reportTimezone.js'
+	import { isChinaTimezone, getLocalTimeAllJSON, resolveFinalReportProfYmd } from '@/pages/api/unitls/timezone.js'
+	import { parseMonitorReportRows } from '@/pages/api/unitls/monitorReport.js'
+	import { continuousReportRange, syncContinuousReportDate, resetContinuousReport, loadContinuousReport } from '@/pages/api/unitls/continuousReport.js'
 	export default {
 		computed: {
 			...mapState(['BloodPressureLevel']),
@@ -710,8 +714,9 @@
 				isExpanded1: false, // 控制是否展开
 				isExpanded2: false, // 控制是否展开
 				isExpanded3: false, // 控制是否展开
-				pacitime: "2025-03-17",
-				pacidata: '2025-03-17',
+				pacitime: '',
+				pacidata: '',
+				selectedYmd: '',
 				name: "yang",
 				sex: '男',
 				age: '38',
@@ -954,8 +959,7 @@
 			}
 		},
 		onLoad(res) {
-			this.pacidata = res.profDate.slice(0, 10)
-			this.pacitime = res.profDate //报告日期
+			syncContinuousReportDate(this, res)
 			this.Whether_to_take = res.select //是否午休
 			this.Lunch_break = res.index
 			this.medication = res.select2 //是否用药
@@ -970,14 +974,30 @@
 		},
 
 		onShow() {
-			this.getUserInfo()
-			this.queryDevices()
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			uni.$on('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			this.refreshReportTimezone()
+		},
+		onHide() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			invalidateReportRequests(this);
+		},
+		onUnload() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			invalidateReportRequests(this);
 		},
 
 		created() {
 			this.handleImage()
 		},
 		methods: {
+			refreshReportTimezone() {
+				invalidateReportRequests(this)
+				syncContinuousReportDate(this)
+				resetContinuousReport(this)
+				this.getUserInfo()
+				this.queryDevices()
+			},
 			...mapMutations(['setBloodPressureLevel']),
 			toggleExpand() {
 				this.isExpanded = !this.isExpanded;
@@ -1061,7 +1081,7 @@
 
 			getblackgroud(data) {
 				return {
-					background: data === "0" ? "#FFFFFF" : "#FF0000"
+					background: data === "1" ? "#FF0000" : "#FFFFFF"
 				}
 			},
 			/** 夜间下降率分型：与舒张压等字段一样走 $t 中英文切换 */
@@ -1099,15 +1119,21 @@
 				// console.log('==== successSavePDF :', path)
 			},
 			async generatePDF() {
+				const currentContext = reportRequestGuard(this)
+				const detailRequestId = this._detailRequestId
 				uni.setStorageSync("pdfreport", true)
 				uni.showLoading({
 					title: this.$t("生成中"),
 					mask: true
 				})
 				try {
+					// Details and statistics load separately; include the final statistics in the PDF.
+					await this._continuousSummaryRequest
+					if (!currentContext() || this._detailRequestId !== detailRequestId) return
 					await this.handleImage()
 					// 等待图片绑定到 DOM 后再截图
 					await new Promise((resolve) => setTimeout(resolve, 300))
+					if (!currentContext() || this._detailRequestId !== detailRequestId) return
 					this.$refs.renderRef.h2pRenderDom()
 				} catch (e) {
 					uni.hideLoading()
@@ -1116,10 +1142,12 @@
 				}
 			},
 			getUserInfo() {
+				const isCurrent = reportRequestGuard(this)
 				this.$get(this.$url_APP_IP + this.$url_getInfo, {}, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
 				}).then(res => {
+					if (!isCurrent()) return
 					if (res.code == 200) {
 						this.age = res.data.birthTime === null ? res.data.birthTime : res.data.birthTime
 						this.name = res.data.nickName === null ? res.data.userName : res.data.nickName
@@ -1133,6 +1161,7 @@
 			},
 
 			queryDevices() {
+				const isCurrent = reportRequestGuard(this)
 				let that = this
 				uni.request({
 					url: that.$url_APP_IP + that.$url_queryDevices,
@@ -1142,6 +1171,7 @@
 						'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
 					},
 					success(res) {
+						if (!isCurrent()) return
 						if (res.data.code == 200) {
 							res.data.rows = excludeBPReaderDevices(res.data.rows);
 							let deviceSnlist = []
@@ -1152,6 +1182,7 @@
 									that.Testing_equipment = res.data.rows[i].name
 								}
 								setTimeout(() => {
+									if (!isCurrent()) return
 									that.query_log_v22(deviceSnlist)
 								}, 1000)
 								that.get_retVarList(deviceSnlist)
@@ -1164,6 +1195,7 @@
 									that.Testing_equipment = res.data.rows[i].name || "NA"
 								}
 								setTimeout(() => {
+									if (!isCurrent()) return
 									that.query_log_v22(deviceSnlist)
 								}, 1000)
 								that.get_retVarList(deviceSnlist)
@@ -1187,72 +1219,32 @@
 			},
 			// 血压指标中间表查询
 			get_retVarList(deviceSn) {
-				let that = this
-				const reportDay = String(that.pacitime || '').slice(0, 10)
-				let data = {
-					userId: uni.getStorageSync("userid"),
-					profDate: reportDay + " 00:00:00",
-					filterVarList: that.filterVarList,
-					retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
-				}
-				console.log("1血压指标中间表查询", data)
-				that.$post(that.$url_APP_IP + "/prod-api/device_app/get_retVarList", data, {
-					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
-					'content-type': 'application/x-www-form-urlencoded'
-				}).then((get_retVarList) => {
-					console.log("2血压指标中间表查询", get_retVarList)
-					if (get_retVarList.code === 200) {
-						const retVarListStr = get_retVarList.data?.retVarList || '';
-						let resultArray = retVarListStr ? retVarListStr.split(";").filter(Boolean) : [];
-						that.chartData.categories = []
-						that.chartData.series[0].data = []
-						that.chartData.series[1].data = []
-						that.chartData.series[2].data = []
-						const seen = new Set();
-						for (let i = 0; resultArray.length > i; i++) {
-							let resultArray1 = resultArray[i].split(",");
-							const fullTime = resultArray1[0].trim();
-							if (seen.has(fullTime)) continue;
-							seen.add(fullTime);
-							if (that.idsss === "1") {
-								that.chartData.categories.push(fullTime.slice(10, 13) + that.$t(
-									"时"))
-							} else {
-								that.chartData.categories.push(fullTime.slice(8, 10) + that.$t(
-									"日"))
-							}
-							that.chartData.series[0].data.push(resultArray1[1])
-							that.chartData.series[1].data.push(resultArray1[2])
-							that.chartData.series[2].data.push(resultArray1[3])
-						}
-						that.buildListallFromRetVarList(retVarListStr);
-					} else {
-						that.chartData.categories = []
-						that.chartData.series[0].data = []
-						that.chartData.series[1].data = []
-						that.chartData.series[2].data = []
-						that.buildListallFromRetVarList('');
-					}
-				})
+				return loadContinuousReport(this)
 			},
-
 			//血压指标最终表查询
 			get_finalRetVarList(deviceSn) {
+				const currentContext = reportRequestGuard(this)
+				const selectedDate = this.pacitime, selectedPeriod = this.period
+				const detailRequestId = this._detailRequestId
+				const isCurrent = () => currentContext() && this._detailRequestId === detailRequestId &&
+					this.pacitime === selectedDate && this.period === selectedPeriod
 				let that = this
 				let data = {
 					userId: uni.getStorageSync("userid"),
-					profDate: that.pacitime,
+					profDate: resolveFinalReportProfYmd(that.pacitime) + ' 00:00:00',
 					period: that.period,
 					retVarList: that.finlretVarList1
 				}
 				console.log("1血压指标最终表查询", data)
-				that.$post(that.$url_APP_IP + "/prod-api/device_app/get_finalRetVarList", data, {
+				return this._continuousSummaryRequest = that.$post(that.$url_APP_IP + "/prod-api/device_app/get_finalRetVarList", data, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/x-www-form-urlencoded'
 				}).then((get_finalRetVarList) => {
+					if (!isCurrent()) return
 					console.log("2血压指标最终表查询", get_finalRetVarList)
 					if (get_finalRetVarList.code === 200) {
 						if (get_finalRetVarList.data.retVarList !== "") {
+							that._continuousSummaryReady = true
 							let resultArray = get_finalRetVarList.data.retVarList.split(";");
 							const checkAndAssign = (value) => {
 								const n = Number(value)
@@ -1543,6 +1535,8 @@
 							// }
 						}
 					}
+				}).catch(error => {
+					if (isCurrent()) console.warn('[continuous report] get_finalRetVarList', error)
 				})
 			},
 			isTimeAfterSeven(timeStr) {
@@ -1593,22 +1587,18 @@
 				const ss = String(parseInt(tp[2], 10) || 0).padStart(2, '0')
 				return `${ymd}${hh}${mm}${ss}`
 			},
-			buildListallFromRetVarList(retVarListStr) {
+			buildListallFromRetVarList(retVarListStr, records) {
 				let that = this
-				const reportDay = that.pacitime.slice(0, 10)
+				// PDF 与报告页一致：仅手机当地今天 07:00 起的测量标蓝。
+				const localToday = getLocalTimeAllJSON().YMD
 				that.listall = []
-				if (!retVarListStr) {
+				const measurements = records || parseMonitorReportRows(retVarListStr)
+				if (!measurements.length) {
 					that.checkDateRange()
 					if (uni.getStorageSync("pdfreport")) {
 						that.generatePDF()
 					}
 					return
-				}
-				const isInvalid = (value) => {
-					const v = String(value == null ? '' : value).trim()
-					if (!v || v === 'NA') return true
-					const n = Number(v)
-					return !Number.isFinite(n) || n >= 999999990
 				}
 				const isHighBpHit = (lp, hp) => {
 					return (lp >= 81 && lp <= 90) || (hp >= 121 && hp <= 140) ||
@@ -1626,32 +1616,24 @@
 						that.setBloodPressureLevel(4)
 					}
 				}
-				const seen = new Set()
 				const dailyMap = new Map()
-				const rows = retVarListStr.split(';').filter(Boolean)
-				for (const row of rows) {
-					const parts = row.split(',').map(item => item.trim())
-					if (parts.length < 4) continue
-					const fullTime = parts[0]
-					if (seen.has(fullTime)) continue
-					if (isInvalid(parts[1]) || isInvalid(parts[2])) continue
-					seen.add(fullTime)
-					const parsed = that.parseMeasureDateTime(fullTime)
-					const date = parsed.date
-					const time = parsed.time
-					const hp = parseFloat(parts[1])
-					const lp = parseFloat(parts[2])
+				for (const row of measurements) {
+					const { date, time, timestamp } = row
+					const hp = row.systolic, lp = row.diastolic
 					const item = {
+						detailDate: row.detailDate,
+						detailClock: row.detailClock,
 						date,
 						time,
-						sortKey: parsed.sortKey,
+						timestamp,
+						sortKey: that.buildBpSortKey(date, time),
 						highPressure: hp,
 						lowPressure: lp,
-						heartrate: isInvalid(parts[3]) ? '-/-' : parts[3],
+						heartrate: row.heartRate == null ? '-/-' : row.heartRate,
 						modelName: that.Testing_equipment || '-/-',
 						type: '0'
 					}
-					if (date === reportDay && that.isTimeAfterSeven(time)) {
+					if (date === localToday && that.isTimeAfterSeven(time)) {
 						item.rowBlue = true
 					}
 					that.listall.push(item)
@@ -1673,6 +1655,7 @@
 				}
 				// 按 YYYYMMDDHHmmss 正序（纯字符串比较，避免真机 Date 解析失败）
 				that.listall = that.listall.slice().sort((a, b) => {
+					if (a.timestamp !== b.timestamp) return a.timestamp - b.timestamp
 					const ka = a.sortKey || that.buildBpSortKey(a.date, a.time)
 					const kb = b.sortKey || that.buildBpSortKey(b.date, b.time)
 					return ka < kb ? -1 : ka > kb ? 1 : 0
@@ -1707,63 +1690,72 @@
 				}
 			},
 			query_log_v22(deviceSn) {
+				const isCurrent = reportRequestGuard(this)
 				let endTime = this.pacitime.slice(0, 10) + " 23:59:59"
-				const initialDate = new Date(endTime);
+				// UTC is used only for calendar arithmetic, not to reinterpret measurement times.
+				const initialDate = new Date(endTime.replace(' ', 'T') + 'Z');
 				let startTime = ""
 				if (this.period === "1D") {
 					// 减去一天
 					const minusOneDay = new Date(initialDate);
-					minusOneDay.setDate(minusOneDay.getDate()); // setDate 方法会自动处理日期的增减
+					minusOneDay.setUTCDate(minusOneDay.getUTCDate()); // setDate 方法会自动处理日期的增减
 					startTime = minusOneDay.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "2D") {
 					const minusOneDay = new Date(initialDate);
-					minusOneDay.setDate(minusOneDay.getDate() - 1); // setDate 方法会自动处理日期的增减
+					minusOneDay.setUTCDate(minusOneDay.getUTCDate() - 1); // setDate 方法会自动处理日期的增减
 					startTime = minusOneDay.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "3D") {
 					const minusOneDay = new Date(initialDate);
-					minusOneDay.setDate(minusOneDay.getDate() - 2); // setDate 方法会自动处理日期的增减
+					minusOneDay.setUTCDate(minusOneDay.getUTCDate() - 2); // setDate 方法会自动处理日期的增减
 					startTime = minusOneDay.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "4D") {
 					const minusOneDay = new Date(initialDate);
-					minusOneDay.setDate(minusOneDay.getDate() - 3); // setDate 方法会自动处理日期的增减
+					minusOneDay.setUTCDate(minusOneDay.getUTCDate() - 3); // setDate 方法会自动处理日期的增减
 					startTime = minusOneDay.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "5D") {
 					const minusOneDay = new Date(initialDate);
-					minusOneDay.setDate(minusOneDay.getDate() - 4); // setDate 方法会自动处理日期的增减
+					minusOneDay.setUTCDate(minusOneDay.getUTCDate() - 4); // setDate 方法会自动处理日期的增减
 					startTime = minusOneDay.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "6D") {
 					const minusOneDay = new Date(initialDate);
-					minusOneDay.setDate(minusOneDay.getDate() - 5); // setDate 方法会自动处理日期的增减
+					minusOneDay.setUTCDate(minusOneDay.getUTCDate() - 5); // setDate 方法会自动处理日期的增减
 					startTime = minusOneDay.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "1W") {
 					// 减去一周（7天）
 					const minusOneWeek = new Date(initialDate);
-					minusOneWeek.setDate(minusOneWeek.getDate() - 6); // 减去一周
+					minusOneWeek.setUTCDate(minusOneWeek.getUTCDate() - 6); // 减去一周
 					startTime = minusOneWeek.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "2W") {
 					// 减去一周（7天）
 					const minusOneWeek = new Date(initialDate);
-					minusOneWeek.setDate(minusOneWeek.getDate() - 13); // 减去一周
+					minusOneWeek.setUTCDate(minusOneWeek.getUTCDate() - 13); // 减去一周
 					startTime = minusOneWeek.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "3W") {
 					// 减去一周（7天）
 					const minusOneWeek = new Date(initialDate);
-					minusOneWeek.setDate(minusOneWeek.getDate() - 20); // 减去一周
+					minusOneWeek.setUTCDate(minusOneWeek.getUTCDate() - 20); // 减去一周
 					startTime = minusOneWeek.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "1M") {
 					// 减去一个月
 					const minusOneMonth = new Date(initialDate);
-					minusOneMonth.setMonth(minusOneMonth.getMonth() - 1); // 减去一个月
+					minusOneMonth.setUTCMonth(minusOneMonth.getUTCMonth() - 1); // 减去一个月
 					startTime = minusOneMonth.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "2M") {
 					const minusOneMonth = new Date(initialDate);
-					minusOneMonth.setMonth(minusOneMonth.getMonth() - 2); // 减去一个月
+					minusOneMonth.setUTCMonth(minusOneMonth.getUTCMonth() - 2); // 减去一个月
 					startTime = minusOneMonth.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "3M") {
 					const minusOneMonth = new Date(initialDate);
-					minusOneMonth.setMonth(minusOneMonth.getMonth() - 3); // 减去一个月
+					minusOneMonth.setUTCMonth(minusOneMonth.getUTCMonth() - 3); // 减去一个月
 					startTime = minusOneMonth.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				}
+				if (!isChinaTimezone()) {
+					const range = continuousReportRange(this.selectedYmd || this.pacitime, this.period, true)
+					if (!range) return
+					startTime = range.startTime
+					endTime = range.endTime
+				}
+				// Keep report query bounds and returned summaries in the API calendar.
 				let data = {
 					deviceSn: deviceSn,
 					dataType: "weight",
@@ -1777,7 +1769,8 @@
 				this.$post(this.$url_APP_IP + this.$url_query_log_v2, data, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json'
-				}).then(res => {
+				}, { preserveServerTime: true }).then(res => {
+					if (!isCurrent()) return
 					if (res.code === 200) {
 						const last = res.data[res.data.length - 1]
 						if (last.object.summary.bmiAvg <= 24.00 && this.BloodPressureLevel === 0) {

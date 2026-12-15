@@ -224,6 +224,7 @@
 </template>
 
 <script>
+	import { measurementUploadFields } from '@/pages/api/unitls/measurementTime.js';
 	import {
 		getLocalTimeAllJSON,
 	} from '../../api/unitls/timezone.js';
@@ -1302,9 +1303,7 @@
 						highPressure: parsedData.sys.trim(),
 						heartrate: parsedData.pul.trim()
 					},
-					time: measurement.timestampSec,
-					measurementTs: measurement.timestampSec,
-					measurementTimezone: this.getTimeAllJSON(new Date(measurement.timestampMs)).YMDHMS
+					...measurementUploadFields(measurement.timestampSec, undefined, device.deviceSn)
 				}
 				console.log('pressure_data data', data)
 				const response = await this.$post(this.$url_APP_IP + this.$url_pressure_data, data, {

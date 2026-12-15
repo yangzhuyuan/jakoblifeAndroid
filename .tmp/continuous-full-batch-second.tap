@@ -1,0 +1,1366 @@
+TAP version 13
+# Subtest: domestic smooth report: 2026-10-23T00:00:00+08:00 keeps details, request and tip together
+ok 1 - domestic smooth report: 2026-10-23T00:00:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 31.1227
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T00:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 2 - domestic continuous report: 2026-10-23T00:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 2.7357
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2026-10-23T01:01:00+08:00 keeps details, request and tip together
+ok 3 - domestic smooth report: 2026-10-23T01:01:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 6.2606
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T01:01:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 4 - domestic continuous report: 2026-10-23T01:01:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 2.3967
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2026-10-23T06:59:59+08:00 keeps details, request and tip together
+ok 5 - domestic smooth report: 2026-10-23T06:59:59+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 3.5597
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 6 - domestic continuous report: 2026-10-23T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 1.8398
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2026-10-23T07:00:00+08:00 keeps details, request and tip together
+ok 7 - domestic smooth report: 2026-10-23T07:00:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 3.4807
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 8 - domestic continuous report: 2026-10-23T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 4.6632
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2026-10-23T07:01:00+08:00 keeps details, request and tip together
+ok 9 - domestic smooth report: 2026-10-23T07:01:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 4.4035
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T07:01:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 10 - domestic continuous report: 2026-10-23T07:01:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 2.0403
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2027-01-01T06:59:59+08:00 keeps details, request and tip together
+ok 11 - domestic smooth report: 2027-01-01T06:59:59+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 3.9142
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2027-01-01T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 12 - domestic continuous report: 2027-01-01T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 3.5059
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2027-01-01T07:00:00+08:00 keeps details, request and tip together
+ok 13 - domestic smooth report: 2027-01-01T07:00:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 6.039
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2027-01-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 14 - domestic continuous report: 2027-01-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 1.6371
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2028-03-01T07:00:00+08:00 keeps details, request and tip together
+ok 15 - domestic smooth report: 2028-03-01T07:00:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 2.7814
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2028-03-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 16 - domestic continuous report: 2028-03-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 2.2576
+  type: 'test'
+  ...
+# Subtest: domestic smooth report freezes one request window across 07:00 and refreshes on re-entry
+ok 17 - domestic smooth report freezes one request window across 07:00 and refreshes on re-entry
+  ---
+  duration_ms: 8.9159
+  type: 'test'
+  ...
+# Subtest: domestic continuous report preserves historical dates, clamps future dates and keeps the 07:00 threshold
+ok 18 - domestic continuous report preserves historical dates, clamps future dates and keeps the 07:00 threshold
+  ---
+  duration_ms: 2.658
+  type: 'test'
+  ...
+# Subtest: continuous report and PDF retain selected periods and use one report date: Asia/Shanghai 2026-10-23T06:59:59
+ok 19 - continuous report and PDF retain selected periods and use one report date: Asia/Shanghai 2026-10-23T06:59:59
+  ---
+  duration_ms: 34.2293
+  type: 'test'
+  ...
+# Subtest: continuous report and PDF retain selected periods and use one report date: Asia/Shanghai 2026-10-23T07:00:00
+ok 20 - continuous report and PDF retain selected periods and use one report date: Asia/Shanghai 2026-10-23T07:00:00
+  ---
+  duration_ms: 32.7076
+  type: 'test'
+  ...
+# Subtest: continuous report and PDF retain selected periods and use one report date: America/Los_Angeles 2026-10-23T06:59:59
+ok 21 - continuous report and PDF retain selected periods and use one report date: America/Los_Angeles 2026-10-23T06:59:59
+  ---
+  duration_ms: 37.6328
+  type: 'test'
+  ...
+# Subtest: continuous report and PDF retain selected periods and use one report date: America/Los_Angeles 2026-10-23T07:00:00
+ok 22 - continuous report and PDF retain selected periods and use one report date: America/Los_Angeles 2026-10-23T07:00:00
+  ---
+  duration_ms: 34.2578
+  type: 'test'
+  ...
+# Subtest: America/Los_Angeles: smooth and continuous reports use local 07:00 batch dates
+ok 23 - America/Los_Angeles: smooth and continuous reports use local 07:00 batch dates
+  ---
+  duration_ms: 36.1536
+  type: 'test'
+  ...
+# Subtest: Europe/Berlin: smooth and continuous reports use local 07:00 batch dates
+ok 24 - Europe/Berlin: smooth and continuous reports use local 07:00 batch dates
+  ---
+  duration_ms: 23.6625
+  type: 'test'
+  ...
+# Subtest: Asia/Kolkata: smooth and continuous reports use local 07:00 batch dates
+ok 25 - Asia/Kolkata: smooth and continuous reports use local 07:00 batch dates
+  ---
+  duration_ms: 26.5651
+  type: 'test'
+  ...
+# Subtest: Asia/Singapore: smooth and continuous reports use local 07:00 batch dates
+ok 26 - Asia/Singapore: smooth and continuous reports use local 07:00 batch dates
+  ---
+  duration_ms: 27.24
+  type: 'test'
+  ...
+# Subtest: Australia/Perth: smooth and continuous reports use local 07:00 batch dates
+ok 27 - Australia/Perth: smooth and continuous reports use local 07:00 batch dates
+  ---
+  duration_ms: 27.9147
+  type: 'test'
+  ...
+# Subtest: Asia/Kathmandu: smooth and continuous reports use local 07:00 batch dates
+ok 28 - Asia/Kathmandu: smooth and continuous reports use local 07:00 batch dates
+  ---
+  duration_ms: 30.1627
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: supplied December batch respects the report's record-selection contract
+ok 29 - Smooth_BP_Data.vue: supplied December batch respects the report's record-selection contract
+  ---
+  duration_ms: 30.3718
+  type: 'test'
+  ...
+# Subtest: Report.vue: supplied December batch respects the report's record-selection contract
+ok 30 - Report.vue: supplied December batch respects the report's record-selection contract
+  ---
+  duration_ms: 9.9601
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: supplied December batch respects the report's record-selection contract
+ok 31 - dtyulanya.vue: supplied December batch respects the report's record-selection contract
+  ---
+  duration_ms: 6.809
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: supplied Beijing batch localizes once and refreshes after a phone timezone change
+ok 32 - Smooth_BP_Data.vue: supplied Beijing batch localizes once and refreshes after a phone timezone change
+  ---
+  duration_ms: 12.3864
+  type: 'test'
+  ...
+# Subtest: Report.vue: supplied Beijing batch localizes once and refreshes after a phone timezone change
+ok 33 - Report.vue: supplied Beijing batch localizes once and refreshes after a phone timezone change
+  ---
+  duration_ms: 9.722
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: supplied Beijing batch localizes once and refreshes after a phone timezone change
+ok 34 - dtyulanya.vue: supplied Beijing batch localizes once and refreshes after a phone timezone change
+  ---
+  duration_ms: 7.5483
+  type: 'test'
+  ...
+# Subtest: smooth report uses one ready batch for its two calendar days, preserving seconds
+ok 35 - smooth report uses one ready batch for its two calendar days, preserving seconds
+  ---
+  duration_ms: 5.1551
+  type: 'test'
+  ...
+# Subtest: smooth report preserves different raw values even when kPa rounding makes them look identical
+ok 36 - smooth report preserves different raw values even when kPa rounding makes them look identical
+  ---
+  duration_ms: 6.274
+  type: 'test'
+  ...
+# Subtest: smooth detail shows the phone-local day and full seconds within its report window
+ok 37 - smooth detail shows the phone-local day and full seconds within its report window
+  ---
+  duration_ms: 4.1147
+  type: 'test'
+  ...
+# Subtest: Report.vue: details and PDF localize all valid API readings
+ok 38 - Report.vue: details and PDF localize all valid API readings
+  ---
+  duration_ms: 5.0714
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: details and PDF localize all valid API readings
+ok 39 - dtyulanya.vue: details and PDF localize all valid API readings
+  ---
+  duration_ms: 7.2031
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: an empty batch stays on the selected date and refresh can retrieve new readings
+ok 40 - Smooth_BP_Data.vue: an empty batch stays on the selected date and refresh can retrieve new readings
+  ---
+  duration_ms: 4.1783
+  type: 'test'
+  ...
+# Subtest: Report.vue: an empty batch stays on the selected date and refresh can retrieve new readings
+ok 41 - Report.vue: an empty batch stays on the selected date and refresh can retrieve new readings
+  ---
+  duration_ms: 7.6269
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: an empty batch stays on the selected date and refresh can retrieve new readings
+ok 42 - dtyulanya.vue: an empty batch stays on the selected date and refresh can retrieve new readings
+  ---
+  duration_ms: 6.7774
+  type: 'test'
+  ...
+# Subtest: Report.vue: selected historical date keeps its resolved batch without trimming returned records
+ok 43 - Report.vue: selected historical date keeps its resolved batch without trimming returned records
+  ---
+  duration_ms: 4.4183
+  type: 'test'
+  ...
+# Subtest: Report.vue: a selected-calendar change invalidates responses even when both dates resolve to the same batch
+ok 44 - Report.vue: a selected-calendar change invalidates responses even when both dates resolve to the same batch
+  ---
+  duration_ms: 8.4992
+  type: 'test'
+  ...
+# Subtest: Report.vue: chart, detail, base statistics and PDF use the same complete set of API records
+ok 45 - Report.vue: chart, detail, base statistics and PDF use the same complete set of API records
+  ---
+  duration_ms: 6.7384
+  type: 'test'
+  ...
+# Subtest: Report.vue: repeated autumn clocks retain separate instants and match chart/table order
+ok 46 - Report.vue: repeated autumn clocks retain separate instants and match chart/table order
+  ---
+  duration_ms: 5.1107
+  type: 'test'
+  ...
+# Subtest: Report.vue: a multi-month period uses one batch and can retry a failed request
+ok 47 - Report.vue: a multi-month period uses one batch and can retry a failed request
+  ---
+  duration_ms: 10.0854
+  type: 'test'
+  ...
+# Subtest: Report.vue: account change discards pending batches and stops queued work
+ok 48 - Report.vue: account change discards pending batches and stops queued work
+  ---
+  duration_ms: 5.1768
+  type: 'test'
+  ...
+# Subtest: Report.vue: timezone change discards pending batches and stops queued work
+ok 49 - Report.vue: timezone change discards pending batches and stops queued work
+  ---
+  duration_ms: 7.9112
+  type: 'test'
+  ...
+# Subtest: Report.vue: period change discards pending batches and stops queued work
+ok 50 - Report.vue: period change discards pending batches and stops queued work
+  ---
+  duration_ms: 5.2652
+  type: 'test'
+  ...
+# Subtest: Report.vue: date change discards pending batches and stops queued work
+ok 51 - Report.vue: date change discards pending batches and stops queued work
+  ---
+  duration_ms: 7.3014
+  type: 'test'
+  ...
+# Subtest: Report.vue: hide change discards pending batches and stops queued work
+ok 52 - Report.vue: hide change discards pending batches and stops queued work
+  ---
+  duration_ms: 8.5125
+  type: 'test'
+  ...
+# Subtest: Report.vue: empty refresh clears prior overseas values and advice
+ok 53 - Report.vue: empty refresh clears prior overseas values and advice
+  ---
+  duration_ms: 4.547
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: selected historical date keeps its resolved batch without trimming returned records
+ok 54 - dtyulanya.vue: selected historical date keeps its resolved batch without trimming returned records
+  ---
+  duration_ms: 8.1706
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: a selected-calendar change invalidates responses even when both dates resolve to the same batch
+ok 55 - dtyulanya.vue: a selected-calendar change invalidates responses even when both dates resolve to the same batch
+  ---
+  duration_ms: 3.6343
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: chart, detail, base statistics and PDF use the same complete set of API records
+ok 56 - dtyulanya.vue: chart, detail, base statistics and PDF use the same complete set of API records
+  ---
+  duration_ms: 7.7407
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: repeated autumn clocks retain separate instants and match chart/table order
+ok 57 - dtyulanya.vue: repeated autumn clocks retain separate instants and match chart/table order
+  ---
+  duration_ms: 8.5392
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: a multi-month period uses one batch and can retry a failed request
+ok 58 - dtyulanya.vue: a multi-month period uses one batch and can retry a failed request
+  ---
+  duration_ms: 6.6867
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: account change discards pending batches and stops queued work
+ok 59 - dtyulanya.vue: account change discards pending batches and stops queued work
+  ---
+  duration_ms: 5.4613
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: timezone change discards pending batches and stops queued work
+ok 60 - dtyulanya.vue: timezone change discards pending batches and stops queued work
+  ---
+  duration_ms: 4.0199
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: period change discards pending batches and stops queued work
+ok 61 - dtyulanya.vue: period change discards pending batches and stops queued work
+  ---
+  duration_ms: 4.1114
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: date change discards pending batches and stops queued work
+ok 62 - dtyulanya.vue: date change discards pending batches and stops queued work
+  ---
+  duration_ms: 6.0932
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: hide change discards pending batches and stops queued work
+ok 63 - dtyulanya.vue: hide change discards pending batches and stops queued work
+  ---
+  duration_ms: 3.9859
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: empty refresh clears prior overseas values and advice
+ok 64 - dtyulanya.vue: empty refresh clears prior overseas values and advice
+  ---
+  duration_ms: 2.7915
+  type: 'test'
+  ...
+# Subtest: continuous ranges retain batch boundaries and separate weight calendar boundaries including DST
+ok 65 - continuous ranges retain batch boundaries and separate weight calendar boundaries including DST
+  ---
+  duration_ms: 3.0391
+  type: 'test'
+  ...
+# Subtest: Report.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-11-30 07:00:00
+ok 66 - Report.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-11-30 07:00:00
+  ---
+  duration_ms: 6.6359
+  type: 'test'
+  ...
+# Subtest: Report.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-12-01 06:59:59
+ok 67 - Report.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-12-01 06:59:59
+  ---
+  duration_ms: 4.5526
+  type: 'test'
+  ...
+# Subtest: Report.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-11-30 07:00:00
+ok 68 - Report.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-11-30 07:00:00
+  ---
+  duration_ms: 4.8322
+  type: 'test'
+  ...
+# Subtest: Report.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-12-01 06:59:59
+ok 69 - Report.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-12-01 06:59:59
+  ---
+  duration_ms: 6.8187
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-11-30 07:00:00
+ok 70 - dtyulanya.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-11-30 07:00:00
+  ---
+  duration_ms: 4.3569
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-12-01 06:59:59
+ok 71 - dtyulanya.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-12-01 06:59:59
+  ---
+  duration_ms: 3.6357
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-11-30 07:00:00
+ok 72 - dtyulanya.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-11-30 07:00:00
+  ---
+  duration_ms: 6.7089
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-12-01 06:59:59
+ok 73 - dtyulanya.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-12-01 06:59:59
+  ---
+  duration_ms: 9.2406
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+ok 74 - hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 36.0033
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+ok 75 - day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 9.4556
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+ok 76 - Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 3.1423
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+ok 77 - Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 11.3975
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+ok 78 - dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 6.0566
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+ok 79 - hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 7.7488
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+ok 80 - day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 5.1337
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+ok 81 - Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 2.9227
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+ok 82 - Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 6.2566
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+ok 83 - dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 6.6118
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+ok 84 - hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 4.1493
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+ok 85 - day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 6.8488
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+ok 86 - Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 3.7569
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+ok 87 - Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 3.8527
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+ok 88 - dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 7.8595
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+ok 89 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 7.3754
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+ok 90 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 5.9533
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+ok 91 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 6.6498
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+ok 92 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 6.1713
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+ok 93 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 9.6037
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+ok 94 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 7.1097
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+ok 95 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 8.3894
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+ok 96 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 3.7896
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+ok 97 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 4.984
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+ok 98 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 10.003
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+ok 99 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 5.1076
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+ok 100 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 14.8699
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+ok 101 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 4.1495
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+ok 102 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 8.3724
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+ok 103 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 5.2754
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+ok 104 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+  ---
+  duration_ms: 4.4238
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+ok 105 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+  ---
+  duration_ms: 7.8291
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+ok 106 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+  ---
+  duration_ms: 2.7484
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+ok 107 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+  ---
+  duration_ms: 5.047
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+ok 108 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+  ---
+  duration_ms: 8.1168
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+ok 109 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+  ---
+  duration_ms: 3.7533
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+ok 110 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+  ---
+  duration_ms: 4.6373
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+ok 111 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+  ---
+  duration_ms: 6.036
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+ok 112 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+  ---
+  duration_ms: 7.6204
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+ok 113 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+  ---
+  duration_ms: 13.2941
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+ok 114 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+  ---
+  duration_ms: 6.3079
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+ok 115 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+  ---
+  duration_ms: 8.1009
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+ok 116 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+  ---
+  duration_ms: 3.4947
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+ok 117 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+  ---
+  duration_ms: 5.1668
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+ok 118 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+  ---
+  duration_ms: 9.0417
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 06:59:59 despite stale WebView
+ok 119 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 06:59:59 despite stale WebView
+  ---
+  duration_ms: 4.0462
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 06:59:59 despite stale WebView
+ok 120 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 06:59:59 despite stale WebView
+  ---
+  duration_ms: 6.8684
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 06:59:59 despite stale WebView
+ok 121 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 06:59:59 despite stale WebView
+  ---
+  duration_ms: 4.8205
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 06:59:59 despite stale WebView
+ok 122 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 06:59:59 despite stale WebView
+  ---
+  duration_ms: 6.9802
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 06:59:59 despite stale WebView
+ok 123 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 06:59:59 despite stale WebView
+  ---
+  duration_ms: 10.0595
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:00 despite stale WebView
+ok 124 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:00 despite stale WebView
+  ---
+  duration_ms: 4.5855
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:00 despite stale WebView
+ok 125 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:00 despite stale WebView
+  ---
+  duration_ms: 6.638
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:00 despite stale WebView
+ok 126 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:00 despite stale WebView
+  ---
+  duration_ms: 5.1309
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:00 despite stale WebView
+ok 127 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:00 despite stale WebView
+  ---
+  duration_ms: 4.4195
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:00 despite stale WebView
+ok 128 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:00 despite stale WebView
+  ---
+  duration_ms: 6.8396
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:01 despite stale WebView
+ok 129 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:01 despite stale WebView
+  ---
+  duration_ms: 4.09
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:01 despite stale WebView
+ok 130 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:01 despite stale WebView
+  ---
+  duration_ms: 3.5747
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:01 despite stale WebView
+ok 131 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:01 despite stale WebView
+  ---
+  duration_ms: 2.5295
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:01 despite stale WebView
+ok 132 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:01 despite stale WebView
+  ---
+  duration_ms: 7.6889
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:01 despite stale WebView
+ok 133 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-31 07:00:01 despite stale WebView
+  ---
+  duration_ms: 4.2394
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 06:59:59 despite stale WebView
+ok 134 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 06:59:59 despite stale WebView
+  ---
+  duration_ms: 4.3153
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 06:59:59 despite stale WebView
+ok 135 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 06:59:59 despite stale WebView
+  ---
+  duration_ms: 6.9203
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 06:59:59 despite stale WebView
+ok 136 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 06:59:59 despite stale WebView
+  ---
+  duration_ms: 3.9847
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 06:59:59 despite stale WebView
+ok 137 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 06:59:59 despite stale WebView
+  ---
+  duration_ms: 3.8974
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 06:59:59 despite stale WebView
+ok 138 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 06:59:59 despite stale WebView
+  ---
+  duration_ms: 4.4466
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:00 despite stale WebView
+ok 139 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:00 despite stale WebView
+  ---
+  duration_ms: 6.229
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:00 despite stale WebView
+ok 140 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:00 despite stale WebView
+  ---
+  duration_ms: 3.5238
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:00 despite stale WebView
+ok 141 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:00 despite stale WebView
+  ---
+  duration_ms: 2.3365
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:00 despite stale WebView
+ok 142 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:00 despite stale WebView
+  ---
+  duration_ms: 3.8291
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:00 despite stale WebView
+ok 143 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:00 despite stale WebView
+  ---
+  duration_ms: 4.7846
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:01 despite stale WebView
+ok 144 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:01 despite stale WebView
+  ---
+  duration_ms: 4.0901
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:01 despite stale WebView
+ok 145 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:01 despite stale WebView
+  ---
+  duration_ms: 4.7025
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:01 despite stale WebView
+ok 146 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:01 despite stale WebView
+  ---
+  duration_ms: 3.999
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:01 despite stale WebView
+ok 147 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:01 despite stale WebView
+  ---
+  duration_ms: 5.535
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:01 despite stale WebView
+ok 148 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-03-08 07:00:01 despite stale WebView
+  ---
+  duration_ms: 4.3655
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 06:59:59 despite stale WebView
+ok 149 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 2.9542
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 06:59:59 despite stale WebView
+ok 150 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 3.2547
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 06:59:59 despite stale WebView
+ok 151 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 2.7787
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 06:59:59 despite stale WebView
+ok 152 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 5.6223
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 06:59:59 despite stale WebView
+ok 153 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 3.7128
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:00 despite stale WebView
+ok 154 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 2.9012
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:00 despite stale WebView
+ok 155 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 3.4512
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:00 despite stale WebView
+ok 156 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 5.7937
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:00 despite stale WebView
+ok 157 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 4.9145
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:00 despite stale WebView
+ok 158 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 4.0664
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:01 despite stale WebView
+ok 159 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 5.3146
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:01 despite stale WebView
+ok 160 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 3.7697
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:01 despite stale WebView
+ok 161 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 2.3291
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:01 despite stale WebView
+ok 162 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 3.8834
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:01 despite stale WebView
+ok 163 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 4.0684
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 06:59:59 despite stale WebView
+ok 164 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 06:59:59 despite stale WebView
+  ---
+  duration_ms: 5.4561
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 06:59:59 despite stale WebView
+ok 165 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 06:59:59 despite stale WebView
+  ---
+  duration_ms: 4.1391
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 06:59:59 despite stale WebView
+ok 166 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 06:59:59 despite stale WebView
+  ---
+  duration_ms: 2.5949
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 06:59:59 despite stale WebView
+ok 167 - Report.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 06:59:59 despite stale WebView
+  ---
+  duration_ms: 7.7024
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 06:59:59 despite stale WebView
+ok 168 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 06:59:59 despite stale WebView
+  ---
+  duration_ms: 5.2579
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:00 despite stale WebView
+ok 169 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:00 despite stale WebView
+  ---
+  duration_ms: 3.1602
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:00 despite stale WebView
+ok 170 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:00 despite stale WebView
+  ---
+  duration_ms: 4.8666
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:00 despite stale WebView
+ok 171 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:00 despite stale WebView
+  ---
+  duration_ms: 3.9142
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:00 despite stale WebView
+ok 172 - Report.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:00 despite stale WebView
+  ---
+  duration_ms: 3.8563
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:00 despite stale WebView
+ok 173 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:00 despite stale WebView
+  ---
+  duration_ms: 3.7388
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:01 despite stale WebView
+ok 174 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:01 despite stale WebView
+  ---
+  duration_ms: 3.9976
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:01 despite stale WebView
+ok 175 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:01 despite stale WebView
+  ---
+  duration_ms: 5.2459
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:01 despite stale WebView
+ok 176 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:01 despite stale WebView
+  ---
+  duration_ms: 2.551
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:01 despite stale WebView
+ok 177 - Report.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:01 despite stale WebView
+  ---
+  duration_ms: 3.7704
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:01 despite stale WebView
+ok 178 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2028-02-29 07:00:01 despite stale WebView
+  ---
+  duration_ms: 8.5938
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: timezone event updates the outgoing batch without restarting the app
+ok 179 - hour_monitoring_report_24.vue: timezone event updates the outgoing batch without restarting the app
+  ---
+  duration_ms: 3.434
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: timezone event updates the outgoing batch without restarting the app
+ok 180 - day_monitoring_report_7.vue: timezone event updates the outgoing batch without restarting the app
+  ---
+  duration_ms: 3.1744
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: timezone event updates the outgoing batch without restarting the app
+ok 181 - Smooth_BP_Data.vue: timezone event updates the outgoing batch without restarting the app
+  ---
+  duration_ms: 2.3973
+  type: 'test'
+  ...
+# Subtest: Report.vue: timezone event updates the outgoing batch without restarting the app
+ok 182 - Report.vue: timezone event updates the outgoing batch without restarting the app
+  ---
+  duration_ms: 5.5301
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: timezone event updates the outgoing batch without restarting the app
+ok 183 - dtyulanya.vue: timezone event updates the outgoing batch without restarting the app
+  ---
+  duration_ms: 4.9534
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: native report clock in Asia/Shanghai, WebView Asia/Shanghai
+ok 184 - Smooth_BP_Data.vue: native report clock in Asia/Shanghai, WebView Asia/Shanghai
+  ---
+  duration_ms: 2.991
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: native report clock in Asia/Shanghai, WebView Asia/Shanghai
+ok 185 - day_monitoring_report_7.vue: native report clock in Asia/Shanghai, WebView Asia/Shanghai
+  ---
+  duration_ms: 3.703
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: native report clock in America/Los_Angeles, WebView America/Los_Angeles
+ok 186 - Smooth_BP_Data.vue: native report clock in America/Los_Angeles, WebView America/Los_Angeles
+  ---
+  duration_ms: 4.6902
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: native report clock in America/Los_Angeles, WebView America/Los_Angeles
+ok 187 - day_monitoring_report_7.vue: native report clock in America/Los_Angeles, WebView America/Los_Angeles
+  ---
+  duration_ms: 4.716
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: native report clock in America/Los_Angeles, WebView Asia/Shanghai
+ok 188 - Smooth_BP_Data.vue: native report clock in America/Los_Angeles, WebView Asia/Shanghai
+  ---
+  duration_ms: 2.5844
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: native report clock in America/Los_Angeles, WebView Asia/Shanghai
+ok 189 - day_monitoring_report_7.vue: native report clock in America/Los_Angeles, WebView Asia/Shanghai
+  ---
+  duration_ms: 3.6627
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: native report clock in Asia/Shanghai, WebView America/Los_Angeles
+ok 190 - Smooth_BP_Data.vue: native report clock in Asia/Shanghai, WebView America/Los_Angeles
+  ---
+  duration_ms: 2.5979
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: native report clock in Asia/Shanghai, WebView America/Los_Angeles
+ok 191 - day_monitoring_report_7.vue: native report clock in Asia/Shanghai, WebView America/Los_Angeles
+  ---
+  duration_ms: 5.8164
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: native report clock in Asia/Kathmandu, WebView Asia/Shanghai
+ok 192 - Smooth_BP_Data.vue: native report clock in Asia/Kathmandu, WebView Asia/Shanghai
+  ---
+  duration_ms: 2.7446
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: native report clock in Asia/Kathmandu, WebView Asia/Shanghai
+ok 193 - day_monitoring_report_7.vue: native report clock in Asia/Kathmandu, WebView Asia/Shanghai
+  ---
+  duration_ms: 3.6686
+  type: 'test'
+  ...
+# Subtest: smooth report freezes dates across midnight and refreshes on a timezone event
+ok 194 - smooth report freezes dates across midnight and refreshes on a timezone event
+  ---
+  duration_ms: 8.6792
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: old detail/failed requests cannot replace refreshed data
+ok 195 - Smooth_BP_Data.vue: old detail/failed requests cannot replace refreshed data
+  ---
+  duration_ms: 5.3396
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: old detail/failed requests cannot replace refreshed data
+ok 196 - day_monitoring_report_7.vue: old detail/failed requests cannot replace refreshed data
+  ---
+  duration_ms: 6.3546
+  type: 'test'
+  ...
+# Subtest: 7-day trend keeps API dates and query clocks after a timezone switch and ignores old responses
+ok 197 - 7-day trend keeps API dates and query clocks after a timezone switch and ignores old responses
+  ---
+  duration_ms: 7.7664
+  type: 'test'
+  ...
+# Subtest: Report.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work
+ok 198 - Report.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work
+  ---
+  duration_ms: 4.5881
+  type: 'test'
+  ...
+# Subtest: Report.vue: report weight queries preserve API clocks in every phone zone
+ok 199 - Report.vue: report weight queries preserve API clocks in every phone zone
+  ---
+  duration_ms: 14.2157
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work
+ok 200 - dtyulanya.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work
+  ---
+  duration_ms: 11.639
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: report weight queries preserve API clocks in every phone zone
+ok 201 - dtyulanya.vue: report weight queries preserve API clocks in every phone zone
+  ---
+  duration_ms: 11.7525
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: account change or leaving a page rejects pending report data
+ok 202 - Smooth_BP_Data.vue: account change or leaving a page rejects pending report data
+  ---
+  duration_ms: 5.333
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: account change or leaving a page rejects pending report data
+ok 203 - day_monitoring_report_7.vue: account change or leaving a page rejects pending report data
+  ---
+  duration_ms: 5.8958
+  type: 'test'
+  ...
+# Subtest: Report.vue: account change or leaving a page rejects pending report data
+ok 204 - Report.vue: account change or leaving a page rejects pending report data
+  ---
+  duration_ms: 4.7765
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: account change or leaving a page rejects pending report data
+ok 205 - dtyulanya.vue: account change or leaving a page rejects pending report data
+  ---
+  duration_ms: 5.9098
+  type: 'test'
+  ...
+# Subtest: report date follows native timezone changes with a WebView cached in Asia/Shanghai
+ok 206 - report date follows native timezone changes with a WebView cached in Asia/Shanghai
+  ---
+  duration_ms: 3.8432
+  type: 'test'
+  ...
+# Subtest: report date follows native timezone changes with a WebView cached in America/Los_Angeles
+ok 207 - report date follows native timezone changes with a WebView cached in America/Los_Angeles
+  ---
+  duration_ms: 2.1697
+  type: 'test'
+  ...
+# Subtest: report date refreshes after a timezone event was missed in the background and cleans up listeners
+ok 208 - report date refreshes after a timezone event was missed in the background and cleans up listeners
+  ---
+  duration_ms: 1.7722
+  type: 'test'
+  ...
+# Subtest: report date refresh preserves a manually selected calendar day and the other form fields
+ok 209 - report date refresh preserves a manually selected calendar day and the other form fields
+  ---
+  duration_ms: 2.0662
+  type: 'test'
+  ...
+# Subtest: the default report date advances on returning after local midnight while keeping the 07:00 batch rule
+ok 210 - the default report date advances on returning after local midnight while keeping the 07:00 batch rule
+  ---
+  duration_ms: 2.269
+  type: 'test'
+  ...
+# Subtest: confirming before the timezone event arrives updates the displayed date and navigation together
+ok 211 - confirming before the timezone event arrives updates the displayed date and navigation together
+  ---
+  duration_ms: 2.2437
+  type: 'test'
+  ...
+# Subtest: the iOS date picker limit follows the native timezone and clamps a formerly valid manual date
+ok 212 - the iOS date picker limit follows the native timezone and clamps a formerly valid manual date
+  ---
+  duration_ms: 2.3459
+  type: 'test'
+  ...
+# Subtest: Report.vue: original selected date recomputes its batch after a timezone change
+ok 213 - Report.vue: original selected date recomputes its batch after a timezone change
+  ---
+  duration_ms: 4.1985
+  type: 'test'
+  ...
+# Subtest: Report.vue: the selected day stays displayed across 07:00 while its batch updates exactly once
+ok 214 - Report.vue: the selected day stays displayed across 07:00 while its batch updates exactly once
+  ---
+  duration_ms: 3.8536
+  type: 'test'
+  ...
+# Subtest: Report.vue: legacy batch-only links are not converted for a second time
+ok 215 - Report.vue: legacy batch-only links are not converted for a second time
+  ---
+  duration_ms: 2.9893
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: original selected date recomputes its batch after a timezone change
+ok 216 - dtyulanya.vue: original selected date recomputes its batch after a timezone change
+  ---
+  duration_ms: 4.8573
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: the selected day stays displayed across 07:00 while its batch updates exactly once
+ok 217 - dtyulanya.vue: the selected day stays displayed across 07:00 while its batch updates exactly once
+  ---
+  duration_ms: 4.4771
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: legacy batch-only links are not converted for a second time
+ok 218 - dtyulanya.vue: legacy batch-only links are not converted for a second time
+  ---
+  duration_ms: 2.3565
+  type: 'test'
+  ...
+# Subtest: Report.vue: only native local today at/after 07:00 is blue in Asia/Shanghai
+ok 219 - Report.vue: only native local today at/after 07:00 is blue in Asia/Shanghai
+  ---
+  duration_ms: 3.6957
+  type: 'test'
+  ...
+# Subtest: Report.vue: only native local today at/after 07:00 is blue in America/Los_Angeles
+ok 220 - Report.vue: only native local today at/after 07:00 is blue in America/Los_Angeles
+  ---
+  duration_ms: 3.7081
+  type: 'test'
+  ...
+# Subtest: Report.vue: highlight compares localized clocks with the phone current date
+ok 221 - Report.vue: highlight compares localized clocks with the phone current date
+  ---
+  duration_ms: 4.6182
+  type: 'test'
+  ...
+# Subtest: Report.vue: rebuilding after local midnight removes yesterday blue marks
+ok 222 - Report.vue: rebuilding after local midnight removes yesterday blue marks
+  ---
+  duration_ms: 3.2223
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: only native local today at/after 07:00 is blue in Asia/Shanghai
+ok 223 - dtyulanya.vue: only native local today at/after 07:00 is blue in Asia/Shanghai
+  ---
+  duration_ms: 5.5058
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: only native local today at/after 07:00 is blue in America/Los_Angeles
+ok 224 - dtyulanya.vue: only native local today at/after 07:00 is blue in America/Los_Angeles
+  ---
+  duration_ms: 5.0761
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: highlight compares localized clocks with the phone current date
+ok 225 - dtyulanya.vue: highlight compares localized clocks with the phone current date
+  ---
+  duration_ms: 3.3718
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: rebuilding after local midnight removes yesterday blue marks
+ok 226 - dtyulanya.vue: rebuilding after local midnight removes yesterday blue marks
+  ---
+  duration_ms: 2.2812
+  type: 'test'
+  ...
+1..226
+# tests 226
+# suites 0
+# pass 226
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 950.2971

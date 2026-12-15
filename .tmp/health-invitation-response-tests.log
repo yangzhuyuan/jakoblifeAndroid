@@ -1,0 +1,24 @@
+✔ literal translation keys used by app pages/components exist in both added languages (45.9438ms)
+✔ system language variants map to all four supported dictionaries (0.4046ms)
+✔ ar covers every existing key and preserves interpolation arguments (3.5401ms)
+✔ ar has both packaged banners and framework registration (1.8589ms)
+✔ es covers every existing key and preserves interpolation arguments (3.1425ms)
+✔ es has both packaged banners and framework registration (1.9079ms)
+✔ Chinese and English keep the original banner paths (0.1756ms)
+✔ Arabic direction preserves root handlers/styles and restores cached roots for other languages (0.2832ms)
+✔ standalone charts/components keep their existing renderer (0.1395ms)
+✔ legacy bilingual branches keep their exact supplied text (0.2613ms)
+✔ opening an invitation displays its metrics without submitting any response (2.6823ms)
+✔ accept sends the complete invitation metrics and ignores any old selection state (1.2929ms)
+✔ reject sends no metrics and returns to the message list (0.8435ms)
+✔ rapid actions submit once; a failed response can be retried with the full metrics (0.985ms)
+✔ expired, handled, invalid and other-account invitations cannot submit responses (4.0987ms)
+✔ recipient view has no metric selection controls and uses the requested copy (0.2903ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 141.3283

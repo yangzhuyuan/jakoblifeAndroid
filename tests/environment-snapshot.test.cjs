@@ -117,8 +117,8 @@ test('timezone and daylight saving offset changes still trigger one report', asy
     await h.page.syncEnvironmentSnapshot();
     await h.page.syncEnvironmentSnapshot();
     assert.equal(h.state.reports.length, 1);
-    const diagnostic = h.state.logs.find(log => log[0] === '[Environment] 环境变化字段');
-    assert.ok(JSON.parse(diagnostic[1]).some(diff => diff.field === 'utcOffsetMinutes'));
+    assert.equal(h.state.reports[0].data.utcOffsetMinutes, change.offset);
+    assert.equal(h.state.reports[0].data.ianaTimezoneId, change.timezone || 'Asia/Shanghai');
   }
 });
 

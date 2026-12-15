@@ -1,6 +1,6 @@
 {
-  "beforeSha256": "9eb450e93518562c50e1a9b118963100856d441ab391556d3bc1695b475b01a0",
-  "afterSha256": "bc79b93f7160e286866645ebb48d75c2d924c63fbba8c3e5ae6b992ba17b58cf",
+  "beforeSha256": "bc79b93f7160e286866645ebb48d75c2d924c63fbba8c3e5ae6b992ba17b58cf",
+  "afterSha256": "56f73b07b0fb159cb26a12b503f02375e92364bc3821842ea63063ca8b5fabd5",
   "replacedClasses": [
     "com/jakob/bpreader/JakobBPModule.class",
     "com/jakob/bpreader/live/LiveScanActivity$1.class",

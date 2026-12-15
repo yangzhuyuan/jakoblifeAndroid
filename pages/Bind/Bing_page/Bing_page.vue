@@ -94,10 +94,10 @@
 				return lan === 'zh-Hans' || lan === 'zh-Hant'
 			},
 			zkModelTitle() {
-				return this.isZhLocale ? '选择型号' : 'Select Model'
+				return this.$localeText('选择型号', this.isZhLocale ? '选择型号' : 'Select Model')
 			},
 			zkCancelText() {
-				return this.isZhLocale ? '取消' : 'Cancel'
+				return this.$localeText('取消', this.isZhLocale ? '取消' : 'Cancel')
 			},
 			zkModelOptions() {
 				if (this.isZhLocale) {

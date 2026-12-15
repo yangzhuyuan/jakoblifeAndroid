@@ -1,0 +1,4396 @@
+TAP version 13
+# Subtest: camera: recognition does not open editor and submits mmHg once after 10 seconds
+ok 1 - camera: recognition does not open editor and submits mmHg once after 10 seconds
+  ---
+  duration_ms: 27.9914
+  type: 'test'
+  ...
+# Subtest: album: recognition does not open editor and submits mmHg once after 10 seconds
+ok 2 - album: recognition does not open editor and submits mmHg once after 10 seconds
+  ---
+  duration_ms: 13.0665
+  type: 'test'
+  ...
+# Subtest: live: recognition does not open editor and submits mmHg once after 10 seconds
+ok 3 - live: recognition does not open editor and submits mmHg once after 10 seconds
+  ---
+  duration_ms: 8.5579
+  type: 'test'
+  ...
+# Subtest: live: countdown and in-flight reporting block all capture entries until success
+ok 4 - live: countdown and in-flight reporting block all capture entries until success
+  ---
+  duration_ms: 9.0498
+  type: 'test'
+  ...
+# Subtest: live: review remains editable while capture is locked, and success restores live
+ok 5 - live: review remains editable while capture is locked, and success restores live
+  ---
+  duration_ms: 10.9986
+  type: 'test'
+  ...
+# Subtest: live: review remains editable while capture is locked, and success restores camera
+ok 6 - live: review remains editable while capture is locked, and success restores camera
+  ---
+  duration_ms: 6.1553
+  type: 'test'
+  ...
+# Subtest: live: review remains editable while capture is locked, and success restores album
+ok 7 - live: review remains editable while capture is locked, and success restores album
+  ---
+  duration_ms: 11.3745
+  type: 'test'
+  ...
+# Subtest: live: failed reporting keeps capture locked while manual review and retry remain available
+ok 8 - live: failed reporting keeps capture locked while manual review and retry remain available
+  ---
+  duration_ms: 8.871
+  type: 'test'
+  ...
+# Subtest: live: capture lock survives backgrounding but does not lock invalid results that never started a countdown
+ok 9 - live: capture lock survives backgrounding but does not lock invalid results that never started a countdown
+  ---
+  duration_ms: 12.6898
+  type: 'test'
+  ...
+# Subtest: camera: countdown and in-flight reporting block all capture entries until success
+ok 10 - camera: countdown and in-flight reporting block all capture entries until success
+  ---
+  duration_ms: 8.3302
+  type: 'test'
+  ...
+# Subtest: camera: review remains editable while capture is locked, and success restores live
+ok 11 - camera: review remains editable while capture is locked, and success restores live
+  ---
+  duration_ms: 9.5544
+  type: 'test'
+  ...
+# Subtest: camera: review remains editable while capture is locked, and success restores camera
+ok 12 - camera: review remains editable while capture is locked, and success restores camera
+  ---
+  duration_ms: 13.4378
+  type: 'test'
+  ...
+# Subtest: camera: review remains editable while capture is locked, and success restores album
+ok 13 - camera: review remains editable while capture is locked, and success restores album
+  ---
+  duration_ms: 9.0263
+  type: 'test'
+  ...
+# Subtest: camera: failed reporting keeps capture locked while manual review and retry remain available
+ok 14 - camera: failed reporting keeps capture locked while manual review and retry remain available
+  ---
+  duration_ms: 7.8572
+  type: 'test'
+  ...
+# Subtest: camera: capture lock survives backgrounding but does not lock invalid results that never started a countdown
+ok 15 - camera: capture lock survives backgrounding but does not lock invalid results that never started a countdown
+  ---
+  duration_ms: 12.4048
+  type: 'test'
+  ...
+# Subtest: album: countdown and in-flight reporting block all capture entries until success
+ok 16 - album: countdown and in-flight reporting block all capture entries until success
+  ---
+  duration_ms: 13.2065
+  type: 'test'
+  ...
+# Subtest: album: review remains editable while capture is locked, and success restores live
+ok 17 - album: review remains editable while capture is locked, and success restores live
+  ---
+  duration_ms: 8.9413
+  type: 'test'
+  ...
+# Subtest: album: review remains editable while capture is locked, and success restores camera
+ok 18 - album: review remains editable while capture is locked, and success restores camera
+  ---
+  duration_ms: 9.5793
+  type: 'test'
+  ...
+# Subtest: album: review remains editable while capture is locked, and success restores album
+ok 19 - album: review remains editable while capture is locked, and success restores album
+  ---
+  duration_ms: 12.0342
+  type: 'test'
+  ...
+# Subtest: album: failed reporting keeps capture locked while manual review and retry remain available
+ok 20 - album: failed reporting keeps capture locked while manual review and retry remain available
+  ---
+  duration_ms: 9.112
+  type: 'test'
+  ...
+# Subtest: album: capture lock survives backgrounding but does not lock invalid results that never started a countdown
+ok 21 - album: capture lock survives backgrounding but does not lock invalid results that never started a countdown
+  ---
+  duration_ms: 12.5446
+  type: 'test'
+  ...
+# Subtest: camera: failed, unreadable or timed-out recognition permits every capture entry again
+ok 22 - camera: failed, unreadable or timed-out recognition permits every capture entry again
+  ---
+  duration_ms: 62.7075
+  type: 'test'
+  ...
+# Subtest: camera: cancelled selection permits retry without locking capture entries
+ok 23 - camera: cancelled selection permits retry without locking capture entries
+  ---
+  duration_ms: 9.087
+  type: 'test'
+  ...
+# Subtest: album: failed, unreadable or timed-out recognition permits every capture entry again
+ok 24 - album: failed, unreadable or timed-out recognition permits every capture entry again
+  ---
+  duration_ms: 82.6304
+  type: 'test'
+  ...
+# Subtest: album: cancelled selection permits retry without locking capture entries
+ok 25 - album: cancelled selection permits retry without locking capture entries
+  ---
+  duration_ms: 9.3382
+  type: 'test'
+  ...
+# Subtest: editing pauses the countdown; closing resumes its remaining time with the edited readings
+ok 26 - editing pauses the countdown; closing resumes its remaining time with the edited readings
+  ---
+  duration_ms: 9.1827
+  type: 'test'
+  ...
+# Subtest: confirming in the editor submits immediately and prevents countdown or duplicate submissions while pending
+ok 27 - confirming in the editor submits immediately and prevents countdown or duplicate submissions while pending
+  ---
+  duration_ms: 21.4331
+  type: 'test'
+  ...
+# Subtest: camera: cancel, X, popup close and back all resume once from the paused countdown
+ok 28 - camera: cancel, X, popup close and back all resume once from the paused countdown
+  ---
+  duration_ms: 26.3608
+  type: 'test'
+  ...
+# Subtest: live: cancel, X, popup close and back all resume once from the paused countdown
+ok 29 - live: cancel, X, popup close and back all resume once from the paused countdown
+  ---
+  duration_ms: 26.6819
+  type: 'test'
+  ...
+# Subtest: editor countdown stays paused in the background and cannot resume after unload or with invalid edits
+ok 30 - editor countdown stays paused in the background and cannot resume after unload or with invalid edits
+  ---
+  duration_ms: 22.1314
+  type: 'test'
+  ...
+# Subtest: saving photo does not restart countdown or prevent report while saving
+ok 31 - saving photo does not restart countdown or prevent report while saving
+  ---
+  duration_ms: 22.1855
+  type: 'test'
+  ...
+# Subtest: after successful reporting a new photo starts a fresh timer and ignores old plugin callbacks
+ok 32 - after successful reporting a new photo starts a fresh timer and ignores old plugin callbacks
+  ---
+  duration_ms: 11.2988
+  type: 'test'
+  ...
+# Subtest: after reporting, retaking a photo with recognized mmHg starts a full countdown for the new readings
+ok 33 - after reporting, retaking a photo with recognized mmHg starts a full countdown for the new readings
+  ---
+  duration_ms: 16.3784
+  type: 'test'
+  ...
+# Subtest: after reporting, retaking a photo with recognized kPa starts a full countdown for the new readings
+ok 34 - after reporting, retaking a photo with recognized kPa starts a full countdown for the new readings
+  ---
+  duration_ms: 16.4429
+  type: 'test'
+  ...
+# Subtest: after reporting, retaking a photo with unknown unit below 30 starts a full countdown for the new readings
+ok 35 - after reporting, retaking a photo with unknown unit below 30 starts a full countdown for the new readings
+  ---
+  duration_ms: 17.5872
+  type: 'test'
+  ...
+# Subtest: after reporting, retaking a photo with unknown unit above 30 starts a full countdown for the new readings
+ok 36 - after reporting, retaking a photo with unknown unit above 30 starts a full countdown for the new readings
+  ---
+  duration_ms: 24.2214
+  type: 'test'
+  ...
+# Subtest: hidden or unloaded pages never auto-submit; returning gives a fresh 10 seconds
+ok 37 - hidden or unloaded pages never auto-submit; returning gives a fresh 10 seconds
+  ---
+  duration_ms: 38.6483
+  type: 'test'
+  ...
+# Subtest: camera: invalid readings remain editable without countdown or automatic popup
+ok 38 - camera: invalid readings remain editable without countdown or automatic popup
+  ---
+  duration_ms: 9.6563
+  type: 'test'
+  ...
+# Subtest: live: invalid readings remain editable without countdown or automatic popup
+ok 39 - live: invalid readings remain editable without countdown or automatic popup
+  ---
+  duration_ms: 10.4541
+  type: 'test'
+  ...
+# Subtest: manually confirmed kPa values still convert to mmHg exactly once
+ok 40 - manually confirmed kPa values still convert to mmHg exactly once
+  ---
+  duration_ms: 13.0363
+  type: 'test'
+  ...
+# Subtest: camera: failed auto-report does not retry by itself; manual retry remains available
+ok 41 - camera: failed auto-report does not retry by itself; manual retry remains available
+  ---
+  duration_ms: 12.0945
+  type: 'test'
+  ...
+# Subtest: live: failed auto-report does not retry by itself; manual retry remains available
+ok 42 - live: failed auto-report does not retry by itself; manual retry remains available
+  ---
+  duration_ms: 7.4642
+  type: 'test'
+  ...
+# Subtest: changed form and failed callbacks stop automatic submission; recognition errors release capture entries
+ok 43 - changed form and failed callbacks stop automatic submission; recognition errors release capture entries
+  ---
+  duration_ms: 27.7639
+  type: 'test'
+  ...
+# Subtest: recognized mmHg takes priority over a kPa display preference
+ok 44 - recognized mmHg takes priority over a kPa display preference
+  ---
+  duration_ms: 5.9767
+  type: 'test'
+  ...
+# Subtest: photo readings at the unit threshold still require explicit review instead of automatic submission
+ok 45 - photo readings at the unit threshold still require explicit review instead of automatic submission
+  ---
+  duration_ms: 18.5139
+  type: 'test'
+  ...
+# Subtest: scan=live entry opens native scanning; candidate waits for onShow then automatically reports without a popup
+ok 46 - scan=live entry opens native scanning; candidate waits for onShow then automatically reports without a popup
+  ---
+  duration_ms: 12.0147
+  type: 'test'
+  ...
+# Subtest: automatic live entry waits for both page and plugin readiness, and cancellation never reopens it
+ok 47 - automatic live entry waits for both page and plugin readiness, and cancellation never reopens it
+  ---
+  duration_ms: 11.8077
+  type: 'test'
+  ...
+# Subtest: ordinary BPReader entry does not auto-scan, and delayed plugin callbacks cannot open an unloaded page
+ok 48 - ordinary BPReader entry does not auto-scan, and delayed plugin callbacks cannot open an unloaded page
+  ---
+  duration_ms: 11.7657
+  type: 'test'
+  ...
+# Subtest: editing a live result pauses automatic upload and manual submission preserves the corrections
+ok 49 - editing a live result pauses automatic upload and manual submission preserves the corrections
+  ---
+  duration_ms: 7.8077
+  type: 'test'
+  ...
+# Subtest: native live entry requires runtime capability and accepts newer plugins with the same recognition core
+ok 50 - native live entry requires runtime capability and accepts newer plugins with the same recognition core
+  ---
+  duration_ms: 17.6944
+  type: 'test'
+  ...
+# Subtest: unknown units at the threshold or on different sides of it still require confirmation
+ok 51 - unknown units at the threshold or on different sides of it still require confirmation
+  ---
+  duration_ms: 31.8126
+  type: 'test'
+  ...
+# Subtest: live detected kPa: chooses the original unit, auto-reports once after 10 seconds and returns home
+ok 52 - live detected kPa: chooses the original unit, auto-reports once after 10 seconds and returns home
+  ---
+  duration_ms: 15.1368
+  type: 'test'
+  ...
+# Subtest: live detected mmHg below 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+ok 53 - live detected mmHg below 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+  ---
+  duration_ms: 16.6636
+  type: 'test'
+  ...
+# Subtest: live detected kPa above 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+ok 54 - live detected kPa above 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+  ---
+  duration_ms: 18.5912
+  type: 'test'
+  ...
+# Subtest: live unknown unit below 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+ok 55 - live unknown unit below 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+  ---
+  duration_ms: 16.771
+  type: 'test'
+  ...
+# Subtest: live unknown unit above 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+ok 56 - live unknown unit above 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+  ---
+  duration_ms: 10.3369
+  type: 'test'
+  ...
+# Subtest: editing an inferred live unit pauses the countdown and retains the raw digits for explicit confirmation
+ok 57 - editing an inferred live unit pauses the countdown and retains the raw digits for explicit confirmation
+  ---
+  duration_ms: 10.9017
+  type: 'test'
+  ...
+# Subtest: camera: review defaults unknown units from the original readings and preserves detected units
+ok 58 - camera: review defaults unknown units from the original readings and preserves detected units
+  ---
+  duration_ms: 24.3261
+  type: 'test'
+  ...
+# Subtest: live: review defaults unknown units from the original readings and preserves detected units
+ok 59 - live: review defaults unknown units from the original readings and preserves detected units
+  ---
+  duration_ms: 21.6817
+  type: 'test'
+  ...
+# Subtest: camera: default mmHg switches to kPa and back while upload retains the original mmHg readings
+ok 60 - camera: default mmHg switches to kPa and back while upload retains the original mmHg readings
+  ---
+  duration_ms: 28.2328
+  type: 'test'
+  ...
+# Subtest: camera: default kPa switches to mmHg and back without converting upload twice
+ok 61 - camera: default kPa switches to mmHg and back without converting upload twice
+  ---
+  duration_ms: 10.1137
+  type: 'test'
+  ...
+# Subtest: live: default mmHg switches to kPa and back while upload retains the original mmHg readings
+ok 62 - live: default mmHg switches to kPa and back while upload retains the original mmHg readings
+  ---
+  duration_ms: 8.5177
+  type: 'test'
+  ...
+# Subtest: live: default kPa switches to mmHg and back without converting upload twice
+ok 63 - live: default kPa switches to mmHg and back without converting upload twice
+  ---
+  duration_ms: 7.671
+  type: 'test'
+  ...
+# Subtest: editing converted display values uploads the edits instead of the cached original pressures
+ok 64 - editing converted display values uploads the edits instead of the cached original pressures
+  ---
+  duration_ms: 4.0079
+  type: 'test'
+  ...
+# Subtest: each live scan passes the current App language, with device language only as fallback
+ok 65 - each live scan passes the current App language, with device language only as fallback
+  ---
+  duration_ms: 3.2681
+  type: 'test'
+  ...
+# Subtest: returning while a native task is pending keeps photo entry locked; stale account candidates are discarded
+ok 66 - returning while a native task is pending keeps photo entry locked; stale account candidates are discarded
+  ---
+  duration_ms: 3.1521
+  type: 'test'
+  ...
+# Subtest: after reporting, native cancellation before or after onShow preserves BPReader without any intermediate page
+ok 67 - after reporting, native cancellation before or after onShow preserves BPReader without any intermediate page
+  ---
+  duration_ms: 10.7435
+  type: 'test'
+  ...
+# Subtest: after reporting, native startup and camera failures release BPReader for retry without changing the old result
+ok 68 - after reporting, native startup and camera failures release BPReader for retry without changing the old result
+  ---
+  duration_ms: 13.725
+  type: 'test'
+  ...
+# Subtest: reopening after cancellation ignores old callbacks and accepts a new result after onShow
+ok 69 - reopening after cancellation ignores old callbacks and accepts a new result after onShow
+  ---
+  duration_ms: 8.4398
+  type: 'test'
+  ...
+# Subtest: unloading BPReader or returning under a changed account cancels native work and discards late results
+ok 70 - unloading BPReader or returning under a changed account cancels native work and discards late results
+  ---
+  duration_ms: 15.1837
+  type: 'test'
+  ...
+# Subtest: registration uses the original device endpoint headers while account queries/binding retain authorization
+ok 71 - registration uses the original device endpoint headers while account queries/binding retain authorization
+  ---
+  duration_ms: 10.0072
+  type: 'test'
+  ...
+# Subtest: concurrent requests across page instances share a single registration
+ok 72 - concurrent requests across page instances share a single registration
+  ---
+  duration_ms: 5.7473
+  type: 'test'
+  ...
+# Subtest: network or API rejection preserves the identifiers for retry
+ok 73 - network or API rejection preserves the identifiers for retry
+  ---
+  duration_ms: 24.4869
+  type: 'test'
+  ...
+# Subtest: account switching isolates identity and logging back into the same account restores its server identity
+ok 74 - account switching isolates identity and logging back into the same account restores its server identity
+  ---
+  duration_ms: 3.957
+  type: 'test'
+  ...
+# Subtest: failure to persist identifiers stops registration instead of using an unstable SN
+ok 75 - failure to persist identifiers stops registration instead of using an unstable SN
+  ---
+  duration_ms: 5.2719
+  type: 'test'
+  ...
+# Subtest: a second phone with empty local storage reuses the account device without generating or registering anything
+ok 76 - a second phone with empty local storage reuses the account device without generating or registering anything
+  ---
+  duration_ms: 7.0882
+  type: 'test'
+  ...
+# Subtest: a device already bound on another phone takes precedence over a locally generated, unbound draft
+ok 77 - a device already bound on another phone takes precedence over a locally generated, unbound draft
+  ---
+  duration_ms: 3.8318
+  type: 'test'
+  ...
+# Subtest: all phones select the same existing device when old duplicates are returned in different orders
+ok 78 - all phones select the same existing device when old duplicates are returned in different orders
+  ---
+  duration_ms: 7.4965
+  type: 'test'
+  ...
+# Subtest: query failures and malformed responses never generate a replacement device
+ok 79 - query failures and malformed responses never generate a replacement device
+  ---
+  duration_ms: 13.5096
+  type: 'test'
+  ...
+# Subtest: switching accounts during the server query cannot copy another account device into local storage
+ok 80 - switching accounts during the server query cannot copy another account device into local storage
+  ---
+  duration_ms: 5.2384
+  type: 'test'
+  ...
+# Subtest: a bound device whose server row omits MAC still reuses its SN instead of inventing a replacement
+ok 81 - a bound device whose server row omits MAC still reuses its SN instead of inventing a replacement
+  ---
+  duration_ms: 3.9856
+  type: 'test'
+  ...
+# Subtest: bound server devices tolerate placeholder MAC values without replacing their identity
+ok 82 - bound server devices tolerate placeholder MAC values without replacing their identity
+  ---
+  duration_ms: 23.8724
+  type: 'test'
+  ...
+# Subtest: server and same-SN cached MAC formats are normalized without borrowing another device MAC
+ok 83 - server and same-SN cached MAC formats are normalized without borrowing another device MAC
+  ---
+  duration_ms: 21.1769
+  type: 'test'
+  ...
+# Subtest: an invalid unbound local MAC still blocks registration instead of creating a new identity
+ok 84 - an invalid unbound local MAC still blocks registration instead of creating a new identity
+  ---
+  duration_ms: 3.8525
+  type: 'test'
+  ...
+# Subtest: July 27 expires on January 27 and warns starting January 24
+ok 85 - July 27 expires on January 27 and warns starting January 24
+  ---
+  duration_ms: 5.4016
+  type: 'test'
+  ...
+# Subtest: calendar months clamp at month end and handle leap years and year boundaries
+ok 86 - calendar months clamp at month end and handle leap years and year boundaries
+  ---
+  duration_ms: 0.8854
+  type: 'test'
+  ...
+# Subtest: invalid first-scan dates cannot silently grant a new validity period
+ok 87 - invalid first-scan dates cannot silently grant a new validity period
+  ---
+  duration_ms: 1.1481
+  type: 'test'
+  ...
+# Subtest: entry checks the dedicated first scan record and keeps the warning inline without a dialog
+ok 88 - entry checks the dedicated first scan record and keeps the warning inline without a dialog
+  ---
+  duration_ms: 7.8666
+  type: 'test'
+  ...
+# Subtest: before warning period and before the first scan entry remains available without starting the timer
+ok 89 - before warning period and before the first scan entry remains available without starting the timer
+  ---
+  duration_ms: 13.122
+  type: 'test'
+  ...
+# Subtest: expiry day and later stay blocked, even when newer records exist
+ok 90 - expiry day and later stay blocked, even when newer records exist
+  ---
+  duration_ms: 11.4796
+  type: 'test'
+  ...
+# Subtest: record row dates do not replace the actual first scan date
+ok 91 - record row dates do not replace the actual first scan date
+  ---
+  duration_ms: 5.4509
+  type: 'test'
+  ...
+# Subtest: red page notice uses the first scan record without opening a dialog or starting a scan
+ok 92 - red page notice uses the first scan record without opening a dialog or starting a scan
+  ---
+  duration_ms: 4.7551
+  type: 'test'
+  ...
+# Subtest: warning stays visible during scan checks and repeated taps do not duplicate requests or navigation
+ok 93 - warning stays visible during scan checks and repeated taps do not duplicate requests or navigation
+  ---
+  duration_ms: 25.8329
+  type: 'test'
+  ...
+# Subtest: a scan check completed after midnight on expiry day replaces the warning and blocks entry
+ok 94 - a scan check completed after midnight on expiry day replaces the warning and blocks entry
+  ---
+  duration_ms: 8.2229
+  type: 'test'
+  ...
+# Subtest: failed or malformed first-scan checks block entry without declaring the account expired
+ok 95 - failed or malformed first-scan checks block entry without declaring the account expired
+  ---
+  duration_ms: 20.4904
+  type: 'test'
+  ...
+# Subtest: leaving the measurement page or switching accounts while checking does not navigate
+ok 96 - leaving the measurement page or switching accounts while checking does not navigate
+  ---
+  duration_ms: 8.6382
+  type: 'test'
+  ...
+# Subtest: dismissal and account switch during the expired dialog never navigate
+ok 97 - dismissal and account switch during the expired dialog never navigate
+  ---
+  duration_ms: 13.3925
+  type: 'test'
+  ...
+# Subtest: expiry and first-scan-check prompts have Chinese and English translations
+ok 98 - expiry and first-scan-check prompts have Chinese and English translations
+  ---
+  duration_ms: 41.2364
+  type: 'test'
+  ...
+# Subtest: first scan persists across reopening, repeated scans and another phone without extending the start
+ok 99 - first scan persists across reopening, repeated scans and another phone without extending the start
+  ---
+  duration_ms: 8.6337
+  type: 'test'
+  ...
+# Subtest: reported time-only response preserves November 2 as the start and extends expiry to May 2
+ok 100 - reported time-only response preserves November 2 as the start and extends expiry to May 2
+  ---
+  duration_ms: 8.1488
+  type: 'test'
+  ...
+# Subtest: reported seconds timestamp shows the three-day warning, including a previously misparsed cache
+ok 101 - reported seconds timestamp shows the three-day warning, including a previously misparsed cache
+  ---
+  duration_ms: 17.3349
+  type: 'test'
+  ...
+# Subtest: the reported unquoted firstScanAt record supports inline warnings and expired entry checks in both units
+ok 102 - the reported unquoted firstScanAt record supports inline warnings and expired entry checks in both units
+  ---
+  duration_ms: 60.5178
+  type: 'test'
+  ...
+# Subtest: both record formats and timestamp units use the same warning and expiry dates
+ok 103 - both record formats and timestamp units use the same warning and expiry dates
+  ---
+  duration_ms: 39.6899
+  type: 'test'
+  ...
+# Subtest: first scan uses the phone clock and local calendar date, preserving it after a timezone change
+ok 104 - first scan uses the phone clock and local calendar date, preserving it after a timezone change
+  ---
+  duration_ms: 18.9576
+  type: 'test'
+  ...
+# Subtest: server records control expiry in both units without being overwritten by older or newer local caches
+ok 105 - server records control expiry in both units without being overwritten by older or newer local caches
+  ---
+  duration_ms: 20.4529
+  type: 'test'
+  ...
+# Subtest: legacy time formats retain the earliest scan when mixed with newer records
+ok 106 - legacy time formats retain the earliest scan when mixed with newer records
+  ---
+  duration_ms: 50.0295
+  type: 'test'
+  ...
+# Subtest: legacy and invalid local caches cannot replace the server date or prevent an expiry check
+ok 107 - legacy and invalid local caches cannot replace the server date or prevent an expiry check
+  ---
+  duration_ms: 11.25
+  type: 'test'
+  ...
+# Subtest: a missing server record is not restored from cache by displaying expiry or clicking scan
+ok 108 - a missing server record is not restored from cache by displaying expiry or clicking scan
+  ---
+  duration_ms: 16.7727
+  type: 'test'
+  ...
+# Subtest: iOS local time strings keep their calendar date and support both warning and expired scan checks
+ok 109 - iOS local time strings keep their calendar date and support both warning and expired scan checks
+  ---
+  duration_ms: 50.2964
+  type: 'test'
+  ...
+# Subtest: current record fields take priority over legacy time and invalid dates still block entry
+ok 110 - current record fields take priority over legacy time and invalid dates still block entry
+  ---
+  duration_ms: 61.7139
+  type: 'test'
+  ...
+# Subtest: a failed first-scan upload is not retried by expiry checks; the next actual scan can create the record
+ok 111 - a failed first-scan upload is not retried by expiry checks; the next actual scan can create the record
+  ---
+  duration_ms: 14.5739
+  type: 'test'
+  ...
+# Subtest: an earlier remote scan wins over a later local scan, and data formats remain compatible
+ok 112 - an earlier remote scan wins over a later local scan, and data formats remain compatible
+  ---
+  duration_ms: 16.2227
+  type: 'test'
+  ...
+# Subtest: first scan caches are isolated by account and host; stale account requests cannot save
+ok 113 - first scan caches are isolated by account and host; stale account requests cannot save
+  ---
+  duration_ms: 6.6927
+  type: 'test'
+  ...
+# Subtest: simultaneous first-scan callbacks share persistence and keep the earliest timestamp
+ok 114 - simultaneous first-scan callbacks share persistence and keep the earliest timestamp
+  ---
+  duration_ms: 10.1569
+  type: 'test'
+  ...
+# Subtest: an in-flight read-only check does not swallow an actual first scan or initiate its upload
+ok 115 - an in-flight read-only check does not swallow an actual first scan or initiate its upload
+  ---
+  duration_ms: 5.6233
+  type: 'test'
+  ...
+# Subtest: online device lists exclude photo SN regardless of server model, while watch identity remains unchanged
+ok 116 - online device lists exclude photo SN regardless of server model, while watch identity remains unchanged
+  ---
+  duration_ms: 53.1918
+  type: 'test'
+  ...
+# Subtest: a photo-only account has no BLE target, no watch measurement and no shared hardware SN
+ok 117 - a photo-only account has no BLE target, no watch measurement and no shared hardware SN
+  ---
+  duration_ms: 36.5601
+  type: 'test'
+  ...
+# Subtest: photo-only and empty accounts never enter monitoring with a default or stale watch count
+ok 118 - photo-only and empty accounts never enter monitoring with a default or stale watch count
+  ---
+  duration_ms: 219.8385
+  type: 'test'
+  ...
+# Subtest: monitoring uses real BPW1/BPW6 bindings even when BLE permission is off or photo devices coexist
+ok 119 - monitoring uses real BPW1/BPW6 bindings even when BLE permission is off or photo devices coexist
+  ---
+  duration_ms: 367.3462
+  type: 'test'
+  ...
+# Subtest: offline reconnect and online/offline service matching never select a photo device
+ok 120 - offline reconnect and online/offline service matching never select a photo device
+  ---
+  duration_ms: 47.5389
+  type: 'test'
+  ...
+# Subtest: legacy hardware caches are cleaned without changing third-party identity or real watch data
+ok 121 - legacy hardware caches are cleaned without changing third-party identity or real watch data
+  ---
+  duration_ms: 29.8677
+  type: 'test'
+  ...
+# Subtest: watch SN fallback rejects photo SN and recovers the real watch from its binding
+ok 122 - watch SN fallback rejects photo SN and recovers the real watch from its binding
+  ---
+  duration_ms: 32.6166
+  type: 'test'
+  ...
+# Subtest: a photo SN cannot be written by hardware selection or serialized into watch binding commands
+ok 123 - a photo SN cannot be written by hardware selection or serialized into watch binding commands
+  ---
+  duration_ms: 31.3689
+  type: 'test'
+  ...
+# Subtest: physical reports reject photo SN before reading sensor data, caching or uploading
+ok 124 - physical reports reject photo SN before reading sensor data, caching or uploading
+  ---
+  duration_ms: 42.6935
+  type: 'test'
+  ...
+# Subtest: photo-only binding does not enable background keepalive or keep it enabled after last watch unbind
+ok 125 - photo-only binding does not enable background keepalive or keep it enabled after last watch unbind
+  ---
+  duration_ms: 26.9797
+  type: 'test'
+  ...
+# Subtest: third-party rows do not select or clear the watch in the trend page
+ok 126 - third-party rows do not select or clear the watch in the trend page
+  ---
+  duration_ms: 32.3679
+  type: 'test'
+  ...
+# Subtest: quota is temporarily disabled by default: exhausted accounts can take photos, select photos, retry and report
+ok 127 - quota is temporarily disabled by default: exhausted accounts can take photos, select photos, retry and report
+  ---
+  duration_ms: 58.8074
+  type: 'test'
+  ...
+# Subtest: disabled quota still rejects stale accounts and prevents photo selection after leaving
+ok 128 - disabled quota still rejects stale accounts and prevents photo selection after leaving
+  ---
+  duration_ms: 28.06
+  type: 'test'
+  ...
+# Subtest: manual input neither checks nor changes photo quota, including after all 15 uses are exhausted
+ok 129 - manual input neither checks nor changes photo quota, including after all 15 uses are exhausted
+  ---
+  duration_ms: 71.1326
+  type: 'test'
+  ...
+# Subtest: manual and photo share a third-party SN with a bound watch, but only the photo report consumes quota
+ok 130 - manual and photo share a third-party SN with a bound watch, but only the photo report consumes quota
+  ---
+  duration_ms: 21.4429
+  type: 'test'
+  ...
+# Subtest: 15 successful unbound reports persist with a new, matching dataType and survive reopening
+ok 131 - 15 successful unbound reports persist with a new, matching dataType and survive reopening
+  ---
+  duration_ms: 12.0588
+  type: 'test'
+  ...
+# Subtest: bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceTypeId":"10","deviceModelId":"10005","mac":null,"online":false}
+ok 132 - bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceTypeId":"10","deviceModelId":"10005","mac":null,"online":false}
+  ---
+  duration_ms: 24.7341
+  type: 'test'
+  ...
+# Subtest: bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceTypeId":13,"deviceModelId":"30000","online":false}
+ok 133 - bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceTypeId":13,"deviceModelId":"30000","online":false}
+  ---
+  duration_ms: 20.7799
+  type: 'test'
+  ...
+# Subtest: bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceTypeId":"13","deviceModelId":"30001"}
+ok 134 - bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceTypeId":"13","deviceModelId":"30001"}
+  ---
+  duration_ms: 34.6545
+  type: 'test'
+  ...
+# Subtest: bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceModelId":"10006"}
+ok 135 - bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceModelId":"10006"}
+  ---
+  duration_ms: 28.2996
+  type: 'test'
+  ...
+# Subtest: bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceModelId":30001}
+ok 136 - bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceModelId":30001}
+  ---
+  duration_ms: 20.3936
+  type: 'test'
+  ...
+# Subtest: a scale or unrelated device does not remove the restriction
+ok 137 - a scale or unrelated device does not remove the restriction
+  ---
+  duration_ms: 29.0835
+  type: 'test'
+  ...
+# Subtest: 15th successful report returns home; subsequent camera, album, and retry requests remain blocked
+ok 138 - 15th successful report returns home; subsequent camera, album, and retry requests remain blocked
+  ---
+  duration_ms: 13.9773
+  type: 'test'
+  ...
+# Subtest: unsuccessful report does not consume a use; retry counts exactly once
+ok 139 - unsuccessful report does not consume a use; retry counts exactly once
+  ---
+  duration_ms: 11.2586
+  type: 'test'
+  ...
+# Subtest: recognition alone, recognition failure, and invalid values do not consume a use
+ok 140 - recognition alone, recognition failure, and invalid values do not consume a use
+  ---
+  duration_ms: 9.8762
+  type: 'test'
+  ...
+# Subtest: double taps during access checking or submission do not start duplicate work
+ok 141 - double taps during access checking or submission do not start duplicate work
+  ---
+  duration_ms: 17.5225
+  type: 'test'
+  ...
+# Subtest: binding and unbinding other devices do not unlock an exhausted account
+ok 142 - binding and unbinding other devices do not unlock an exhausted account
+  ---
+  duration_ms: 9.5092
+  type: 'test'
+  ...
+# Subtest: failed quota save preserves a successful report and the limit across page recreation
+ok 143 - failed quota save preserves a successful report and the limit across page recreation
+  ---
+  duration_ms: 13.4806
+  type: 'test'
+  ...
+# Subtest: pending count below the limit must sync before another use; never re-upload blood pressure
+ok 144 - pending count below the limit must sync before another use; never re-upload blood pressure
+  ---
+  duration_ms: 14.4044
+  type: 'test'
+  ...
+# Subtest: network errors and malformed remote counts neither reset quota nor show a purchase prompt
+ok 145 - network errors and malformed remote counts neither reset quota nor show a purchase prompt
+  ---
+  duration_ms: 40.6763
+  type: 'test'
+  ...
+# Subtest: quota checks do not query devices; third-party device lookup failure still prevents uploads
+ok 146 - quota checks do not query devices; third-party device lookup failure still prevents uploads
+  ---
+  duration_ms: 17.2593
+  type: 'test'
+  ...
+# Subtest: remote usage accepts the API string format, JSON, array and object variants
+ok 147 - remote usage accepts the API string format, JSON, array and object variants
+  ---
+  duration_ms: 53.3406
+  type: 'test'
+  ...
+# Subtest: local count is isolated by account and API host, while stale requests cannot open the camera
+ok 148 - local count is isolated by account and API host, while stale requests cannot open the camera
+  ---
+  duration_ms: 30.7501
+  type: 'test'
+  ...
+# Subtest: leaving during access check prevents photo selection
+ok 149 - leaving during access check prevents photo selection
+  ---
+  duration_ms: 8.2327
+  type: 'test'
+  ...
+# Subtest: new prompts resolve in Chinese and English
+ok 150 - new prompts resolve in Chinese and English
+  ---
+  duration_ms: 62.1707
+  type: 'test'
+  ...
+# Subtest: first scan starts on actual recognition, including bound accounts, without consuming report quota
+ok 151 - first scan starts on actual recognition, including bound accounts, without consuming report quota
+  ---
+  duration_ms: 18.474
+  type: 'test'
+  ...
+# Subtest: opening the reader, cancelling photo selection, invalid images and native invocation errors do not start expiry
+ok 152 - opening the reader, cancelling photo selection, invalid images and native invocation errors do not start expiry
+  ---
+  duration_ms: 12.3531
+  type: 'test'
+  ...
+# Subtest: first report waits for registration and subsequent reports reuse the registered SN across page recreation
+ok 153 - first report waits for registration and subsequent reports reuse the registered SN across page recreation
+  ---
+  duration_ms: 57.1493
+  type: 'test'
+  ...
+# Subtest: registration failure blocks reporting and quota consumption; retry keeps the original identifiers
+ok 154 - registration failure blocks reporting and quota consumption; retry keeps the original identifiers
+  ---
+  duration_ms: 19.1857
+  type: 'test'
+  ...
+# Subtest: blood pressure report failure does not register the device again on retry
+ok 155 - blood pressure report failure does not register the device again on retry
+  ---
+  duration_ms: 10.7889
+  type: 'test'
+  ...
+# Subtest: the synthetic device never unlocks quota even when the API classifies its SN as a BP monitor
+ok 156 - the synthetic device never unlocks quota even when the API classifies its SN as a BP monitor
+  ---
+  duration_ms: 11.5164
+  type: 'test'
+  ...
+# Subtest: account switch or leaving while registering prevents the pending blood pressure report
+ok 157 - account switch or leaving while registering prevents the pending blood pressure report
+  ---
+  duration_ms: 26.4489
+  type: 'test'
+  ...
+# Subtest: timezone changes notify visible reminders once, including immediately on foreground return, without writing plans
+ok 158 - timezone changes notify visible reminders once, including immediately on foreground return, without writing plans
+  ---
+  duration_ms: 43.4848
+  type: 'test'
+  ...
+# Subtest: queued confirmations keep the tap time and original phone timezone before network waits
+ok 159 - queued confirmations keep the tap time and original phone timezone before network waits
+  ---
+  duration_ms: 17.6112
+  type: 'test'
+  ...
+# Subtest: checks-only report recovery preserves confirmation time and timezone after history write failure
+ok 160 - checks-only report recovery preserves confirmation time and timezone after history write failure
+  ---
+  duration_ms: 14.2825
+  type: 'test'
+  ...
+# Subtest: BP report confirmations load their own history and checks, retaining checks-only undo after sync failure
+ok 161 - BP report confirmations load their own history and checks, retaining checks-only undo after sync failure
+  ---
+  duration_ms: 18.1095
+  type: 'test'
+  ...
+# Subtest: BP settings are opt-in, save independently and disabling retains times without touching medication
+ok 162 - BP settings are opt-in, save independently and disabling retains times without touching medication
+  ---
+  duration_ms: 14.7693
+  type: 'test'
+  ...
+# Subtest: BP rejects overlapping active times and invalid dates before writing, but allows disjoint weekdays
+ok 163 - BP rejects overlapping active times and invalid dates before writing, but allows disjoint weekdays
+  ---
+  duration_ms: 15.9417
+  type: 'test'
+  ...
+# Subtest: notification history, checks and schedules use distinct server records, replay is idempotent
+ok 164 - notification history, checks and schedules use distinct server records, replay is idempotent
+  ---
+  duration_ms: 13.8318
+  type: 'test'
+  ...
+# Subtest: real BP measurements only retain legacy history and never fill manual checkboxes
+ok 165 - real BP measurements only retain legacy history and never fill manual checkboxes
+  ---
+  duration_ms: 10.5797
+  type: 'test'
+  ...
+# Subtest: out-of-order retries cannot restore an older manual completion after undo
+ok 166 - out-of-order retries cannot restore an older manual completion after undo
+  ---
+  duration_ms: 12.2662
+  type: 'test'
+  ...
+# Subtest: legacy grouped checks flatten using latest per-medicine status
+ok 167 - legacy grouped checks flatten using latest per-medicine status
+  ---
+  duration_ms: 14.8235
+  type: 'test'
+  ...
+# Subtest: BP and medication keepalive owners are independent and account-scoped
+ok 168 - BP and medication keepalive owners are independent and account-scoped
+  ---
+  duration_ms: 19.8699
+  type: 'test'
+  ...
+# Subtest: runtime acknowledges a native action only after both check and history server saves succeed
+ok 169 - runtime acknowledges a native action only after both check and history server saves succeed
+  ---
+  duration_ms: 20.0941
+  type: 'test'
+  ...
+# Subtest: manual BP and medication checks persist without the new native module, with independent undo and history
+ok 170 - manual BP and medication checks persist without the new native module, with independent undo and history
+  ---
+  duration_ms: 63.2854
+  type: 'test'
+  ...
+# Subtest: a missing native plugin or a rejected native plan cannot block manual server records
+ok 171 - a missing native plugin or a rejected native plan cannot block manual server records
+  ---
+  duration_ms: 34.3426
+  type: 'test'
+  ...
+# Subtest: manual cloud fallback still reports server failure and does not fabricate a successful check
+ok 172 - manual cloud fallback still reports server failure and does not fabricate a successful check
+  ---
+  duration_ms: 18.4654
+  type: 'test'
+  ...
+# Subtest: account changes during a check cannot write the previous tap to the next account
+ok 173 - account changes during a check cannot write the previous tap to the next account
+  ---
+  duration_ms: 48.4817
+  type: 'test'
+  ...
+# Subtest: native success followed by cloud failure retains its event without writing a second manual history
+ok 174 - native success followed by cloud failure retains its event without writing a second manual history
+  ---
+  duration_ms: 24.9535
+  type: 'test'
+  ...
+# Subtest: snoozing still requires native notification support and cannot create a fake server-only reminder
+ok 175 - snoozing still requires native notification support and cannot create a fake server-only reminder
+  ---
+  duration_ms: 17.0501
+  type: 'test'
+  ...
+# Subtest: native BP notification taps are acknowledged without fabricating a completion or history entry
+ok 176 - native BP notification taps are acknowledged without fabricating a completion or history entry
+  ---
+  duration_ms: 19.0998
+  type: 'test'
+  ...
+# Subtest: ignoring a medication popup schedules native follow-ups with current translations without checking it
+ok 177 - ignoring a medication popup schedules native follow-ups with current translations without checking it
+  ---
+  duration_ms: 49.5163
+  type: 'test'
+  ...
+# Subtest: medication notification tap taken preserves the original occurrence through the runtime
+ok 178 - medication notification tap taken preserves the original occurrence through the runtime
+  ---
+  duration_ms: 41.0556
+  type: 'test'
+  ...
+# Subtest: medication notification tap once preserves the original occurrence through the runtime
+ok 179 - medication notification tap once preserves the original occurrence through the runtime
+  ---
+  duration_ms: 18.3407
+  type: 'test'
+  ...
+# Subtest: medication notification tap stop preserves the original occurrence through the runtime
+ok 180 - medication notification tap stop preserves the original occurrence through the runtime
+  ---
+  duration_ms: 15.6586
+  type: 'test'
+  ...
+# Subtest: native due events reach the foreground prompt once even when reminder history cannot sync
+ok 181 - native due events reach the foreground prompt once even when reminder history cannot sync
+  ---
+  duration_ms: 21.3095
+  type: 'test'
+  ...
+# Subtest: bp popup confirmation persists the occurrence and refreshes reminder checkboxes
+ok 182 - bp popup confirmation persists the occurrence and refreshes reminder checkboxes
+  ---
+  duration_ms: 19.663
+  type: 'test'
+  ...
+# Subtest: medication popup confirmation persists the occurrence and refreshes reminder checkboxes
+ok 183 - medication popup confirmation persists the occurrence and refreshes reminder checkboxes
+  ---
+  duration_ms: 19.3706
+  type: 'test'
+  ...
+# Subtest: home checkbox uses the real runtime fallback and reloads checked/unchecked state without failure toast
+ok 184 - home checkbox uses the real runtime fallback and reloads checked/unchecked state without failure toast
+  ---
+  duration_ms: 34.2723
+  type: 'test'
+  ...
+# Subtest: normal arriving during a checkbox save replays once after rollback
+ok 185 - normal arriving during a checkbox save replays once after rollback
+  ---
+  duration_ms: 34.6398
+  type: 'test'
+  ...
+# Subtest: normal arriving during a checkbox save stays suppressed after success
+ok 186 - normal arriving during a checkbox save stays suppressed after success
+  ---
+  duration_ms: 34.3854
+  type: 'test'
+  ...
+# Subtest: follow-up arriving during a checkbox save replays once after rollback
+ok 187 - follow-up arriving during a checkbox save replays once after rollback
+  ---
+  duration_ms: 52.1197
+  type: 'test'
+  ...
+# Subtest: follow-up arriving during a checkbox save stays suppressed after success
+ok 188 - follow-up arriving during a checkbox save stays suppressed after success
+  ---
+  duration_ms: 16.8825
+  type: 'test'
+  ...
+# Subtest: normal-popup completion suppresses all remaining medication follow-up popups for that time
+ok 189 - normal-popup completion suppresses all remaining medication follow-up popups for that time
+  ---
+  duration_ms: 27.4331
+  type: 'test'
+  ...
+# Subtest: home completion suppresses all remaining medication follow-up popups for that time
+ok 190 - home completion suppresses all remaining medication follow-up popups for that time
+  ---
+  duration_ms: 22.9373
+  type: 'test'
+  ...
+# Subtest: plan completion suppresses all remaining medication follow-up popups for that time
+ok 191 - plan completion suppresses all remaining medication follow-up popups for that time
+  ---
+  duration_ms: 17.9785
+  type: 'test'
+  ...
+# Subtest: home-after-ignore completion suppresses all remaining medication follow-up popups for that time
+ok 192 - home-after-ignore completion suppresses all remaining medication follow-up popups for that time
+  ---
+  duration_ms: 22.445
+  type: 'test'
+  ...
+# Subtest: plan-after-ignore completion suppresses all remaining medication follow-up popups for that time
+ok 193 - plan-after-ignore completion suppresses all remaining medication follow-up popups for that time
+  ---
+  duration_ms: 30.8724
+  type: 'test'
+  ...
+# Subtest: account switch during a pending event sync never acknowledges or saves for the new account
+ok 194 - account switch during a pending event sync never acknowledges or saves for the new account
+  ---
+  duration_ms: 9.5034
+  type: 'test'
+  ...
+# Subtest: runtime retains every configured BP time despite a real same-day measurement
+ok 195 - runtime retains every configured BP time despite a real same-day measurement
+  ---
+  duration_ms: 9.3013
+  type: 'test'
+  ...
+# Subtest: historical, incomplete and absent BP data do not cancel today
+ok 196 - historical, incomplete and absent BP data do not cancel today
+  ---
+  duration_ms: 26.2254
+  type: 'test'
+  ...
+# Subtest: logout removes only BP keepalive ownership and suppresses late measurement callbacks
+ok 197 - logout removes only BP keepalive ownership and suppresses late measurement callbacks
+  ---
+  duration_ms: 9.6325
+  type: 'test'
+  ...
+# Subtest: successful BP upload observation preserves request semantics and excludes unrelated/failed/old readings
+ok 198 - successful BP upload observation preserves request semantics and excludes unrelated/failed/old readings
+  ---
+  duration_ms: 11.139
+  type: 'test'
+  ...
+# Subtest: BP page starts disabled without writing defaults and adds a non-overlapping time
+ok 199 - BP page starts disabled without writing defaults and adds a non-overlapping time
+  ---
+  duration_ms: 8.0801
+  type: 'test'
+  ...
+# Subtest: automatic ownership survives real server save/load and simply opening or saving BP settings
+ok 200 - automatic ownership survives real server save/load and simply opening or saving BP settings
+  ---
+  duration_ms: 12.4203
+  type: 'test'
+  ...
+# Subtest: reused unchecked BP rows restore after server persistence and reopening, master=true
+ok 201 - reused unchecked BP rows restore after server persistence and reopening, master=true
+  ---
+  duration_ms: 14.0095
+  type: 'test'
+  ...
+# Subtest: reused unchecked BP rows restore after server persistence and reopening, master=false
+ok 202 - reused unchecked BP rows restore after server persistence and reopening, master=false
+  ---
+  duration_ms: 8.661
+  type: 'test'
+  ...
+# Subtest: manual master of a reused row is preserved when medication is removed
+ok 203 - manual master of a reused row is preserved when medication is removed
+  ---
+  duration_ms: 7.7464
+  type: 'test'
+  ...
+# Subtest: manual row of a reused row is preserved when medication is removed
+ok 204 - manual row of a reused row is preserved when medication is removed
+  ---
+  duration_ms: 8.4243
+  type: 'test'
+  ...
+# Subtest: manual off of a reused row is preserved when medication is removed
+ok 205 - manual off of a reused row is preserved when medication is removed
+  ---
+  duration_ms: 8.4639
+  type: 'test'
+  ...
+# Subtest: manual time of a reused row is preserved when medication is removed
+ok 206 - manual time of a reused row is preserved when medication is removed
+  ---
+  duration_ms: 8.5235
+  type: 'test'
+  ...
+# Subtest: manual weekday of a reused row is preserved when medication is removed
+ok 207 - manual weekday of a reused row is preserved when medication is removed
+  ---
+  duration_ms: 7.949
+  type: 'test'
+  ...
+# Subtest: manual everyday of a reused row is preserved when medication is removed
+ok 208 - manual everyday of a reused row is preserved when medication is removed
+  ---
+  duration_ms: 8.069
+  type: 'test'
+  ...
+# Subtest: manual sound of a reused row is preserved when medication is removed
+ok 209 - manual sound of a reused row is preserved when medication is removed
+  ---
+  duration_ms: 10.2619
+  type: 'test'
+  ...
+# Subtest: manual remove of a reused row is preserved when medication is removed
+ok 210 - manual remove of a reused row is preserved when medication is removed
+  ---
+  duration_ms: 15.4003
+  type: 'test'
+  ...
+# Subtest: malformed restoration metadata is rejected before BP storage writes
+ok 211 - malformed restoration metadata is rejected before BP storage writes
+  ---
+  duration_ms: 8.6536
+  type: 'test'
+  ...
+# Subtest: new manually added BP times keep the master enabled after borrowed rows are restored
+ok 212 - new manually added BP times keep the master enabled after borrowed rows are restored
+  ---
+  duration_ms: 8.6851
+  type: 'test'
+  ...
+# Subtest: manually switching off BP master still allows medication shutdown to restore borrowed checkboxes
+ok 213 - manually switching off BP master still allows medication shutdown to restore borrowed checkboxes
+  ---
+  duration_ms: 7.4981
+  type: 'test'
+  ...
+# Subtest: deleted automatic BP rows stay absent after reopening and native refresh cancels the empty plan
+ok 214 - deleted automatic BP rows stay absent after reopening and native refresh cancels the empty plan
+  ---
+  duration_ms: 8.335
+  type: 'test'
+  ...
+# Subtest: updating automatic times preserves manual rows through server persistence and later automatic deletion
+ok 215 - updating automatic times preserves manual rows through server persistence and later automatic deletion
+  ---
+  duration_ms: 7.3738
+  type: 'test'
+  ...
+# Subtest: manual master action releases auto ownership only for the affected BP reminders after saving
+ok 216 - manual master action releases auto ownership only for the affected BP reminders after saving
+  ---
+  duration_ms: 6.2296
+  type: 'test'
+  ...
+# Subtest: manual row action releases auto ownership only for the affected BP reminders after saving
+ok 217 - manual row action releases auto ownership only for the affected BP reminders after saving
+  ---
+  duration_ms: 5.0775
+  type: 'test'
+  ...
+# Subtest: manual time action releases auto ownership only for the affected BP reminders after saving
+ok 218 - manual time action releases auto ownership only for the affected BP reminders after saving
+  ---
+  duration_ms: 6.5979
+  type: 'test'
+  ...
+# Subtest: manual weekday action releases auto ownership only for the affected BP reminders after saving
+ok 219 - manual weekday action releases auto ownership only for the affected BP reminders after saving
+  ---
+  duration_ms: 9.811
+  type: 'test'
+  ...
+# Subtest: manual everyday action releases auto ownership only for the affected BP reminders after saving
+ok 220 - manual everyday action releases auto ownership only for the affected BP reminders after saving
+  ---
+  duration_ms: 7.7703
+  type: 'test'
+  ...
+# Subtest: manual sound action releases auto ownership only for the affected BP reminders after saving
+ok 221 - manual sound action releases auto ownership only for the affected BP reminders after saving
+  ---
+  duration_ms: 7.9793
+  type: 'test'
+  ...
+# Subtest: failed or locked BP edits do not release persisted auto ownership
+ok 222 - failed or locked BP edits do not release persisted auto ownership
+  ---
+  duration_ms: 8.7602
+  type: 'test'
+  ...
+# Subtest: server normalizer retains manual ownership for legacy generated IDs and rejects malformed auto links
+ok 223 - server normalizer retains manual ownership for legacy generated IDs and rejects malformed auto links
+  ---
+  duration_ms: 7.5683
+  type: 'test'
+  ...
+# Subtest: BP page saves edited time/repeat settings separately; failed save keeps edits available
+ok 224 - BP page saves edited time/repeat settings separately; failed save keeps edits available
+  ---
+  duration_ms: 7.7679
+  type: 'test'
+  ...
+# Subtest: BP page cannot write a previously loaded account after account/server changes
+ok 225 - BP page cannot write a previously loaded account after account/server changes
+  ---
+  duration_ms: 10.2954
+  type: 'test'
+  ...
+# Subtest: legacy BP settings default to system sound and unsupported selections never reach the server
+ok 226 - legacy BP settings default to system sound and unsupported selections never reach the server
+  ---
+  duration_ms: 11.1726
+  type: 'test'
+  ...
+# Subtest: BP sound selection, preview and settings are per reminder and persist without changing medication
+ok 227 - BP sound selection, preview and settings are per reminder and persist without changing medication
+  ---
+  duration_ms: 12.22
+  type: 'test'
+  ...
+# Subtest: BP native plan retains selected sounds and localized channel labels without replacing medication plans
+ok 228 - BP native plan retains selected sounds and localized channel labels without replacing medication plans
+  ---
+  duration_ms: 10.9407
+  type: 'test'
+  ...
+# Subtest: BP warns on old modules and routes blocked sound channels to the BP settings entry
+ok 229 - BP warns on old modules and routes blocked sound channels to the BP settings entry
+  ---
+  duration_ms: 15.1858
+  type: 'test'
+  ...
+# Subtest: BP sound warnings target the affected alarm category or system volume without touching schedules
+ok 230 - BP sound warnings target the affected alarm category or system volume without touching schedules
+  ---
+  duration_ms: 9.6575
+  type: 'test'
+  ...
+# Subtest: reminder name labels, placeholder and validation text use the requested Chinese and English terms
+ok 231 - reminder name labels, placeholder and validation text use the requested Chinese and English terms
+  ---
+  duration_ms: 0.2875
+  type: 'test'
+  ...
+# Subtest: new account has no default checked rows or enabled analysis and performs no writes
+ok 232 - new account has no default checked rows or enabled analysis and performs no writes
+  ---
+  duration_ms: 18.1507
+  type: 'test'
+  ...
+# Subtest: 8 AM completion is restored from the server, 9 AM is independent and next day is unchecked
+ok 233 - 8 AM completion is restored from the server, 9 AM is independent and next day is unchecked
+  ---
+  duration_ms: 52.3956
+  type: 'test'
+  ...
+# Subtest: BP checks, medication checks, analysis and both schedules never overwrite each other
+ok 234 - BP checks, medication checks, analysis and both schedules never overwrite each other
+  ---
+  duration_ms: 9.9603
+  type: 'test'
+  ...
+# Subtest: later checks retain other same-day history, while a failed save does not claim completion
+ok 235 - later checks retain other same-day history, while a failed save does not claim completion
+  ---
+  duration_ms: 13.5529
+  type: 'test'
+  ...
+# Subtest: weekly reminders respect local weekday and simultaneous medicines share a time-specific group
+ok 236 - weekly reminders respect local weekday and simultaneous medicines share a time-specific group
+  ---
+  duration_ms: 10.8542
+  type: 'test'
+  ...
+# Subtest: account change rejects stale settings and cannot write prior check records to another user
+ok 237 - account change rejects stale settings and cannot write prior check records to another user
+  ---
+  duration_ms: 12.6097
+  type: 'test'
+  ...
+# Subtest: medication keepalive has its own account-scoped owner and is cleared on disable/logout
+ok 238 - medication keepalive has its own account-scoped owner and is cleared on disable/logout
+  ---
+  duration_ms: 7.8729
+  type: 'test'
+  ...
+# Subtest: a server change while loading checks cannot write a stale completion
+ok 239 - a server change while loading checks cannot write a stale completion
+  ---
+  duration_ms: 12.8261
+  type: 'test'
+  ...
+# Subtest: effect chart uses real daily records and keeps missing days empty instead of inventing improvement
+ok 240 - effect chart uses real daily records and keeps missing days empty instead of inventing improvement
+  ---
+  duration_ms: 27.2534
+  type: 'test'
+  ...
+# Subtest: the visible dashboard changes at the next minute without server polling and stops its clock when hidden
+ok 241 - the visible dashboard changes at the next minute without server polling and stops its clock when hidden
+  ---
+  duration_ms: 29.5878
+  type: 'test'
+  ...
+# Subtest: 08:00 medication generates 07:30 and 10:00, inheriting weekdays and without mutating input
+ok 242 - 08:00 medication generates 07:30 and 10:00, inheriting weekdays and without mutating input
+  ---
+  duration_ms: 24.9152
+  type: 'test'
+  ...
+# Subtest: multiple medications merge shared times/days and ignore disabled medication
+ok 243 - multiple medications merge shared times/days and ignore disabled medication
+  ---
+  duration_ms: 2.9007
+  type: 'test'
+  ...
+# Subtest: midnight offsets rotate weekdays across the week boundary
+ok 244 - midnight offsets rotate weekdays across the week boundary
+  ---
+  duration_ms: 2.4807
+  type: 'test'
+  ...
+# Subtest: a disabled master reuses exact checked rows, suppresses unrelated rows and restores all original switches
+ok 245 - a disabled master reuses exact checked rows, suppresses unrelated rows and restores all original switches
+  ---
+  duration_ms: 6.5502
+  type: 'test'
+  ...
+# Subtest: exact inactive times reuse existing rows and restore master=true, checked=true
+ok 246 - exact inactive times reuse existing rows and restore master=true, checked=true
+  ---
+  duration_ms: 3.5492
+  type: 'test'
+  ...
+# Subtest: exact inactive times reuse existing rows and restore master=true, checked=false
+ok 247 - exact inactive times reuse existing rows and restore master=true, checked=false
+  ---
+  duration_ms: 6.0387
+  type: 'test'
+  ...
+# Subtest: exact inactive times reuse existing rows and restore master=false, checked=true
+ok 248 - exact inactive times reuse existing rows and restore master=false, checked=true
+  ---
+  duration_ms: 1.4512
+  type: 'test'
+  ...
+# Subtest: exact inactive times reuse existing rows and restore master=false, checked=false
+ok 249 - exact inactive times reuse existing rows and restore master=false, checked=false
+  ---
+  duration_ms: 1.0444
+  type: 'test'
+  ...
+# Subtest: only exact inactive times are activated; nearby inactive times remain unchanged
+ok 250 - only exact inactive times are activated; nearby inactive times remain unchanged
+  ---
+  duration_ms: 0.8228
+  type: 'test'
+  ...
+# Subtest: previously generated duplicate times require reconciliation even with complete BP coverage, legacy=true
+ok 251 - previously generated duplicate times require reconciliation even with complete BP coverage, legacy=true
+  ---
+  duration_ms: 2.309
+  type: 'test'
+  ...
+# Subtest: previously generated duplicate times require reconciliation even with complete BP coverage, legacy=false
+ok 252 - previously generated duplicate times require reconciliation even with complete BP coverage, legacy=false
+  ---
+  duration_ms: 2.5971
+  type: 'test'
+  ...
+# Subtest: an inactive duplicate with conflicting active manual weekdays does not trigger endless reconciliation
+ok 253 - an inactive duplicate with conflicting active manual weekdays does not trigger endless reconciliation
+  ---
+  duration_ms: 2.1483
+  type: 'test'
+  ...
+# Subtest: shared reused rows stay enabled until the last matching medication is disabled or deleted
+ok 254 - shared reused rows stay enabled until the last matching medication is disabled or deleted
+  ---
+  duration_ms: 2.6777
+  type: 'test'
+  ...
+# Subtest: reuse follows repeat weekdays and midnight without extending existing schedules
+ok 255 - reuse follows repeat weekdays and midnight without extending existing schedules
+  ---
+  duration_ms: 2.2526
+  type: 'test'
+  ...
+# Subtest: reusing existing rows works at capacity and does not enable overlapping disabled rows
+ok 256 - reusing existing rows works at capacity and does not enable overlapping disabled rows
+  ---
+  duration_ms: 1.8608
+  type: 'test'
+  ...
+# Subtest: capacity failure is explicit and cannot truncate or alter an existing plan
+ok 257 - capacity failure is explicit and cannot truncate or alter an existing plan
+  ---
+  duration_ms: 2.3494
+  type: 'test'
+  ...
+# Subtest: 08:30 medication accepts the preceding 30-minute window, excluding same-time, wrong-side and inactive rows
+ok 258 - 08:30 medication accepts the preceding 30-minute window, excluding same-time, wrong-side and inactive rows
+  ---
+  duration_ms: 1.4613
+  type: 'test'
+  ...
+# Subtest: every medication slot needs its pre-dose match; post-dose and other BP times do not cause false warnings
+ok 259 - every medication slot needs its pre-dose match; post-dose and other BP times do not cause false warnings
+  ---
+  duration_ms: 1.1715
+  type: 'test'
+  ...
+# Subtest: turning off or deleting medication removes both generated slots and disables the empty BP plan
+ok 260 - turning off or deleting medication removes both generated slots and disables the empty BP plan
+  ---
+  duration_ms: 3.7788
+  type: 'test'
+  ...
+# Subtest: manual rows, including manually re-enabled generated IDs, remain enabled
+ok 261 - manual rows, including manually re-enabled generated IDs, remain enabled
+  ---
+  duration_ms: 2.6261
+  type: 'test'
+  ...
+# Subtest: shared automatic times retain only weekdays required by enabled medications
+ok 262 - shared automatic times retain only weekdays required by enabled medications
+  ---
+  duration_ms: 1.897
+  type: 'test'
+  ...
+# Subtest: partial disable handles independent medicines and preserves a manually disabled BP master
+ok 263 - partial disable handles independent medicines and preserves a manually disabled BP master
+  ---
+  duration_ms: 1.2495
+  type: 'test'
+  ...
+# Subtest: legacy generated IDs are removed only when all medication is off; explicit manual ownership always wins
+ok 264 - legacy generated IDs are removed only when all medication is off; explicit manual ownership always wins
+  ---
+  duration_ms: 0.9196
+  type: 'test'
+  ...
+# Subtest: previously disabled automatic rows are deleted too, without deleting disabled manual rows
+ok 265 - previously disabled automatic rows are deleted too, without deleting disabled manual rows
+  ---
+  duration_ms: 3.1863
+  type: 'test'
+  ...
+# Subtest: rebuilding preserves manual rows and moves automatic times to the new medication offsets
+ok 266 - rebuilding preserves manual rows and moves automatic times to the new medication offsets
+  ---
+  duration_ms: 2.162
+  type: 'test'
+  ...
+# Subtest: post-dose coverage accepts only the following two hours, including the boundary
+ok 267 - post-dose coverage accepts only the following two hours, including the boundary
+  ---
+  duration_ms: 0.9019
+  type: 'test'
+  ...
+# Subtest: each missing side is filled independently and disabling or deleting medication retains all manual rows
+ok 268 - each missing side is filled independently and disabling or deleting medication retains all manual rows
+  ---
+  duration_ms: 3.5002
+  type: 'test'
+  ...
+# Subtest: nearby manual times cover only their own weekdays and missing days keep automatic ownership
+ok 269 - nearby manual times cover only their own weekdays and missing days keep automatic ownership
+  ---
+  duration_ms: 1.1249
+  type: 'test'
+  ...
+# Subtest: nearby coverage crosses midnight and the weekly boundary in both directions
+ok 270 - nearby coverage crosses midnight and the weekly boundary in both directions
+  ---
+  duration_ms: 1.7086
+  type: 'test'
+  ...
+# Subtest: unchanged automatic times preserve IDs, sounds and shared ownership when weekdays are added
+ok 271 - unchanged automatic times preserve IDs, sounds and shared ownership when weekdays are added
+  ---
+  duration_ms: 1.7241
+  type: 'test'
+  ...
+# Subtest: automatic BP follows medication time 08:03, legacy=false
+ok 272 - automatic BP follows medication time 08:03, legacy=false
+  ---
+  duration_ms: 1.087
+  type: 'test'
+  ...
+# Subtest: automatic BP follows medication time 07:57, legacy=false
+ok 273 - automatic BP follows medication time 07:57, legacy=false
+  ---
+  duration_ms: 1.2935
+  type: 'test'
+  ...
+# Subtest: automatic BP follows medication time 08:03, legacy=true
+ok 274 - automatic BP follows medication time 08:03, legacy=true
+  ---
+  duration_ms: 1.7158
+  type: 'test'
+  ...
+# Subtest: automatic BP follows medication time 07:57, legacy=true
+ok 275 - automatic BP follows medication time 07:57, legacy=true
+  ---
+  duration_ms: 1.0927
+  type: 'test'
+  ...
+# Subtest: moving medication into another medication time removes obsolete automatic reminders
+ok 276 - moving medication into another medication time removes obsolete automatic reminders
+  ---
+  duration_ms: 5.1222
+  type: 'test'
+  ...
+# Subtest: moving one medication separates shared automatic times and preserves the unchanged medication
+ok 277 - moving one medication separates shared automatic times and preserves the unchanged medication
+  ---
+  duration_ms: 2.5955
+  type: 'test'
+  ...
+# Subtest: swapping medication times updates automatic ownership even when all times remain covered
+ok 278 - swapping medication times updates automatic ownership even when all times remain covered
+  ---
+  duration_ms: 1.6934
+  type: 'test'
+  ...
+# Subtest: nearby manual reminders including manually adopted generated IDs keep their original times
+ok 279 - nearby manual reminders including manually adopted generated IDs keep their original times
+  ---
+  duration_ms: 1.7695
+  type: 'test'
+  ...
+# Subtest: time edits across midnight move automatic weekdays across the Sunday/Monday boundary
+ok 280 - time edits across midnight move automatic weekdays across the Sunday/Monday boundary
+  ---
+  duration_ms: 0.9954
+  type: 'test'
+  ...
+# Subtest: manual slots covering part or all of an automatic time keep ownership and prevent duplicates
+ok 281 - manual slots covering part or all of an automatic time keep ownership and prevent duplicates
+  ---
+  duration_ms: 3.8071
+  type: 'test'
+  ...
+# Subtest: Monday-to-Sunday calendar follows local dates in Asia/Shanghai
+ok 282 - Monday-to-Sunday calendar follows local dates in Asia/Shanghai
+  ---
+  duration_ms: 338.2347
+  type: 'test'
+  ...
+# Subtest: Monday-to-Sunday calendar follows local dates in America/Los_Angeles
+ok 283 - Monday-to-Sunday calendar follows local dates in America/Los_Angeles
+  ---
+  duration_ms: 343.8601
+  type: 'test'
+  ...
+# Subtest: Monday-to-Sunday calendar follows local dates in Europe/Madrid
+ok 284 - Monday-to-Sunday calendar follows local dates in Europe/Madrid
+  ---
+  duration_ms: 198.5378
+  type: 'test'
+  ...
+# Subtest: Monday-to-Sunday calendar follows local dates in America/New_York
+ok 285 - Monday-to-Sunday calendar follows local dates in America/New_York
+  ---
+  duration_ms: 192.9365
+  type: 'test'
+  ...
+# Subtest: Monday-to-Sunday calendar follows local dates in Asia/Riyadh
+ok 286 - Monday-to-Sunday calendar follows local dates in Asia/Riyadh
+  ---
+  duration_ms: 220.3811
+  type: 'test'
+  ...
+# Subtest: readings retain their recorded UTC dates while the calendar and future-instant checks follow the phone
+ok 287 - readings retain their recorded UTC dates while the calendar and future-instant checks follow the phone
+  ---
+  duration_ms: 246.4235
+  type: 'test'
+  ...
+# Subtest: calendar mode changes only the seven-day range; one and three days retain their date windows
+ok 288 - calendar mode changes only the seven-day range; one and three days retain their date windows
+  ---
+  duration_ms: 23.1779
+  type: 'test'
+  ...
+# Subtest: 1 day report excludes unconfirmed and out-of-window readings from all report statistics
+ok 289 - 1 day report excludes unconfirmed and out-of-window readings from all report statistics
+  ---
+  duration_ms: 73.4366
+  type: 'test'
+  ...
+# Subtest: 3 day report excludes unconfirmed and out-of-window readings from all report statistics
+ok 290 - 3 day report excludes unconfirmed and out-of-window readings from all report statistics
+  ---
+  duration_ms: 35.0417
+  type: 'test'
+  ...
+# Subtest: 7 day report excludes unconfirmed and out-of-window readings from all report statistics
+ok 291 - 7 day report excludes unconfirmed and out-of-window readings from all report statistics
+  ---
+  duration_ms: 25.1403
+  type: 'test'
+  ...
+# Subtest: undone never supplies a confirmed dose
+ok 292 - undone never supplies a confirmed dose
+  ---
+  duration_ms: 14.6392
+  type: 'test'
+  ...
+# Subtest: snoozed never supplies a confirmed dose
+ok 293 - snoozed never supplies a confirmed dose
+  ---
+  duration_ms: 15.1038
+  type: 'test'
+  ...
+# Subtest: explicitly_missed never supplies a confirmed dose
+ok 294 - explicitly_missed never supplies a confirmed dose
+  ---
+  duration_ms: 10.3113
+  type: 'test'
+  ...
+# Subtest: reminded never supplies a confirmed dose
+ok 295 - reminded never supplies a confirmed dose
+  ---
+  duration_ms: 7.5819
+  type: 'test'
+  ...
+# Subtest: confirmation must match dose date, time and every medication ID; BP acknowledgements cannot substitute
+ok 296 - confirmation must match dose date, time and every medication ID; BP acknowledgements cannot substitute
+  ---
+  duration_ms: 43.0836
+  type: 'test'
+  ...
+# Subtest: window boundaries and incomplete pairs do not admit unrelated readings
+ok 297 - window boundaries and incomplete pairs do not admit unrelated readings
+  ---
+  duration_ms: 22.2032
+  type: 'test'
+  ...
+# Subtest: an in-window nonselected risk remains visible, while out-of-window risk does not affect the medication report
+ok 298 - an in-window nonselected risk remains visible, while out-of-window risk does not affect the medication report
+  ---
+  duration_ms: 11.5616
+  type: 'test'
+  ...
+# Subtest: multi-day denominators include only confirmed paired days
+ok 299 - multi-day denominators include only confirmed paired days
+  ---
+  duration_ms: 30.091
+  type: 'test'
+  ...
+# Subtest: a midnight confirmed window includes its previous-day pre-dose reading in the same report day
+ok 300 - a midnight confirmed window includes its previous-day pre-dose reading in the same report day
+  ---
+  duration_ms: 10.1766
+  type: 'test'
+  ...
+# Subtest: 17:00 dose picks the closest reading around 16:30 and 19:00, including the earlier half of the pre-dose window
+ok 301 - 17:00 dose picks the closest reading around 16:30 and 19:00, including the earlier half of the pre-dose window
+  ---
+  duration_ms: 41.5061
+  type: 'test'
+  ...
+# Subtest: IANA measurementTimezone supplies the original clock for matching after the phone travels
+ok 302 - IANA measurementTimezone supplies the original clock for matching after the phone travels
+  ---
+  duration_ms: 19.8462
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: sustained clear reduction reaches the actual report and displayed assessment
+ok 303 - document multiday matrix: sustained clear reduction reaches the actual report and displayed assessment
+  ---
+  duration_ms: 103.585
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: before and after controlled reaches the actual report and displayed assessment
+ok 304 - document multiday matrix: before and after controlled reaches the actual report and displayed assessment
+  ---
+  duration_ms: 45.5101
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: partially controlled reaches the actual report and displayed assessment
+ok 305 - document multiday matrix: partially controlled reaches the actual report and displayed assessment
+  ---
+  duration_ms: 41.4546
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: response with insufficient control reaches the actual report and displayed assessment
+ok 306 - document multiday matrix: response with insufficient control reaches the actual report and displayed assessment
+  ---
+  duration_ms: 29.1277
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: no clear response reaches the actual report and displayed assessment
+ok 307 - document multiday matrix: no clear response reaches the actual report and displayed assessment
+  ---
+  duration_ms: 31.201
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: persistent rise reaches the actual report and displayed assessment
+ok 308 - document multiday matrix: persistent rise reaches the actual report and displayed assessment
+  ---
+  duration_ms: 26.9109
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: inconsistent days reaches the actual report and displayed assessment
+ok 309 - document multiday matrix: inconsistent days reaches the actual report and displayed assessment
+  ---
+  duration_ms: 23.5432
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: excessive drop reaches the actual report and displayed assessment
+ok 310 - document multiday matrix: excessive drop reaches the actual report and displayed assessment
+  ---
+  duration_ms: 31.7858
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: one low day reaches the actual report and displayed assessment
+ok 311 - document multiday matrix: one low day reaches the actual report and displayed assessment
+  ---
+  duration_ms: 22.7186
+  type: 'test'
+  ...
+# Subtest: document multiday matrix: repeated low days reaches the actual report and displayed assessment
+ok 312 - document multiday matrix: repeated low days reaches the actual report and displayed assessment
+  ---
+  duration_ms: 24.738
+  type: 'test'
+  ...
+# Subtest: uploaded app entries at 13:15 and 14:51 produce an assessment before the 15:20 target
+ok 313 - uploaded app entries at 13:15 and 14:51 produce an assessment before the 15:20 target
+  ---
+  duration_ms: 38.7054
+  type: 'test'
+  ...
+# Subtest: app entries still require a confirmed dose, valid window, and valid readings from the same source
+ok 314 - app entries still require a confirmed dose, valid window, and valid readings from the same source
+  ---
+  duration_ms: 53.5957
+  type: 'test'
+  ...
+# Subtest: entered records select only the closest measurement on each side, never alter uploads
+ok 315 - entered records select only the closest measurement on each side, never alter uploads
+  ---
+  duration_ms: 12.9998
+  type: 'test'
+  ...
+# Subtest: entered measurements retain separate single-day and multiday document matrices
+ok 316 - entered measurements retain separate single-day and multiday document matrices
+  ---
+  duration_ms: 67.3382
+  type: 'test'
+  ...
+# Subtest: account pressure API response selects 13:15:52 and the nearer 14:56, excluding summary and other records
+ok 317 - account pressure API response selects 13:15:52 and the nearer 14:56, excluding summary and other records
+  ---
+  duration_ms: 20.034
+  type: 'test'
+  ...
+# Subtest: account fallback requires matching query context and never upgrades other devices or explicit AI sources
+ok 318 - account fallback requires matching query context and never upgrades other devices or explicit AI sources
+  ---
+  duration_ms: 60.2042
+  type: 'test'
+  ...
+# Subtest: explicit measurement device identity still separates account API details into distinct groups
+ok 319 - explicit measurement device identity still separates account API details into distinct groups
+  ---
+  duration_ms: 22.5088
+  type: 'test'
+  ...
+# Subtest: document 1 daily conclusions never become document 2 multiday response categories
+ok 320 - document 1 daily conclusions never become document 2 multiday response categories
+  ---
+  duration_ms: 87.5173
+  type: 'test'
+  ...
+# Subtest: without a personal target the document ideal reference range has exact boundaries and independent risk checks
+ok 321 - without a personal target the document ideal reference range has exact boundaries and independent risk checks
+  ---
+  duration_ms: 27.7999
+  type: 'test'
+  ...
+# Subtest: current reminder time anchors matching even if confirmation or explicit intake differs; records remain unchanged
+ok 322 - current reminder time anchors matching even if confirmation or explicit intake differs; records remain unchanged
+  ---
+  duration_ms: 28.0318
+  type: 'test'
+  ...
+# Subtest: each phase selects exactly the closest reading, including deterministic equal-distance ties
+ok 323 - each phase selects exactly the closest reading, including deterministic equal-distance ties
+  ---
+  duration_ms: 18.8279
+  type: 'test'
+  ...
+# Subtest: confirmed window includes -60/0/+90/+150 minutes and excludes readings one second outside
+ok 324 - confirmed window includes -60/0/+90/+150 minutes and excludes readings one second outside
+  ---
+  duration_ms: 53.4323
+  type: 'test'
+  ...
+# Subtest: same-time medications share one pair; disabled times, weekdays, other devices and AI cannot supply a pair
+ok 325 - same-time medications share one pair; disabled times, weekdays, other devices and AI cannot supply a pair
+  ---
+  duration_ms: 38.8323
+  type: 'test'
+  ...
+# Subtest: a reading equidistant between two different medication slots is not reused or assigned arbitrarily
+ok 326 - a reading equidistant between two different medication slots is not reused or assigned arbitrarily
+  ---
+  duration_ms: 9.6721
+  type: 'test'
+  ...
+# Subtest: midnight pair can include a pre-dose reading from the preceding recorded calendar date
+ok 327 - midnight pair can include a pre-dose reading from the preceding recorded calendar date
+  ---
+  duration_ms: 8.3925
+  type: 'test'
+  ...
+# Subtest: document multiday matrix uses only paired days and reference attainment without a personal target
+ok 328 - document multiday matrix uses only paired days and reference attainment without a personal target
+  ---
+  duration_ms: 66.8792
+  type: 'test'
+  ...
+# Subtest: a nonselected severe reading still raises an independent warning instead of disappearing in nearest-only matching
+ok 329 - a nonselected severe reading still raises an independent warning instead of disappearing in nearest-only matching
+  ---
+  duration_ms: 4.6405
+  type: 'test'
+  ...
+# Subtest: report shows document conclusion, reference-range basis and a clear no-matching-pair message in all languages
+ok 330 - report shows document conclusion, reference-range basis and a clear no-matching-pair message in all languages
+  ---
+  duration_ms: 73.4368
+  type: 'test'
+  ...
+# Subtest: 1-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+ok 331 - 1-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 31.7715
+  type: 'test'
+  ...
+# Subtest: 1-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+ok 332 - 1-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 27.9898
+  type: 'test'
+  ...
+# Subtest: 1-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+ok 333 - 1-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 21.7943
+  type: 'test'
+  ...
+# Subtest: 1-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+ok 334 - 1-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 21.2327
+  type: 'test'
+  ...
+# Subtest: 1-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+ok 335 - 1-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 19.5768
+  type: 'test'
+  ...
+# Subtest: 1-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+ok 336 - 1-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 23.8089
+  type: 'test'
+  ...
+# Subtest: 1-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+ok 337 - 1-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 15.6476
+  type: 'test'
+  ...
+# Subtest: 1-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+ok 338 - 1-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 16.4267
+  type: 'test'
+  ...
+# Subtest: 1-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+ok 339 - 1-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 18.8022
+  type: 'test'
+  ...
+# Subtest: 1-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+ok 340 - 1-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 21.1044
+  type: 'test'
+  ...
+# Subtest: 3-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+ok 341 - 3-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 19.1538
+  type: 'test'
+  ...
+# Subtest: 3-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+ok 342 - 3-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 16.1265
+  type: 'test'
+  ...
+# Subtest: 3-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+ok 343 - 3-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 19.5945
+  type: 'test'
+  ...
+# Subtest: 3-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+ok 344 - 3-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 21.7028
+  type: 'test'
+  ...
+# Subtest: 3-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+ok 345 - 3-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 21.0232
+  type: 'test'
+  ...
+# Subtest: 3-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+ok 346 - 3-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 32.7835
+  type: 'test'
+  ...
+# Subtest: 3-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+ok 347 - 3-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 26.3444
+  type: 'test'
+  ...
+# Subtest: 3-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+ok 348 - 3-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 30.5322
+  type: 'test'
+  ...
+# Subtest: 3-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+ok 349 - 3-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 30.4192
+  type: 'test'
+  ...
+# Subtest: 3-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+ok 350 - 3-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 27.8971
+  type: 'test'
+  ...
+# Subtest: 7-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+ok 351 - 7-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 33.7629
+  type: 'test'
+  ...
+# Subtest: 7-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+ok 352 - 7-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 32.4922
+  type: 'test'
+  ...
+# Subtest: 7-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+ok 353 - 7-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 45.635
+  type: 'test'
+  ...
+# Subtest: 7-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+ok 354 - 7-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 31.8341
+  type: 'test'
+  ...
+# Subtest: 7-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+ok 355 - 7-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 31.5702
+  type: 'test'
+  ...
+# Subtest: 7-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+ok 356 - 7-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 28.2637
+  type: 'test'
+  ...
+# Subtest: 7-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+ok 357 - 7-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 22.0953
+  type: 'test'
+  ...
+# Subtest: 7-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+ok 358 - 7-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 22.5101
+  type: 'test'
+  ...
+# Subtest: 7-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+ok 359 - 7-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 17.2082
+  type: 'test'
+  ...
+# Subtest: 7-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+ok 360 - 7-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 36.1361
+  type: 'test'
+  ...
+# Subtest: persistent low on multiple paired days stays the multiday recurrent-low conclusion, with severe BP taking priority
+ok 361 - persistent low on multiple paired days stays the multiday recurrent-low conclusion, with severe BP taking priority
+  ---
+  duration_ms: 19.1151
+  type: 'test'
+  ...
+# Subtest: 1-day report never compares a 14:10 reading with a 17:00 dose
+ok 362 - 1-day report never compares a 14:10 reading with a 17:00 dose
+  ---
+  duration_ms: 3.6773
+  type: 'test'
+  ...
+# Subtest: 3-day report never compares a 14:10 reading with a 17:00 dose
+ok 363 - 3-day report never compares a 14:10 reading with a 17:00 dose
+  ---
+  duration_ms: 9.5795
+  type: 'test'
+  ...
+# Subtest: 7-day report never compares a 14:10 reading with a 17:00 dose
+ok 364 - 7-day report never compares a 14:10 reading with a 17:00 dose
+  ---
+  duration_ms: 22.4153
+  type: 'test'
+  ...
+# Subtest: document change thresholds include large drops and post-minus-pre deltas
+ok 365 - document change thresholds include large drops and post-minus-pre deltas
+  ---
+  duration_ms: 0.4591
+  type: 'test'
+  ...
+# Subtest: reference bands remain distinct from personal targets and uncovered matrix combinations stay unclassified
+ok 366 - reference bands remain distinct from personal targets and uncovered matrix combinations stay unclassified
+  ---
+  duration_ms: 0.5418
+  type: 'test'
+  ...
+# Subtest: report UI exposes only paired changes and shows the matched post-dose mean on paired days
+ok 367 - report UI exposes only paired changes and shows the matched post-dose mean on paired days
+  ---
+  duration_ms: 9.3592
+  type: 'test'
+  ...
+# Subtest: post-dose attainment and separate daily/multiday conclusions are explicit for paired, incomplete and unclassified reports
+ok 368 - post-dose attainment and separate daily/multiday conclusions are explicit for paired, incomplete and unclassified reports
+  ---
+  duration_ms: 75.3819
+  type: 'test'
+  ...
+# Subtest: pre-dose severe readings remain independent warnings without changing actual post-dose attainment
+ok 369 - pre-dose severe readings remain independent warnings without changing actual post-dose attainment
+  ---
+  duration_ms: 7.0222
+  type: 'test'
+  ...
+# Subtest: BP reminders select latest paired reading in each +/-30-minute window, excluding all other readings
+ok 370 - BP reminders select latest paired reading in each +/-30-minute window, excluding all other readings
+  ---
+  duration_ms: 70.8245
+  type: 'test'
+  ...
+# Subtest: without BP reminders use earliest pre-medication reading and latest midday/evening reading
+ok 371 - without BP reminders use earliest pre-medication reading and latest midday/evening reading
+  ---
+  duration_ms: 12.787
+  type: 'test'
+  ...
+# Subtest: a reading matched by overlapping reminders or repeated API rows counts once
+ok 372 - a reading matched by overlapping reminders or repeated API rows counts once
+  ---
+  duration_ms: 9.597
+  type: 'test'
+  ...
+# Subtest: today keeps actual readings in time order while seven days averages the same selected readings by day
+ok 373 - today keeps actual readings in time order while seven days averages the same selected readings by day
+  ---
+  duration_ms: 11.7035
+  type: 'test'
+  ...
+# Subtest: each of the seven days uses its weekday schedule and excludes days outside the range
+ok 374 - each of the seven days uses its weekday schedule and excludes days outside the range
+  ---
+  duration_ms: 12.087
+  type: 'test'
+  ...
+# Subtest: an active BP plan without an occurrence today does not fall back to unrelated midday readings
+ok 375 - an active BP plan without an occurrence today does not fall back to unrelated midday readings
+  ---
+  duration_ms: 12.2011
+  type: 'test'
+  ...
+# Subtest: all enabled medication times contribute pre-reminder readings, respecting weekdays
+ok 376 - all enabled medication times contribute pre-reminder readings, respecting weekdays
+  ---
+  duration_ms: 12.4924
+  type: 'test'
+  ...
+# Subtest: summary-only, untimed, invalid and unpaired readings cannot enter the filtered report
+ok 377 - summary-only, untimed, invalid and unpaired readings cannot enter the filtered report
+  ---
+  duration_ms: 18.5676
+  type: 'test'
+  ...
+# Subtest: default today excludes yesterday, future readings and cross-midnight window spillover
+ok 378 - default today excludes yesterday, future readings and cross-midnight window spillover
+  ---
+  duration_ms: 9.4474
+  type: 'test'
+  ...
+# Subtest: timestamps, date/time strings, JSON objects and multiple row sources are handled without overwriting the day
+ok 379 - timestamps, date/time strings, JSON objects and multiple row sources are handled without overwriting the day
+  ---
+  duration_ms: 9.5035
+  type: 'test'
+  ...
+# Subtest: report defaults to today and reads only reminder settings plus pressure, with no configuration writes
+ok 380 - report defaults to today and reads only reminder settings plus pressure, with no configuration writes
+  ---
+  duration_ms: 61.4945
+  type: 'test'
+  ...
+# Subtest: disabled BP master switch uses medication/midday/evening selection
+ok 381 - disabled BP master switch uses medication/midday/evening selection
+  ---
+  duration_ms: 12.238
+  type: 'test'
+  ...
+# Subtest: failed reminder settings never fall back to all-pressure averages
+ok 382 - failed reminder settings never fall back to all-pressure averages
+  ---
+  duration_ms: 8.5205
+  type: 'test'
+  ...
+# Subtest: late responses after account changes never display the previous account data
+ok 383 - late responses after account changes never display the previous account data
+  ---
+  duration_ms: 7.2694
+  type: 'test'
+  ...
+# Subtest: range choices are only today and seven days, including accounts with a saved 30-day preference
+ok 384 - range choices are only today and seven days, including accounts with a saved 30-day preference
+  ---
+  duration_ms: 8.1895
+  type: 'test'
+  ...
+# Subtest: daily repeat uses one native calendar request per time, without an end date
+ok 385 - daily repeat uses one native calendar request per time, without an end date
+  ---
+  duration_ms: 10.1593
+  type: 'test'
+  ...
+# Subtest: Monday and Sunday map to Apple Calendar weekdays, with local midnight preserved
+ok 386 - Monday and Sunday map to Apple Calendar weekdays, with local midnight preserved
+  ---
+  duration_ms: 1.6591
+  type: 'test'
+  ...
+# Subtest: same time and sound group medication text without dropping dosage or notes
+ok 387 - same time and sound group medication text without dropping dosage or notes
+  ---
+  duration_ms: 18.4853
+  type: 'test'
+  ...
+# Subtest: different sounds at the same time remain independent, including silent notifications
+ok 388 - different sounds at the same time remain independent, including silent notifications
+  ---
+  duration_ms: 0.9067
+  type: 'test'
+  ...
+# Subtest: weekday-specific medicines are not incorrectly repeated every day
+ok 389 - weekday-specific medicines are not incorrectly repeated every day
+  ---
+  duration_ms: 0.8181
+  type: 'test'
+  ...
+# Subtest: disabled or deleted reminders leave no pending request and inputs are immutable
+ok 390 - disabled or deleted reminders leave no pending request and inputs are immutable
+  ---
+  duration_ms: 0.4096
+  type: 'test'
+  ...
+# Subtest: capacity is not silently truncated; native code can reject the entire excessive plan
+ok 391 - capacity is not silently truncated; native code can reject the entire excessive plan
+  ---
+  duration_ms: 5.2563
+  type: 'test'
+  ...
+# Subtest: bridge sends only the iOS plan, scope and title, and parses async native results
+ok 392 - bridge sends only the iOS plan, scope and title, and parses async native results
+  ---
+  duration_ms: 4.1051
+  type: 'test'
+  ...
+# Subtest: bridge reports quota and malformed native responses as failures instead of success
+ok 393 - bridge reports quota and malformed native responses as failures instead of success
+  ---
+  duration_ms: 1.9532
+  type: 'test'
+  ...
+# Subtest: iOS follow-up bridge preserves occurrence, operation and translations, including native status and errors
+ok 394 - iOS follow-up bridge preserves occurrence, operation and translations, including native status and errors
+  ---
+  duration_ms: 2.1664
+  type: 'test'
+  ...
+# Subtest: BP scheduling and check synchronization preserve exact native failure diagnostics
+ok 395 - BP scheduling and check synchronization preserve exact native failure diagnostics
+  ---
+  duration_ms: 2.1466
+  type: 'test'
+  ...
+# Subtest: all alarm-duration resources are PCM WAV files shorter than the iOS notification-sound limit
+ok 396 - all alarm-duration resources are PCM WAV files shorter than the iOS notification-sound limit
+  ---
+  duration_ms: 47.7781
+  type: 'test'
+  ...
+# Subtest: iOS sound-preview stop remains available alongside exact reminder dismissal
+ok 397 - iOS sound-preview stop remains available alongside exact reminder dismissal
+  ---
+  duration_ms: 0.7663
+  type: 'test'
+  ...
+# Subtest: BP bridge diagnostics include native errors but never log account, request or history payloads
+ok 398 - BP bridge diagnostics include native errors but never log account, request or history payloads
+  ---
+  duration_ms: 6.418
+  type: 'test'
+  ...
+# Subtest: a caller callback error is not misreported as a malformed native response or invoked twice
+ok 399 - a caller callback error is not misreported as a malformed native response or invoked twice
+  ---
+  duration_ms: 2.6967
+  type: 'test'
+  ...
+# Subtest: iOS notification actions retain precise item identities for each weekday/time/sound group
+ok 400 - iOS notification actions retain precise item identities for each weekday/time/sound group
+  ---
+  duration_ms: 2.5308
+  type: 'test'
+  ...
+# Subtest: iOS bridge forwards BP, completion, snooze, acknowledgement and checks without overwriting medication
+ok 401 - iOS bridge forwards BP, completion, snooze, acknowledgement and checks without overwriting medication
+  ---
+  duration_ms: 1.4353
+  type: 'test'
+  ...
+# Subtest: iOS bridge preserves each BP sound and BP system settings request unchanged
+ok 402 - iOS bridge preserves each BP sound and BP system settings request unchanged
+  ---
+  duration_ms: 12.8239
+  type: 'test'
+  ...
+# Subtest: iOS dismiss bridge preserves the exact delivered token without converting it to a health action
+ok 403 - iOS dismiss bridge preserves the exact delivered token without converting it to a health action
+  ---
+  duration_ms: 3.4866
+  type: 'test'
+  ...
+# Subtest: identical medication text on different days still carries only the correct scheduled item IDs
+ok 404 - identical medication text on different days still carries only the correct scheduled item IDs
+  ---
+  duration_ms: 3.5213
+  type: 'test'
+  ...
+# Subtest: legacy reminders get a default sound, all sound choices survive server normalization
+ok 405 - legacy reminders get a default sound, all sound choices survive server normalization
+  ---
+  duration_ms: 15.139
+  type: 'test'
+  ...
+# Subtest: login loads only medication data and arms native notifications, without editing server data
+ok 406 - login loads only medication data and arms native notifications, without editing server data
+  ---
+  duration_ms: 9.1341
+  type: 'test'
+  ...
+# Subtest: Android and iOS retain existing medication schedules with the localized fixed name
+ok 407 - Android and iOS retain existing medication schedules with the localized fixed name
+  ---
+  duration_ms: 7.7846
+  type: 'test'
+  ...
+# Subtest: switching between all four languages refreshes native title and body offline without changing schedules or polling the server
+ok 408 - switching between all four languages refreshes native title and body offline without changing schedules or polling the server
+  ---
+  duration_ms: 57.9151
+  type: 'test'
+  ...
+# Subtest: language changes after an account switch cannot reuse a previous account medication plan
+ok 409 - language changes after an account switch cannot reuse a previous account medication plan
+  ---
+  duration_ms: 9.2289
+  type: 'test'
+  ...
+# Subtest: a late foreground read cannot replace a newer saved schedule
+ok 410 - a late foreground read cannot replace a newer saved schedule
+  ---
+  duration_ms: 6.3971
+  type: 'test'
+  ...
+# Subtest: logout cancels native schedules and pending server data cannot re-arm them
+ok 411 - logout cancels native schedules and pending server data cannot re-arm them
+  ---
+  duration_ms: 8.0855
+  type: 'test'
+  ...
+# Subtest: account and server switching cancel the previous local schedule before loading the new one
+ok 412 - account and server switching cancel the previous local schedule before loading the new one
+  ---
+  duration_ms: 18.7269
+  type: 'test'
+  ...
+# Subtest: network failure preserves an already scheduled configuration for the same account
+ok 413 - network failure preserves an already scheduled configuration for the same account
+  ---
+  duration_ms: 6.4429
+  type: 'test'
+  ...
+# Subtest: disabled and deleted reminders replace the prior native schedule instead of adding more alarms
+ok 414 - disabled and deleted reminders replace the prior native schedule instead of adding more alarms
+  ---
+  duration_ms: 6.5511
+  type: 'test'
+  ...
+# Subtest: permission status, sound preview and settings use only the medication plugin
+ok 415 - permission status, sound preview and settings use only the medication plugin
+  ---
+  duration_ms: 5.432
+  type: 'test'
+  ...
+# Subtest: old app builds report notification unavailability without reading or overwriting any other data
+ok 416 - old app builds report notification unavailability without reading or overwriting any other data
+  ---
+  duration_ms: 27.9019
+  type: 'test'
+  ...
+# Subtest: native iOS scheduling errors retain their method, stage and NSError details for diagnosis
+ok 417 - native iOS scheduling errors retain their method, stage and NSError details for diagnosis
+  ---
+  duration_ms: 6.9995
+  type: 'test'
+  ...
+# Subtest: BP confirmations are deduplicated, undo-aware and never create BP readings or medication pairs
+ok 418 - BP confirmations are deduplicated, undo-aware and never create BP readings or medication pairs
+  ---
+  duration_ms: 25.4104
+  type: 'test'
+  ...
+# Subtest: existing valid pairs and source requirements do not change when BP reminder confirmations are supplied
+ok 419 - existing valid pairs and source requirements do not change when BP reminder confirmations are supplied
+  ---
+  duration_ms: 10.3123
+  type: 'test'
+  ...
+# Subtest: confirmation-only report and daily detail acknowledge BP completion without claiming numeric data
+ok 420 - confirmation-only report and daily detail acknowledge BP completion without claiming numeric data
+  ---
+  duration_ms: 70.1625
+  type: 'test'
+  ...
+# Subtest: V2 prioritizes a confirmed doctor target and otherwise uses the document reference range
+ok 421 - V2 prioritizes a confirmed doctor target and otherwise uses the document reference range
+  ---
+  duration_ms: 0.6869
+  type: 'test'
+  ...
+# Subtest: decrease is pre minus post with exact thresholds and opposite-direction handling
+ok 422 - decrease is pre minus post with exact thresholds and opposite-direction handling
+  ---
+  duration_ms: 1.4311
+  type: 'test'
+  ...
+# Subtest: daily matrix covers all ten specified cases without inventing scores
+ok 423 - daily matrix covers all ten specified cases without inventing scores
+  ---
+  duration_ms: 1.0998
+  type: 'test'
+  ...
+# Subtest: V2 seven-day example is computed from actual fixtures: 151/94, 133/83, 18/11, 4/7
+ok 424 - V2 seven-day example is computed from actual fixtures: 151/94, 133/83, 18/11, 4/7
+  ---
+  duration_ms: 4.6092
+  type: 'test'
+  ...
+# Subtest: 3- and 7-day 80%/50%/60% boundaries use the actual denominator
+ok 425 - 3- and 7-day 80%/50%/60% boundaries use the actual denominator
+  ---
+  duration_ms: 2.9158
+  type: 'test'
+  ...
+# Subtest: stable control, absent response, persistent rise and direction changes have separate conclusions
+ok 426 - stable control, absent response, persistent rise and direction changes have separate conclusions
+  ---
+  duration_ms: 1.8096
+  type: 'test'
+  ...
+# Subtest: risk priority overrides good average values and repeated low BP is counted by day
+ok 427 - risk priority overrides good average values and repeated low BP is counted by day
+  ---
+  duration_ms: 3.3712
+  type: 'test'
+  ...
+# Subtest: days without measurements are missing and excluded from rates, and one day is not called a multiday trend
+ok 428 - days without measurements are missing and excluded from rates, and one day is not called a multiday trend
+  ---
+  duration_ms: 2.5361
+  type: 'test'
+  ...
+# Subtest: unknown dose time, source, regimen or medication status cannot fabricate valid assessment days
+ok 429 - unknown dose time, source, regimen or medication status cannot fabricate valid assessment days
+  ---
+  duration_ms: 41.2787
+  type: 'test'
+  ...
+# Subtest: AI and separate devices are not pooled; invalid and out-of-window readings do not affect statistics
+ok 430 - AI and separate devices are not pooled; invalid and out-of-window readings do not affect statistics
+  ---
+  duration_ms: 3.8208
+  type: 'test'
+  ...
+# Subtest: an unpaired measurement day has a daily summary while only paired days contribute to medication metrics
+ok 431 - an unpaired measurement day has a daily summary while only paired days contribute to medication metrics
+  ---
+  duration_ms: 1.3302
+  type: 'test'
+  ...
+# Subtest: measurements before a real regimen change are excluded from the current medication report
+ok 432 - measurements before a real regimen change are excluded from the current medication report
+  ---
+  duration_ms: 1.2269
+  type: 'test'
+  ...
+# Subtest: assessment component distinguishes measured days, missing days and paired days in its existing report
+ok 433 - assessment component distinguishes measured days, missing days and paired days in its existing report
+  ---
+  duration_ms: 25.7868
+  type: 'test'
+  ...
+# Subtest: calendar labels follow translated weekdays and device wording never upgrades unknown or AI sources
+ok 434 - calendar labels follow translated weekdays and device wording never upgrades unknown or AI sources
+  ---
+  duration_ms: 26.0477
+  type: 'test'
+  ...
+# Subtest: unconfirmed observations are excluded without comparing daily means
+ok 435 - unconfirmed observations are excluded without comparing daily means
+  ---
+  duration_ms: 2.5797
+  type: 'test'
+  ...
+# Subtest: unpaired readings never produce a rise, drop, stability or inconsistency comparison
+ok 436 - unpaired readings never produce a rise, drop, stability or inconsistency comparison
+  ---
+  duration_ms: 1.5715
+  type: 'test'
+  ...
+# Subtest: a single reading, simultaneous values, invalid quality and separate sources do not fabricate record changes
+ok 437 - a single reading, simultaneous values, invalid quality and separate sources do not fabricate record changes
+  ---
+  duration_ms: 1.271
+  type: 'test'
+  ...
+# Subtest: daily results use document 1; an incomplete multiday report does not substitute a single-day verdict
+ok 438 - daily results use document 1; an incomplete multiday report does not substitute a single-day verdict
+  ---
+  duration_ms: 28.3363
+  type: 'test'
+  ...
+# Subtest: coadministered drugs share one pair, boundary crossings and equal-distance ambiguities are excluded
+ok 439 - coadministered drugs share one pair, boundary crossings and equal-distance ambiguities are excluded
+  ---
+  duration_ms: 1.425
+  type: 'test'
+  ...
+# Subtest: component translations resolve for all static and dynamic states in four languages without 100-point UI
+ok 440 - component translations resolve for all static and dynamic states in four languages without 100-point UI
+  ---
+  duration_ms: 22.354
+  type: 'test'
+  ...
+# Subtest: China November 27 readings keep the same date and instant in every report range: Asia/Shanghai
+ok 441 - China November 27 readings keep the same date and instant in every report range: Asia/Shanghai
+  ---
+  duration_ms: 304.1651
+  type: 'test'
+  ...
+# Subtest: China November 27 readings keep the same date and instant in every report range: America/Los_Angeles
+ok 442 - China November 27 readings keep the same date and instant in every report range: America/Los_Angeles
+  ---
+  duration_ms: 208.4734
+  type: 'test'
+  ...
+# Subtest: China November 27 readings keep the same date and instant in every report range: America/New_York
+ok 443 - China November 27 readings keep the same date and instant in every report range: America/New_York
+  ---
+  duration_ms: 197.3249
+  type: 'test'
+  ...
+# Subtest: China November 27 readings keep the same date and instant in every report range: Europe/Berlin
+ok 444 - China November 27 readings keep the same date and instant in every report range: Europe/Berlin
+  ---
+  duration_ms: 294.342
+  type: 'test'
+  ...
+# Subtest: China November 27 readings keep the same date and instant in every report range: Asia/Kathmandu
+ok 445 - China November 27 readings keep the same date and instant in every report range: Asia/Kathmandu
+  ---
+  duration_ms: 160.9081
+  type: 'test'
+  ...
+# Subtest: confirmed BP and medication stay on the original day with offsets, saved zones, and legacy occurrence timestamps
+ok 446 - confirmed BP and medication stay on the original day with offsets, saved zones, and legacy occurrence timestamps
+  ---
+  duration_ms: 104.1032
+  type: 'test'
+  ...
+# Subtest: new overseas measurements keep their own local date instead of being forced into the original China date
+ok 447 - new overseas measurements keep their own local date instead of being forced into the original China date
+  ---
+  duration_ms: 109.8263
+  type: 'test'
+  ...
+# Subtest: already-measured November 27 stays assessed when the viewing phone is still on November 26
+ok 448 - already-measured November 27 stays assessed when the viewing phone is still on November 26
+  ---
+  duration_ms: 368.1665
+  type: 'test'
+  ...
+# Subtest: overseas November 26 readings keep their recorded date after switching to China on November 27
+ok 449 - overseas November 26 readings keep their recorded date after switching to China on November 27
+  ---
+  duration_ms: 193.2266
+  type: 'test'
+  ...
+# Subtest: overseas confirmed pair and target result remain on November 26 after switching to China
+ok 450 - overseas confirmed pair and target result remain on November 26 after switching to China
+  ---
+  duration_ms: 156.1346
+  type: 'test'
+  ...
+# Subtest: target save normalizes numeric input and records user confirmation without granting clinician review
+ok 451 - target save normalizes numeric input and records user confirmation without granting clinician review
+  ---
+  duration_ms: 14.6292
+  type: 'test'
+  ...
+# Subtest: updating or clearing a target preserves medication reminders and their historical version snapshots
+ok 452 - updating or clearing a target preserves medication reminders and their historical version snapshots
+  ---
+  duration_ms: 9.3454
+  type: 'test'
+  ...
+# Subtest: an existing target from another source is preserved when only reminder settings are saved
+ok 453 - an existing target from another source is preserved when only reminder settings are saved
+  ---
+  duration_ms: 2.6876
+  type: 'test'
+  ...
+# Subtest: invalid values and an unconfirmed target fail before any write
+ok 454 - invalid values and an unconfirmed target fail before any write
+  ---
+  duration_ms: 7.9807
+  type: 'test'
+  ...
+# Subtest: target save failures and account changes cannot replace a saved plan
+ok 455 - target save failures and account changes cannot replace a saved plan
+  ---
+  duration_ms: 4.3252
+  type: 'test'
+  ...
+# Subtest: 1-day reports use the saved user-entered clinician advice and only paired days in the rate
+ok 456 - 1-day reports use the saved user-entered clinician advice and only paired days in the rate
+  ---
+  duration_ms: 95.955
+  type: 'test'
+  ...
+# Subtest: 3-day reports use the saved user-entered clinician advice and only paired days in the rate
+ok 457 - 3-day reports use the saved user-entered clinician advice and only paired days in the rate
+  ---
+  duration_ms: 54.4994
+  type: 'test'
+  ...
+# Subtest: 7-day reports use the saved user-entered clinician advice and only paired days in the rate
+ok 458 - 7-day reports use the saved user-entered clinician advice and only paired days in the rate
+  ---
+  duration_ms: 65.2042
+  type: 'test'
+  ...
+# Subtest: without a personal target low and severe BP remain nonattaining under the reference range
+ok 459 - without a personal target low and severe BP remain nonattaining under the reference range
+  ---
+  duration_ms: 23.5433
+  type: 'test'
+  ...
+# Subtest: target fields start blank, invalidate confirmation on edit, clear explicitly and respect saving state
+ok 460 - target fields start blank, invalidate confirmation on edit, clear explicitly and respect saving state
+  ---
+  duration_ms: 49.2838
+  type: 'test'
+  ...
+# Subtest: generated medication BP slots and ordinary BP slots count uploaded legacy readings without changing clinical statistics
+ok 461 - generated medication BP slots and ordinary BP slots count uploaded legacy readings without changing clinical statistics
+  ---
+  duration_ms: 63.8753
+  type: 'test'
+  ...
+# Subtest: reused manual reminders, including exact previously unchecked times, participate like generated slots
+ok 462 - reused manual reminders, including exact previously unchecked times, participate like generated slots
+  ---
+  duration_ms: 10.3388
+  type: 'test'
+  ...
+# Subtest: overlapping windows use the nearest slot once; exact ties choose the earlier slot
+ok 463 - overlapping windows use the nearest slot once; exact ties choose the earlier slot
+  ---
+  duration_ms: 5.4333
+  type: 'test'
+  ...
+# Subtest: both matching-window edges are included while out-of-window, invalid, future and other-date readings are omitted
+ok 464 - both matching-window edges are included while out-of-window, invalid, future and other-date readings are omitted
+  ---
+  duration_ms: 3.8117
+  type: 'test'
+  ...
+# Subtest: missing quality metadata is eligible for observation, but explicit errors and unconfirmed OCR are not
+ok 465 - missing quality metadata is eligible for observation, but explicit errors and unconfirmed OCR are not
+  ---
+  duration_ms: 10.1555
+  type: 'test'
+  ...
+# Subtest: conflicting native measurement IDs cannot enter reminder statistics
+ok 466 - conflicting native measurement IDs cannot enter reminder statistics
+  ---
+  duration_ms: 8.864
+  type: 'test'
+  ...
+# Subtest: disabled master, unchecked rows and nonmatching weekdays do not create observation slots
+ok 467 - disabled master, unchecked rows and nonmatching weekdays do not create observation slots
+  ---
+  duration_ms: 3.9909
+  type: 'test'
+  ...
+# Subtest: future unmeasured slots are not counted, but an early matched reading is counted
+ok 468 - future unmeasured slots are not counted, but an early matched reading is counted
+  ---
+  duration_ms: 2.2808
+  type: 'test'
+  ...
+# Subtest: medication relationships cross midnight and respect weekday schedules
+ok 469 - medication relationships cross midnight and respect weekday schedules
+  ---
+  duration_ms: 3.6518
+  type: 'test'
+  ...
+# Subtest: a before/after observation cannot cross the medication reminder itself
+ok 470 - a before/after observation cannot cross the medication reminder itself
+  ---
+  duration_ms: 6.0864
+  type: 'test'
+  ...
+# Subtest: repeated readings count once each and slot means have equal weight
+ok 471 - repeated readings count once each and slot means have equal weight
+  ---
+  duration_ms: 3.4367
+  type: 'test'
+  ...
+# Subtest: phase means round only after averaging the unrounded slot means
+ok 472 - phase means round only after averaging the unrounded slot means
+  ---
+  duration_ms: 5.0645
+  type: 'test'
+  ...
+# Subtest: 1-day observations include only measurements within the report range
+ok 473 - 1-day observations include only measurements within the report range
+  ---
+  duration_ms: 2.578
+  type: 'test'
+  ...
+# Subtest: 3-day observations include only measurements within the report range
+ok 474 - 3-day observations include only measurements within the report range
+  ---
+  duration_ms: 2.2658
+  type: 'test'
+  ...
+# Subtest: 7-day observations include only measurements within the report range
+ok 475 - 7-day observations include only measurements within the report range
+  ---
+  duration_ms: 2.1673
+  type: 'test'
+  ...
+# Subtest: 30-day observations include only measurements within the report range
+ok 476 - 30-day observations include only measurements within the report range
+  ---
+  duration_ms: 2.8457
+  type: 'test'
+  ...
+# Subtest: personal targets save through the existing button, refresh reports, reload and clear without changing the medication schedule
+ok 477 - personal targets save through the existing button, refresh reports, reload and clear without changing the medication schedule
+  ---
+  duration_ms: 61.913
+  type: 'test'
+  ...
+# Subtest: an unconfirmed target blocks saving with a specific message and leaves the draft available
+ok 478 - an unconfirmed target blocks saving with a specific message and leaves the draft available
+  ---
+  duration_ms: 6.9427
+  type: 'test'
+  ...
+# Subtest: a failed target save keeps the previous persisted target and the unsaved edit separate
+ok 479 - a failed target save keeps the previous persisted target and the unsaved edit separate
+  ---
+  duration_ms: 7.3894
+  type: 'test'
+  ...
+# Subtest: returning to medication settings retains the selected report range and still refreshes the report
+ok 480 - returning to medication settings retains the selected report range and still refreshes the report
+  ---
+  duration_ms: 5.1667
+  type: 'test'
+  ...
+# Subtest: new settings use the scan endpoints and headers with only their own dataType
+ok 481 - new settings use the scan endpoints and headers with only their own dataType
+  ---
+  duration_ms: 7.1621
+  type: 'test'
+  ...
+# Subtest: Android without Intl: saving a new or changed medication plan still posts and schedules
+ok 482 - Android without Intl: saving a new or changed medication plan still posts and schedules
+  ---
+  duration_ms: 19.1713
+  type: 'test'
+  ...
+# Subtest: iOS without DateTimeFormat: saving a new or changed medication plan still posts and schedules
+ok 483 - iOS without DateTimeFormat: saving a new or changed medication plan still posts and schedules
+  ---
+  duration_ms: 9.3295
+  type: 'test'
+  ...
+# Subtest: no native timezone or Intl: saving a new or changed medication plan still posts and schedules
+ok 484 - no native timezone or Intl: saving a new or changed medication plan still posts and schedules
+  ---
+  duration_ms: 10.478
+  type: 'test'
+  ...
+# Subtest: broken timezone APIs: saving a new or changed medication plan still posts and schedules
+ok 485 - broken timezone APIs: saving a new or changed medication plan still posts and schedules
+  ---
+  duration_ms: 8.3915
+  type: 'test'
+  ...
+# Subtest: partial Intl implementation: saving a new or changed medication plan still posts and schedules
+ok 486 - partial Intl implementation: saving a new or changed medication plan still posts and schedules
+  ---
+  duration_ms: 11.0542
+  type: 'test'
+  ...
+# Subtest: saving then leaving still persists the independently stored analysis choice
+ok 487 - saving then leaving still persists the independently stored analysis choice
+  ---
+  duration_ms: 7.0802
+  type: 'test'
+  ...
+# Subtest: zh-CN: saving enabled medication without BP shows the translated suggestion after both independent saves
+ok 488 - zh-CN: saving enabled medication without BP shows the translated suggestion after both independent saves
+  ---
+  duration_ms: 9.0253
+  type: 'test'
+  ...
+# Subtest: en-US: saving enabled medication without BP shows the translated suggestion after both independent saves
+ok 489 - en-US: saving enabled medication without BP shows the translated suggestion after both independent saves
+  ---
+  duration_ms: 6.7383
+  type: 'test'
+  ...
+# Subtest: BP suggestion checks effective settings and does not mistake failed reads for an unset reminder
+ok 490 - BP suggestion checks effective settings and does not mistake failed reads for an unset reminder
+  ---
+  duration_ms: 36.7639
+  type: 'test'
+  ...
+# Subtest: BP advice cannot appear after account while its read is pending
+ok 491 - BP advice cannot appear after account while its read is pending
+  ---
+  duration_ms: 5.1805
+  type: 'test'
+  ...
+# Subtest: BP advice cannot appear after server while its read is pending
+ok 492 - BP advice cannot appear after server while its read is pending
+  ---
+  duration_ms: 5.1254
+  type: 'test'
+  ...
+# Subtest: BP advice cannot appear after leave while its read is pending
+ok 493 - BP advice cannot appear after leave while its read is pending
+  ---
+  duration_ms: 7.3166
+  type: 'test'
+  ...
+# Subtest: iOS capacity and sound permission warnings preserve server saves and explain the required action
+ok 494 - iOS capacity and sound permission warnings preserve server saves and explain the required action
+  ---
+  duration_ms: 20.3842
+  type: 'test'
+  ...
+# Subtest: zh-CN: auto BP reminders select cuff/no-device versus watch copy, with watch taking priority
+ok 495 - zh-CN: auto BP reminders select cuff/no-device versus watch copy, with watch taking priority
+  ---
+  duration_ms: 41.0435
+  type: 'test'
+  ...
+# Subtest: en-US: auto BP reminders select cuff/no-device versus watch copy, with watch taking priority
+ok 496 - en-US: auto BP reminders select cuff/no-device versus watch copy, with watch taking priority
+  ---
+  duration_ms: 32.0203
+  type: 'test'
+  ...
+# Subtest: saving 08:00 to 08:03 moves automatic BP, preserves manual rows and refreshes scheduling once
+ok 497 - saving 08:00 to 08:03 moves automatic BP, preserves manual rows and refreshes scheduling once
+  ---
+  duration_ms: 9.4683
+  type: 'test'
+  ...
+# Subtest: existing BP 08:20 directly fills only missing windows without confirmation or navigation
+ok 498 - existing BP 08:20 directly fills only missing windows without confirmation or navigation
+  ---
+  duration_ms: 9.423
+  type: 'test'
+  ...
+# Subtest: existing BP 09:00 directly fills only missing windows without confirmation or navigation
+ok 499 - existing BP 09:00 directly fills only missing windows without confirmation or navigation
+  ---
+  duration_ms: 8.7259
+  type: 'test'
+  ...
+# Subtest: existing BP 08:20/09:00 directly fills only missing windows without confirmation or navigation
+ok 500 - existing BP 08:20/09:00 directly fills only missing windows without confirmation or navigation
+  ---
+  duration_ms: 6.8944
+  type: 'test'
+  ...
+# Subtest: existing BP 07:59/10:31 directly fills only missing windows without confirmation or navigation
+ok 501 - existing BP 07:59/10:31 directly fills only missing windows without confirmation or navigation
+  ---
+  duration_ms: 8.2819
+  type: 'test'
+  ...
+# Subtest: existing manual 08:00 BP and 08:30 medication add automatic 10:30 without duplicate pre-dose or modal
+ok 502 - existing manual 08:00 BP and 08:30 medication add automatic 10:30 without duplicate pre-dose or modal
+  ---
+  duration_ms: 9.738
+  type: 'test'
+  ...
+# Subtest: matching manual pre-dose and post-dose reminders remain entirely manual without BP writes
+ok 503 - matching manual pre-dose and post-dose reminders remain entirely manual without BP writes
+  ---
+  duration_ms: 5.4671
+  type: 'test'
+  ...
+# Subtest: disable medication restores reused unchecked BP rows and master=true
+ok 504 - disable medication restores reused unchecked BP rows and master=true
+  ---
+  duration_ms: 6.8268
+  type: 'test'
+  ...
+# Subtest: delete medication restores reused unchecked BP rows and master=true
+ok 505 - delete medication restores reused unchecked BP rows and master=true
+  ---
+  duration_ms: 11.2121
+  type: 'test'
+  ...
+# Subtest: disable medication restores reused unchecked BP rows and master=false
+ok 506 - disable medication restores reused unchecked BP rows and master=false
+  ---
+  duration_ms: 11.0606
+  type: 'test'
+  ...
+# Subtest: delete medication restores reused unchecked BP rows and master=false
+ok 507 - delete medication restores reused unchecked BP rows and master=false
+  ---
+  duration_ms: 8.7936
+  type: 'test'
+  ...
+# Subtest: saving medication replaces an old automatic 08:30 duplicate with the original unchecked row
+ok 508 - saving medication replaces an old automatic 08:30 duplicate with the original unchecked row
+  ---
+  duration_ms: 8.4701
+  type: 'test'
+  ...
+# Subtest: saving medication replaces an old automatic 11:00 duplicate with the original unchecked row
+ok 509 - saving medication replaces an old automatic 11:00 duplicate with the original unchecked row
+  ---
+  duration_ms: 7.9332
+  type: 'test'
+  ...
+# Subtest: matching pre-dose reminder fills only missing post-dose weekdays and preserves manual post-dose ownership
+ok 510 - matching pre-dose reminder fills only missing post-dose weekdays and preserves manual post-dose ownership
+  ---
+  duration_ms: 6.1865
+  type: 'test'
+  ...
+# Subtest: matching pre-dose reminder fills the next-day post-dose slot across midnight
+ok 511 - matching pre-dose reminder fills the next-day post-dose slot across midnight
+  ---
+  duration_ms: 5.4282
+  type: 'test'
+  ...
+# Subtest: failed post-dose backfill keeps manual settings and saved medication and reports the failure
+ok 512 - failed post-dose backfill keeps manual settings and saved medication and reports the failure
+  ---
+  duration_ms: 9.9573
+  type: 'test'
+  ...
+# Subtest: failure retry rereads manual BP edits before building missing medication times
+ok 513 - failure retry rereads manual BP edits before building missing medication times
+  ---
+  duration_ms: 7.2912
+  type: 'test'
+  ...
+# Subtest: direct BP backfill waits for save and prevents duplicate medication saves without navigation
+ok 514 - direct BP backfill waits for save and prevents duplicate medication saves without navigation
+  ---
+  duration_ms: 61.7609
+  type: 'test'
+  ...
+# Subtest: direct BP backfill guards account during BP save
+ok 515 - direct BP backfill guards account during BP save
+  ---
+  duration_ms: 13.7346
+  type: 'test'
+  ...
+# Subtest: direct BP backfill guards server during BP save
+ok 516 - direct BP backfill guards server during BP save
+  ---
+  duration_ms: 14.8832
+  type: 'test'
+  ...
+# Subtest: direct BP backfill guards leave during BP save
+ok 517 - direct BP backfill guards leave during BP save
+  ---
+  duration_ms: 13.9361
+  type: 'test'
+  ...
+# Subtest: failed medication or analysis saves never create BP reminders or show a success advice
+ok 518 - failed medication or analysis saves never create BP reminders or show a success advice
+  ---
+  duration_ms: 19.1306
+  type: 'test'
+  ...
+# Subtest: BP save/sync/capacity failures preserve medication save and direct to BP settings without claiming scheduled success
+ok 519 - BP save/sync/capacity failures preserve medication save and direct to BP settings without claiming scheduled success
+  ---
+  duration_ms: 39.7906
+  type: 'test'
+  ...
+# Subtest: late device query after account cannot show stale advice
+ok 520 - late device query after account cannot show stale advice
+  ---
+  duration_ms: 11.7119
+  type: 'test'
+  ...
+# Subtest: late device query after server cannot show stale advice
+ok 521 - late device query after server cannot show stale advice
+  ---
+  duration_ms: 16.2964
+  type: 'test'
+  ...
+# Subtest: late device query after leave cannot show stale advice
+ok 522 - late device query after leave cannot show stale advice
+  ---
+  duration_ms: 12.5781
+  type: 'test'
+  ...
+# Subtest: late device query after binding cannot show stale advice
+ok 523 - late device query after binding cannot show stale advice
+  ---
+  duration_ms: 11.1162
+  type: 'test'
+  ...
+# Subtest: leaving during successful BP save still synchronizes saved reminders, without a modal
+ok 524 - leaving during successful BP save still synchronizes saved reminders, without a modal
+  ---
+  duration_ms: 12.2453
+  type: 'test'
+  ...
+# Subtest: an old failure dialog cannot navigate after account/server/page changes or a later save
+ok 525 - an old failure dialog cannot navigate after account/server/page changes or a later save
+  ---
+  duration_ms: 37.1896
+  type: 'test'
+  ...
+# Subtest: device query failure uses the general measurement reminder after BP scheduling succeeds
+ok 526 - device query failure uses the general measurement reminder after BP scheduling succeeds
+  ---
+  duration_ms: 10.601
+  type: 'test'
+  ...
+# Subtest: unsupported native module or blocked BP permissions cannot claim successful watch scheduling
+ok 527 - unsupported native module or blocked BP permissions cannot claim successful watch scheduling
+  ---
+  duration_ms: 35.1671
+  type: 'test'
+  ...
+# Subtest: rapid save taps during BP synchronization cannot duplicate either saved plan
+ok 528 - rapid save taps during BP synchronization cannot duplicate either saved plan
+  ---
+  duration_ms: 19.1961
+  type: 'test'
+  ...
+# Subtest: account/server changes during BP save cannot sync the old plan or show advice
+ok 529 - account/server changes during BP save cannot sync the old plan or show advice
+  ---
+  duration_ms: 18.6951
+  type: 'test'
+  ...
+# Subtest: disable medication saves and cancels its auto BP reminders, without querying devices or showing advice
+ok 530 - disable medication saves and cancels its auto BP reminders, without querying devices or showing advice
+  ---
+  duration_ms: 14.1839
+  type: 'test'
+  ...
+# Subtest: delete medication saves and cancels its auto BP reminders, without querying devices or showing advice
+ok 531 - delete medication saves and cancels its auto BP reminders, without querying devices or showing advice
+  ---
+  duration_ms: 11.4856
+  type: 'test'
+  ...
+# Subtest: disabling medication never rewrites manually enabled BP reminders
+ok 532 - disabling medication never rewrites manually enabled BP reminders
+  ---
+  duration_ms: 6.8124
+  type: 'test'
+  ...
+# Subtest: analysis save failure or page exit does not leave previously generated BP reminders running
+ok 533 - analysis save failure or page exit does not leave previously generated BP reminders running
+  ---
+  duration_ms: 18.1781
+  type: 'test'
+  ...
+# Subtest: failed automatic BP cancellation is reported without undoing medication disable or inventing success
+ok 534 - failed automatic BP cancellation is reported without undoing medication disable or inventing success
+  ---
+  duration_ms: 7.8873
+  type: 'test'
+  ...
+# Subtest: superseded iOS sync does not mark the newer notification schedule as failed
+ok 535 - superseded iOS sync does not mark the newer notification schedule as failed
+  ---
+  duration_ms: 3.0091
+  type: 'test'
+  ...
+# Subtest: audible Android reminders with silent channels or zero volume show a warning and open the affected settings
+ok 536 - audible Android reminders with silent channels or zero volume show a warning and open the affected settings
+  ---
+  duration_ms: 8.991
+  type: 'test'
+  ...
+# Subtest: notification and alarm permissions retain priority over sound warnings, while iOS opens app settings
+ok 537 - notification and alarm permissions retain priority over sound warnings, while iOS opens app settings
+  ---
+  duration_ms: 7.621
+  type: 'test'
+  ...
+# Subtest: saving edits, disabled schedules and an empty list replaces only the medication configuration
+ok 538 - saving edits, disabled schedules and an empty list replaces only the medication configuration
+  ---
+  duration_ms: 2.8243
+  type: 'test'
+  ...
+# Subtest: invalid fields never reach the save endpoint
+ok 539 - invalid fields never reach the save endpoint
+  ---
+  duration_ms: 5.6727
+  type: 'test'
+  ...
+# Subtest: existing medication reminders and times survive loading and saving without truncation
+ok 540 - existing medication reminders and times survive loading and saving without truncation
+  ---
+  duration_ms: 4.7071
+  type: 'test'
+  ...
+# Subtest: multi-reminder handlers support the medication editor controls
+ok 541 - multi-reminder handlers support the medication editor controls
+  ---
+  duration_ms: 2.7646
+  type: 'test'
+  ...
+# Subtest: an empty account retry creates one disabled draft without arming or saving it
+ok 542 - an empty account retry creates one disabled draft without arming or saving it
+  ---
+  duration_ms: 3.0275
+  type: 'test'
+  ...
+# Subtest: failed, malformed or unrelated server reads cannot become an editable empty configuration
+ok 543 - failed, malformed or unrelated server reads cannot become an editable empty configuration
+  ---
+  duration_ms: 23.443
+  type: 'test'
+  ...
+# Subtest: a failed initial load can be retried without dropping server records
+ok 544 - a failed initial load can be retried without dropping server records
+  ---
+  duration_ms: 8.4155
+  type: 'test'
+  ...
+# Subtest: page creates schedules, edits times/days, saves and reloads the server result
+ok 545 - page creates schedules, edits times/days, saves and reloads the server result
+  ---
+  duration_ms: 10.8567
+  type: 'test'
+  ...
+# Subtest: time selection keeps both columns and rejects the reported hour-only value
+ok 546 - time selection keeps both columns and rejects the reported hour-only value
+  ---
+  duration_ms: 7.9312
+  type: 'test'
+  ...
+# Subtest: confirming midnight replaces 08:00 and survives save, notification sync and reopening
+ok 547 - confirming midnight replaces 08:00 and survives save, notification sync and reopening
+  ---
+  duration_ms: 7.1467
+  type: 'test'
+  ...
+# Subtest: invalid forms and server failures retain unsaved edits and do not claim success
+ok 548 - invalid forms and server failures retain unsaved edits and do not claim success
+  ---
+  duration_ms: 11.478
+  type: 'test'
+  ...
+# Subtest: rapid save taps send once and editing is locked until completion
+ok 549 - rapid save taps send once and editing is locked until completion
+  ---
+  duration_ms: 7.8363
+  type: 'test'
+  ...
+# Subtest: account changes reject stale loads and prevent writes with previous credentials
+ok 550 - account changes reject stale loads and prevent writes with previous credentials
+  ---
+  duration_ms: 2.6099
+  type: 'test'
+  ...
+# Subtest: a late save after leaving, account switching or server switching cannot update the page
+ok 551 - a late save after leaving, account switching or server switching cannot update the page
+  ---
+  duration_ms: 13.73
+  type: 'test'
+  ...
+# Subtest: a changed server cannot receive a save and logged-out visits issue no requests
+ok 552 - a changed server cannot receive a save and logged-out visits issue no requests
+  ---
+  duration_ms: 6.1872
+  type: 'test'
+  ...
+# Subtest: 1 day report preserves a pair from Asia/Shanghai 2026-11-27 in America/Los_Angeles
+ok 553 - 1 day report preserves a pair from Asia/Shanghai 2026-11-27 in America/Los_Angeles
+  ---
+  duration_ms: 82.1931
+  type: 'test'
+  ...
+# Subtest: 3 day report preserves a pair from Asia/Shanghai 2026-11-27 in America/Los_Angeles
+ok 554 - 3 day report preserves a pair from Asia/Shanghai 2026-11-27 in America/Los_Angeles
+  ---
+  duration_ms: 34.1342
+  type: 'test'
+  ...
+# Subtest: 7 day report preserves a pair from Asia/Shanghai 2026-11-27 in America/Los_Angeles
+ok 555 - 7 day report preserves a pair from Asia/Shanghai 2026-11-27 in America/Los_Angeles
+  ---
+  duration_ms: 42.2951
+  type: 'test'
+  ...
+# Subtest: 1 day report preserves a pair from America/Los_Angeles 2026-11-27 in Asia/Shanghai
+ok 556 - 1 day report preserves a pair from America/Los_Angeles 2026-11-27 in Asia/Shanghai
+  ---
+  duration_ms: 41.7072
+  type: 'test'
+  ...
+# Subtest: 3 day report preserves a pair from America/Los_Angeles 2026-11-27 in Asia/Shanghai
+ok 557 - 3 day report preserves a pair from America/Los_Angeles 2026-11-27 in Asia/Shanghai
+  ---
+  duration_ms: 29.8455
+  type: 'test'
+  ...
+# Subtest: 7 day report preserves a pair from America/Los_Angeles 2026-11-27 in Asia/Shanghai
+ok 558 - 7 day report preserves a pair from America/Los_Angeles 2026-11-27 in Asia/Shanghai
+  ---
+  duration_ms: 32.6476
+  type: 'test'
+  ...
+# Subtest: 1 day report preserves a pair from America/Los_Angeles 2026-07-27 in Asia/Shanghai
+ok 559 - 1 day report preserves a pair from America/Los_Angeles 2026-07-27 in Asia/Shanghai
+  ---
+  duration_ms: 31.4778
+  type: 'test'
+  ...
+# Subtest: 3 day report preserves a pair from America/Los_Angeles 2026-07-27 in Asia/Shanghai
+ok 560 - 3 day report preserves a pair from America/Los_Angeles 2026-07-27 in Asia/Shanghai
+  ---
+  duration_ms: 31.3773
+  type: 'test'
+  ...
+# Subtest: 7 day report preserves a pair from America/Los_Angeles 2026-07-27 in Asia/Shanghai
+ok 561 - 7 day report preserves a pair from America/Los_Angeles 2026-07-27 in Asia/Shanghai
+  ---
+  duration_ms: 46.6096
+  type: 'test'
+  ...
+# Subtest: 1 day report preserves a pair from Asia/Shanghai 2026-11-23 in America/Los_Angeles
+ok 562 - 1 day report preserves a pair from Asia/Shanghai 2026-11-23 in America/Los_Angeles
+  ---
+  duration_ms: 19.7302
+  type: 'test'
+  ...
+# Subtest: 3 day report preserves a pair from Asia/Shanghai 2026-11-23 in America/Los_Angeles
+ok 563 - 3 day report preserves a pair from Asia/Shanghai 2026-11-23 in America/Los_Angeles
+  ---
+  duration_ms: 33.4558
+  type: 'test'
+  ...
+# Subtest: 7 day report preserves a pair from Asia/Shanghai 2026-11-23 in America/Los_Angeles
+ok 564 - 7 day report preserves a pair from Asia/Shanghai 2026-11-23 in America/Los_Angeles
+  ---
+  duration_ms: 53.2971
+  type: 'test'
+  ...
+# Subtest: 1 day report preserves a pair from Asia/Kathmandu 2026-11-27 in Asia/Shanghai
+ok 565 - 1 day report preserves a pair from Asia/Kathmandu 2026-11-27 in Asia/Shanghai
+  ---
+  duration_ms: 53.0417
+  type: 'test'
+  ...
+# Subtest: 3 day report preserves a pair from Asia/Kathmandu 2026-11-27 in Asia/Shanghai
+ok 566 - 3 day report preserves a pair from Asia/Kathmandu 2026-11-27 in Asia/Shanghai
+  ---
+  duration_ms: 59.5831
+  type: 'test'
+  ...
+# Subtest: 7 day report preserves a pair from Asia/Kathmandu 2026-11-27 in Asia/Shanghai
+ok 567 - 7 day report preserves a pair from Asia/Kathmandu 2026-11-27 in Asia/Shanghai
+  ---
+  duration_ms: 82.1531
+  type: 'test'
+  ...
+# Subtest: unconfirmed pairs remain excluded in both timezone directions
+ok 568 - unconfirmed pairs remain excluded in both timezone directions
+  ---
+  duration_ms: 94.9096
+  type: 'test'
+  ...
+# Subtest: saved measurement timezone wins over a plan saved in a different country
+ok 569 - saved measurement timezone wins over a plan saved in a different country
+  ---
+  duration_ms: 29.6121
+  type: 'test'
+  ...
+# Subtest: new overseas reminder timezone wins over an older China plan without moving the dose to confirmation time
+ok 570 - new overseas reminder timezone wins over an older China plan without moving the dose to confirmation time
+  ---
+  duration_ms: 22.6611
+  type: 'test'
+  ...
+# Subtest: offset-only and legacy scheduled occurrence evidence still support cross-border matching
+ok 571 - offset-only and legacy scheduled occurrence evidence still support cross-border matching
+  ---
+  duration_ms: 26.6494
+  type: 'test'
+  ...
+# Subtest: unknown historical timezone does not invent a pair in the viewing timezone
+ok 572 - unknown historical timezone does not invent a pair in the viewing timezone
+  ---
+  duration_ms: 12.2786
+  type: 'test'
+  ...
+# Subtest: current time edits, missing phases and out-of-window measurements remain unpaired after travel
+ok 573 - current time edits, missing phases and out-of-window measurements remain unpaired after travel
+  ---
+  duration_ms: 84.4616
+  type: 'test'
+  ...
+# Subtest: a dose near midnight retains its pre-dose reading across the report date boundary
+ok 574 - a dose near midnight retains its pre-dose reading across the report date boundary
+  ---
+  duration_ms: 16.0416
+  type: 'test'
+  ...
+# Subtest: DST transition matching uses elapsed minutes and the saved zone on both sides of the clock change
+ok 575 - DST transition matching uses elapsed minutes and the saved zone on both sides of the clock change
+  ---
+  duration_ms: 33.4782
+  type: 'test'
+  ...
+# Subtest: each historical day keeps its own timezone after travelling and saving a later plan
+ok 576 - each historical day keeps its own timezone after travelling and saving a later plan
+  ---
+  duration_ms: 12.2674
+  type: 'test'
+  ...
+# Subtest: a WebView retaining its old timezone still pairs and displays according to the native phone zone
+ok 577 - a WebView retaining its old timezone still pairs and displays according to the native phone zone
+  ---
+  duration_ms: 27.5049
+  type: 'test'
+  ...
+# Subtest: target and risk colors are unchanged after a cross-border switch
+ok 578 - target and risk colors are unchanged after a cross-border switch
+  ---
+  duration_ms: 59.6805
+  type: 'test'
+  ...
+# Subtest: the report component opts into the display clock for initial, BP-confirmation and exported input
+ok 579 - the report component opts into the display clock for initial, BP-confirmation and exported input
+  ---
+  duration_ms: 0.6057
+  type: 'test'
+  ...
+# Subtest: a saved measurement confirmation refreshes an open report and detaches on leaving
+ok 580 - a saved measurement confirmation refreshes an open report and detaches on leaving
+  ---
+  duration_ms: 70.0535
+  type: 'test'
+  ...
+# Subtest: timezone notifications reload the open report without resetting the range and detach on destroy
+ok 581 - timezone notifications reload the open report without resetting the range and detach on destroy
+  ---
+  duration_ms: 16.9915
+  type: 'test'
+  ...
+# Subtest: a report request from before a timezone refresh cannot overwrite the newer result
+ok 582 - a report request from before a timezone refresh cannot overwrite the newer result
+  ---
+  duration_ms: 13.1669
+  type: 'test'
+  ...
+# Subtest: after a timezone notification BP queries use the native current date rather than the cached JavaScript date
+ok 583 - after a timezone notification BP queries use the native current date rather than the cached JavaScript date
+  ---
+  duration_ms: 13.4443
+  type: 'test'
+  ...
+# Subtest: matrix report exposes 1/3/7-day tabs and queries existing pressure API without writes
+ok 584 - matrix report exposes 1/3/7-day tabs and queries existing pressure API without writes
+  ---
+  duration_ms: 17.618
+  type: 'test'
+  ...
+# Subtest: BP confirmation history updates the existing report independently, including a day with no numeric readings
+ok 585 - BP confirmation history updates the existing report independently, including a day with no numeric readings
+  ---
+  duration_ms: 8.4706
+  type: 'test'
+  ...
+# Subtest: BP confirmation failure leaves pressure data visible and reports a retryable status
+ok 586 - BP confirmation failure leaves pressure data visible and reports a retryable status
+  ---
+  duration_ms: 10.7732
+  type: 'test'
+  ...
+# Subtest: late BP confirmations cannot overwrite the account report
+ok 587 - late BP confirmations cannot overwrite the account report
+  ---
+  duration_ms: 8.5914
+  type: 'test'
+  ...
+# Subtest: late BP confirmations cannot overwrite the range report
+ok 588 - late BP confirmations cannot overwrite the range report
+  ---
+  duration_ms: 13.8141
+  type: 'test'
+  ...
+# Subtest: disabled analysis issues no request and stale range results cannot replace the current report
+ok 589 - disabled analysis issues no request and stale range results cannot replace the current report
+  ---
+  duration_ms: 7.5917
+  type: 'test'
+  ...
+# Subtest: account changes suppress pending report results
+ok 590 - account changes suppress pending report results
+  ---
+  duration_ms: 4.5679
+  type: 'test'
+  ...
+# Subtest: server changes suppress pending report results
+ok 591 - server changes suppress pending report results
+  ---
+  duration_ms: 4.4493
+  type: 'test'
+  ...
+# Subtest: destroy changes suppress pending report results
+ok 592 - destroy changes suppress pending report results
+  ---
+  duration_ms: 4.3837
+  type: 'test'
+  ...
+# Subtest: pressure failure clears an old report and cannot export stale data
+ok 593 - pressure failure clears an old report and cannot export stale data
+  ---
+  duration_ms: 6.8959
+  type: 'test'
+  ...
+# Subtest: today excludes earlier readings and the range tabs can select their date range
+ok 594 - today excludes earlier readings and the range tabs can select their date range
+  ---
+  duration_ms: 13.6197
+  type: 'test'
+  ...
+# Subtest: legacy readings retain their chart and explain missing analysis information in zh-CN
+ok 595 - legacy readings retain their chart and explain missing analysis information in zh-CN
+  ---
+  duration_ms: 6.5991
+  type: 'test'
+  ...
+# Subtest: legacy readings retain their chart and explain missing analysis information in en-US
+ok 596 - legacy readings retain their chart and explain missing analysis information in en-US
+  ---
+  duration_ms: 5.3181
+  type: 'test'
+  ...
+# Subtest: a genuinely empty response clears the latest-reading hint and exposes no history shortcut
+ok 597 - a genuinely empty response clears the latest-reading hint and exposes no history shortcut
+  ---
+  duration_ms: 5.774
+  type: 'test'
+  ...
+# Subtest: legacy measurements populate the assessment summary and daily cards without inventing medication pairs
+ok 598 - legacy measurements populate the assessment summary and daily cards without inventing medication pairs
+  ---
+  duration_ms: 27.3911
+  type: 'test'
+  ...
+# Subtest: measurement summaries reset on range changes and disappear for an empty response
+ok 599 - measurement summaries reset on range changes and disappear for an empty response
+  ---
+  duration_ms: 15.6165
+  type: 'test'
+  ...
+# Subtest: history shortcut for 2026-11-18 selects only an available range
+ok 600 - history shortcut for 2026-11-18 selects only an available range
+  ---
+  duration_ms: 5.3651
+  type: 'test'
+  ...
+# Subtest: history shortcut for 2026-11-14 selects only an available range
+ok 601 - history shortcut for 2026-11-14 selects only an available range
+  ---
+  duration_ms: 5.3606
+  type: 'test'
+  ...
+# Subtest: history shortcut for 2026-11-05 selects only an available range
+ok 602 - history shortcut for 2026-11-05 selects only an available range
+  ---
+  duration_ms: 5.5999
+  type: 'test'
+  ...
+# Subtest: history shortcut for 2026-10-01 selects only an available range
+ok 603 - history shortcut for 2026-10-01 selects only an available range
+  ---
+  duration_ms: 5.3876
+  type: 'test'
+  ...
+# Subtest: history shortcut for 2026-11-19 selects only an available range
+ok 604 - history shortcut for 2026-11-19 selects only an available range
+  ---
+  duration_ms: 3.9162
+  type: 'test'
+  ...
+# Subtest: qualified paired readings keep their means and omit the incomplete-means message
+ok 605 - qualified paired readings keep their means and omit the incomplete-means message
+  ---
+  duration_ms: 6.7079
+  type: 'test'
+  ...
+# Subtest: V5 taking report displays record coverage and exports a descriptive report using only existing endpoints
+ok 606 - V5 taking report displays record coverage and exports a descriptive report using only existing endpoints
+  ---
+  duration_ms: 17.7437
+  type: 'test'
+  ...
+# Subtest: report displays and exports reminder observations without altering clinical means, plan or checks
+ok 607 - report displays and exports reminder observations without altering clinical means, plan or checks
+  ---
+  duration_ms: 8.0494
+  type: 'test'
+  ...
+# Subtest: the assessment is displayed and exported without new writes or changes to raw readings
+ok 608 - the assessment is displayed and exported without new writes or changes to raw readings
+  ---
+  duration_ms: 22.0727
+  type: 'test'
+  ...
+# Subtest: manual upload API rows show an assessment and attainment in every locale, and export the same pair
+ok 609 - manual upload API rows show an assessment and attainment in every locale, and export the same pair
+  ---
+  duration_ms: 30.5425
+  type: 'test'
+  ...
+# Subtest: account pressure buckets reach the page assessment after BP confirmations load and preserve export query context
+ok 610 - account pressure buckets reach the page assessment after BP confirmations load and preserve export query context
+  ---
+  duration_ms: 89.3265
+  type: 'test'
+  ...
+# Subtest: slow or failed BP-settings reads do not delay or remove the original BP report
+ok 611 - slow or failed BP-settings reads do not delay or remove the original BP report
+  ---
+  duration_ms: 44.283
+  type: 'test'
+  ...
+# Subtest: account changes suppress pending reminder observation results
+ok 612 - account changes suppress pending reminder observation results
+  ---
+  duration_ms: 12.6737
+  type: 'test'
+  ...
+# Subtest: token changes suppress pending reminder observation results
+ok 613 - token changes suppress pending reminder observation results
+  ---
+  duration_ms: 16.9077
+  type: 'test'
+  ...
+# Subtest: server changes suppress pending reminder observation results
+ok 614 - server changes suppress pending reminder observation results
+  ---
+  duration_ms: 9.7491
+  type: 'test'
+  ...
+# Subtest: destroy changes suppress pending reminder observation results
+ok 615 - destroy changes suppress pending reminder observation results
+  ---
+  duration_ms: 9.4105
+  type: 'test'
+  ...
+# Subtest: range changes suppress pending reminder observation results
+ok 616 - range changes suppress pending reminder observation results
+  ---
+  duration_ms: 17.1752
+  type: 'test'
+  ...
+# Subtest: disabled changes suppress pending reminder observation results
+ok 617 - disabled changes suppress pending reminder observation results
+  ---
+  duration_ms: 11.1496
+  type: 'test'
+  ...
+# Subtest: drug text/search debounce keeps free text and product choice never fills dose or frequency
+ok 618 - drug text/search debounce keeps free text and product choice never fills dose or frequency
+  ---
+  duration_ms: 5.3213
+  type: 'test'
+  ...
+# Subtest: new profile, drug and report labels resolve in both languages and class labels follow live $t changes
+ok 619 - new profile, drug and report labels resolve in both languages and class labels follow live $t changes
+  ---
+  duration_ms: 10.8136
+  type: 'test'
+  ...
+# Subtest: start date columns handle month lengths and leap years without saving until confirmation
+ok 620 - start date columns handle month lengths and leap years without saving until confirmation
+  ---
+  duration_ms: 12.9679
+  type: 'test'
+  ...
+# Subtest: start date picker retains saved dates on cancel or external changes and respects disabled state
+ok 621 - start date picker retains saved dates on cancel or external changes and respects disabled state
+  ---
+  duration_ms: 2.2885
+  type: 'test'
+  ...
+# Subtest: empty start date defaults to current phone date each opening without auto-filling the form
+ok 622 - empty start date defaults to current phone date each opening without auto-filling the form
+  ---
+  duration_ms: 4.1222
+  type: 'test'
+  ...
+# Subtest: confirmed-window details, assessment and export stay consistent after asynchronous confirmation history loads
+ok 623 - confirmed-window details, assessment and export stay consistent after asynchronous confirmation history loads
+  ---
+  duration_ms: 59.8601
+  type: 'test'
+  ...
+# Subtest: legacy BP detail timestamps remain visible without invented quality or medication status
+ok 624 - legacy BP detail timestamps remain visible without invented quality or medication status
+  ---
+  duration_ms: 5.4261
+  type: 'test'
+  ...
+# Subtest: native measurement IDs deduplicate and conflicting duplicates cannot enter means
+ok 625 - native measurement IDs deduplicate and conflicting duplicates cannot enter means
+  ---
+  duration_ms: 4.6225
+  type: 'test'
+  ...
+# Subtest: automatic nighttime, motion, unconfirmed OCR and invalid values do not enter fixed means
+ok 626 - automatic nighttime, motion, unconfirmed OCR and invalid values do not enter fixed means
+  ---
+  duration_ms: 3.7895
+  type: 'test'
+  ...
+# Subtest: one reading is not a paired session and extra readings do not inflate day weighting
+ok 627 - one reading is not a paired session and extra readings do not inflate day weighting
+  ---
+  duration_ms: 6.0666
+  type: 'test'
+  ...
+# Subtest: 3-day preliminary and 7-day main thresholds use matching sessions and paired days
+ok 628 - 3-day preliminary and 7-day main thresholds use matching sessions and paired days
+  ---
+  duration_ms: 22.7635
+  type: 'test'
+  ...
+# Subtest: L0/L1/L2 follow explicit medication status, verified complete regimen and measurement quality
+ok 629 - L0/L1/L2 follow explicit medication status, verified complete regimen and measurement quality
+  ---
+  duration_ms: 47.7883
+  type: 'test'
+  ...
+# Subtest: all ingredients, doses and all-drug confirmation are required for complete regimens
+ok 630 - all ingredients, doses and all-drug confirmation are required for complete regimens
+  ---
+  duration_ms: 32.9688
+  type: 'test'
+  ...
+# Subtest: future starts and recent dated regimen changes cannot use pre-treatment readings for L2
+ok 631 - future starts and recent dated regimen changes cannot use pre-treatment readings for L2
+  ---
+  duration_ms: 26.3988
+  type: 'test'
+  ...
+# Subtest: invalid timezones are retained as source metadata but never treated as valid original zones
+ok 632 - invalid timezones are retained as source metadata but never treated as valid original zones
+  ---
+  duration_ms: 3.9258
+  type: 'test'
+  ...
+# Subtest: no response is unknown; checkbox time never substitutes for actual medication time
+ok 633 - no response is unknown; checkbox time never substitutes for actual medication time
+  ---
+  duration_ms: 9.3252
+  type: 'test'
+  ...
+# Subtest: undo, BP events and future actual times cannot confirm medication intake
+ok 634 - undo, BP events and future actual times cannot confirm medication intake
+  ---
+  duration_ms: 1.0518
+  type: 'test'
+  ...
+# Subtest: same-day regimen changes count both prior and new schedule times only while effective
+ok 635 - same-day regimen changes count both prior and new schedule times only while effective
+  ---
+  duration_ms: 1.7366
+  type: 'test'
+  ...
+# Subtest: legacy plans with unknown effective start cannot invent historical planned doses
+ok 636 - legacy plans with unknown effective start cannot invent historical planned doses
+  ---
+  duration_ms: 0.3508
+  type: 'test'
+  ...
+# Subtest: comparison requires two complete stages, approved coverage and actual dose records
+ok 637 - comparison requires two complete stages, approved coverage and actual dose records
+  ---
+  duration_ms: 194.8315
+  type: 'test'
+  ...
+# Subtest: different devices and missing original timezones block before/after comparison
+ok 638 - different devices and missing original timezones block before/after comparison
+  ---
+  duration_ms: 89.3325
+  type: 'test'
+  ...
+# Subtest: an APP runtime without Intl can render the saved report without inventing timezone comparability
+ok 639 - an APP runtime without Intl can render the saved report without inventing timezone comparability
+  ---
+  duration_ms: 63.487
+  type: 'test'
+  ...
+# Subtest: only confirmed doctor targets are retained; inputs and history remain unchanged
+ok 640 - only confirmed doctor targets are retained; inputs and history remain unchanged
+  ---
+  duration_ms: 31.2069
+  type: 'test'
+  ...
+# Subtest: document vocabulary keeps market/formulation variants separate and never recommends a dose
+ok 641 - document vocabulary keeps market/formulation variants separate and never recommends a dose
+  ---
+  duration_ms: 29.0901
+  type: 'test'
+  ...
+# Subtest: extended plans use existing MedicationReminder dataType and preserve immutable previous snapshots
+ok 642 - extended plans use existing MedicationReminder dataType and preserve immutable previous snapshots
+  ---
+  duration_ms: 17.2403
+  type: 'test'
+  ...
+# Subtest: legacy unknown-drug plans migrate without guessing status or overwriting the prior snapshot
+ok 643 - legacy unknown-drug plans migrate without guessing status or overwriting the prior snapshot
+  ---
+  duration_ms: 10.3987
+  type: 'test'
+  ...
+# Subtest: failed read/write and account/server changes cannot replace regimen history
+ok 644 - failed read/write and account/server changes cannot replace regimen history
+  ---
+  duration_ms: 21.9363
+  type: 'test'
+  ...
+# Subtest: invalid dates and numeric doses are rejected but an unknown medication remains saveable
+ok 645 - invalid dates and numeric doses are rejected but an unknown medication remains saveable
+  ---
+  duration_ms: 6.4796
+  type: 'test'
+  ...
+# Subtest: unknown retains existing L0 trends without medication conclusions
+ok 646 - unknown retains existing L0 trends without medication conclusions
+  ---
+  duration_ms: 32.3219
+  type: 'test'
+  ...
+# Subtest: not_taking retains existing L0 trends without medication conclusions
+ok 647 - not_taking retains existing L0 trends without medication conclusions
+  ---
+  duration_ms: 10.9069
+  type: 'test'
+  ...
+# Subtest: V5 never uses unselected repeated readings to construct morning/evening sessions
+ok 648 - V5 never uses unselected repeated readings to construct morning/evening sessions
+  ---
+  duration_ms: 43.0312
+  type: 'test'
+  ...
+# Subtest: old or clinic-only targets cannot generate a target-attainment conclusion locally
+ok 649 - old or clinic-only targets cannot generate a target-attainment conclusion locally
+  ---
+  duration_ms: 41.6534
+  type: 'test'
+  ...
+# Subtest: current regimen statistics exclude earlier versions from report details and means
+ok 650 - current regimen statistics exclude earlier versions from report details and means
+  ---
+  duration_ms: 35.3695
+  type: 'test'
+  ...
+# Subtest: unknown regimen start cannot borrow historical readings
+ok 651 - unknown regimen start cannot borrow historical readings
+  ---
+  duration_ms: 32.5992
+  type: 'test'
+  ...
+# Subtest: wrist and upper-arm devices remain separate with no pooled means
+ok 652 - wrist and upper-arm devices remain separate with no pooled means
+  ---
+  duration_ms: 56.1258
+  type: 'test'
+  ...
+# Subtest: sampling uses the nearest reading rather than the first three or a favourable extra session
+ok 653 - sampling uses the nearest reading rather than the first three or a favourable extra session
+  ---
+  duration_ms: 8.1003
+  type: 'test'
+  ...
+# Subtest: V5 invalid pressure ordering is excluded from medication details and descriptive means
+ok 654 - V5 invalid pressure ordering is excluded from medication details and descriptive means
+  ---
+  duration_ms: 6.4102
+  type: 'test'
+  ...
+# Subtest: N equals C+M+U, snoozed remains unknown, and a combination is counted per scheduled event
+ok 655 - N equals C+M+U, snoozed remains unknown, and a combination is counted per scheduled event
+  ---
+  duration_ms: 5.3297
+  type: 'test'
+  ...
+# Subtest: additional readings use only actual confirmed intake and never enter morning/evening means
+ok 656 - additional readings use only actual confirmed intake and never enter morning/evening means
+  ---
+  duration_ms: 16.0669
+  type: 'test'
+  ...
+# Subtest: report is deterministic, never mutates persisted input, and preserves raw export data
+ok 657 - report is deterministic, never mutates persisted input, and preserves raw export data
+  ---
+  duration_ms: 29.0925
+  type: 'test'
+  ...
+# Subtest: regimen day uses the saved timezone, including the date after a UTC evening start
+ok 658 - regimen day uses the saved timezone, including the date after a UTC evening start
+  ---
+  duration_ms: 6.4574
+  type: 'test'
+  ...
+# Subtest: changing reminder time rematches the report to current settings while preserving historical records
+ok 659 - changing reminder time rematches the report to current settings while preserving historical records
+  ---
+  duration_ms: 27.8036
+  type: 'test'
+  ...
+# Subtest: time-only save rematches reports without changing stored measurements or historical plan versions
+ok 660 - time-only save rematches reports without changing stored measurements or historical plan versions
+  ---
+  duration_ms: 19.6266
+  type: 'test'
+  ...
+# Subtest: historical pairing does not bridge dose changes
+ok 661 - historical pairing does not bridge dose changes
+  ---
+  duration_ms: 8.3541
+  type: 'test'
+  ...
+# Subtest: historical pairing does not bridge drug changes
+ok 662 - historical pairing does not bridge drug changes
+  ---
+  duration_ms: 5.042
+  type: 'test'
+  ...
+# Subtest: historical pairing does not bridge frequency changes
+ok 663 - historical pairing does not bridge frequency changes
+  ---
+  duration_ms: 11.3477
+  type: 'test'
+  ...
+# Subtest: historical pairing does not bridge weekdays changes
+ok 664 - historical pairing does not bridge weekdays changes
+  ---
+  duration_ms: 10.4097
+  type: 'test'
+  ...
+# Subtest: historical pairing does not bridge status changes
+ok 665 - historical pairing does not bridge status changes
+  ---
+  duration_ms: 6.0814
+  type: 'test'
+  ...
+# Subtest: historical pairing does not bridge gap changes
+ok 666 - historical pairing does not bridge gap changes
+  ---
+  duration_ms: 6.7635
+  type: 'test'
+  ...
+# Subtest: historical pairing does not bridge unknown-start changes
+ok 667 - historical pairing does not bridge unknown-start changes
+  ---
+  duration_ms: 6.6919
+  type: 'test'
+  ...
+# Subtest: historical pairing does not bridge timezone changes
+ok 668 - historical pairing does not bridge timezone changes
+  ---
+  duration_ms: 20.4703
+  type: 'test'
+  ...
+# Subtest: consecutive reminder-time edits preserve readings but only current-time pairs count
+ok 669 - consecutive reminder-time edits preserve readings but only current-time pairs count
+  ---
+  duration_ms: 18.2952
+  type: 'test'
+  ...
+# Subtest: current-time pairing does not require an actual intake timestamp but still requires a known source
+ok 670 - current-time pairing does not require an actual intake timestamp but still requires a known source
+  ---
+  duration_ms: 15.3053
+  type: 'test'
+  ...
+# Subtest: confirmation and actual times do not move current-schedule pairs; undo removes the confirmation and its measurements
+ok 671 - confirmation and actual times do not move current-schedule pairs; undo removes the confirmation and its measurements
+  ---
+  duration_ms: 23.1505
+  type: 'test'
+  ...
+# Subtest: the screenshot one-minute post-confirmation reading stays unpaired while completed doses remain visible
+ok 672 - the screenshot one-minute post-confirmation reading stays unpaired while completed doses remain visible
+  ---
+  duration_ms: 9.856
+  type: 'test'
+  ...
+# Subtest: confirmation display survives missing plan or source metadata without upgrading either
+ok 673 - confirmation display survives missing plan or source metadata without upgrading either
+  ---
+  duration_ms: 2.328
+  type: 'test'
+  ...
+# Subtest: original phone clock survives travel, with seasonal offsets: Asia/Shanghai
+ok 674 - original phone clock survives travel, with seasonal offsets: Asia/Shanghai
+  ---
+  duration_ms: 166.5893
+  type: 'test'
+  ...
+# Subtest: original phone clock survives travel, with seasonal offsets: America/New_York
+ok 675 - original phone clock survives travel, with seasonal offsets: America/New_York
+  ---
+  duration_ms: 139.4885
+  type: 'test'
+  ...
+# Subtest: original phone clock survives travel, with seasonal offsets: Europe/Berlin
+ok 676 - original phone clock survives travel, with seasonal offsets: Europe/Berlin
+  ---
+  duration_ms: 204.7664
+  type: 'test'
+  ...
+# Subtest: original phone clock survives travel, with seasonal offsets: Asia/Kathmandu
+ok 677 - original phone clock survives travel, with seasonal offsets: Asia/Kathmandu
+  ---
+  duration_ms: 205.0196
+  type: 'test'
+  ...
+# Subtest: original phone clock survives travel, with seasonal offsets: Australia/Adelaide
+ok 678 - original phone clock survives travel, with seasonal offsets: Australia/Adelaide
+  ---
+  duration_ms: 118.8442
+  type: 'test'
+  ...
+# Subtest: DST matching uses elapsed time: legacy confirmations stay supported and current settings use their scheduled occurrence
+ok 679 - DST matching uses elapsed time: legacy confirmations stay supported and current settings use their scheduled occurrence
+  ---
+  duration_ms: 133.2445
+  type: 'test'
+  ...
+# Subtest: saved history UI formats the original clock with the active display locale
+ok 680 - saved history UI formats the original clock with the active display locale
+  ---
+  duration_ms: 3.3085
+  type: 'test'
+  ...
+# Subtest: legacy Android delivery stops through NotificationManager with no new plugin endpoint
+ok 681 - legacy Android delivery stops through NotificationManager with no new plugin endpoint
+  ---
+  duration_ms: 6.5008
+  type: 'test'
+  ...
+# Subtest: legacy notification IDs use the current row index and medication/BP namespaces
+ok 682 - legacy notification IDs use the current row index and medication/BP namespaces
+  ---
+  duration_ms: 2.0831
+  type: 'test'
+  ...
+# Subtest: old dialogs cannot stop a newer delivery reusing the same notification ID
+ok 683 - old dialogs cannot stop a newer delivery reusing the same notification ID
+  ---
+  duration_ms: 8.0862
+  type: 'test'
+  ...
+# Subtest: legacy matching requires event creation between notification construction and posting
+ok 684 - legacy matching requires event creation between notification construction and posting
+  ---
+  duration_ms: 7.7103
+  type: 'test'
+  ...
+# Subtest: snoozed legacy delivery matches the actual delivery time, not the earlier scheduled time
+ok 685 - snoozed legacy delivery matches the actual delivery time, not the earlier scheduled time
+  ---
+  duration_ms: 1.7122
+  type: 'test'
+  ...
+# Subtest: new delivery token matches the exact notification even after the row order changes
+ok 686 - new delivery token matches the exact notification even after the row order changes
+  ---
+  duration_ms: 1.3565
+  type: 'test'
+  ...
+# Subtest: tokens and account scope cannot fall back to legacy ID matching
+ok 687 - tokens and account scope cannot fall back to legacy ID matching
+  ---
+  duration_ms: 6.2851
+  type: 'test'
+  ...
+# Subtest: logout, unknown reminder kinds and unavailable system service fail without cancelling anything
+ok 688 - logout, unknown reminder kinds and unavailable system service fail without cancelling anything
+  ---
+  duration_ms: 2.6281
+  type: 'test'
+  ...
+# Subtest: runtime directly dismisses on an old Android base, with no native timeout or server write
+ok 689 - runtime directly dismisses on an old Android base, with no native timeout or server write
+  ---
+  duration_ms: 4.6546
+  type: 'test'
+  ...
+# Subtest: bp: a click immediately advances home to the next empty slot while retaining the checked list row
+ok 690 - bp: a click immediately advances home to the next empty slot while retaining the checked list row
+  ---
+  duration_ms: 56.6615
+  type: 'test'
+  ...
+# Subtest: timezone refresh updates a visible dashboard without server requests and detaches when hidden
+ok 691 - timezone refresh updates a visible dashboard without server requests and detaches when hidden
+  ---
+  duration_ms: 5.157
+  type: 'test'
+  ...
+# Subtest: reaching 09:00 advances an unchecked 08:00 reminder without fabricating a list completion
+ok 692 - reaching 09:00 advances an unchecked 08:00 reminder without fabricating a list completion
+  ---
+  duration_ms: 9.3203
+  type: 'test'
+  ...
+# Subtest: checking the last time retains that checked slot today, and tomorrow starts empty
+ok 693 - checking the last time retains that checked slot today, and tomorrow starts empty
+  ---
+  duration_ms: 11.4047
+  type: 'test'
+  ...
+# Subtest: zh-CN bp: labels follow time, optimistic checks, undo and the next day
+ok 694 - zh-CN bp: labels follow time, optimistic checks, undo and the next day
+  ---
+  duration_ms: 14.3917
+  type: 'test'
+  ...
+# Subtest: zh-CN medication: labels follow time, optimistic checks, undo and the next day
+ok 695 - zh-CN medication: labels follow time, optimistic checks, undo and the next day
+  ---
+  duration_ms: 20.652
+  type: 'test'
+  ...
+# Subtest: en-US bp: labels follow time, optimistic checks, undo and the next day
+ok 696 - en-US bp: labels follow time, optimistic checks, undo and the next day
+  ---
+  duration_ms: 13.023
+  type: 'test'
+  ...
+# Subtest: en-US medication: labels follow time, optimistic checks, undo and the next day
+ok 697 - en-US medication: labels follow time, optimistic checks, undo and the next day
+  ---
+  duration_ms: 13.9104
+  type: 'test'
+  ...
+# Subtest: a failed medication check restores the overdue label across home and plan without clearing the schedule
+ok 698 - a failed medication check restores the overdue label across home and plan without clearing the schedule
+  ---
+  duration_ms: 10.5006
+  type: 'test'
+  ...
+# Subtest: several quick checks are independent and the same pending slot cannot be submitted twice
+ok 699 - several quick checks are independent and the same pending slot cannot be submitted twice
+  ---
+  duration_ms: 9.8659
+  type: 'test'
+  ...
+# Subtest: a failed save rolls back its own slot in every view without erasing another successful check
+ok 700 - a failed save rolls back its own slot in every view without erasing another successful check
+  ---
+  duration_ms: 8.1114
+  type: 'test'
+  ...
+# Subtest: stale dashboard reads cannot flicker a pending or just-saved check back to unchecked
+ok 701 - stale dashboard reads cannot flicker a pending or just-saved check back to unchecked
+  ---
+  duration_ms: 8.3099
+  type: 'test'
+  ...
+# Subtest: old day-completion records cannot check or block new BP times, and undo remains per occurrence
+ok 702 - old day-completion records cannot check or block new BP times, and undo remains per occurrence
+  ---
+  duration_ms: 10.2522
+  type: 'test'
+  ...
+# Subtest: a later server update can replace a completed optimistic overlay
+ok 703 - a later server update can replace a completed optimistic overlay
+  ---
+  duration_ms: 10.9472
+  type: 'test'
+  ...
+# Subtest: switching accounts clears optimistic state and late old-account results cannot populate the new view
+ok 704 - switching accounts clears optimistic state and late old-account results cannot populate the new view
+  ---
+  duration_ms: 8.1201
+  type: 'test'
+  ...
+# Subtest: bp: confirming 17:00 before it is due retains 17:00 instead of skipping to 18:00
+ok 705 - bp: confirming 17:00 before it is due retains 17:00 instead of skipping to 18:00
+  ---
+  duration_ms: 37.0826
+  type: 'test'
+  ...
+# Subtest: medication: confirming 17:00 before it is due retains 17:00 instead of skipping to 18:00
+ok 706 - medication: confirming 17:00 before it is due retains 17:00 instead of skipping to 18:00
+  ---
+  duration_ms: 40.3197
+  type: 'test'
+  ...
+# Subtest: zh-CN bp: before-time confirmation uses its own translated message
+ok 707 - zh-CN bp: before-time confirmation uses its own translated message
+  ---
+  duration_ms: 12.3358
+  type: 'test'
+  ...
+# Subtest: zh-CN medication: before-time confirmation uses its own translated message
+ok 708 - zh-CN medication: before-time confirmation uses its own translated message
+  ---
+  duration_ms: 11.795
+  type: 'test'
+  ...
+# Subtest: en-US bp: before-time confirmation uses its own translated message
+ok 709 - en-US bp: before-time confirmation uses its own translated message
+  ---
+  duration_ms: 16.6708
+  type: 'test'
+  ...
+# Subtest: en-US medication: before-time confirmation uses its own translated message
+ok 710 - en-US medication: before-time confirmation uses its own translated message
+  ---
+  duration_ms: 12.609
+  type: 'test'
+  ...
+# Subtest: confirmation after account cannot save an old reminder
+ok 711 - confirmation after account cannot save an old reminder
+  ---
+  duration_ms: 21.7273
+  type: 'test'
+  ...
+# Subtest: confirmation after server cannot save an old reminder
+ok 712 - confirmation after server cannot save an old reminder
+  ---
+  duration_ms: 12.3868
+  type: 'test'
+  ...
+# Subtest: confirmation after leave cannot save an old reminder
+ok 713 - confirmation after leave cannot save an old reminder
+  ---
+  duration_ms: 11.282
+  type: 'test'
+  ...
+# Subtest: relocated reminder components, imports, routes and JPG assets resolve without old production paths
+ok 714 - relocated reminder components, imports, routes and JPG assets resolve without old production paths
+  ---
+  duration_ms: 29.9368
+  type: 'test'
+  ...
+# Subtest: history timestamp batches reuse native zone reads but the next batch sees travel and retains DST ambiguity
+ok 715 - history timestamp batches reuse native zone reads but the next batch sees travel and retains DST ambiguity
+  ---
+  duration_ms: 65.4334
+  type: 'test'
+  ...
+# Subtest: large server dedup maps keep wall, absolute and minute keys without per-row native calls
+ok 716 - large server dedup maps keep wall, absolute and minute keys without per-row native calls
+  ---
+  duration_ms: 259.3121
+  type: 'test'
+  ...
+# Subtest: BPW1 historical pairing still prefers exact times and consumes each HR once within 30 seconds
+ok 717 - BPW1 historical pairing still prefers exact times and consumes each HR once within 30 seconds
+  ---
+  duration_ms: 42.3774
+  type: 'test'
+  ...
+# Subtest: BPW1 large HR backfill yields to clicks, stays chronological, and skips successful duplicates
+ok 718 - BPW1 large HR backfill yields to clicks, stays chronological, and skips successful duplicates
+  ---
+  duration_ms: 1084.6339
+  type: 'test'
+  ...
+# Subtest: a user change while a BPW1 history batch yields never posts the old account records
+ok 719 - a user change while a BPW1 history batch yields never posts the old account records
+  ---
+  duration_ms: 30.2994
+  type: 'test'
+  ...
+# Subtest: reminder occurrence calculation reads the current native zone once and formats each distinct slot once
+ok 720 - reminder occurrence calculation reads the current native zone once and formats each distinct slot once
+  ---
+  duration_ms: 3.7678
+  type: 'test'
+  ...
+# Subtest: report timezone evidence is converted per zone, not for every reading/history combination
+ok 721 - report timezone evidence is converted per zone, not for every reading/history combination
+  ---
+  duration_ms: 37.5492
+  type: 'test'
+  ...
+# Subtest: 13:15 measurement stays the pre-dose reading for 13:20 medication when measured confirmation is tapped at 13:25
+ok 722 - 13:15 measurement stays the pre-dose reading for 13:20 medication when measured confirmation is tapped at 13:25
+  ---
+  duration_ms: 12.1377
+  type: 'test'
+  ...
+# Subtest: slow reminder background polling coalesces pending work and preserves each explicit confirmation/undo
+ok 723 - slow reminder background polling coalesces pending work and preserves each explicit confirmation/undo
+  ---
+  duration_ms: 1.7585
+  type: 'test'
+  ...
+# Subtest: refresh requests during a running refresh keep one follow-up for newly saved settings
+ok 724 - refresh requests during a running refresh keep one follow-up for newly saved settings
+  ---
+  duration_ms: 4.1725
+  type: 'test'
+  ...
+# Subtest: only reminder writes receive the short network deadline; failure is not reported as a successful save
+ok 725 - only reminder writes receive the short network deadline; failure is not reported as a successful save
+  ---
+  duration_ms: 1.4945
+  type: 'test'
+  ...
+# Subtest: current reminder dates change both ways without restarting a WebView cached in Asia/Shanghai
+ok 726 - current reminder dates change both ways without restarting a WebView cached in Asia/Shanghai
+  ---
+  duration_ms: 182.1164
+  type: 'test'
+  ...
+# Subtest: current reminder dates change both ways without restarting a WebView cached in America/Los_Angeles
+ok 727 - current reminder dates change both ways without restarting a WebView cached in America/Los_Angeles
+  ---
+  duration_ms: 266.9348
+  type: 'test'
+  ...
+# Subtest: original measurements, confirmations and attainment stay unchanged while the live viewing timezone changes
+ok 728 - original measurements, confirmations and attainment stay unchanged while the live viewing timezone changes
+  ---
+  duration_ms: 221.238
+  type: 'test'
+  ...
+# Subtest: live timezone changes update the Monday week boundary and year boundary without changing the selected range
+ok 729 - live timezone changes update the Monday week boundary and year boundary without changing the selected range
+  ---
+  duration_ms: 114.043
+  type: 'test'
+  ...
+# Subtest: native-zone conversion retains DST gap/fold rules and non-integer-hour offsets despite a cached JS zone
+ok 730 - native-zone conversion retains DST gap/fold rules and non-integer-hour offsets despite a cached JS zone
+  ---
+  duration_ms: 101.4057
+  type: 'test'
+  ...
+# Subtest: same current offset does not hide different future DST rules
+ok 731 - same current offset does not hide different future DST rules
+  ---
+  duration_ms: 77.577
+  type: 'test'
+  ...
+1..731
+# tests 731
+# suites 0
+# pass 731
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2939.75

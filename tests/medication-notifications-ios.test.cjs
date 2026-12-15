@@ -4,9 +4,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+const stripModule = source => source.replace(/^\s*import[\s\S]*?from\s+['"][^'"]+['"];?/gm, '').replace(/\bexport /g, '');
 const context = vm.createContext({ module: {exports: {}} });
-vm.runInContext(read('pages/tabBar/main/Reminders/api/medicationReminder.js').replace(/^import[^\n]+\n/gm, '').replace(/\bexport /g, ''), context);
-vm.runInContext(read('pages/tabBar/main/Reminders/api/medicationNotificationsIOS.js').replace(/^import[^\n]+\n/gm, '').replace(/\bexport /g, '') +
+vm.runInContext(stripModule(read('pages/tabBar/main/Reminders/api/medicationReminder.js')), context);
+vm.runInContext(stripModule(read('pages/tabBar/main/Reminders/api/medicationNotificationsIOS.js')) +
   '\nmodule.exports={buildIOSMedicationPlan,createIOSMedicationPlugin};', context);
 const {buildIOSMedicationPlan, createIOSMedicationPlugin} = context.module.exports;
 const plan = rows => JSON.parse(JSON.stringify(buildIOSMedicationPlan(rows)));
@@ -104,7 +105,7 @@ test('iOS sound-preview stop remains available alongside exact reminder dismissa
 
 test('BP bridge diagnostics include native errors but never log account, request or history payloads',()=>{
   const logs=[],isolated=vm.createContext({console:{log:line=>logs.push(line)}});
-  vm.runInContext(read('pages/tabBar/main/Reminders/api/medicationNotificationsIOS.js').replace(/^import[^\n]+\n/gm,'').replace(/\bexport /g,''),isolated);
+  vm.runInContext(stripModule(read('pages/tabBar/main/Reminders/api/medicationNotificationsIOS.js')),isolated);
   const create=vm.runInContext('createIOSMedicationPlugin',isolated);
   const failure={ok:false,code:'SCHEDULE',stage:'add',nativeDomain:'UNErrorDomain',nativeCode:1,message:'Notifications not allowed',token:'secret-token',events:'private-history'};
   const bridge=create((method,payload,callback)=>callback(JSON.stringify(failure)));

@@ -1,0 +1,122 @@
+{
+  "checkedOn": "2026-11-25",
+  "conclusion": "尚未达到所有入口完全兼容阿拉伯语和西班牙语。主语言识别和字典已接入，本次补齐了确定的页面遗漏，以下剩余项仍需处理。",
+  "scope": {
+    "sourceFilesScanned": 295,
+    "literalTranslationKeysScanned": 1635,
+    "nonemptyLiteralKeysMissingBefore": 45,
+    "nonemptyLiteralKeysMissingAfter": 0,
+    "existingEntriesUnchangedPerLanguage": 2099,
+    "newLocaleEntriesAfterFixPerLanguage": 2169,
+    "limitations": "静态扫描、函数行为测试及模板编译；未进行 Android/iOS 真机逐页回归，也未完成全部译文的母语人工校对。动态后端文本不包含在静态词条覆盖数内。"
+  },
+  "fixedThisAudit": [
+    {
+      "file": "pages/api/language.js",
+      "detail": "ar/es 各补 45 个已引用缺失词条、5 个导出表头词条及1个日期格式词条；修正服务协议、有效监测时间、未设置的译文。中英文两组词条未改。"
+    },
+    {
+      "file": "pages/tabBar/my/fankui.vue",
+      "detail": "反馈输入框仅在新增语言下显示对应译文，保留现有中英文显示。"
+    },
+    {
+      "file": "pages/tabBar/tendency/Historical_record.vue",
+      "helper": "pages/api/exportLocale.js",
+      "detail": "血压、血氧、体重历史导出的表头支持 ar/es；列顺序、数据、单位及中英文表头不变。"
+    },
+    {
+      "file": "pages/tabBar/main/report_all_type/Smooth_BP_Data.vue",
+      "detail": "ar/es 报告提示日期不再出现英文月份，保留原日期计算。"
+    },
+    {
+      "files": [
+        "pages/tabBar/my/APP_update_his.vue",
+        "pages/tabBar/my/Watch_Guide.vue",
+        "pages/Bind/Bing_page/helpcenterss.vue"
+      ],
+      "detail": "补充阿拉伯语 rich-text 正文的 RTL 和右对齐，复用现有 articleContent.js，其他语言保持原 HTML。"
+    }
+  ],
+  "confirmedExistingSupport": [
+    "es、es-ES、es-MX、下划线地区码及 ar 地区码均归一到新增字典；Android 系统语言回退已有专门处理。",
+    "六个 APP CMS 文章读取入口使用共享文章 ID 映射，按 appBaseHosts.js 配置的域名识别。",
+    "商城及血压计介绍的四张新增语言横幅存在且调用路径已覆盖；设备实拍/系统截图保留原图并配翻译说明。",
+    "框架内置西班牙语，locale/es.json 提供特定覆盖；locale/ar.json 提供阿拉伯语框架提示。不能仅凭 es.json 行数较少认定缺失。"
+  ],
+  "remaining": [
+    {
+      "area": "首次安装隐私链接的环境选择",
+      "files": [
+        "static/htmls/androidPrivacy_ar.html",
+        "static/htmls/androidPrivacy_es.html",
+        "static/htmls/androidPrivacy1_ar.html",
+        "static/htmls/androidPrivacy1_es.html"
+      ],
+      "detail": "新增语言的正文和 ID 已对应，但四个独立 HTML 的 XHR 域名仍写死正式环境，尚未随 appBaseHosts.js 的测试/正式配置切换。"
+    },
+    {
+      "area": "一键登录",
+      "file": "pages/login/login_land.vue",
+      "detail": "原生授权页的确认注册、其他登录方式、条款前后文及协议标题仍硬编码中文，协议链接固定为 /privacy.html，未按新增语言分流。运营商 SDK 自身文案还需确认其支持范围。"
+    },
+    {
+      "area": "页面中的硬编码提示",
+      "files": [
+        "pages/tabBar/main/globalweather/day_monitoring_report_7.vue",
+        "pages/tabBar/main/globalweather/hour_monitoring_report_24.vue",
+        "pages/tabBar/main/sleep_report/Reports_Alerts.vue",
+        "pages/tabBar/main/WatctOTA/WatctOTA.vue",
+        "pages/tabBar/my/About_Update.vue",
+        "pages/tabBar/my/Watch_Guide.vue",
+        "pages/tabBar/main/Main.vue"
+      ],
+      "detail": "部分报告导出/分享/打印失败提示、设备设置成功提示、固件升级失败提示等仍直接显示中文。已引用 $t 的缺词问题已补；这些尚未调用翻译函数的提示是独立遗漏。"
+    },
+    {
+      "area": "后台返回的更新说明与错误信息",
+      "files": [
+        "App.vue",
+        "pages/tabBar/my/About_Update.vue",
+        "pages/api/request.js"
+      ],
+      "detail": "版本 remark 按 &&& 仅拆为英文/中文，新增语言沿用英文部分。多个页面直接显示接口 msg，客户端没有统一的四语返回约定；不能通过任意添加 lang 参数保证后台内容已翻译。"
+    },
+    {
+      "area": "已隐藏入口和调试页",
+      "files": [
+        "pages/components/CountryPicker.vue",
+        "pages/tabBar/main/globalweather/globalweather.vue",
+        "pages/tabBar/main/ECGdemo/ECGdemo.vue",
+        "pages/tabBar/newatch/newwatchindex.vue",
+        "pages/tabBar/tendency/Add_new_data.vue"
+      ],
+      "detail": "国家选择组件只支持中英文，但注册页对应入口已注释；天气、ECG、新手表及旧数据录入页面含硬编码中英文，当前未找到正常界面中启用的跳转入口。为维持现有功能，本次没有启用或重构这些页面。"
+    },
+    {
+      "area": "设备固件及真实截图",
+      "detail": "APP 语言不等于手表固件语言。现有设备语言指令值和真实设备截图未改；固件能否显示 ar/es 需依具体型号支持确认。"
+    }
+  ],
+  "validation": {
+    "localizationTestsPassed": 43,
+    "reportDateRegressionTestsPassed": 25,
+    "changedVueTemplatesAndScriptsCompiled": 6,
+    "additionalUnitRegression": {
+      "passed": 3,
+      "failed": 3,
+      "test": "tests/tendency-input-units.test.cjs",
+      "reason": "测试移除了 Tendency.vue 的 import，但未向 VM 提供 getLocalTimeAllJSON，出现 ReferenceError；该页面本次文件哈希未变。未为语言检查改动无关逻辑或掩盖此失败。"
+    },
+    "nativePluginsRebuilt": true,
+    "deviceRuntimeVerified": false
+  },
+  "resolvedNativeFollowup": {
+    "date": "2026-11-25",
+    "areas": [
+      "Android 原生实时扫描",
+      "Android 原生通知按钮与通道名称"
+    ],
+    "detail": "原生扫描14条提示及相机兜底错误、3类通知按钮、6个通知通道名称已补 ar/es，并支持地区语言码。两个 AAR 已重新构建，须重新制作安装自定义基座生效。",
+    "report": "docs/native-locales-build.json"
+  }
+}

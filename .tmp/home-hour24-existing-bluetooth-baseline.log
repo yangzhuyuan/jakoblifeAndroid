@@ -1,0 +1,81 @@
+✖ server iOS UUID cannot overwrite the scanned Android MAC in home reconnect lists (4.6958ms)
+✖ the actual home reconnect flow connects the scanned MAC and matches a fresh server row to its SN (2.0411ms)
+✖ offline reconnect and offline service matching also replace an old cached server UUID (1.1151ms)
+✔ other devices keep their own addresses even when a ZK cache key exists for the same SN (1.2003ms)
+✔ cache selection requires the same SN and platform and a nonempty string address (4.4179ms)
+✔ no cache or a storage exception retains the existing address and never blocks other devices (0.6687ms)
+✔ iOS retains its own discovered UUID instead of an Android MAC (0.6227ms)
+✔ a missing server MAC uses a confirmed local address without dropping account binding state (1.4045ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 5
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19.9257
+
+✖ failing tests:
+
+test at tests\zk872-home-mac.test.cjs:52:1
+✖ server iOS UUID cannot overwrite the scanned Android MAC in home reconnect lists (4.6958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - '3C:22:7F:94:F9:1B'
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\zk872-home-mac.test.cjs:57:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '3C:22:7F:94:F9:1B',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\zk872-home-mac.test.cjs:67:1
+✖ the actual home reconnect flow connects the scanned MAC and matches a fresh server row to its SN (2.0411ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   '3C:22:7F:94:F9:1B'
+  - ]
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\zk872-home-mac.test.cjs:71:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\zk872-home-mac.test.cjs:80:1
+✖ offline reconnect and offline service matching also replace an old cached server UUID (1.1151ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - '3C:22:7F:94:F9:1B'
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\zk872-home-mac.test.cjs:84:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '3C:22:7F:94:F9:1B',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

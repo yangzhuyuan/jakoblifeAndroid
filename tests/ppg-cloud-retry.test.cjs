@@ -41,6 +41,8 @@ function setup(model, responses, immediate = false) {
       setStorageSync: (key, value) => storage.set(key, value),
       removeStorageSync: key => storage.delete(key), hideLoading: noop}
   });
+  for (const file of ['timezone.js', 'measurementTime.js'])
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../pages/api/unitls/', file), 'utf8').replace(/^import .*$/gm, '').replace(/export /g, ''), context);
   const page = Object.assign(vm.runInContext('({' + methods + '})', context), {
     sleep_alertdisabled: true, afterBpAiTrainCloudActive: !immediate,
     afterBpAiTrainAwaitResult: !immediate, afterBpAiTrainProgressActive: !immediate,

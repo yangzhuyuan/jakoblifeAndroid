@@ -1,0 +1,746 @@
+TAP version 13
+# Subtest: camera: recognition does not open editor and submits mmHg once after 10 seconds
+ok 1 - camera: recognition does not open editor and submits mmHg once after 10 seconds
+  ---
+  duration_ms: 21.4229
+  type: 'test'
+  ...
+# Subtest: album: recognition does not open editor and submits mmHg once after 10 seconds
+ok 2 - album: recognition does not open editor and submits mmHg once after 10 seconds
+  ---
+  duration_ms: 8.0263
+  type: 'test'
+  ...
+# Subtest: live: recognition does not open editor and submits mmHg once after 10 seconds
+ok 3 - live: recognition does not open editor and submits mmHg once after 10 seconds
+  ---
+  duration_ms: 2.1666
+  type: 'test'
+  ...
+# Subtest: live: countdown and in-flight reporting block all capture entries until success
+ok 4 - live: countdown and in-flight reporting block all capture entries until success
+  ---
+  duration_ms: 1.7535
+  type: 'test'
+  ...
+# Subtest: live: review remains editable while capture is locked, and success restores live
+ok 5 - live: review remains editable while capture is locked, and success restores live
+  ---
+  duration_ms: 1.9063
+  type: 'test'
+  ...
+# Subtest: live: review remains editable while capture is locked, and success restores camera
+ok 6 - live: review remains editable while capture is locked, and success restores camera
+  ---
+  duration_ms: 4.0912
+  type: 'test'
+  ...
+# Subtest: live: review remains editable while capture is locked, and success restores album
+ok 7 - live: review remains editable while capture is locked, and success restores album
+  ---
+  duration_ms: 4.9258
+  type: 'test'
+  ...
+# Subtest: live: failed reporting keeps capture locked while manual review and retry remain available
+ok 8 - live: failed reporting keeps capture locked while manual review and retry remain available
+  ---
+  duration_ms: 1.9216
+  type: 'test'
+  ...
+# Subtest: live: capture lock survives backgrounding but does not lock invalid results that never started a countdown
+ok 9 - live: capture lock survives backgrounding but does not lock invalid results that never started a countdown
+  ---
+  duration_ms: 2.5234
+  type: 'test'
+  ...
+# Subtest: camera: countdown and in-flight reporting block all capture entries until success
+ok 10 - camera: countdown and in-flight reporting block all capture entries until success
+  ---
+  duration_ms: 1.4406
+  type: 'test'
+  ...
+# Subtest: camera: review remains editable while capture is locked, and success restores live
+ok 11 - camera: review remains editable while capture is locked, and success restores live
+  ---
+  duration_ms: 1.646
+  type: 'test'
+  ...
+# Subtest: camera: review remains editable while capture is locked, and success restores camera
+ok 12 - camera: review remains editable while capture is locked, and success restores camera
+  ---
+  duration_ms: 5.6878
+  type: 'test'
+  ...
+# Subtest: camera: review remains editable while capture is locked, and success restores album
+ok 13 - camera: review remains editable while capture is locked, and success restores album
+  ---
+  duration_ms: 1.9584
+  type: 'test'
+  ...
+# Subtest: camera: failed reporting keeps capture locked while manual review and retry remain available
+ok 14 - camera: failed reporting keeps capture locked while manual review and retry remain available
+  ---
+  duration_ms: 1.4814
+  type: 'test'
+  ...
+# Subtest: camera: capture lock survives backgrounding but does not lock invalid results that never started a countdown
+ok 15 - camera: capture lock survives backgrounding but does not lock invalid results that never started a countdown
+  ---
+  duration_ms: 2.2811
+  type: 'test'
+  ...
+# Subtest: album: countdown and in-flight reporting block all capture entries until success
+ok 16 - album: countdown and in-flight reporting block all capture entries until success
+  ---
+  duration_ms: 2.1939
+  type: 'test'
+  ...
+# Subtest: album: review remains editable while capture is locked, and success restores live
+ok 17 - album: review remains editable while capture is locked, and success restores live
+  ---
+  duration_ms: 1.5523
+  type: 'test'
+  ...
+# Subtest: album: review remains editable while capture is locked, and success restores camera
+ok 18 - album: review remains editable while capture is locked, and success restores camera
+  ---
+  duration_ms: 3.2301
+  type: 'test'
+  ...
+# Subtest: album: review remains editable while capture is locked, and success restores album
+ok 19 - album: review remains editable while capture is locked, and success restores album
+  ---
+  duration_ms: 5.7626
+  type: 'test'
+  ...
+# Subtest: album: failed reporting keeps capture locked while manual review and retry remain available
+ok 20 - album: failed reporting keeps capture locked while manual review and retry remain available
+  ---
+  duration_ms: 6.1754
+  type: 'test'
+  ...
+# Subtest: album: capture lock survives backgrounding but does not lock invalid results that never started a countdown
+ok 21 - album: capture lock survives backgrounding but does not lock invalid results that never started a countdown
+  ---
+  duration_ms: 6.8114
+  type: 'test'
+  ...
+# Subtest: camera: failed, unreadable or timed-out recognition permits every capture entry again
+ok 22 - camera: failed, unreadable or timed-out recognition permits every capture entry again
+  ---
+  duration_ms: 16.7784
+  type: 'test'
+  ...
+# Subtest: camera: cancelled selection permits retry without locking capture entries
+ok 23 - camera: cancelled selection permits retry without locking capture entries
+  ---
+  duration_ms: 3.6874
+  type: 'test'
+  ...
+# Subtest: album: failed, unreadable or timed-out recognition permits every capture entry again
+ok 24 - album: failed, unreadable or timed-out recognition permits every capture entry again
+  ---
+  duration_ms: 17.5528
+  type: 'test'
+  ...
+# Subtest: album: cancelled selection permits retry without locking capture entries
+ok 25 - album: cancelled selection permits retry without locking capture entries
+  ---
+  duration_ms: 1.1759
+  type: 'test'
+  ...
+# Subtest: editing pauses the countdown; closing resumes its remaining time with the edited readings
+ok 26 - editing pauses the countdown; closing resumes its remaining time with the edited readings
+  ---
+  duration_ms: 1.5544
+  type: 'test'
+  ...
+# Subtest: confirming in the editor submits immediately and prevents countdown or duplicate submissions while pending
+ok 27 - confirming in the editor submits immediately and prevents countdown or duplicate submissions while pending
+  ---
+  duration_ms: 1.3361
+  type: 'test'
+  ...
+# Subtest: camera: cancel, X, popup close and back all resume once from the paused countdown
+ok 28 - camera: cancel, X, popup close and back all resume once from the paused countdown
+  ---
+  duration_ms: 7.8737
+  type: 'test'
+  ...
+# Subtest: live: cancel, X, popup close and back all resume once from the paused countdown
+ok 29 - live: cancel, X, popup close and back all resume once from the paused countdown
+  ---
+  duration_ms: 4.9161
+  type: 'test'
+  ...
+# Subtest: editor countdown stays paused in the background and cannot resume after unload or with invalid edits
+ok 30 - editor countdown stays paused in the background and cannot resume after unload or with invalid edits
+  ---
+  duration_ms: 3.1348
+  type: 'test'
+  ...
+# Subtest: saving photo does not restart countdown or prevent report while saving
+ok 31 - saving photo does not restart countdown or prevent report while saving
+  ---
+  duration_ms: 6.6067
+  type: 'test'
+  ...
+# Subtest: after successful reporting a new photo starts a fresh timer and ignores old plugin callbacks
+ok 32 - after successful reporting a new photo starts a fresh timer and ignores old plugin callbacks
+  ---
+  duration_ms: 8.3923
+  type: 'test'
+  ...
+# Subtest: after reporting, retaking a photo with recognized mmHg starts a full countdown for the new readings
+ok 33 - after reporting, retaking a photo with recognized mmHg starts a full countdown for the new readings
+  ---
+  duration_ms: 8.0149
+  type: 'test'
+  ...
+# Subtest: after reporting, retaking a photo with recognized kPa starts a full countdown for the new readings
+ok 34 - after reporting, retaking a photo with recognized kPa starts a full countdown for the new readings
+  ---
+  duration_ms: 6.2778
+  type: 'test'
+  ...
+# Subtest: after reporting, retaking a photo with unknown unit below 30 starts a full countdown for the new readings
+ok 35 - after reporting, retaking a photo with unknown unit below 30 starts a full countdown for the new readings
+  ---
+  duration_ms: 3.1218
+  type: 'test'
+  ...
+# Subtest: after reporting, retaking a photo with unknown unit above 30 starts a full countdown for the new readings
+ok 36 - after reporting, retaking a photo with unknown unit above 30 starts a full countdown for the new readings
+  ---
+  duration_ms: 5.4539
+  type: 'test'
+  ...
+# Subtest: hidden or unloaded pages never auto-submit; returning gives a fresh 10 seconds
+ok 37 - hidden or unloaded pages never auto-submit; returning gives a fresh 10 seconds
+  ---
+  duration_ms: 6.726
+  type: 'test'
+  ...
+# Subtest: camera: invalid readings remain editable without countdown or automatic popup
+ok 38 - camera: invalid readings remain editable without countdown or automatic popup
+  ---
+  duration_ms: 1.2989
+  type: 'test'
+  ...
+# Subtest: live: invalid readings remain editable without countdown or automatic popup
+ok 39 - live: invalid readings remain editable without countdown or automatic popup
+  ---
+  duration_ms: 1.1376
+  type: 'test'
+  ...
+# Subtest: manually confirmed kPa values still convert to mmHg exactly once
+ok 40 - manually confirmed kPa values still convert to mmHg exactly once
+  ---
+  duration_ms: 1.2517
+  type: 'test'
+  ...
+# Subtest: camera: failed auto-report does not retry by itself; manual retry remains available
+ok 41 - camera: failed auto-report does not retry by itself; manual retry remains available
+  ---
+  duration_ms: 1.38
+  type: 'test'
+  ...
+# Subtest: live: failed auto-report does not retry by itself; manual retry remains available
+ok 42 - live: failed auto-report does not retry by itself; manual retry remains available
+  ---
+  duration_ms: 1.3509
+  type: 'test'
+  ...
+# Subtest: changed form and failed callbacks stop automatic submission; recognition errors release capture entries
+ok 43 - changed form and failed callbacks stop automatic submission; recognition errors release capture entries
+  ---
+  duration_ms: 6.0989
+  type: 'test'
+  ...
+# Subtest: recognized mmHg takes priority over a kPa display preference
+ok 44 - recognized mmHg takes priority over a kPa display preference
+  ---
+  duration_ms: 3.1666
+  type: 'test'
+  ...
+# Subtest: photo readings at the unit threshold still require explicit review instead of automatic submission
+ok 45 - photo readings at the unit threshold still require explicit review instead of automatic submission
+  ---
+  duration_ms: 3.3381
+  type: 'test'
+  ...
+# Subtest: scan=live entry opens native scanning; candidate waits for onShow then automatically reports without a popup
+ok 46 - scan=live entry opens native scanning; candidate waits for onShow then automatically reports without a popup
+  ---
+  duration_ms: 1.5186
+  type: 'test'
+  ...
+# Subtest: automatic live entry waits for both page and plugin readiness, and cancellation never reopens it
+ok 47 - automatic live entry waits for both page and plugin readiness, and cancellation never reopens it
+  ---
+  duration_ms: 2.6138
+  type: 'test'
+  ...
+# Subtest: ordinary BPReader entry does not auto-scan, and delayed plugin callbacks cannot open an unloaded page
+ok 48 - ordinary BPReader entry does not auto-scan, and delayed plugin callbacks cannot open an unloaded page
+  ---
+  duration_ms: 4.433
+  type: 'test'
+  ...
+# Subtest: editing a live result pauses automatic upload and manual submission preserves the corrections
+ok 49 - editing a live result pauses automatic upload and manual submission preserves the corrections
+  ---
+  duration_ms: 5.743
+  type: 'test'
+  ...
+# Subtest: native live entry requires runtime capability and accepts newer plugins with the same recognition core
+ok 50 - native live entry requires runtime capability and accepts newer plugins with the same recognition core
+  ---
+  duration_ms: 5.9478
+  type: 'test'
+  ...
+# Subtest: unknown units at the threshold or on different sides of it still require confirmation
+ok 51 - unknown units at the threshold or on different sides of it still require confirmation
+  ---
+  duration_ms: 8.4042
+  type: 'test'
+  ...
+# Subtest: live detected kPa: chooses the original unit, auto-reports once after 10 seconds and returns home
+ok 52 - live detected kPa: chooses the original unit, auto-reports once after 10 seconds and returns home
+  ---
+  duration_ms: 2.9153
+  type: 'test'
+  ...
+# Subtest: live detected mmHg below 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+ok 53 - live detected mmHg below 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+  ---
+  duration_ms: 2.4734
+  type: 'test'
+  ...
+# Subtest: live detected kPa above 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+ok 54 - live detected kPa above 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+  ---
+  duration_ms: 2.3565
+  type: 'test'
+  ...
+# Subtest: live unknown unit below 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+ok 55 - live unknown unit below 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+  ---
+  duration_ms: 3.1781
+  type: 'test'
+  ...
+# Subtest: live unknown unit above 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+ok 56 - live unknown unit above 30: chooses the original unit, auto-reports once after 10 seconds and returns home
+  ---
+  duration_ms: 5.0653
+  type: 'test'
+  ...
+# Subtest: editing an inferred live unit pauses the countdown and retains the raw digits for explicit confirmation
+ok 57 - editing an inferred live unit pauses the countdown and retains the raw digits for explicit confirmation
+  ---
+  duration_ms: 1.3991
+  type: 'test'
+  ...
+# Subtest: camera: review defaults unknown units from the original readings and preserves detected units
+ok 58 - camera: review defaults unknown units from the original readings and preserves detected units
+  ---
+  duration_ms: 5.8546
+  type: 'test'
+  ...
+# Subtest: live: review defaults unknown units from the original readings and preserves detected units
+ok 59 - live: review defaults unknown units from the original readings and preserves detected units
+  ---
+  duration_ms: 5.6604
+  type: 'test'
+  ...
+# Subtest: camera: default mmHg switches to kPa and back while upload retains the original mmHg readings
+ok 60 - camera: default mmHg switches to kPa and back while upload retains the original mmHg readings
+  ---
+  duration_ms: 6.2209
+  type: 'test'
+  ...
+# Subtest: camera: default kPa switches to mmHg and back without converting upload twice
+ok 61 - camera: default kPa switches to mmHg and back without converting upload twice
+  ---
+  duration_ms: 2.3314
+  type: 'test'
+  ...
+# Subtest: live: default mmHg switches to kPa and back while upload retains the original mmHg readings
+ok 62 - live: default mmHg switches to kPa and back while upload retains the original mmHg readings
+  ---
+  duration_ms: 2.1441
+  type: 'test'
+  ...
+# Subtest: live: default kPa switches to mmHg and back without converting upload twice
+ok 63 - live: default kPa switches to mmHg and back without converting upload twice
+  ---
+  duration_ms: 2.0577
+  type: 'test'
+  ...
+# Subtest: editing converted display values uploads the edits instead of the cached original pressures
+ok 64 - editing converted display values uploads the edits instead of the cached original pressures
+  ---
+  duration_ms: 1.8964
+  type: 'test'
+  ...
+# Subtest: each live scan passes the current App language, with device language only as fallback
+ok 65 - each live scan passes the current App language, with device language only as fallback
+  ---
+  duration_ms: 2.1548
+  type: 'test'
+  ...
+# Subtest: returning while a native task is pending keeps photo entry locked; stale account candidates are discarded
+ok 66 - returning while a native task is pending keeps photo entry locked; stale account candidates are discarded
+  ---
+  duration_ms: 1.7797
+  type: 'test'
+  ...
+# Subtest: after reporting, native cancellation before or after onShow preserves BPReader without any intermediate page
+ok 67 - after reporting, native cancellation before or after onShow preserves BPReader without any intermediate page
+  ---
+  duration_ms: 5.9667
+  type: 'test'
+  ...
+# Subtest: after reporting, native startup and camera failures release BPReader for retry without changing the old result
+ok 68 - after reporting, native startup and camera failures release BPReader for retry without changing the old result
+  ---
+  duration_ms: 4.2582
+  type: 'test'
+  ...
+# Subtest: reopening after cancellation ignores old callbacks and accepts a new result after onShow
+ok 69 - reopening after cancellation ignores old callbacks and accepts a new result after onShow
+  ---
+  duration_ms: 3.0611
+  type: 'test'
+  ...
+# Subtest: unloading BPReader or returning under a changed account cancels native work and discards late results
+ok 70 - unloading BPReader or returning under a changed account cancels native work and discards late results
+  ---
+  duration_ms: 5.6862
+  type: 'test'
+  ...
+# Subtest: quota is temporarily disabled by default: exhausted accounts can take photos, select photos, retry and report
+ok 71 - quota is temporarily disabled by default: exhausted accounts can take photos, select photos, retry and report
+  ---
+  duration_ms: 25.0161
+  type: 'test'
+  ...
+# Subtest: disabled quota still rejects stale accounts and prevents photo selection after leaving
+ok 72 - disabled quota still rejects stale accounts and prevents photo selection after leaving
+  ---
+  duration_ms: 9.3868
+  type: 'test'
+  ...
+# Subtest: manual input neither checks nor changes photo quota, including after all 15 uses are exhausted
+ok 73 - manual input neither checks nor changes photo quota, including after all 15 uses are exhausted
+  ---
+  duration_ms: 6.5576
+  type: 'test'
+  ...
+# Subtest: manual and photo share a third-party SN with a bound watch, but only the photo report consumes quota
+ok 74 - manual and photo share a third-party SN with a bound watch, but only the photo report consumes quota
+  ---
+  duration_ms: 7.3876
+  type: 'test'
+  ...
+# Subtest: 15 successful unbound reports persist with a new, matching dataType and survive reopening
+ok 75 - 15 successful unbound reports persist with a new, matching dataType and survive reopening
+  ---
+  duration_ms: 2.331
+  type: 'test'
+  ...
+# Subtest: bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceTypeId":"10","deviceModelId":"10005","mac":null,"online":false}
+ok 76 - bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceTypeId":"10","deviceModelId":"10005","mac":null,"online":false}
+  ---
+  duration_ms: 3.9683
+  type: 'test'
+  ...
+# Subtest: bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceTypeId":13,"deviceModelId":"30000","online":false}
+ok 77 - bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceTypeId":13,"deviceModelId":"30000","online":false}
+  ---
+  duration_ms: 5.405
+  type: 'test'
+  ...
+# Subtest: bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceTypeId":"13","deviceModelId":"30001"}
+ok 78 - bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceTypeId":"13","deviceModelId":"30001"}
+  ---
+  duration_ms: 11.0559
+  type: 'test'
+  ...
+# Subtest: bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceModelId":"10006"}
+ok 79 - bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceModelId":"10006"}
+  ---
+  duration_ms: 12.0191
+  type: 'test'
+  ...
+# Subtest: bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceModelId":30001}
+ok 80 - bound BP monitor/watch still counts successful photo uploads and enforces quota: {"deviceModelId":30001}
+  ---
+  duration_ms: 3.6368
+  type: 'test'
+  ...
+# Subtest: a scale or unrelated device does not remove the restriction
+ok 81 - a scale or unrelated device does not remove the restriction
+  ---
+  duration_ms: 5.4058
+  type: 'test'
+  ...
+# Subtest: 15th successful report returns home; subsequent camera, album, and retry requests remain blocked
+ok 82 - 15th successful report returns home; subsequent camera, album, and retry requests remain blocked
+  ---
+  duration_ms: 4.5042
+  type: 'test'
+  ...
+# Subtest: unsuccessful report does not consume a use; retry counts exactly once
+ok 83 - unsuccessful report does not consume a use; retry counts exactly once
+  ---
+  duration_ms: 3.6864
+  type: 'test'
+  ...
+# Subtest: recognition alone, recognition failure, and invalid values do not consume a use
+ok 84 - recognition alone, recognition failure, and invalid values do not consume a use
+  ---
+  duration_ms: 1.8352
+  type: 'test'
+  ...
+# Subtest: double taps during access checking or submission do not start duplicate work
+ok 85 - double taps during access checking or submission do not start duplicate work
+  ---
+  duration_ms: 1.7102
+  type: 'test'
+  ...
+# Subtest: binding and unbinding other devices do not unlock an exhausted account
+ok 86 - binding and unbinding other devices do not unlock an exhausted account
+  ---
+  duration_ms: 1.8317
+  type: 'test'
+  ...
+# Subtest: failed quota save preserves a successful report and the limit across page recreation
+ok 87 - failed quota save preserves a successful report and the limit across page recreation
+  ---
+  duration_ms: 5.286
+  type: 'test'
+  ...
+# Subtest: pending count below the limit must sync before another use; never re-upload blood pressure
+ok 88 - pending count below the limit must sync before another use; never re-upload blood pressure
+  ---
+  duration_ms: 4.3871
+  type: 'test'
+  ...
+# Subtest: network errors and malformed remote counts neither reset quota nor show a purchase prompt
+ok 89 - network errors and malformed remote counts neither reset quota nor show a purchase prompt
+  ---
+  duration_ms: 8.3312
+  type: 'test'
+  ...
+# Subtest: quota checks do not query devices; third-party device lookup failure still prevents uploads
+ok 90 - quota checks do not query devices; third-party device lookup failure still prevents uploads
+  ---
+  duration_ms: 7.5357
+  type: 'test'
+  ...
+# Subtest: remote usage accepts the API string format, JSON, array and object variants
+ok 91 - remote usage accepts the API string format, JSON, array and object variants
+  ---
+  duration_ms: 5.3764
+  type: 'test'
+  ...
+# Subtest: local count is isolated by account and API host, while stale requests cannot open the camera
+ok 92 - local count is isolated by account and API host, while stale requests cannot open the camera
+  ---
+  duration_ms: 2.0431
+  type: 'test'
+  ...
+# Subtest: leaving during access check prevents photo selection
+ok 93 - leaving during access check prevents photo selection
+  ---
+  duration_ms: 2.1135
+  type: 'test'
+  ...
+# Subtest: new prompts resolve in Chinese and English
+ok 94 - new prompts resolve in Chinese and English
+  ---
+  duration_ms: 25.4291
+  type: 'test'
+  ...
+# Subtest: first scan starts on actual recognition, including bound accounts, without consuming report quota
+ok 95 - first scan starts on actual recognition, including bound accounts, without consuming report quota
+  ---
+  duration_ms: 3.5
+  type: 'test'
+  ...
+# Subtest: opening the reader, cancelling photo selection, invalid images and native invocation errors do not start expiry
+ok 96 - opening the reader, cancelling photo selection, invalid images and native invocation errors do not start expiry
+  ---
+  duration_ms: 1.5714
+  type: 'test'
+  ...
+# Subtest: first report waits for registration and subsequent reports reuse the registered SN across page recreation
+ok 97 - first report waits for registration and subsequent reports reuse the registered SN across page recreation
+  ---
+  duration_ms: 13.3091
+  type: 'test'
+  ...
+# Subtest: registration failure blocks reporting and quota consumption; retry keeps the original identifiers
+ok 98 - registration failure blocks reporting and quota consumption; retry keeps the original identifiers
+  ---
+  duration_ms: 3.2731
+  type: 'test'
+  ...
+# Subtest: blood pressure report failure does not register the device again on retry
+ok 99 - blood pressure report failure does not register the device again on retry
+  ---
+  duration_ms: 1.8573
+  type: 'test'
+  ...
+# Subtest: the synthetic device never unlocks quota even when the API classifies its SN as a BP monitor
+ok 100 - the synthetic device never unlocks quota even when the API classifies its SN as a BP monitor
+  ---
+  duration_ms: 3.0491
+  type: 'test'
+  ...
+# Subtest: account switch or leaving while registering prevents the pending blood pressure report
+ok 101 - account switch or leaving while registering prevents the pending blood pressure report
+  ---
+  duration_ms: 8.2916
+  type: 'test'
+  ...
+# Subtest: entering measurement queries the account before generating and binding, without starting scan expiry or quota
+ok 102 - entering measurement queries the account before generating and binding, without starting scan expiry or quota
+  ---
+  duration_ms: 7.8421
+  type: 'test'
+  ...
+# Subtest: manual and photo reports await the same binding and reuse one SN
+ok 103 - manual and photo reports await the same binding and reuse one SN
+  ---
+  duration_ms: 10.8449
+  type: 'test'
+  ...
+# Subtest: binding failure blocks manual reports; retries reuse the registration and retain input values
+ok 104 - binding failure blocks manual reports; retries reuse the registration and retain input values
+  ---
+  duration_ms: 2.9041
+  type: 'test'
+  ...
+# Subtest: previous numeric SN is migrated once to CARM and remains fixed afterwards
+ok 105 - previous numeric SN is migrated once to CARM and remains fixed afterwards
+  ---
+  duration_ms: 3.9529
+  type: 'test'
+  ...
+# Subtest: lost binding response is reconciled against the server before manual data is reported
+ok 106 - lost binding response is reconciled against the server before manual data is reported
+  ---
+  duration_ms: 2.0704
+  type: 'test'
+  ...
+# Subtest: third-party device name and removal guard preserve real device behavior: pages/tabBar/device/Equipment_management.vue
+ok 107 - third-party device name and removal guard preserve real device behavior: pages/tabBar/device/Equipment_management.vue
+  ---
+  duration_ms: 2.2986
+  type: 'test'
+  ...
+# Subtest: third-party device name and removal guard preserve real device behavior: pages/tabBar/my/Equipment_management1.vue
+ok 108 - third-party device name and removal guard preserve real device behavior: pages/tabBar/my/Equipment_management1.vue
+  ---
+  duration_ms: 1.6493
+  type: 'test'
+  ...
+# Subtest: account deletion unbinds all third-party devices before deleting, without individually unbinding real devices
+not ok 109 - account deletion unbinds all third-party devices before deleting, without individually unbinding real devices
+  ---
+  duration_ms: 2.2681
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\bp-third-party-device.test.cjs:189:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-third-party-device.test.cjs:198:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: unbind failure or account switch prevents account deletion and preserves local state
+ok 110 - unbind failure or account switch prevents account deletion and preserves local state
+  ---
+  duration_ms: 3.812
+  type: 'test'
+  ...
+# Subtest: account deletion waits for an ongoing binding so the generated device cannot be missed
+ok 111 - account deletion waits for an ongoing binding so the generated device cannot be missed
+  ---
+  duration_ms: 15.3964
+  type: 'test'
+  ...
+# Subtest: page entry and both reporting methods restore an existing device created on another phone
+ok 112 - page entry and both reporting methods restore an existing device created on another phone
+  ---
+  duration_ms: 7.913
+  type: 'test'
+  ...
+# Subtest: third-party device labels and errors are localized in Chinese and English
+ok 113 - third-party device labels and errors are localized in Chinese and English
+  ---
+  duration_ms: 17.1024
+  type: 'test'
+  ...
+# Subtest: manual and photo reports reuse the bound SN even when its server MAC is a placeholder
+ok 114 - manual and photo reports reuse the bound SN even when its server MAC is a placeholder
+  ---
+  duration_ms: 1.9007
+  type: 'test'
+  ...
+# Subtest: metric input keeps the original kg/cm payloads and chosen dates
+ok 115 - metric input keeps the original kg/cm payloads and chosen dates
+  ---
+  duration_ms: 6.1104
+  type: 'test'
+  ...
+# Subtest: imperial input saves kg/cm for both manual and ruler entry (number settings)
+ok 116 - imperial input saves kg/cm for both manual and ruler entry (number settings)
+  ---
+  duration_ms: 5.9648
+  type: 'test'
+  ...
+# Subtest: imperial input saves kg/cm for both manual and ruler entry (string settings)
+ok 117 - imperial input saves kg/cm for both manual and ruler entry (string settings)
+  ---
+  duration_ms: 2.6825
+  type: 'test'
+  ...
+# Subtest: settings changes convert unfinished entries once and preserve empty fields
+ok 118 - settings changes convert unfinished entries once and preserve empty fields
+  ---
+  duration_ms: 1.8642
+  type: 'test'
+  ...
+# Subtest: opening the popups refreshes units even without a settings event
+ok 119 - opening the popups refreshes units even without a settings event
+  ---
+  duration_ms: 1.7568
+  type: 'test'
+  ...
+# Subtest: the ruler emits the displayed inches and submission converts them to cm
+ok 120 - the ruler emits the displayed inches and submission converts them to cm
+  ---
+  duration_ms: 2.73
+  type: 'test'
+  ...
+1..120
+# tests 120
+# suites 0
+# pass 119
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 408.2314

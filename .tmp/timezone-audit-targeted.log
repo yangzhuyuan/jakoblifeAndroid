@@ -1,0 +1,1444 @@
+TAP version 13
+# Subtest: home camera opens the selection page and manual input opens the existing popup without a photo access check
+ok 1 - home camera opens the selection page and manual input opens the existing popup without a photo access check
+  ---
+  duration_ms: 6.4026
+  type: 'test'
+  ...
+# Subtest: manual entry retains its request values and date, resets the popup and refreshes home (今天)
+ok 2 - manual entry retains its request values and date, resets the popup and refreshes home (今天)
+  ---
+  duration_ms: 5.9044
+  type: 'test'
+  ...
+# Subtest: manual entry retains its request values and date, resets the popup and refreshes home (2026-10-20)
+ok 3 - manual entry retains its request values and date, resets the popup and refreshes home (2026-10-20)
+  ---
+  duration_ms: 4.0491
+  type: 'test'
+  ...
+# Subtest: missing manual readings do not submit and a rejected report keeps the popup values for correction
+ok 4 - missing manual readings do not submit and a rejected report keeps the popup values for correction
+  ---
+  duration_ms: 2.5122
+  type: 'test'
+  ...
+# Subtest: manual kPa entry follows number/string settings and submits converted mmHg values
+ok 5 - manual kPa entry follows number/string settings and submits converted mmHg values
+  ---
+  duration_ms: 8.2631
+  type: 'test'
+  ...
+# Subtest: unit setting changes retain original readings and edits after conversion use the edited values
+ok 6 - unit setting changes retain original readings and edits after conversion use the edited values
+  ---
+  duration_ms: 3.3191
+  type: 'test'
+  ...
+# Subtest: unit setting changes convert partially entered readings and do not fill empty fields
+ok 7 - unit setting changes convert partially entered readings and do not fill empty fields
+  ---
+  duration_ms: 7.8322
+  type: 'test'
+  ...
+# Subtest: each opening follows current settings and converts any saved draft
+ok 8 - each opening follows current settings and converts any saved draft
+  ---
+  duration_ms: 2.5713
+  type: 'test'
+  ...
+# Subtest: invalid manual readings cannot be submitted or reinterpreted after settings change
+ok 9 - invalid manual readings cannot be submitted or reinterpreted after settings change
+  ---
+  duration_ms: 16.5711
+  type: 'test'
+  ...
+# Subtest: manual input submits equal or reversed pressures without swapping values, including kPa conversion
+ok 10 - manual input submits equal or reversed pressures without swapping values, including kPa conversion
+  ---
+  duration_ms: 13.8453
+  type: 'test'
+  ...
+# Subtest: manual settings and photo units retain their conversions while photo-only pressure ordering stays enforced
+ok 11 - manual settings and photo units retain their conversions while photo-only pressure ordering stays enforced
+  ---
+  duration_ms: 10.503
+  type: 'test'
+  ...
+# Subtest: online device lists exclude photo SN regardless of server model, while watch identity remains unchanged
+ok 12 - online device lists exclude photo SN regardless of server model, while watch identity remains unchanged
+  ---
+  duration_ms: 22.3488
+  type: 'test'
+  ...
+# Subtest: a photo-only account has no BLE target, no watch measurement and no shared hardware SN
+ok 13 - a photo-only account has no BLE target, no watch measurement and no shared hardware SN
+  ---
+  duration_ms: 16.7354
+  type: 'test'
+  ...
+# Subtest: photo-only and empty accounts never enter monitoring with a default or stale watch count
+ok 14 - photo-only and empty accounts never enter monitoring with a default or stale watch count
+  ---
+  duration_ms: 103.4858
+  type: 'test'
+  ...
+# Subtest: monitoring uses real BPW1/BPW6 bindings even when BLE permission is off or photo devices coexist
+ok 15 - monitoring uses real BPW1/BPW6 bindings even when BLE permission is off or photo devices coexist
+  ---
+  duration_ms: 142.488
+  type: 'test'
+  ...
+# Subtest: offline reconnect and online/offline service matching never select a photo device
+ok 16 - offline reconnect and online/offline service matching never select a photo device
+  ---
+  duration_ms: 19.6342
+  type: 'test'
+  ...
+# Subtest: legacy hardware caches are cleaned without changing third-party identity or real watch data
+ok 17 - legacy hardware caches are cleaned without changing third-party identity or real watch data
+  ---
+  duration_ms: 16.6724
+  type: 'test'
+  ...
+# Subtest: watch SN fallback rejects photo SN and recovers the real watch from its binding
+ok 18 - watch SN fallback rejects photo SN and recovers the real watch from its binding
+  ---
+  duration_ms: 14.6661
+  type: 'test'
+  ...
+# Subtest: a photo SN cannot be written by hardware selection or serialized into watch binding commands
+ok 19 - a photo SN cannot be written by hardware selection or serialized into watch binding commands
+  ---
+  duration_ms: 17.828
+  type: 'test'
+  ...
+# Subtest: physical reports reject photo SN before reading sensor data, caching or uploading
+ok 20 - physical reports reject photo SN before reading sensor data, caching or uploading
+  ---
+  duration_ms: 15.0874
+  type: 'test'
+  ...
+# Subtest: photo-only binding does not enable background keepalive or keep it enabled after last watch unbind
+ok 21 - photo-only binding does not enable background keepalive or keep it enabled after last watch unbind
+  ---
+  duration_ms: 13.7655
+  type: 'test'
+  ...
+# Subtest: third-party rows do not select or clear the watch in the trend page
+ok 22 - third-party rows do not select or clear the watch in the trend page
+  ---
+  duration_ms: 13.8882
+  type: 'test'
+  ...
+# Subtest: 1d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period
+ok 23 - 1d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 40.8153
+  type: 'test'
+  ...
+# Subtest: 1d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period
+ok 24 - 1d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 3.6138
+  type: 'test'
+  ...
+# Subtest: 1d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period
+ok 25 - 1d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 5.6127
+  type: 'test'
+  ...
+# Subtest: 1d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period
+ok 26 - 1d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 4.3428
+  type: 'test'
+  ...
+# Subtest: 1d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period
+ok 27 - 1d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 5.9752
+  type: 'test'
+  ...
+# Subtest: 1d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period
+ok 28 - 1d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 6.9466
+  type: 'test'
+  ...
+# Subtest: 1d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period
+ok 29 - 1d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 5.1786
+  type: 'test'
+  ...
+# Subtest: 1d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period
+ok 30 - 1d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 5.5875
+  type: 'test'
+  ...
+# Subtest: 1d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period
+ok 31 - 1d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 7.8969
+  type: 'test'
+  ...
+# Subtest: 1d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period
+ok 32 - 1d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 9.5364
+  type: 'test'
+  ...
+# Subtest: 1d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period
+ok 33 - 1d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 6.7155
+  type: 'test'
+  ...
+# Subtest: 1d China: crossing 07:00 cannot split one request batch; returning refreshes it
+ok 34 - 1d China: crossing 07:00 cannot split one request batch; returning refreshes it
+  ---
+  duration_ms: 4.3522
+  type: 'test'
+  ...
+# Subtest: 1d America/Los_Angeles: existing dates, hours and profDate remain unchanged
+ok 35 - 1d America/Los_Angeles: existing dates, hours and profDate remain unchanged
+  ---
+  duration_ms: 4.4695
+  type: 'test'
+  ...
+# Subtest: 1d Europe/Berlin: existing dates, hours and profDate remain unchanged
+ok 36 - 1d Europe/Berlin: existing dates, hours and profDate remain unchanged
+  ---
+  duration_ms: 6.0148
+  type: 'test'
+  ...
+# Subtest: 1d Asia/Kolkata: existing dates, hours and profDate remain unchanged
+ok 37 - 1d Asia/Kolkata: existing dates, hours and profDate remain unchanged
+  ---
+  duration_ms: 5.1918
+  type: 'test'
+  ...
+# Subtest: 1d Asia/Singapore: existing dates, hours and profDate remain unchanged
+ok 38 - 1d Asia/Singapore: existing dates, hours and profDate remain unchanged
+  ---
+  duration_ms: 4.067
+  type: 'test'
+  ...
+# Subtest: 1d Australia/Perth: existing dates, hours and profDate remain unchanged
+ok 39 - 1d Australia/Perth: existing dates, hours and profDate remain unchanged
+  ---
+  duration_ms: 4.3937
+  type: 'test'
+  ...
+# Subtest: 1d overseas: the existing empty-report fallback still uses the previous profDate
+ok 40 - 1d overseas: the existing empty-report fallback still uses the previous profDate
+  ---
+  duration_ms: 9.3243
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period
+ok 41 - 7d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 7.2209
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period
+ok 42 - 7d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 5.8838
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period
+ok 43 - 7d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 9.1019
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period
+ok 44 - 7d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 6.8775
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period
+ok 45 - 7d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 7.7656
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period
+ok 46 - 7d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 7.6726
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period
+ok 47 - 7d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 5.2945
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period
+ok 48 - 7d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 8.8302
+  type: 'test'
+  ...
+# Subtest: 7d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period
+ok 49 - 7d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 9.3082
+  type: 'test'
+  ...
+# Subtest: 7d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period
+ok 50 - 7d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 5.5664
+  type: 'test'
+  ...
+# Subtest: 7d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period
+ok 51 - 7d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 3.9415
+  type: 'test'
+  ...
+# Subtest: 7d China: crossing 07:00 cannot split one request batch; returning refreshes it
+ok 52 - 7d China: crossing 07:00 cannot split one request batch; returning refreshes it
+  ---
+  duration_ms: 6.7782
+  type: 'test'
+  ...
+# Subtest: 7d America/Los_Angeles: existing dates, hours and profDate remain unchanged
+ok 53 - 7d America/Los_Angeles: existing dates, hours and profDate remain unchanged
+  ---
+  duration_ms: 5.1336
+  type: 'test'
+  ...
+# Subtest: 7d Europe/Berlin: existing dates, hours and profDate remain unchanged
+ok 54 - 7d Europe/Berlin: existing dates, hours and profDate remain unchanged
+  ---
+  duration_ms: 4.9844
+  type: 'test'
+  ...
+# Subtest: 7d Asia/Kolkata: existing dates, hours and profDate remain unchanged
+ok 55 - 7d Asia/Kolkata: existing dates, hours and profDate remain unchanged
+  ---
+  duration_ms: 4.88
+  type: 'test'
+  ...
+# Subtest: 7d Asia/Singapore: existing dates, hours and profDate remain unchanged
+ok 56 - 7d Asia/Singapore: existing dates, hours and profDate remain unchanged
+  ---
+  duration_ms: 3.9612
+  type: 'test'
+  ...
+# Subtest: 7d Australia/Perth: existing dates, hours and profDate remain unchanged
+ok 57 - 7d Australia/Perth: existing dates, hours and profDate remain unchanged
+  ---
+  duration_ms: 3.5572
+  type: 'test'
+  ...
+# Subtest: 7d overseas: the existing empty-report fallback still uses the previous profDate
+ok 58 - 7d overseas: the existing empty-report fallback still uses the previous profDate
+  ---
+  duration_ms: 10.6256
+  type: 'test'
+  ...
+# Subtest: the shared ready-date rule for other reports still switches at 01:00
+ok 59 - the shared ready-date rule for other reports still switches at 01:00
+  ---
+  duration_ms: 3.3223
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2026-10-23T00:00:00+08:00 keeps details, request and tip together
+ok 60 - domestic smooth report: 2026-10-23T00:00:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 37.9609
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T00:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 61 - domestic continuous report: 2026-10-23T00:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 4.4353
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2026-10-23T01:01:00+08:00 keeps details, request and tip together
+ok 62 - domestic smooth report: 2026-10-23T01:01:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 5.0308
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T01:01:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 63 - domestic continuous report: 2026-10-23T01:01:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 3.4731
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2026-10-23T06:59:59+08:00 keeps details, request and tip together
+ok 64 - domestic smooth report: 2026-10-23T06:59:59+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 7.1852
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 65 - domestic continuous report: 2026-10-23T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 2.6932
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2026-10-23T07:00:00+08:00 keeps details, request and tip together
+ok 66 - domestic smooth report: 2026-10-23T07:00:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 6.8306
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 67 - domestic continuous report: 2026-10-23T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 4.3394
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2026-10-23T07:01:00+08:00 keeps details, request and tip together
+ok 68 - domestic smooth report: 2026-10-23T07:01:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 6.3122
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T07:01:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 69 - domestic continuous report: 2026-10-23T07:01:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 5.0118
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2027-01-01T06:59:59+08:00 keeps details, request and tip together
+ok 70 - domestic smooth report: 2027-01-01T06:59:59+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 5.6672
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2027-01-01T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 71 - domestic continuous report: 2027-01-01T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 3.2822
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2027-01-01T07:00:00+08:00 keeps details, request and tip together
+ok 72 - domestic smooth report: 2027-01-01T07:00:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 6.5514
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2027-01-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 73 - domestic continuous report: 2027-01-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 2.4658
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2028-03-01T07:00:00+08:00 keeps details, request and tip together
+ok 74 - domestic smooth report: 2028-03-01T07:00:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 3.5597
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2028-03-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 75 - domestic continuous report: 2028-03-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 3.3648
+  type: 'test'
+  ...
+# Subtest: domestic smooth report freezes one request window across 07:00 and refreshes on re-entry
+ok 76 - domestic smooth report freezes one request window across 07:00 and refreshes on re-entry
+  ---
+  duration_ms: 8.1013
+  type: 'test'
+  ...
+# Subtest: domestic continuous report preserves historical/future date selection with a 07:00 threshold
+ok 77 - domestic continuous report preserves historical/future date selection with a 07:00 threshold
+  ---
+  duration_ms: 5.6213
+  type: 'test'
+  ...
+# Subtest: continuous report and PDF retain selected periods and use one report date: 2026-10-23T06:59:59+08:00
+ok 78 - continuous report and PDF retain selected periods and use one report date: 2026-10-23T06:59:59+08:00
+  ---
+  duration_ms: 34.7389
+  type: 'test'
+  ...
+# Subtest: continuous report and PDF retain selected periods and use one report date: 2026-10-23T07:00:00+08:00
+ok 79 - continuous report and PDF retain selected periods and use one report date: 2026-10-23T07:00:00+08:00
+  ---
+  duration_ms: 24.9224
+  type: 'test'
+  ...
+# Subtest: America/Los_Angeles: smooth and continuous reports retain their existing overseas dates
+ok 80 - America/Los_Angeles: smooth and continuous reports retain their existing overseas dates
+  ---
+  duration_ms: 33.2175
+  type: 'test'
+  ...
+# Subtest: Europe/Berlin: smooth and continuous reports retain their existing overseas dates
+ok 81 - Europe/Berlin: smooth and continuous reports retain their existing overseas dates
+  ---
+  duration_ms: 28.0293
+  type: 'test'
+  ...
+# Subtest: Asia/Kolkata: smooth and continuous reports retain their existing overseas dates
+ok 82 - Asia/Kolkata: smooth and continuous reports retain their existing overseas dates
+  ---
+  duration_ms: 23.6902
+  type: 'test'
+  ...
+# Subtest: Asia/Singapore: smooth and continuous reports retain their existing overseas dates
+ok 83 - Asia/Singapore: smooth and continuous reports retain their existing overseas dates
+  ---
+  duration_ms: 23.7092
+  type: 'test'
+  ...
+# Subtest: Australia/Perth: smooth and continuous reports retain their existing overseas dates
+ok 84 - Australia/Perth: smooth and continuous reports retain their existing overseas dates
+  ---
+  duration_ms: 15.0304
+  type: 'test'
+  ...
+# Subtest: cold boot: stale sendwatch=1 recovers with schedules off
+ok 85 - cold boot: stale sendwatch=1 recovers with schedules off
+  ---
+  duration_ms: 7.393
+  type: 'test'
+  ...
+# Subtest: cold boot: stale sendwatch="1" recovers with schedules off
+ok 86 - cold boot: stale sendwatch="1" recovers with schedules off
+  ---
+  duration_ms: 4.3679
+  type: 'test'
+  ...
+# Subtest: cold cleanup retains real BPW1/BPW6 sessions, live schedules, and warm-start behavior
+ok 87 - cold cleanup retains real BPW1/BPW6 sessions, live schedules, and warm-start behavior
+  ---
+  duration_ms: 57.1578
+  type: 'test'
+  ...
+# Subtest: cold cleanup keeps an unbound device disabled and restores a standalone after-BP orphan
+ok 88 - cold cleanup keeps an unbound device disabled and restores a standalone after-BP orphan
+  ---
+  duration_ms: 8.447
+  type: 'test'
+  ...
+# Subtest: BPW6 scheduled start followed by missing completion recovers at the existing watchdog timeout
+ok 89 - BPW6 scheduled start followed by missing completion recovers at the existing watchdog timeout
+  ---
+  duration_ms: 5.9941
+  type: 'test'
+  ...
+# Subtest: schedule cleanup cannot clear another active measurement or transfer
+ok 90 - schedule cleanup cannot clear another active measurement or transfer
+  ---
+  duration_ms: 64.32
+  type: 'test'
+  ...
+# Subtest: scheduled BPW6 completion without a start ACK still reads data on 0x4B success=true
+ok 91 - scheduled BPW6 completion without a start ACK still reads data on 0x4B success=true
+  ---
+  duration_ms: 6.9084
+  type: 'test'
+  ...
+# Subtest: scheduled BPW6 completion without a start ACK still reads data on 0x4B success=false
+ok 92 - scheduled BPW6 completion without a start ACK still reads data on 0x4B success=false
+  ---
+  duration_ms: 6.2973
+  type: 'test'
+  ...
+# Subtest: scheduled completion fallback ignores pre-stop replies, transfers and another device session
+ok 93 - scheduled completion fallback ignores pre-stop replies, transfers and another device session
+  ---
+  duration_ms: 40.0084
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after empty without a scheduler watchdog
+ok 94 - restarted BPW6 completion restores button after empty without a scheduler watchdog
+  ---
+  duration_ms: 12.332
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after read-error without a scheduler watchdog
+ok 95 - restarted BPW6 completion restores button after read-error without a scheduler watchdog
+  ---
+  duration_ms: 9.3691
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after invalid-samples without a scheduler watchdog
+ok 96 - restarted BPW6 completion restores button after invalid-samples without a scheduler watchdog
+  ---
+  duration_ms: 8.0486
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after upload-error without a scheduler watchdog
+ok 97 - restarted BPW6 completion restores button after upload-error without a scheduler watchdog
+  ---
+  duration_ms: 8.4982
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after upload-rejected without a scheduler watchdog
+ok 98 - restarted BPW6 completion restores button after upload-rejected without a scheduler watchdog
+  ---
+  duration_ms: 9.2295
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after success without a scheduler watchdog
+ok 99 - restarted BPW6 completion restores button after success without a scheduler watchdog
+  ---
+  duration_ms: 11.3423
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 start ACK 73 gets one existing five-minute completion timeout
+ok 100 - restarted BPW6 start ACK 73 gets one existing five-minute completion timeout
+  ---
+  duration_ms: 9.7883
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 start ACK 74 gets one existing five-minute completion timeout
+ok 101 - restarted BPW6 start ACK 74 gets one existing five-minute completion timeout
+  ---
+  duration_ms: 7.085
+  type: 'test'
+  ...
+# Subtest: normal startup paths retain their existing completion watchers and UI behavior
+ok 102 - normal startup paths retain their existing completion watchers and UI behavior
+  ---
+  duration_ms: 55.3538
+  type: 'test'
+  ...
+# Subtest: orphan completion fallback preserves another measurement, transfer, upload, or cloud wait
+ok 103 - orphan completion fallback preserves another measurement, transfer, upload, or cloud wait
+  ---
+  duration_ms: 52.6141
+  type: 'test'
+  ...
+# Subtest: recovered completion continues reading/uploading once and invalidates the old timeout
+ok 104 - recovered completion continues reading/uploading once and invalidates the old timeout
+  ---
+  duration_ms: 7.6101
+  type: 'test'
+  ...
+# Subtest: BPW1 late ACK after cold cleanup cannot disable an idle bound watch without a recovery timer
+ok 105 - BPW1 late ACK after cold cleanup cannot disable an idle bound watch without a recovery timer
+  ---
+  duration_ms: 7.9087
+  type: 'test'
+  ...
+# Subtest: BPW1 normal scheduled, immediate, after-BP and transfer ACKs retain busy state and original timers
+ok 106 - BPW1 normal scheduled, immediate, after-BP and transfer ACKs retain busy state and original timers
+  ---
+  duration_ms: 41.3814
+  type: 'test'
+  ...
+# Subtest: BPW1 orphan ACK preserves BPW6 measurement, transfer and cloud wait without creating another timer
+ok 107 - BPW1 orphan ACK preserves BPW6 measurement, transfer and cloud wait without creating another timer
+  ---
+  duration_ms: 28.3186
+  type: 'test'
+  ...
+# Subtest: BPW1 card heart rate and ordinary blood pressure ACKs retain their original enabled button
+ok 108 - BPW1 card heart rate and ordinary blood pressure ACKs retain their original enabled button
+  ---
+  duration_ms: 13.7825
+  type: 'test'
+  ...
+# Subtest: 24-hour report keeps server local clocks unchanged: Asia/Shanghai with WebView Asia/Shanghai
+ok 109 - 24-hour report keeps server local clocks unchanged: Asia/Shanghai with WebView Asia/Shanghai
+  ---
+  duration_ms: 36.738
+  type: 'test'
+  ...
+# Subtest: 24-hour report keeps server local clocks unchanged: America/Los_Angeles with WebView America/Los_Angeles
+ok 110 - 24-hour report keeps server local clocks unchanged: America/Los_Angeles with WebView America/Los_Angeles
+  ---
+  duration_ms: 9.1717
+  type: 'test'
+  ...
+# Subtest: 24-hour report keeps server local clocks unchanged: America/Los_Angeles with WebView Asia/Shanghai
+ok 111 - 24-hour report keeps server local clocks unchanged: America/Los_Angeles with WebView Asia/Shanghai
+  ---
+  duration_ms: 7.9826
+  type: 'test'
+  ...
+# Subtest: 24-hour report keeps server local clocks unchanged: Asia/Shanghai with WebView America/Los_Angeles
+ok 112 - 24-hour report keeps server local clocks unchanged: Asia/Shanghai with WebView America/Los_Angeles
+  ---
+  duration_ms: 6.2181
+  type: 'test'
+  ...
+# Subtest: 24-hour report keeps server local clocks unchanged: Asia/Kathmandu with WebView Asia/Shanghai
+ok 113 - 24-hour report keeps server local clocks unchanged: Asia/Kathmandu with WebView Asia/Shanghai
+  ---
+  duration_ms: 6.0967
+  type: 'test'
+  ...
+# Subtest: 24-hour window follows DST elapsed time and excludes points just beyond its boundaries
+ok 114 - 24-hour window follows DST elapsed time and excludes points just beyond its boundaries
+  ---
+  duration_ms: 10.5318
+  type: 'test'
+  ...
+# Subtest: late detail and summary responses cannot replace a report after changing zones
+ok 115 - late detail and summary responses cannot replace a report after changing zones
+  ---
+  duration_ms: 7.2328
+  type: 'test'
+  ...
+# Subtest: a pending old-zone detail response and another account response are ignored
+ok 116 - a pending old-zone detail response and another account response are ignored
+  ---
+  duration_ms: 12.2334
+  type: 'test'
+  ...
+# Subtest: fallback detail and summary continue to request the same report date
+ok 117 - fallback detail and summary continue to request the same report date
+  ---
+  duration_ms: 6.6392
+  type: 'test'
+  ...
+# Subtest: home card dates recalculate both ways offline without altering values or upload time keys
+ok 118 - home card dates recalculate both ways offline without altering values or upload time keys
+  ---
+  duration_ms: 18.0087
+  type: 'test'
+  ...
+# Subtest: a changed value or different account never borrows an unrelated cached card timestamp
+ok 119 - a changed value or different account never borrows an unrelated cached card timestamp
+  ---
+  duration_ms: 3.3837
+  type: 'test'
+  ...
+# Subtest: server heart and oxygen values retain their own times instead of an unrelated device upload timestamp
+ok 120 - server heart and oxygen values retain their own times instead of an unrelated device upload timestamp
+  ---
+  duration_ms: 22.5085
+  type: 'test'
+  ...
+# Subtest: summary panel re-renders existing API and local dates in the current zone without changing values
+ok 121 - summary panel re-renders existing API and local dates in the current zone without changing values
+  ---
+  duration_ms: 4.7476
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: Asia/Shanghai 2026-11-27 17:05:02
+ok 122 - device local clock to absolute time: Asia/Shanghai 2026-11-27 17:05:02
+  ---
+  duration_ms: 43.1249
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-27 17:05:02
+ok 123 - device local clock to absolute time: America/Los_Angeles 2026-11-27 17:05:02
+  ---
+  duration_ms: 17.0286
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-07-27 17:05:02
+ok 124 - device local clock to absolute time: America/Los_Angeles 2026-07-27 17:05:02
+  ---
+  duration_ms: 14.5965
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/New_York 2026-11-27 17:05:02
+ok 125 - device local clock to absolute time: America/New_York 2026-11-27 17:05:02
+  ---
+  duration_ms: 17.1071
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: Asia/Kathmandu 2026-11-27 17:05:02
+ok 126 - device local clock to absolute time: Asia/Kathmandu 2026-11-27 17:05:02
+  ---
+  duration_ms: 17.6256
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: Pacific/Kiritimati 2026-11-27 17:05:02
+ok 127 - device local clock to absolute time: Pacific/Kiritimati 2026-11-27 17:05:02
+  ---
+  duration_ms: 13.3893
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-01 01:30:00
+ok 128 - device local clock to absolute time: America/Los_Angeles 2026-11-01 01:30:00
+  ---
+  duration_ms: 18.0923
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-03-08 02:30:00
+ok 129 - device local clock to absolute time: America/Los_Angeles 2026-03-08 02:30:00
+  ---
+  duration_ms: 14.9574
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-01 03:00:00
+ok 130 - device local clock to absolute time: America/Los_Angeles 2026-11-01 03:00:00
+  ---
+  duration_ms: 17.9143
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-03-08 03:00:00
+ok 131 - device local clock to absolute time: America/Los_Angeles 2026-03-08 03:00:00
+  ---
+  duration_ms: 11.5588
+  type: 'test'
+  ...
+# Subtest: native zone is honored even when WebView Date retains its old timezone
+ok 132 - native zone is honored even when WebView Date retains its old timezone
+  ---
+  duration_ms: 11.7373
+  type: 'test'
+  ...
+# Subtest: invalid dates do not silently overflow; missing measurement time uses current absolute clock
+ok 133 - invalid dates do not silently overflow; missing measurement time uses current absolute clock
+  ---
+  duration_ms: 11.3891
+  type: 'test'
+  ...
+# Subtest: card dates use local day for seconds, milliseconds, ISO, and server Beijing strings
+ok 134 - card dates use local day for seconds, milliseconds, ISO, and server Beijing strings
+  ---
+  duration_ms: 13.1063
+  type: 'test'
+  ...
+# Subtest: Chinese card dates are unchanged
+ok 135 - Chinese card dates are unchanged
+  ---
+  duration_ms: 13.4272
+  type: 'test'
+  ...
+# Subtest: query range is translated to server zone; midnight split and same-device day merge follow phone time
+ok 136 - query range is translated to server zone; midnight split and same-device day merge follow phone time
+  ---
+  duration_ms: 15.411
+  type: 'test'
+  ...
+# Subtest: different devices stay separate, and one Beijing day can become two local days
+ok 137 - different devices stay separate, and one Beijing day can become two local days
+  ---
+  duration_ms: 14.8658
+  type: 'test'
+  ...
+# Subtest: same range covers 23-hour and 25-hour DST days, including fractional-hour zones
+ok 138 - same range covers 23-hour and 25-hour DST days, including fractional-hour zones
+  ---
+  duration_ms: 14.0378
+  type: 'test'
+  ...
+# Subtest: domestic history and unrelated endpoints keep original options and responses
+ok 139 - domestic history and unrelated endpoints keep original options and responses
+  ---
+  duration_ms: 21.7141
+  type: 'test'
+  ...
+# Subtest: query errors are forwarded unchanged
+ok 140 - query errors are forwarded unchanged
+  ---
+  duration_ms: 9.6635
+  type: 'test'
+  ...
+# Subtest: converted history preserves time for upload deduplication and does not match unrelated Beijing clock
+ok 141 - converted history preserves time for upload deduplication and does not match unrelated Beijing clock
+  ---
+  duration_ms: 12.5872
+  type: 'test'
+  ...
+# Subtest: medication report consumes converted day and absolute instant together
+ok 142 - medication report consumes converted day and absolute instant together
+  ---
+  duration_ms: 10.3004
+  type: 'test'
+  ...
+# Subtest: Watch_Historical_data sends measurement time without replacing it by upload time
+ok 143 - Watch_Historical_data sends measurement time without replacing it by upload time
+  ---
+  duration_ms: 10.8027
+  type: 'test'
+  ...
+# Subtest: jakoblife_fat_scale22 sends measurement time without replacing it by upload time
+ok 144 - jakoblife_fat_scale22 sends measurement time without replacing it by upload time
+  ---
+  duration_ms: 12.4563
+  type: 'test'
+  ...
+# Subtest: history export callback wrappers are connected and normal requests use the same adapter
+ok 145 - history export callback wrappers are connected and normal requests use the same adapter
+  ---
+  duration_ms: 0.5192
+  type: 'test'
+  ...
+# Subtest: BPW6 Bp history pipeline keeps original measurement instant and dedup: true
+ok 146 - BPW6 Bp history pipeline keeps original measurement instant and dedup: true
+  ---
+  duration_ms: 22.4568
+  type: 'test'
+  ...
+# Subtest: BPW6 Bp history pipeline keeps original measurement instant and dedup: false
+ok 147 - BPW6 Bp history pipeline keeps original measurement instant and dedup: false
+  ---
+  duration_ms: 29.9882
+  type: 'test'
+  ...
+# Subtest: BPW6 Hr history pipeline keeps original measurement instant and dedup: true
+ok 148 - BPW6 Hr history pipeline keeps original measurement instant and dedup: true
+  ---
+  duration_ms: 32.7968
+  type: 'test'
+  ...
+# Subtest: BPW6 Hr history pipeline keeps original measurement instant and dedup: false
+ok 149 - BPW6 Hr history pipeline keeps original measurement instant and dedup: false
+  ---
+  duration_ms: 31.2423
+  type: 'test'
+  ...
+# Subtest: the shared request module converts history without changing headers, failure behavior or other request data
+ok 150 - the shared request module converts history without changing headers, failure behavior or other request data
+  ---
+  duration_ms: 10.0698
+  type: 'test'
+  ...
+# Subtest: a request retains its timezone if the phone changes zones before the response arrives
+ok 151 - a request retains its timezone if the phone changes zones before the response arrives
+  ---
+  duration_ms: 9.0146
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-11-27
+ok 152 - date-only history export includes the whole local day: America/Los_Angeles 2026-11-27
+  ---
+  duration_ms: 9.6786
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-03-08
+ok 153 - date-only history export includes the whole local day: America/Los_Angeles 2026-03-08
+  ---
+  duration_ms: 9.1429
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-11-01
+ok 154 - date-only history export includes the whole local day: America/Los_Angeles 2026-11-01
+  ---
+  duration_ms: 9.081
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: Asia/Kathmandu 2026-11-27
+ok 155 - date-only history export includes the whole local day: Asia/Kathmandu 2026-11-27
+  ---
+  duration_ms: 9.0731
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: Pacific/Kiritimati 2026-11-27
+ok 156 - date-only history export includes the whole local day: Pacific/Kiritimati 2026-11-27
+  ---
+  duration_ms: 8.8361
+  type: 'test'
+  ...
+# Subtest: domestic date-only exports keep their original date parameters
+ok 157 - domestic date-only exports keep their original date parameters
+  ---
+  duration_ms: 9.1435
+  type: 'test'
+  ...
+# Subtest: China November 27 readings keep the same date and instant in every report range: Asia/Shanghai
+ok 158 - China November 27 readings keep the same date and instant in every report range: Asia/Shanghai
+  ---
+  duration_ms: 154.4831
+  type: 'test'
+  ...
+# Subtest: China November 27 readings keep the same date and instant in every report range: America/Los_Angeles
+ok 159 - China November 27 readings keep the same date and instant in every report range: America/Los_Angeles
+  ---
+  duration_ms: 101.4431
+  type: 'test'
+  ...
+# Subtest: China November 27 readings keep the same date and instant in every report range: America/New_York
+ok 160 - China November 27 readings keep the same date and instant in every report range: America/New_York
+  ---
+  duration_ms: 72.5657
+  type: 'test'
+  ...
+# Subtest: China November 27 readings keep the same date and instant in every report range: Europe/Berlin
+ok 161 - China November 27 readings keep the same date and instant in every report range: Europe/Berlin
+  ---
+  duration_ms: 65.9271
+  type: 'test'
+  ...
+# Subtest: China November 27 readings keep the same date and instant in every report range: Asia/Kathmandu
+ok 162 - China November 27 readings keep the same date and instant in every report range: Asia/Kathmandu
+  ---
+  duration_ms: 64.2446
+  type: 'test'
+  ...
+# Subtest: confirmed BP and medication stay on the original day with offsets, saved zones, and legacy occurrence timestamps
+ok 163 - confirmed BP and medication stay on the original day with offsets, saved zones, and legacy occurrence timestamps
+  ---
+  duration_ms: 59.1382
+  type: 'test'
+  ...
+# Subtest: new overseas measurements keep their own local date instead of being forced into the original China date
+ok 164 - new overseas measurements keep their own local date instead of being forced into the original China date
+  ---
+  duration_ms: 57.607
+  type: 'test'
+  ...
+# Subtest: already-measured November 27 stays assessed when the viewing phone is still on November 26
+ok 165 - already-measured November 27 stays assessed when the viewing phone is still on November 26
+  ---
+  duration_ms: 295.6577
+  type: 'test'
+  ...
+# Subtest: overseas November 26 readings keep their recorded date after switching to China on November 27
+ok 166 - overseas November 26 readings keep their recorded date after switching to China on November 27
+  ---
+  duration_ms: 173.573
+  type: 'test'
+  ...
+# Subtest: overseas confirmed pair and target result remain on November 26 after switching to China
+ok 167 - overseas confirmed pair and target result remain on November 26 after switching to China
+  ---
+  duration_ms: 157.6552
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: server clock retained in Asia/Shanghai, WebView Asia/Shanghai
+ok 168 - Smooth_BP_Data.vue: server clock retained in Asia/Shanghai, WebView Asia/Shanghai
+  ---
+  duration_ms: 38.178
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: server clock retained in Asia/Shanghai, WebView Asia/Shanghai
+ok 169 - day_monitoring_report_7.vue: server clock retained in Asia/Shanghai, WebView Asia/Shanghai
+  ---
+  duration_ms: 13.7832
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: server clock retained in America/Los_Angeles, WebView America/Los_Angeles
+ok 170 - Smooth_BP_Data.vue: server clock retained in America/Los_Angeles, WebView America/Los_Angeles
+  ---
+  duration_ms: 6.175
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: server clock retained in America/Los_Angeles, WebView America/Los_Angeles
+ok 171 - day_monitoring_report_7.vue: server clock retained in America/Los_Angeles, WebView America/Los_Angeles
+  ---
+  duration_ms: 10.4413
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: server clock retained in America/Los_Angeles, WebView Asia/Shanghai
+ok 172 - Smooth_BP_Data.vue: server clock retained in America/Los_Angeles, WebView Asia/Shanghai
+  ---
+  duration_ms: 5.0254
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: server clock retained in America/Los_Angeles, WebView Asia/Shanghai
+ok 173 - day_monitoring_report_7.vue: server clock retained in America/Los_Angeles, WebView Asia/Shanghai
+  ---
+  duration_ms: 6.676
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: server clock retained in Asia/Shanghai, WebView America/Los_Angeles
+ok 174 - Smooth_BP_Data.vue: server clock retained in Asia/Shanghai, WebView America/Los_Angeles
+  ---
+  duration_ms: 4.0363
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: server clock retained in Asia/Shanghai, WebView America/Los_Angeles
+ok 175 - day_monitoring_report_7.vue: server clock retained in Asia/Shanghai, WebView America/Los_Angeles
+  ---
+  duration_ms: 7.2433
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: server clock retained in Asia/Kathmandu, WebView Asia/Shanghai
+ok 176 - Smooth_BP_Data.vue: server clock retained in Asia/Kathmandu, WebView Asia/Shanghai
+  ---
+  duration_ms: 4.8142
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: server clock retained in Asia/Kathmandu, WebView Asia/Shanghai
+ok 177 - day_monitoring_report_7.vue: server clock retained in Asia/Kathmandu, WebView Asia/Shanghai
+  ---
+  duration_ms: 7.987
+  type: 'test'
+  ...
+# Subtest: smooth report freezes dates across midnight and refreshes on a timezone event
+ok 178 - smooth report freezes dates across midnight and refreshes on a timezone event
+  ---
+  duration_ms: 17.4351
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: old detail/failed requests cannot replace refreshed data
+ok 179 - Smooth_BP_Data.vue: old detail/failed requests cannot replace refreshed data
+  ---
+  duration_ms: 8.9589
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: old detail/failed requests cannot replace refreshed data
+ok 180 - day_monitoring_report_7.vue: old detail/failed requests cannot replace refreshed data
+  ---
+  duration_ms: 7.6284
+  type: 'test'
+  ...
+# Subtest: 7-day trend groups absolute timestamps by the native local date and ignores old trend/average responses
+ok 181 - 7-day trend groups absolute timestamps by the native local date and ignores old trend/average responses
+  ---
+  duration_ms: 8.0751
+  type: 'test'
+  ...
+# Subtest: Report.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work
+ok 182 - Report.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work
+  ---
+  duration_ms: 7.0343
+  type: 'test'
+  ...
+# Subtest: Report.vue: weight query calendar periods remain identical in China, LA and stale WebViews
+ok 183 - Report.vue: weight query calendar periods remain identical in China, LA and stale WebViews
+  ---
+  duration_ms: 19.113
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work
+ok 184 - dtyulanya.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work
+  ---
+  duration_ms: 8.1295
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: weight query calendar periods remain identical in China, LA and stale WebViews
+ok 185 - dtyulanya.vue: weight query calendar periods remain identical in China, LA and stale WebViews
+  ---
+  duration_ms: 20.1485
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: account change or leaving a page rejects pending report data
+ok 186 - Smooth_BP_Data.vue: account change or leaving a page rejects pending report data
+  ---
+  duration_ms: 6.4342
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: account change or leaving a page rejects pending report data
+ok 187 - day_monitoring_report_7.vue: account change or leaving a page rejects pending report data
+  ---
+  duration_ms: 10.1997
+  type: 'test'
+  ...
+# Subtest: Report.vue: account change or leaving a page rejects pending report data
+ok 188 - Report.vue: account change or leaving a page rejects pending report data
+  ---
+  duration_ms: 8.4296
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: account change or leaving a page rejects pending report data
+ok 189 - dtyulanya.vue: account change or leaving a page rejects pending report data
+  ---
+  duration_ms: 10.7233
+  type: 'test'
+  ...
+# Subtest: server profile replaces old local values without double cm/kg conversion
+ok 190 - server profile replaces old local values without double cm/kg conversion
+  ---
+  duration_ms: 9.9443
+  type: 'test'
+  ...
+# Subtest: fresh form displays metric server values exactly
+ok 191 - fresh form displays metric server values exactly
+  ---
+  duration_ms: 2.2387
+  type: 'test'
+  ...
+# Subtest: missing server profile fields stay empty despite old local values
+ok 192 - missing server profile fields stay empty despite old local values
+  ---
+  duration_ms: 3.5538
+  type: 'test'
+  ...
+# Subtest: local waist retains its unit while cached height and weight are discarded
+ok 193 - local waist retains its unit while cached height and weight are discarded
+  ---
+  duration_ms: 3.1378
+  type: 'test'
+  ...
+# Subtest: 7 report saves edited profile to server before caching and navigation, preserving pressure switch
+ok 194 - 7 report saves edited profile to server before caching and navigation, preserving pressure switch
+  ---
+  duration_ms: 5.2406
+  type: 'test'
+  ...
+# Subtest: 24 report saves edited profile to server before caching and navigation, preserving pressure switch
+ok 195 - 24 report saves edited profile to server before caching and navigation, preserving pressure switch
+  ---
+  duration_ms: 2.7282
+  type: 'test'
+  ...
+# Subtest: imperial display preserves unchanged server precision, edits upload metric (number)
+ok 196 - imperial display preserves unchanged server precision, edits upload metric (number)
+  ---
+  duration_ms: 2.0272
+  type: 'test'
+  ...
+# Subtest: imperial display preserves unchanged server precision, edits upload metric (string)
+ok 197 - imperial display preserves unchanged server precision, edits upload metric (string)
+  ---
+  duration_ms: 1.8925
+  type: 'test'
+  ...
+# Subtest: age 36 maps birthday 1990-09-12 to 1990-09-12
+ok 198 - age 36 maps birthday 1990-09-12 to 1990-09-12
+  ---
+  duration_ms: 1.3698
+  type: 'test'
+  ...
+# Subtest: age 36 maps birthday 1990-12-20 to 1989-12-20
+ok 199 - age 36 maps birthday 1990-12-20 to 1989-12-20
+  ---
+  duration_ms: 1.5767
+  type: 'test'
+  ...
+# Subtest: age 36 maps birthday (missing) to 1990-11-12
+ok 200 - age 36 maps birthday (missing) to 1990-11-12
+  ---
+  duration_ms: 1.3035
+  type: 'test'
+  ...
+# Subtest: age 36 maps birthday not-a-date to 1990-11-12
+ok 201 - age 36 maps birthday not-a-date to 1990-11-12
+  ---
+  duration_ms: 2.9057
+  type: 'test'
+  ...
+# Subtest: age 26 maps birthday 2000-02-29 to 2000-02-29
+ok 202 - age 26 maps birthday 2000-02-29 to 2000-02-29
+  ---
+  duration_ms: 2.0786
+  type: 'test'
+  ...
+# Subtest: age 25 maps birthday 2000-02-29 to 2001-02-28
+ok 203 - age 25 maps birthday 2000-02-29 to 2001-02-28
+  ---
+  duration_ms: 2.4936
+  type: 'test'
+  ...
+# Subtest: age 27 maps birthday 2000-02-29 to 2000-02-28
+ok 204 - age 27 maps birthday 2000-02-29 to 2000-02-28
+  ---
+  duration_ms: 1.2666
+  type: 'test'
+  ...
+# Subtest: server rejection keeps edits, does not cache, navigate or claim success
+ok 205 - server rejection keeps edits, does not cache, navigate or claim success
+  ---
+  duration_ms: 1.7144
+  type: 'test'
+  ...
+# Subtest: network failure keeps edits, does not cache, navigate or claim success
+ok 206 - network failure keeps edits, does not cache, navigate or claim success
+  ---
+  duration_ms: 2.2381
+  type: 'test'
+  ...
+# Subtest: failed profile read leaves basic fields empty and retains only supplemental local data
+ok 207 - failed profile read leaves basic fields empty and retains only supplemental local data
+  ---
+  duration_ms: 2.456
+  type: 'test'
+  ...
+# Subtest: server fields cleared later remove previous display values and derived metrics
+ok 208 - server fields cleared later remove previous display values and derived metrics
+  ---
+  duration_ms: 2.5813
+  type: 'test'
+  ...
+# Subtest: registration without profile data starts blank and can save newly entered basics
+ok 209 - registration without profile data starts blank and can save newly entered basics
+  ---
+  duration_ms: 3.5696
+  type: 'test'
+  ...
+# Subtest: pending save prevents duplicate submission and waits before caching/navigation
+ok 210 - pending save prevents duplicate submission and waits before caching/navigation
+  ---
+  duration_ms: 1.581
+  type: 'test'
+  ...
+# Subtest: BPW1: history wait expires after 20s + 12s and queues one watch PPG command
+ok 211 - BPW1: history wait expires after 20s + 12s and queues one watch PPG command
+  ---
+  duration_ms: 25.9565
+  type: 'test'
+  ...
+# Subtest: BPW1: normal delay and early history completion retain their original timing
+ok 212 - BPW1: normal delay and early history completion retain their original timing
+  ---
+  duration_ms: 37.7918
+  type: 'test'
+  ...
+# Subtest: BPW1: pressure switched off during the delay restores buttons without a false start
+ok 213 - BPW1: pressure switched off during the delay restores buttons without a false start
+  ---
+  duration_ms: 33.2142
+  type: 'test'
+  ...
+# Subtest: BPW1: timed-out history does not bypass an active immediate/transfer/scheduled measurement
+ok 214 - BPW1: timed-out history does not bypass an active immediate/transfer/scheduled measurement
+  ---
+  duration_ms: 66.4519
+  type: 'test'
+  ...
+# Subtest: BPW1: direct after-BP requests still wait for history; immediate and scheduled starts still work
+ok 215 - BPW1: direct after-BP requests still wait for history; immediate and scheduled starts still work
+  ---
+  duration_ms: 47.4543
+  type: 'test'
+  ...
+# Subtest: BPW1: foreground recovery and its delayed retry preserve the original after-BP deadline
+ok 216 - BPW1: foreground recovery and its delayed retry preserve the original after-BP deadline
+  ---
+  duration_ms: 19.3074
+  type: 'test'
+  ...
+# Subtest: BPW1: direct foreground reconnect does not close while waiting, collecting, or transferring
+ok 217 - BPW1: direct foreground reconnect does not close while waiting, collecting, or transferring
+  ---
+  duration_ms: 46.5486
+  type: 'test'
+  ...
+# Subtest: BPW1: cloud-only, expired, and disconnected sessions still allow pending recovery
+ok 218 - BPW1: cloud-only, expired, and disconnected sessions still allow pending recovery
+  ---
+  duration_ms: 85.9187
+  type: 'test'
+  ...
+# Subtest: BPW1: completing or timing out the protected measurement releases the queued recovery
+ok 219 - BPW1: completing or timing out the protected measurement releases the queued recovery
+  ---
+  duration_ms: 30.2244
+  type: 'test'
+  ...
+# Subtest: BPW1: stalled transfer retains its existing recovery timeout
+ok 220 - BPW1: stalled transfer retains its existing recovery timeout
+  ---
+  duration_ms: 14.4098
+  type: 'test'
+  ...
+# Subtest: BPW1: failed after-BP upload retries the same payload and polls once on success
+ok 221 - BPW1: failed after-BP upload retries the same payload and polls once on success
+  ---
+  duration_ms: 13.6377
+  type: 'test'
+  ...
+# Subtest: BPW1: three failed after-BP requests stop retrying and restore buttons
+ok 222 - BPW1: three failed after-BP requests stop retrying and restore buttons
+  ---
+  duration_ms: 12.805
+  type: 'test'
+  ...
+# Subtest: BPW1: normal upload and business/aborted failures do not retry
+ok 223 - BPW1: normal upload and business/aborted failures do not retry
+  ---
+  duration_ms: 62.8518
+  type: 'test'
+  ...
+# Subtest: BPW1: retries stop if account changes or page is destroyed
+ok 224 - BPW1: retries stop if account changes or page is destroyed
+  ---
+  duration_ms: 37.5246
+  type: 'test'
+  ...
+# Subtest: BPW1: immediate and scheduled uploads retain single-request behavior
+ok 225 - BPW1: immediate and scheduled uploads retain single-request behavior
+  ---
+  duration_ms: 49.4045
+  type: 'test'
+  ...
+# Subtest: BPW6: failed after-BP upload retries the same payload and polls once on success
+ok 226 - BPW6: failed after-BP upload retries the same payload and polls once on success
+  ---
+  duration_ms: 12.8171
+  type: 'test'
+  ...
+# Subtest: BPW6: three failed after-BP requests stop retrying and restore buttons
+ok 227 - BPW6: three failed after-BP requests stop retrying and restore buttons
+  ---
+  duration_ms: 12.7887
+  type: 'test'
+  ...
+# Subtest: BPW6: normal upload and business/aborted failures do not retry
+ok 228 - BPW6: normal upload and business/aborted failures do not retry
+  ---
+  duration_ms: 62.3895
+  type: 'test'
+  ...
+# Subtest: BPW6: retries stop if account changes or page is destroyed
+ok 229 - BPW6: retries stop if account changes or page is destroyed
+  ---
+  duration_ms: 36.1117
+  type: 'test'
+  ...
+# Subtest: BPW6: immediate and scheduled uploads retain single-request behavior
+ok 230 - BPW6: immediate and scheduled uploads retain single-request behavior
+  ---
+  duration_ms: 51.4057
+  type: 'test'
+  ...
+# Subtest: BPW6: muted after-BP UI still retries based on the measurement marker
+ok 231 - BPW6: muted after-BP UI still retries based on the measurement marker
+  ---
+  duration_ms: 12.8263
+  type: 'test'
+  ...
+# Subtest: measurement time, not request time, supplies both Unix-second fields
+ok 232 - measurement time, not request time, supplies both Unix-second fields
+  ---
+  duration_ms: 5.2047
+  type: 'test'
+  ...
+# Subtest: timezone metadata uses the native IANA identifier even with a stale WebView zone
+ok 233 - timezone metadata uses the native IANA identifier even with a stale WebView zone
+  ---
+  duration_ms: 4.6485
+  type: 'test'
+  ...
+# Subtest: iOS without Intl resolves the measurement date offset: 2026-11-01 03:00:00
+ok 234 - iOS without Intl resolves the measurement date offset: 2026-11-01 03:00:00
+  ---
+  duration_ms: 18.7673
+  type: 'test'
+  ...
+# Subtest: iOS without Intl resolves the measurement date offset: 2026-03-08 03:00:00
+ok 235 - iOS without Intl resolves the measurement date offset: 2026-03-08 03:00:00
+  ---
+  duration_ms: 2.3654
+  type: 'test'
+  ...
+# Subtest: iOS without Intl resolves the measurement date offset: 2026-07-27 17:05:02
+ok 236 - iOS without Intl resolves the measurement date offset: 2026-07-27 17:05:02
+  ---
+  duration_ms: 3.4008
+  type: 'test'
+  ...
+# Subtest: iOS without Intl resolves the measurement date offset: 2026-11-27 17:05:02
+ok 237 - iOS without Intl resolves the measurement date offset: 2026-11-27 17:05:02
+  ---
+  duration_ms: 2.545
+  type: 'test'
+  ...
+# Subtest: a failed iOS native invocation releases objects and falls back instead of returning UTC
+ok 238 - a failed iOS native invocation releases objects and falls back instead of returning UTC
+  ---
+  duration_ms: 2.27
+  type: 'test'
+  ...
+# Subtest: Android GMT metadata uses the actual offset instead of always adding daylight savings
+ok 239 - Android GMT metadata uses the actual offset instead of always adding daylight savings
+  ---
+  duration_ms: 2.0446
+  type: 'test'
+  ...
+1..239
+# tests 239
+# suites 0
+# pass 239
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1374.6219

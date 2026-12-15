@@ -1,0 +1,969 @@
+✖ 1d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period (28.5391ms)
+✖ 1d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period (4.0023ms)
+✖ 1d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period (3.0379ms)
+✖ 1d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period (5.1194ms)
+✖ 1d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period (5.123ms)
+✖ 1d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period (3.4627ms)
+✖ 1d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period (4.5185ms)
+✖ 1d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period (4.1629ms)
+✖ 1d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period (5.1112ms)
+✖ 1d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period (2.9572ms)
+✖ 1d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period (3.0215ms)
+✔ 1d China: crossing 07:00 cannot split one request batch; returning refreshes it (26.0531ms)
+✔ 1d America/Los_Angeles: 06:59:59 uses the local completed batch (6.0388ms)
+✔ 1d America/Los_Angeles: 07:00:00 uses the local completed batch (4.9986ms)
+✔ 1d America/Los_Angeles: 07:00:01 uses the local completed batch (5.1837ms)
+✔ 1d Europe/Berlin: 06:59:59 uses the local completed batch (3.3247ms)
+✔ 1d Europe/Berlin: 07:00:00 uses the local completed batch (3.5288ms)
+✔ 1d Europe/Berlin: 07:00:01 uses the local completed batch (4.5526ms)
+✔ 1d Asia/Kolkata: 06:59:59 uses the local completed batch (4.7277ms)
+✔ 1d Asia/Kolkata: 07:00:00 uses the local completed batch (3.362ms)
+✔ 1d Asia/Kolkata: 07:00:01 uses the local completed batch (3.3144ms)
+✔ 1d Asia/Kathmandu: 06:59:59 uses the local completed batch (5.5088ms)
+✔ 1d Asia/Kathmandu: 07:00:00 uses the local completed batch (6.3838ms)
+✔ 1d Asia/Kathmandu: 07:00:01 uses the local completed batch (3.3885ms)
+✔ 1d Asia/Singapore: 06:59:59 uses the local completed batch (4.9ms)
+✔ 1d Asia/Singapore: 07:00:00 uses the local completed batch (3.6073ms)
+✔ 1d Asia/Singapore: 07:00:01 uses the local completed batch (3.1855ms)
+✔ 1d Australia/Perth: 06:59:59 uses the local completed batch (3.3062ms)
+✔ 1d Australia/Perth: 07:00:00 uses the local completed batch (3.532ms)
+✔ 1d Australia/Perth: 07:00:01 uses the local completed batch (6.2992ms)
+✔ 1d Pacific/Kiritimati: 06:59:59 uses the local completed batch (5.5966ms)
+✔ 1d Pacific/Kiritimati: 07:00:00 uses the local completed batch (9.2617ms)
+✔ 1d Pacific/Kiritimati: 07:00:01 uses the local completed batch (3.5648ms)
+✔ 1d Pacific/Pago_Pago: 06:59:59 uses the local completed batch (4.6462ms)
+✔ 1d Pacific/Pago_Pago: 07:00:00 uses the local completed batch (6.041ms)
+✔ 1d Pacific/Pago_Pago: 07:00:01 uses the local completed batch (5.3313ms)
+✔ 1d overseas: empty data does not fall back again during Beijing midnight (12.9106ms)
+✔ 1d overseas: 2026-03-08 changes batch only at local 07:00 (12.2074ms)
+✔ 1d overseas: 2026-11-01 changes batch only at local 07:00 (5.7994ms)
+✔ 1d overseas: 2027-01-01 changes batch only at local 07:00 (3.9674ms)
+✔ 1d overseas: 2028-03-01 changes batch only at local 07:00 (4.9743ms)
+✔ 1d overseas: a request started before 07:00 keeps its range until refresh (7.9205ms)
+✔ 7d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period (16.4749ms)
+✔ 7d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period (7.4772ms)
+✔ 7d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period (9.7262ms)
+✔ 7d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period (6.4242ms)
+✔ 7d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period (4.9738ms)
+✔ 7d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period (6.6226ms)
+✔ 7d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period (8.986ms)
+✔ 7d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period (4.4061ms)
+✔ 7d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period (3.7017ms)
+✔ 7d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period (3.4133ms)
+✔ 7d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period (3.3065ms)
+✔ 7d China: crossing 07:00 cannot split one request batch; returning refreshes it (5.9298ms)
+✔ 7d America/Los_Angeles: 06:59:59 uses the local completed batch (4.356ms)
+✔ 7d America/Los_Angeles: 07:00:00 uses the local completed batch (3.1633ms)
+✔ 7d America/Los_Angeles: 07:00:01 uses the local completed batch (3.1353ms)
+✔ 7d Europe/Berlin: 06:59:59 uses the local completed batch (4.1187ms)
+✔ 7d Europe/Berlin: 07:00:00 uses the local completed batch (3.2534ms)
+✔ 7d Europe/Berlin: 07:00:01 uses the local completed batch (3.2479ms)
+✔ 7d Asia/Kolkata: 06:59:59 uses the local completed batch (4.2003ms)
+✔ 7d Asia/Kolkata: 07:00:00 uses the local completed batch (2.7447ms)
+✔ 7d Asia/Kolkata: 07:00:01 uses the local completed batch (4.0676ms)
+✔ 7d Asia/Kathmandu: 06:59:59 uses the local completed batch (3.4077ms)
+✔ 7d Asia/Kathmandu: 07:00:00 uses the local completed batch (3.5366ms)
+✔ 7d Asia/Kathmandu: 07:00:01 uses the local completed batch (3.0391ms)
+✔ 7d Asia/Singapore: 06:59:59 uses the local completed batch (3.6853ms)
+✔ 7d Asia/Singapore: 07:00:00 uses the local completed batch (4.166ms)
+✔ 7d Asia/Singapore: 07:00:01 uses the local completed batch (3.4222ms)
+✔ 7d Australia/Perth: 06:59:59 uses the local completed batch (3.0711ms)
+✔ 7d Australia/Perth: 07:00:00 uses the local completed batch (2.9478ms)
+✔ 7d Australia/Perth: 07:00:01 uses the local completed batch (4.0256ms)
+✔ 7d Pacific/Kiritimati: 06:59:59 uses the local completed batch (5.8521ms)
+✔ 7d Pacific/Kiritimati: 07:00:00 uses the local completed batch (3.4596ms)
+✔ 7d Pacific/Kiritimati: 07:00:01 uses the local completed batch (2.6975ms)
+✔ 7d Pacific/Pago_Pago: 06:59:59 uses the local completed batch (3.664ms)
+✔ 7d Pacific/Pago_Pago: 07:00:00 uses the local completed batch (3.4704ms)
+✔ 7d Pacific/Pago_Pago: 07:00:01 uses the local completed batch (3.0085ms)
+✔ 7d overseas: empty data does not fall back again during Beijing midnight (6.668ms)
+✔ 7d overseas: 2026-03-08 changes batch only at local 07:00 (6.175ms)
+✔ 7d overseas: 2026-11-01 changes batch only at local 07:00 (3.5036ms)
+✔ 7d overseas: 2027-01-01 changes batch only at local 07:00 (3.4538ms)
+✔ 7d overseas: 2028-03-01 changes batch only at local 07:00 (4.9749ms)
+✔ 7d overseas: a request started before 07:00 keeps its range until refresh (3.9628ms)
+✔ the shared ready-date rule for all reports switches at phone-local 07:00 (1.8332ms)
+✔ domestic smooth report: 2026-10-23T00:00:00+08:00 keeps details, request and tip together (30.3841ms)
+✔ domestic continuous report: 2026-10-23T00:00:00+08:00 defaults to the phone date and keeps 07:00 readiness (2.6564ms)
+✔ domestic smooth report: 2026-10-23T01:01:00+08:00 keeps details, request and tip together (4.5902ms)
+✔ domestic continuous report: 2026-10-23T01:01:00+08:00 defaults to the phone date and keeps 07:00 readiness (3.157ms)
+✔ domestic smooth report: 2026-10-23T06:59:59+08:00 keeps details, request and tip together (4.991ms)
+✔ domestic continuous report: 2026-10-23T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness (2.1192ms)
+✔ domestic smooth report: 2026-10-23T07:00:00+08:00 keeps details, request and tip together (3.1175ms)
+✔ domestic continuous report: 2026-10-23T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness (1.7211ms)
+✔ domestic smooth report: 2026-10-23T07:01:00+08:00 keeps details, request and tip together (5.8145ms)
+✔ domestic continuous report: 2026-10-23T07:01:00+08:00 defaults to the phone date and keeps 07:00 readiness (4.1177ms)
+✔ domestic smooth report: 2027-01-01T06:59:59+08:00 keeps details, request and tip together (5.8731ms)
+✔ domestic continuous report: 2027-01-01T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness (1.5662ms)
+✔ domestic smooth report: 2027-01-01T07:00:00+08:00 keeps details, request and tip together (8.2861ms)
+✔ domestic continuous report: 2027-01-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness (4.2002ms)
+✔ domestic smooth report: 2028-03-01T07:00:00+08:00 keeps details, request and tip together (7.1252ms)
+✔ domestic continuous report: 2028-03-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness (3.5225ms)
+✔ domestic smooth report freezes one request window across 07:00 and refreshes on re-entry (7.534ms)
+✔ domestic continuous report preserves historical dates, clamps future dates and keeps the 07:00 threshold (3.6428ms)
+✔ continuous report and PDF retain selected periods and use one report date: Asia/Shanghai 2026-10-23T06:59:59 (35.0543ms)
+✔ continuous report and PDF retain selected periods and use one report date: Asia/Shanghai 2026-10-23T07:00:00 (34.2386ms)
+✔ continuous report and PDF retain selected periods and use one report date: America/Los_Angeles 2026-10-23T06:59:59 (28.2956ms)
+✔ continuous report and PDF retain selected periods and use one report date: America/Los_Angeles 2026-10-23T07:00:00 (31.9039ms)
+✔ America/Los_Angeles: smooth and continuous reports use local 07:00 batch dates (29.6992ms)
+✔ Europe/Berlin: smooth and continuous reports use local 07:00 batch dates (22.3584ms)
+✔ Asia/Kolkata: smooth and continuous reports use local 07:00 batch dates (26.1606ms)
+✔ Asia/Singapore: smooth and continuous reports use local 07:00 batch dates (17.6684ms)
+✔ Australia/Perth: smooth and continuous reports use local 07:00 batch dates (17.5237ms)
+✔ Asia/Kathmandu: smooth and continuous reports use local 07:00 batch dates (16.8081ms)
+✔ smooth report uses one ready batch for its two calendar days, preserving seconds (35.1596ms)
+✔ smooth report preserves different raw values even when kPa rounding makes them look identical (2.6198ms)
+✖ smooth detail shows the API day and full seconds without changing its local selection window (6.4933ms)
+✖ Report.vue: details, filtering and PDF use the same API clock (10.2811ms)
+✖ dtyulanya.vue: details, filtering and PDF use the same API clock (11.0301ms)
+✔ Smooth_BP_Data.vue: an empty batch stays on the selected date and refresh can retrieve new readings (7.1671ms)
+✔ Report.vue: an empty batch stays on the selected date and refresh can retrieve new readings (6.9443ms)
+✔ dtyulanya.vue: an empty batch stays on the selected date and refresh can retrieve new readings (7.7519ms)
+✔ Report.vue: selected historical date keeps its resolved batch and 06:00 window (6.49ms)
+✔ Report.vue: a selected-calendar change invalidates responses even when both dates resolve to the same batch (4.855ms)
+✔ Report.vue: chart, detail, base statistics and PDF use the same API-clock window (5.6836ms)
+✔ Report.vue: repeated autumn clocks retain separate instants and match chart/table order (5.7843ms)
+✔ Report.vue: a multi-month period uses one batch and can retry a failed request (7.2955ms)
+✔ Report.vue: account change discards pending batches and stops queued work (4.3682ms)
+✔ Report.vue: timezone change discards pending batches and stops queued work (6.1796ms)
+✔ Report.vue: period change discards pending batches and stops queued work (3.7721ms)
+✔ Report.vue: date change discards pending batches and stops queued work (5.6484ms)
+✔ Report.vue: hide change discards pending batches and stops queued work (5.9321ms)
+✔ Report.vue: empty refresh clears prior overseas values and advice (6.5458ms)
+✔ dtyulanya.vue: selected historical date keeps its resolved batch and 06:00 window (6.9744ms)
+✔ dtyulanya.vue: a selected-calendar change invalidates responses even when both dates resolve to the same batch (7.2153ms)
+✔ dtyulanya.vue: chart, detail, base statistics and PDF use the same API-clock window (4.8477ms)
+✔ dtyulanya.vue: repeated autumn clocks retain separate instants and match chart/table order (7.4766ms)
+✔ dtyulanya.vue: a multi-month period uses one batch and can retry a failed request (10.8931ms)
+✔ dtyulanya.vue: account change discards pending batches and stops queued work (4.429ms)
+✔ dtyulanya.vue: timezone change discards pending batches and stops queued work (5.4387ms)
+✔ dtyulanya.vue: period change discards pending batches and stops queued work (4.1745ms)
+✔ dtyulanya.vue: date change discards pending batches and stops queued work (5.5467ms)
+✔ dtyulanya.vue: hide change discards pending batches and stops queued work (5.0674ms)
+✔ dtyulanya.vue: empty refresh clears prior overseas values and advice (3.8414ms)
+✔ continuous ranges retain batch boundaries and separate weight calendar boundaries including DST (3.9134ms)
+✔ Report.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-11-30 07:00:00 (5.1363ms)
+✔ Report.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-12-01 06:59:59 (5.2366ms)
+✖ Report.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-11-30 07:00:00 (5.0691ms)
+✖ Report.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-12-01 06:59:59 (6.0969ms)
+✔ dtyulanya.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-11-30 07:00:00 (5.2795ms)
+✔ dtyulanya.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-12-01 06:59:59 (3.4114ms)
+✖ dtyulanya.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-11-30 07:00:00 (6.5681ms)
+✖ dtyulanya.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-12-01 06:59:59 (4.431ms)
+血压报告明细传参 {
+  userId: 'one',
+  profDate: '2026-11-28 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+}
+报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 08:30:00,125,75,70' } }
+血压报告明细传参 {
+  userId: 'one',
+  profDate: '2026-11-27 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+}
+报告血压血压明细 { code: 200, data: { retVarList: '2026-11-26 08:30:00,125,75,70' } }
+✔ 24-hour report keeps API calendar clocks in every phone timezone: Asia/Shanghai with WebView Asia/Shanghai (32.3688ms)
+血压报告明细传参 {
+  userId: 'one',
+  profDate: '2026-11-27 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+}
+报告血压血压明细 { code: 200, data: { retVarList: '2026-11-26 08:30:00,125,75,70' } }
+✔ 24-hour report keeps API calendar clocks in every phone timezone: America/Los_Angeles with WebView America/Los_Angeles (8.3996ms)
+血压报告明细传参 {
+  userId: 'one',
+  profDate: '2026-11-28 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+}
+报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 08:30:00,125,75,70' } }
+✔ 24-hour report keeps API calendar clocks in every phone timezone: America/Los_Angeles with WebView Asia/Shanghai (6.6764ms)
+血压报告明细传参 {
+  userId: 'one',
+  profDate: '2026-11-28 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+}
+报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 08:30:00,125,75,70' } }
+✔ 24-hour report keeps API calendar clocks in every phone timezone: Asia/Shanghai with WebView America/Los_Angeles (4.439ms)
+血压报告明细传参 {
+  userId: 'one',
+  profDate: '2026-11-28 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+}
+报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 08:00:00,120,80,70' } }
+✔ 24-hour report keeps API calendar clocks in every phone timezone: Asia/Kathmandu with WebView Asia/Shanghai (10.1625ms)
+✔ 24-hour raw-clock window excludes points just beyond its boundaries, including DST dates (12.9046ms)
+血压报告明细传参 {
+  userId: 'one',
+  profDate: '2026-11-27 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+}
+报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 00:00:00,130,85,75' } }
+血压报告明细传参 {
+  userId: 'one',
+  profDate: '2026-11-27 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+}
+报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 00:00:00,190,125,80' } }
+血压报告明细传参 {
+  userId: 'one',
+  profDate: '2026-11-28 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+}
+报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 08:00:00,180,120,70' } }
+✔ late detail and summary responses cannot replace a report after changing zones (12.6987ms)
+血压报告明细传参 {
+  userId: 'one',
+  profDate: '2026-11-28 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+}
+报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 08:00:00,180,120,70' } }
+血压报告明细传参 {
+  userId: 'one',
+  profDate: '2026-11-27 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+}
+报告血压血压明细 { code: 200, data: { retVarList: '' } }
+✔ a pending old-zone detail response and another account response are ignored (14.7887ms)
+✔ overseas empty batches do not fetch a mismatched summary or another fallback (6.4044ms)
+✔ 24-hour batch uses native local 07:00 with stale WebView: 2026-11-27T06:59:59-08:00 (3.7574ms)
+✔ 24-hour batch uses native local 07:00 with stale WebView: 2026-11-27T07:00:00-08:00 (3.4329ms)
+✔ 24-hour batch uses native local 07:00 with stale WebView: 2026-11-27T19:00:00-08:00 (5.3478ms)
+✔ 24-hour batch uses native local 07:00 with stale WebView: 2026-11-28T06:59:59+05:45 (3.1567ms)
+✔ 24-hour batch uses native local 07:00 with stale WebView: 2026-11-28T07:00:00+05:45 (3.0196ms)
+✔ home card dates recalculate both ways offline without altering values or upload time keys (14.047ms)
+✔ a changed value or different account never borrows an unrelated cached card timestamp (2.8656ms)
+✔ server heart and oxygen values retain their own times instead of an unrelated device upload timestamp (20.3558ms)
+✔ summary panel re-renders existing API and local dates in the current zone without changing values (6.5031ms)
+✔ 24-hour screenshot: exclude 30th afternoon and classify 29th 22:33 as night in Asia/Shanghai (45.1584ms)
+✖ 24-hour screenshot: exclude 30th afternoon and classify 29th 22:33 as night in America/Los_Angeles (10.7113ms)
+✖ 24-hour screenshot: exclude 30th afternoon and classify 29th 22:33 as night in Asia/Kathmandu (6.2856ms)
+✔ 1d uses API clocks at the 06:00 and 21:30 classification boundaries (4.9058ms)
+✔ 7d uses API clocks at the 06:00 and 21:30 classification boundaries (6.6584ms)
+✔ report batch lookup keeps both 06:00 boundaries covered by the one matching batch (3.1124ms)
+✔ report clocks normalize calendar fields without phone conversion and reject invalid times (2.5807ms)
+✖ 1d: detail dates and seconds stay as returned across timezone changes (5.3254ms)
+✖ 7d: detail dates and seconds stay as returned across timezone changes (7.2132ms)
+✔ 7-day ratios refresh across Los Angeles, Shanghai and back (Intl=true) (18.5068ms)
+✔ 7-day ratios refresh across Los Angeles, Shanghai and back (Intl=false) (13.2795ms)
+✔ 7-day ratios calculate on a fresh China page and clear when its details become empty (8.7934ms)
+✔ 1d uses returned calendar clocks for details and averages (Intl=true) (7.4573ms)
+✔ 1d uses returned calendar clocks for details and averages (Intl=false) (4.9632ms)
+✔ 1d overlapping batches deduplicate identical readings but retain different values/seconds (8.1196ms)
+✔ 1d uses absolute instants for ISO and Unix times and does not convert twice (5.7974ms)
+✔ 1d preserves API clocks across DST without inventing a phone-local time (4.0552ms)
+✔ 1d excludes records one second outside each full local boundary (5.9394ms)
+✔ 1d does not publish a failed batch as a complete report: network (10.7625ms)
+✔ 1d does not publish a failed batch as a complete report: server (8.6811ms)
+✔ 1d discards all pending batches after account changes (5.4467ms)
+✔ 1d discards all pending batches after environment changes (3.9746ms)
+✔ 1d discards all pending batches after timezone changes (5.4899ms)
+✔ 1d discards all pending batches after hide changes (5.1087ms)
+✔ 7d uses returned calendar clocks for details and averages (Intl=true) (8.4839ms)
+✔ 7d uses returned calendar clocks for details and averages (Intl=false) (8.2228ms)
+✔ 7d overlapping batches deduplicate identical readings but retain different values/seconds (8.8328ms)
+✔ 7d uses absolute instants for ISO and Unix times and does not convert twice (3.6665ms)
+✔ 7d preserves API clocks across DST without inventing a phone-local time (4.7096ms)
+✔ 7d excludes records one second outside each full local boundary (3.6524ms)
+✔ 7d does not publish a failed batch as a complete report: network (9.2771ms)
+✔ 7d does not publish a failed batch as a complete report: server (10.7029ms)
+✔ 7d discards all pending batches after account changes (4.0441ms)
+✔ 7d discards all pending batches after environment changes (3.4075ms)
+✔ 7d discards all pending batches after timezone changes (3.5137ms)
+✔ 7d discards all pending batches after hide changes (5.1476ms)
+✔ Beijing batch lookup covers the shared 06:00 endpoint and the following minute (5.0388ms)
+✔ report batch accepts numeric/string success code 200 (4.6746ms)
+✔ report batch accepts numeric/string success code "200" (4.318ms)
+✔ an explicitly empty week does not query another date: 暂无数据 (4.6986ms)
+✔ an explicitly empty week does not query another date: 未查询到相关数据 (4.2911ms)
+✔ an explicitly empty week does not query another date: No data found (4.0845ms)
+✔ an explicitly empty week does not query another date: 数据不存在 (3.685ms)
+✔ authentication failure 401 is not treated as an empty batch (6.2735ms)
+✔ authentication failure 403 is not treated as an empty batch (5.3035ms)
+✔ a strict batch failure preserves the date, business code and backend message in diagnostics (2.8149ms)
+✔ an incomplete 7-day report cannot be shared or printed (6.2733ms)
+✔ 7-day raw-clock window does not request an unnecessary December 1 batch (5.2512ms)
+✔ 24-hour report accepts explicit string 500 no-data without querying another batch (3.2554ms)
+✔ a complete weekly report uses the local ready batch in a fractional-hour timezone (4.2168ms)
+✔ legacy multi-batch helper retains its explicit coverage contract: all generated (9.2649ms)
+✔ legacy multi-batch helper retains its explicit coverage contract: missing dates from the device log (9.6989ms)
+✔ legacy multi-batch helper retains its explicit coverage contract: missing left-edge batch (5.8703ms)
+✔ legacy multi-batch helper retains its explicit coverage contract: both latest missing (5.0214ms)
+✔ legacy multi-batch helper retains its explicit coverage contract: only the earliest generated (6.4281ms)
+✔ legacy multi-batch helper retains its explicit coverage contract: no generated batch (3.9771ms)
+✔ generated but empty weekly batches finish without guessing coverage from measurement timestamps (3.5706ms)
+✔ an explicitly empty weekly result matches iOS for strict callers too (3.5082ms)
+✔ a malformed weekly success still rejects for strict callers (3.9196ms)
+✔ a successful response without generated report data does not prove weekly coverage (3.326ms)
+✔ refreshing an explicitly empty weekly candidate picks up new rows without caching no-data (4.6369ms)
+✖ repeated refresh shares pending batches and logs each actual network response once (6.3337ms)
+✔ completed results are not cached so a fresh load sees newly uploaded measurements (9.9486ms)
+✔ missing-batch fallback stops when its page has left the current request context (3.9367ms)
+✔ pending request sharing is isolated by account (2.7634ms)
+✔ pending request sharing is isolated by token (2.5256ms)
+✔ pending request sharing is isolated by environment (2.187ms)
+✔ pending request sharing is isolated by timezone (2.9418ms)
+✔ pending request sharing is isolated by filter (1.9523ms)
+✔ date-only and midnight batch values normalize to one request (1.8664ms)
+✔ hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView (39.1289ms)
+✔ day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView (6.6675ms)
+✔ Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView (5.0002ms)
+✔ Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView (10.3681ms)
+✔ dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView (9.4904ms)
+✔ hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView (4.8741ms)
+✔ day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView (8.182ms)
+✔ Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView (3.3809ms)
+✔ Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView (4.9254ms)
+✔ dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView (6.2827ms)
+✔ hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView (7.0248ms)
+✔ day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView (9.3873ms)
+✔ Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView (5.5147ms)
+✔ Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView (4.7188ms)
+✔ dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView (5.8305ms)
+✔ hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView (7.8184ms)
+✔ day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView (8.2437ms)
+✔ Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView (8.2227ms)
+✔ Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView (7.5792ms)
+✔ dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView (5.9122ms)
+✔ hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView (4.012ms)
+✔ day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView (4.675ms)
+✔ Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView (4.3513ms)
+✔ Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView (9.5459ms)
+✔ dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView (8.3404ms)
+✔ hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView (4.0474ms)
+✔ day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView (4.0556ms)
+✔ Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView (3.555ms)
+✔ Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView (7.3009ms)
+✔ dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView (10.6368ms)
+✔ hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView (5.5377ms)
+✔ day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView (7.4567ms)
+✔ Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView (4.056ms)
+✔ Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView (4.5447ms)
+✔ dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView (4.6479ms)
+✔ hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView (3.09ms)
+✔ day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView (5.4012ms)
+✔ Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView (4.9952ms)
+✔ Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView (4.046ms)
+✔ dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView (4.0491ms)
+✔ hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView (4.1861ms)
+✔ day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView (4.1527ms)
+✔ Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView (4.8242ms)
+✔ Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView (5.6837ms)
+✔ dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView (4.7261ms)
+✔ hour_monitoring_report_24.vue: timezone event updates the outgoing batch without restarting the app (3.7839ms)
+✔ day_monitoring_report_7.vue: timezone event updates the outgoing batch without restarting the app (3.8935ms)
+✔ Smooth_BP_Data.vue: timezone event updates the outgoing batch without restarting the app (4.1526ms)
+✔ Report.vue: timezone event updates the outgoing batch without restarting the app (5.1344ms)
+✔ dtyulanya.vue: timezone event updates the outgoing batch without restarting the app (4.6051ms)
+✔ Smooth_BP_Data.vue: native report clock in Asia/Shanghai, WebView Asia/Shanghai (3.4249ms)
+✔ day_monitoring_report_7.vue: native report clock in Asia/Shanghai, WebView Asia/Shanghai (5.1119ms)
+✔ Smooth_BP_Data.vue: native report clock in America/Los_Angeles, WebView America/Los_Angeles (3.8822ms)
+✔ day_monitoring_report_7.vue: native report clock in America/Los_Angeles, WebView America/Los_Angeles (3.8934ms)
+✔ Smooth_BP_Data.vue: native report clock in America/Los_Angeles, WebView Asia/Shanghai (2.6369ms)
+✔ day_monitoring_report_7.vue: native report clock in America/Los_Angeles, WebView Asia/Shanghai (6.3743ms)
+✔ Smooth_BP_Data.vue: native report clock in Asia/Shanghai, WebView America/Los_Angeles (4.0697ms)
+✔ day_monitoring_report_7.vue: native report clock in Asia/Shanghai, WebView America/Los_Angeles (3.4543ms)
+✔ Smooth_BP_Data.vue: native report clock in Asia/Kathmandu, WebView Asia/Shanghai (3.0716ms)
+✔ day_monitoring_report_7.vue: native report clock in Asia/Kathmandu, WebView Asia/Shanghai (4.7001ms)
+✔ smooth report freezes dates across midnight and refreshes on a timezone event (6.56ms)
+✔ Smooth_BP_Data.vue: old detail/failed requests cannot replace refreshed data (4.7991ms)
+✔ day_monitoring_report_7.vue: old detail/failed requests cannot replace refreshed data (7.6287ms)
+✔ 7-day trend keeps API dates and query clocks after a timezone switch and ignores old responses (6.2473ms)
+✔ Report.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work (13.3445ms)
+✔ Report.vue: report weight queries preserve API clocks in every phone zone (16.3653ms)
+✔ dtyulanya.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work (4.0506ms)
+✔ dtyulanya.vue: report weight queries preserve API clocks in every phone zone (12.0891ms)
+✔ Smooth_BP_Data.vue: account change or leaving a page rejects pending report data (4.3704ms)
+✔ day_monitoring_report_7.vue: account change or leaving a page rejects pending report data (8.5781ms)
+✔ Report.vue: account change or leaving a page rejects pending report data (4.8765ms)
+✔ dtyulanya.vue: account change or leaving a page rejects pending report data (4.1548ms)
+✔ report date follows native timezone changes with a WebView cached in Asia/Shanghai (2.8368ms)
+✔ report date follows native timezone changes with a WebView cached in America/Los_Angeles (2.4048ms)
+✔ report date refreshes after a timezone event was missed in the background and cleans up listeners (2.8813ms)
+✔ report date refresh preserves a manually selected calendar day and the other form fields (2.2126ms)
+✔ the default report date advances on returning after local midnight while keeping the 07:00 batch rule (1.7967ms)
+✔ confirming before the timezone event arrives updates the displayed date and navigation together (2.025ms)
+✔ the iOS date picker limit follows the native timezone and clamps a formerly valid manual date (1.7906ms)
+✔ Report.vue: original selected date recomputes its batch after a timezone change (3.4567ms)
+✔ Report.vue: the selected day stays displayed across 07:00 while its batch updates exactly once (4.2389ms)
+✔ Report.vue: legacy batch-only links are not converted for a second time (2.9025ms)
+✔ dtyulanya.vue: original selected date recomputes its batch after a timezone change (4.5334ms)
+✔ dtyulanya.vue: the selected day stays displayed across 07:00 while its batch updates exactly once (2.8147ms)
+✔ dtyulanya.vue: legacy batch-only links are not converted for a second time (2.2162ms)
+✔ Report.vue: only native local today at/after 07:00 is blue in Asia/Shanghai (3.9528ms)
+✔ Report.vue: only native local today at/after 07:00 is blue in America/Los_Angeles (3.4784ms)
+✔ Report.vue: highlight compares API clocks with the phone current date (2.8087ms)
+✔ Report.vue: rebuilding after local midnight removes yesterday blue marks (2.5433ms)
+✔ dtyulanya.vue: only native local today at/after 07:00 is blue in Asia/Shanghai (2.4491ms)
+✔ dtyulanya.vue: only native local today at/after 07:00 is blue in America/Los_Angeles (3.477ms)
+✔ dtyulanya.vue: highlight compares API clocks with the phone current date (2.6592ms)
+✔ dtyulanya.vue: rebuilding after local midnight removes yesterday blue marks (2.335ms)
+ℹ tests 333
+ℹ suites 0
+ℹ pass 310
+ℹ fail 23
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 674.0606
+
+✖ failing tests:
+
+test at tests\china-monitor-report-range.test.cjs:55:5
+✖ 1d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period (28.5391ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'JLvFLGvJL01v2D'
+  - 'JLvFLGvJL01v1D'
+                 ^
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'JLvFLGvJL01v2D',
+    expected: 'JLvFLGvJL01v1D',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\china-monitor-report-range.test.cjs:55:5
+✖ 1d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period (4.0023ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'JLvFLGvJL01v2D'
+  - 'JLvFLGvJL01v1D'
+                 ^
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'JLvFLGvJL01v2D',
+    expected: 'JLvFLGvJL01v1D',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\china-monitor-report-range.test.cjs:55:5
+✖ 1d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period (3.0379ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'JLvFLGvJL01v2D'
+  - 'JLvFLGvJL01v1D'
+                 ^
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'JLvFLGvJL01v2D',
+    expected: 'JLvFLGvJL01v1D',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\china-monitor-report-range.test.cjs:55:5
+✖ 1d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period (5.1194ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'JLvFLGvJL01v2D'
+  - 'JLvFLGvJL01v1D'
+                 ^
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'JLvFLGvJL01v2D',
+    expected: 'JLvFLGvJL01v1D',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\china-monitor-report-range.test.cjs:55:5
+✖ 1d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period (5.123ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'JLvFLGvJL01v2D'
+  - 'JLvFLGvJL01v1D'
+                 ^
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'JLvFLGvJL01v2D',
+    expected: 'JLvFLGvJL01v1D',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\china-monitor-report-range.test.cjs:55:5
+✖ 1d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period (3.4627ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'JLvFLGvJL01v2D'
+  - 'JLvFLGvJL01v1D'
+                 ^
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'JLvFLGvJL01v2D',
+    expected: 'JLvFLGvJL01v1D',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\china-monitor-report-range.test.cjs:55:5
+✖ 1d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period (4.5185ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'JLvFLGvJL01v2D'
+  - 'JLvFLGvJL01v1D'
+                 ^
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'JLvFLGvJL01v2D',
+    expected: 'JLvFLGvJL01v1D',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\china-monitor-report-range.test.cjs:55:5
+✖ 1d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period (4.1629ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'JLvFLGvJL01v2D'
+  - 'JLvFLGvJL01v1D'
+                 ^
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'JLvFLGvJL01v2D',
+    expected: 'JLvFLGvJL01v1D',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\china-monitor-report-range.test.cjs:55:5
+✖ 1d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period (5.1112ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'JLvFLGvJL01v2D'
+  - 'JLvFLGvJL01v1D'
+                 ^
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'JLvFLGvJL01v2D',
+    expected: 'JLvFLGvJL01v1D',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\china-monitor-report-range.test.cjs:55:5
+✖ 1d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period (2.9572ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'JLvFLGvJL01v2D'
+  - 'JLvFLGvJL01v1D'
+                 ^
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'JLvFLGvJL01v2D',
+    expected: 'JLvFLGvJL01v1D',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\china-monitor-report-range.test.cjs:55:5
+✖ 1d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period (3.0215ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'JLvFLGvJL01v2D'
+  - 'JLvFLGvJL01v1D'
+                 ^
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'JLvFLGvJL01v2D',
+    expected: 'JLvFLGvJL01v1D',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\continuous-report-timezone.test.cjs:64:1
+✖ smooth detail shows the API day and full seconds without changing its local selection window (6.4933ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '2026-11-27 08:12:49'
+  - '2026-11-28 00:12:49'
+              ^
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\continuous-report-timezone.test.cjs:69:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2026-11-27 08:12:49',
+    expected: '2026-11-28 00:12:49',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\continuous-report-timezone.test.cjs:74:32
+✖ Report.vue: details, filtering and PDF use the same API clock (10.2811ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '2026-11-29 04:10:02',
+  +   '2026-11-29 06:12:49',
+  +   '2026-11-29 06:12:50'
+  -   '2026-11-29 20:10:02',
+  -   '2026-11-29 22:12:49',
+  -   '2026-11-29 22:12:50'
+    ]
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\continuous-report-timezone.test.cjs:77:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '2026-11-29 04:10:02', '2026-11-29 06:12:49', '2026-11-29 06:12:50' ],
+    expected: [ '2026-11-29 20:10:02', '2026-11-29 22:12:49', '2026-11-29 22:12:50' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\continuous-report-timezone.test.cjs:74:32
+✖ dtyulanya.vue: details, filtering and PDF use the same API clock (11.0301ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '2026-11-29 04:10:02',
+  +   '2026-11-29 06:12:49',
+  +   '2026-11-29 06:12:50'
+  -   '2026-11-29 20:10:02',
+  -   '2026-11-29 22:12:49',
+  -   '2026-11-29 22:12:50'
+    ]
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\continuous-report-timezone.test.cjs:77:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '2026-11-29 04:10:02', '2026-11-29 06:12:49', '2026-11-29 06:12:50' ],
+    expected: [ '2026-11-29 20:10:02', '2026-11-29 22:12:49', '2026-11-29 22:12:50' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\continuous-report-timezone.test.cjs:200:5
+✖ Report.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-11-30 07:00:00 (5.0691ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '2026-11-29 06:33:55',
+  +   '2026-11-29 06:42:37'
+  -   '2026-11-29 22:33:55',
+  -   '2026-11-29 22:42:37'
+    ]
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\continuous-report-timezone.test.cjs:213:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '2026-11-29 06:33:55', '2026-11-29 06:42:37' ],
+    expected: [ '2026-11-29 22:33:55', '2026-11-29 22:42:37' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\continuous-report-timezone.test.cjs:200:5
+✖ Report.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-12-01 06:59:59 (6.0969ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '2026-11-29 06:33:55',
+  +   '2026-11-29 06:42:37'
+  -   '2026-11-29 22:33:55',
+  -   '2026-11-29 22:42:37'
+    ]
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\continuous-report-timezone.test.cjs:213:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '2026-11-29 06:33:55', '2026-11-29 06:42:37' ],
+    expected: [ '2026-11-29 22:33:55', '2026-11-29 22:42:37' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\continuous-report-timezone.test.cjs:200:5
+✖ dtyulanya.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-11-30 07:00:00 (6.5681ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '2026-11-29 06:33:55',
+  +   '2026-11-29 06:42:37'
+  -   '2026-11-29 22:33:55',
+  -   '2026-11-29 22:42:37'
+    ]
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\continuous-report-timezone.test.cjs:213:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '2026-11-29 06:33:55', '2026-11-29 06:42:37' ],
+    expected: [ '2026-11-29 22:33:55', '2026-11-29 22:42:37' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\continuous-report-timezone.test.cjs:200:5
+✖ dtyulanya.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-12-01 06:59:59 (4.431ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '2026-11-29 06:33:55',
+  +   '2026-11-29 06:42:37'
+  -   '2026-11-29 22:33:55',
+  -   '2026-11-29 22:42:37'
+    ]
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\continuous-report-timezone.test.cjs:213:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '2026-11-29 06:33:55', '2026-11-29 06:42:37' ],
+    expected: [ '2026-11-29 22:33:55', '2026-11-29 22:42:37' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\monitor-report-ios.test.cjs:55:3
+✖ 24-hour screenshot: exclude 30th afternoon and classify 29th 22:33 as night in America/Los_Angeles (10.7113ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     '2026-11-29 06:33:55',
+  -     '2026-11-29 22:33:55',
+        'night'
+      ],
+      [
+  +     '2026-11-29 06:42:37',
+  -     '2026-11-29 22:42:37',
+        'night'
+      ]
+    ]
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\monitor-report-ios.test.cjs:62:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '2026-11-29 06:33:55', 'night' ], [ '2026-11-29 06:42:37', 'night' ] ],
+    expected: [ [ '2026-11-29 22:33:55', 'night' ], [ '2026-11-29 22:42:37', 'night' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\monitor-report-ios.test.cjs:55:3
+✖ 24-hour screenshot: exclude 30th afternoon and classify 29th 22:33 as night in Asia/Kathmandu (6.2856ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     '2026-11-29 20:18:55',
+  -     '2026-11-29 22:33:55',
+        'night'
+      ],
+      [
+  +     '2026-11-29 20:27:37',
+  -     '2026-11-29 22:42:37',
+        'night'
+      ]
+    ]
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\monitor-report-ios.test.cjs:62:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '2026-11-29 20:18:55', 'night' ], [ '2026-11-29 20:27:37', 'night' ] ],
+    expected: [ [ '2026-11-29 22:33:55', 'night' ], [ '2026-11-29 22:42:37', 'night' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\monitor-report-ios.test.cjs:100:28
+✖ 1d: detail dates and seconds stay as returned across timezone changes (5.3254ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   '2026-11-30',
+      '2026-11-29'
+    ]
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\monitor-report-ios.test.cjs:107:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '2026-11-29' ],
+    expected: [ '2026-11-30', '2026-11-29' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\monitor-report-ios.test.cjs:100:28
+✖ 7d: detail dates and seconds stay as returned across timezone changes (7.2132ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   '2026-11-30',
+      '2026-11-29'
+    ]
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\monitor-report-ios.test.cjs:107:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '2026-11-29' ],
+    expected: [ '2026-11-30', '2026-11-29' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\monitor-report-ios.test.cjs:416:1
+✖ repeated refresh shares pending batches and logs each actual network response once (6.3337ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\monitor-report-ios.test.cjs:421:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

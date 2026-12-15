@@ -16,6 +16,7 @@
 </template>
 
 <script>
+	import { getLocalTimeAllJSON, shiftCalendarDay, getTimezoneSignature } from '@/pages/api/unitls/timezone.js';
 	const Language = uni.getLocale();
 	export default {
 		data() {
@@ -123,9 +124,11 @@
 		},
 
 		onShow() {
-
+			this.refreshShareTimezone();
 		},
 		onLoad(options) {
+			this._shareTimezone = getTimezoneSignature();
+			uni.$on('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshShareTimezone);
 			this.shareid = [];
 			this.shareid.push(options.shareid)
 			uni.setNavigationBarTitle({
@@ -134,16 +137,24 @@
 			this.queryBloodPressureData(this.shareid)
 			this.queryBloodPressureData2(this.shareid)
 		},
+		onUnload() {
+			this._shareClosed = true;
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshShareTimezone);
+		},
 		methods: {
+			refreshShareTimezone() {
+				const zone = getTimezoneSignature();
+				if (this._shareClosed || !this._shareTimezone || zone === this._shareTimezone) return;
+				this._shareTimezone = zone;
+				this.queryBloodPressureData(this.shareid);
+				this.queryBloodPressureData2(this.shareid);
+			},
 			getCurrentTimePPG() {
-				const now = new Date();
-				const year = now.getFullYear();
-				const month = String(now.getMonth() + 1).padStart(2, '0');
-				const day = String(now.getDate()).padStart(2, '0');
-				return `${year}-${month}-${day}`;
+				return getLocalTimeAllJSON().YMD;
 			},
 			// 处理当天数据 (share_query_log1)
 			queryBloodPressureData(deviceSn) {
+				const zone = getTimezoneSignature();
 				let data = {
 					deviceSn,
 					dataType: "pressure",
@@ -168,6 +179,7 @@
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				}).then((queryBloodPressureDatares) => {
+					if (this._shareClosed || zone !== getTimezoneSignature()) return;
 					// console.log("queryBloodPressureDatares：", queryBloodPressureDatares)
 					if (queryBloodPressureDatares.code === 200) {
 						this.chartData.categories = []
@@ -187,11 +199,10 @@
 
 			// 处理两周平均数据 (share_query_log2)
 			queryBloodPressureData2(deviceSn) {
-				let endTime = this.getCurrentTimePPG() + " 23:59:59"
-				let initialDate = new Date(endTime)
-				let minusOneWeek = new Date(initialDate)
-				minusOneWeek.setDate(minusOneWeek.getDate() - 13) // 两周
-				let startTime = minusOneWeek.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
+				const zone = getTimezoneSignature();
+				const today = this.getCurrentTimePPG()
+				let endTime = today + " 23:59:59"
+				let startTime = shiftCalendarDay(today, -13) + " 00:00:00"
 				let data = {
 					deviceSn,
 					dataType: "pressure",
@@ -216,6 +227,7 @@
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				}).then((queryBloodPressureDatares) => {
+					if (this._shareClosed || zone !== getTimezoneSignature()) return;
 					// console.log("2queryBloodPressureDatares：", queryBloodPressureDatares)
 					if (queryBloodPressureDatares.code === 200) {
 						this.chartData2.categories = []

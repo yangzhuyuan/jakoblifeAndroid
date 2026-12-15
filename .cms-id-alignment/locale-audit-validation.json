@@ -1,0 +1,23 @@
+{
+  "changed": [
+    "pages/api/language.js",
+    "pages/Bind/Bing_page/helpcenterss.vue",
+    "pages/tabBar/main/report_all_type/Smooth_BP_Data.vue",
+    "pages/tabBar/my/APP_update_his.vue",
+    "pages/tabBar/my/fankui.vue",
+    "pages/tabBar/my/Watch_Guide.vue",
+    "pages/tabBar/tendency/Historical_record.vue"
+  ],
+  "compiled": [
+    "pages/Bind/Bing_page/helpcenterss.vue",
+    "pages/tabBar/main/report_all_type/Smooth_BP_Data.vue",
+    "pages/tabBar/my/APP_update_his.vue",
+    "pages/tabBar/my/fankui.vue",
+    "pages/tabBar/my/Watch_Guide.vue",
+    "pages/tabBar/tendency/Historical_record.vue"
+  ],
+  "legacyEntriesUnchanged": {
+    "zh-CN": 2099,
+    "en-US": 2099
+  }
+}

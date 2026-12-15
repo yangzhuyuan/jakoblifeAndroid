@@ -1,0 +1,64 @@
+{
+  "Jakob-BPReader": {
+    "changedClasses": [
+      "com/jakob/bpreader/live/LiveScanActivity.class",
+      "com/jakob/bpreader/live/LiveScanText.class"
+    ],
+    "addedClasses": [],
+    "otherClassesUnchanged": true,
+    "nonClassAarEntriesUnchanged": true,
+    "packagedTestsPassed": [
+      "LiveScanConsensusTest",
+      "PreviewTransformTest",
+      "LiveScanTextTest"
+    ],
+    "sha256": "56f73b07b0fb159cb26a12b503f02375e92364bc3821842ea63063ca8b5fabd5"
+  },
+  "Jakob-MedicationReminder": {
+    "changedClasses": [
+      "com/jakob/medication/HealthReminderEngine.class",
+      "com/jakob/medication/MedicationScheduler.class"
+    ],
+    "addedClasses": [
+      "com/jakob/medication/ReminderText.class"
+    ],
+    "otherClassesUnchanged": true,
+    "nonClassAarEntriesUnchanged": true,
+    "packagedTestsPassed": [
+      "WeeklyScheduleTest",
+      "ReminderSoundPolicyTest",
+      "MedicationFollowupPolicyTest",
+      "ReminderTextTest"
+    ],
+    "sha256": "54d8e85f6e015437c815b183553749e1b6b0732d7d34ac983542f09b7add1a23"
+  },
+  "readerSdkUnchanged": true,
+  "date": "2026-11-25",
+  "javascriptRegressionTestsPassed": 112,
+  "deviceRuntimeVerified": false,
+  "rebuildCustomBaseRequired": true,
+  "channelIdsAndSoundsUnchanged": true,
+  "locales": [
+    "zh",
+    "en",
+    "ar",
+    "es"
+  ],
+  "regionalLocalesTested": [
+    "ar-SA",
+    "ar_EG",
+    "AR-AE",
+    "ar-CN-u-nu-arab",
+    "es-ES",
+    "es-MX",
+    "es_MX",
+    "ES-US"
+  ],
+  "nativeTextScope": {
+    "scanNotices": 14,
+    "cameraFallbackErrors": 1,
+    "notificationActions": 3,
+    "notificationChannelNames": 6
+  },
+  "notes": "Translations are compiled into the Android plugins so notifications work without the JS runtime. Existing Chinese/English text, recognition SDK, notification channel IDs, sound settings and action routing are preserved. Existing follow-up text supplied by JS is retained."
+}

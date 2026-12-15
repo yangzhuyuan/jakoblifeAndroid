@@ -1,0 +1,42 @@
+[
+  {
+    "request": "MedicationReminder",
+    "ms": 6913,
+    "rows": 1
+  },
+  {
+    "request": "MedicationEffectAnalysis",
+    "ms": 6845,
+    "rows": 1
+  },
+  {
+    "request": "MedicationReminderHistory",
+    "ms": 6861,
+    "rows": 1
+  },
+  {
+    "request": "MedicationReminderChecks",
+    "ms": 6848,
+    "rows": 1
+  },
+  {
+    "request": "BloodPressureReminderHistory",
+    "ms": 6845,
+    "rows": 1
+  },
+  {
+    "request": "BloodPressureReminderChecks",
+    "ms": 6839,
+    "rows": 1
+  },
+  {
+    "request": "BloodPressureReminder",
+    "ms": 6846,
+    "rows": 1
+  },
+  {
+    "request": "pressure",
+    "ms": 6851,
+    "rows": 4
+  }
+]

@@ -1,0 +1,656 @@
+TAP version 13
+# Subtest: fat_scale keeps the existing device-ingestion headers while other endpoints keep bearer authentication
+ok 1 - fat_scale keeps the existing device-ingestion headers while other endpoints keep bearer authentication
+  ---
+  duration_ms: 12.3827
+  type: 'test'
+  ...
+# Subtest: fat_scale still guards account changes even though its original request contract omits bearer auth
+ok 2 - fat_scale still guards account changes even though its original request contract omits bearer auth
+  ---
+  duration_ms: 15.9678
+  type: 'test'
+  ...
+# Subtest: HTTP failure diagnostics remain readable when the console truncates objects
+ok 3 - HTTP failure diagnostics remain readable when the console truncates objects
+  ---
+  duration_ms: 1.9726
+  type: 'test'
+  ...
+# Subtest: upload failures keep the original network/HTTP cause and confirmed retry fields
+ok 4 - upload failures keep the original network/HTTP cause and confirmed retry fields
+  ---
+  duration_ms: 4.528
+  type: 'test'
+  ...
+# Subtest: pre-request exceptions report the actual stage instead of looking like a network failure
+ok 5 - pre-request exceptions report the actual stage instead of looking like a network failure
+  ---
+  duration_ms: 1.9574
+  type: 'test'
+  ...
+# Subtest: legacy cached watch payload waits for a zone and shares deduplication with backfill
+not ok 6 - legacy cached watch payload waits for a zone and shares deduplication with backfill
+  ---
+  duration_ms: 13.5052
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:80:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:85:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: cached watch payload with a known zone retains its exact fields after travel
+ok 7 - cached watch payload with a known zone retains its exact fields after travel
+  ---
+  duration_ms: 14.515
+  type: 'test'
+  ...
+# Subtest: entering home, returning to home and timezone changes never open an old saved queue
+ok 8 - entering home, returning to home and timezone changes never open an old saved queue
+  ---
+  duration_ms: 1.9209
+  type: 'test'
+  ...
+# Subtest: same timezone does not prompt and known measurements use the original history uploader
+ok 9 - same timezone does not prompt and known measurements use the original history uploader
+  ---
+  duration_ms: 2.2864
+  type: 'test'
+  ...
+# Subtest: same saved/current zone skips selection and retains seconds/deduplication: Asia/Shanghai highPressure,lowPressure,heartrate
+ok 10 - same saved/current zone skips selection and retains seconds/deduplication: Asia/Shanghai highPressure,lowPressure,heartrate
+  ---
+  duration_ms: 1.8097
+  type: 'test'
+  ...
+# Subtest: same saved/current zone skips selection and retains seconds/deduplication: Asia/Shanghai heartrate
+ok 11 - same saved/current zone skips selection and retains seconds/deduplication: Asia/Shanghai heartrate
+  ---
+  duration_ms: 1.4533
+  type: 'test'
+  ...
+# Subtest: same saved/current zone skips selection and retains seconds/deduplication: Asia/Shanghai oxygen
+ok 12 - same saved/current zone skips selection and retains seconds/deduplication: Asia/Shanghai oxygen
+  ---
+  duration_ms: 1.4831
+  type: 'test'
+  ...
+# Subtest: same saved/current zone skips selection and retains seconds/deduplication: America/Los_Angeles highPressure,lowPressure,heartrate
+ok 13 - same saved/current zone skips selection and retains seconds/deduplication: America/Los_Angeles highPressure,lowPressure,heartrate
+  ---
+  duration_ms: 1.5149
+  type: 'test'
+  ...
+# Subtest: same saved/current zone skips selection and retains seconds/deduplication: America/Los_Angeles heartrate
+ok 14 - same saved/current zone skips selection and retains seconds/deduplication: America/Los_Angeles heartrate
+  ---
+  duration_ms: 1.5387
+  type: 'test'
+  ...
+# Subtest: same saved/current zone skips selection and retains seconds/deduplication: America/Los_Angeles oxygen
+ok 15 - same saved/current zone skips selection and retains seconds/deduplication: America/Los_Angeles oxygen
+  ---
+  duration_ms: 1.5276
+  type: 'test'
+  ...
+# Subtest: same saved/current zone preserves absolute instants and previously confirmed retries
+ok 16 - same saved/current zone preserves absolute instants and previously confirmed retries
+  ---
+  duration_ms: 1.7792
+  type: 'test'
+  ...
+# Subtest: same zone cannot auto-upload an ambiguous or nonexistent device clock
+ok 17 - same zone cannot auto-upload an ambiguous or nonexistent device clock
+  ---
+  duration_ms: 1.5371
+  type: 'test'
+  ...
+# Subtest: a timezone change observed before backfill still prompts even when the watcher saved the new current zone
+ok 18 - a timezone change observed before backfill still prompts even when the watcher saved the new current zone
+  ---
+  duration_ms: 2.5064
+  type: 'test'
+  ...
+# Subtest: latest saved zone matches after restart despite an older previous zone: Asia/Shanghai watcher=false
+ok 19 - latest saved zone matches after restart despite an older previous zone: Asia/Shanghai watcher=false
+  ---
+  duration_ms: 7.5657
+  type: 'test'
+  ...
+# Subtest: latest saved zone matches after restart despite an older previous zone: Asia/Shanghai watcher=true
+ok 20 - latest saved zone matches after restart despite an older previous zone: Asia/Shanghai watcher=true
+  ---
+  duration_ms: 2.7694
+  type: 'test'
+  ...
+# Subtest: latest saved zone matches after restart despite an older previous zone: America/Los_Angeles watcher=false
+ok 21 - latest saved zone matches after restart despite an older previous zone: America/Los_Angeles watcher=false
+  ---
+  duration_ms: 1.9296
+  type: 'test'
+  ...
+# Subtest: latest saved zone matches after restart despite an older previous zone: America/Los_Angeles watcher=true
+ok 22 - latest saved zone matches after restart despite an older previous zone: America/Los_Angeles watcher=true
+  ---
+  duration_ms: 2.0547
+  type: 'test'
+  ...
+# Subtest: reopening keeps a deferred timezone review but new same-zone history remains automatic
+not ok 23 - reopening keeps a deferred timezone review but new same-zone history remains automatic
+  ---
+  duration_ms: 3.7858
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:164:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:170:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: same saved zone keeps an explicitly confirmed retry in its original zone
+ok 24 - same saved zone keeps an explicitly confirmed retry in its original zone
+  ---
+  duration_ms: 4.3579
+  type: 'test'
+  ...
+# Subtest: same saved zone with old alternatives preserves absolute timestamps and retains ambiguous wall clocks
+ok 25 - same saved zone with old alternatives preserves absolute timestamps and retains ambiguous wall clocks
+  ---
+  duration_ms: 2.3842
+  type: 'test'
+  ...
+# Subtest: a real change to a different zone with the same offset still requires confirmation
+ok 26 - a real change to a different zone with the same offset still requires confirmation
+  ---
+  duration_ms: 1.8611
+  type: 'test'
+  ...
+# Subtest: first-install option lookup does not turn unknown history into an unchanged zone
+not ok 27 - first-install option lookup does not turn unknown history into an unchanged zone
+  ---
+  duration_ms: 2.8389
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:210:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:212:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: a real backfill waits for the chosen timezone and retains seconds: America/Los_Angeles
+ok 28 - a real backfill waits for the chosen timezone and retains seconds: America/Los_Angeles
+  ---
+  duration_ms: 2.0738
+  type: 'test'
+  ...
+# Subtest: a real backfill waits for the chosen timezone and retains seconds: Asia/Shanghai
+ok 29 - a real backfill waits for the chosen timezone and retains seconds: Asia/Shanghai
+  ---
+  duration_ms: 1.9716
+  type: 'test'
+  ...
+# Subtest: concurrent records share one visible dialog but later records need their own choice
+not ok 30 - concurrent records share one visible dialog but later records need their own choice
+  ---
+  duration_ms: 5.8895
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:225:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:232:86)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: historical timezone choice never becomes the timezone for subsequent normal measurements
+ok 31 - historical timezone choice never becomes the timezone for subsequent normal measurements
+  ---
+  duration_ms: 18.6606
+  type: 'test'
+  ...
+# Subtest: success survives restart and scalar representation changes without reposting
+ok 32 - success survives restart and scalar representation changes without reposting
+  ---
+  duration_ms: 3.11
+  type: 'test'
+  ...
+# Subtest: absolute and wall-clock forms of the same selected instant share the upload lock
+ok 33 - absolute and wall-clock forms of the same selected instant share the upload lock
+  ---
+  duration_ms: 2.2161
+  type: 'test'
+  ...
+# Subtest: BP backfill consumes its paired HR once, including after restart: 2026-11-27 17:05:02
+ok 34 - BP backfill consumes its paired HR once, including after restart: 2026-11-27 17:05:02
+  ---
+  duration_ms: 3.5031
+  type: 'test'
+  ...
+# Subtest: BP backfill consumes its paired HR once, including after restart: 2026-11-27 17:05:12
+ok 35 - BP backfill consumes its paired HR once, including after restart: 2026-11-27 17:05:12
+  ---
+  duration_ms: 4.9295
+  type: 'test'
+  ...
+# Subtest: failed BP does not consume paired HR or prevent later BP retry
+ok 36 - failed BP does not consume paired HR or prevent later BP retry
+  ---
+  duration_ms: 2.4881
+  type: 'test'
+  ...
+# Subtest: HR with an absolute time waits for the paired BP wall-clock upload
+ok 37 - HR with an absolute time waits for the paired BP wall-clock upload
+  ---
+  duration_ms: 2.273
+  type: 'test'
+  ...
+# Subtest: network and business failures retain exact fields for retry without another popup
+ok 38 - network and business failures retain exact fields for retry without another popup
+  ---
+  duration_ms: 2.113
+  type: 'test'
+  ...
+# Subtest: cancelling or changing context during a prompt never uploads or records success
+ok 39 - cancelling or changing context during a prompt never uploads or records success
+  ---
+  duration_ms: 5.0136
+  type: 'test'
+  ...
+# Subtest: selection does not invent a DST or invalid instant: 2026-03-08 02:30:00
+ok 40 - selection does not invent a DST or invalid instant: 2026-03-08 02:30:00
+  ---
+  duration_ms: 2.6058
+  type: 'test'
+  ...
+# Subtest: selection does not invent a DST or invalid instant: 2026-11-01 01:30:00
+ok 41 - selection does not invent a DST or invalid instant: 2026-11-01 01:30:00
+  ---
+  duration_ms: 2.776
+  type: 'test'
+  ...
+# Subtest: selection does not invent a DST or invalid instant: bad clock
+ok 42 - selection does not invent a DST or invalid instant: bad clock
+  ---
+  duration_ms: 1.6713
+  type: 'test'
+  ...
+# Subtest: absolute time is never shifted by the chosen timezone
+ok 43 - absolute time is never shifted by the chosen timezone
+  ---
+  duration_ms: 3.0794
+  type: 'test'
+  ...
+# Subtest: old Android can resolve the saved region natively; unknown zones do not become GMT
+ok 44 - old Android can resolve the saved region natively; unknown zones do not become GMT
+  ---
+  duration_ms: 3.0959
+  type: 'test'
+  ...
+# Subtest: same device and exact server timestamp are rechecked after timezone selection
+ok 45 - same device and exact server timestamp are rechecked after timezone selection
+  ---
+  duration_ms: 1.8727
+  type: 'test'
+  ...
+# Subtest: known server absolute readings skip both prompt and upload
+ok 46 - known server absolute readings skip both prompt and upload
+  ---
+  duration_ms: 1.5636
+  type: 'test'
+  ...
+# Subtest: dialog returns only a timezone; showing it never posts independently
+not ok 47 - dialog returns only a timezone; showing it never posts independently
+  ---
+  duration_ms: 2.6989
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:331:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'Asia/Shanghai'
+    - ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ''
+  actual: 'Asia/Shanghai'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:333:41)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: Cancel uploads the shown record and does not suppress a subsequent unreviewed record
+not ok 48 - Cancel uploads the shown record and does not suppress a subsequent unreviewed record
+  ---
+  duration_ms: 6.0577
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:340:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:345:87)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: actual history entry waits for selection and never reposts a successful reading
+ok 49 - actual history entry waits for selection and never reposts a successful reading
+  ---
+  duration_ms: 12.0945
+  type: 'test'
+  ...
+# Subtest: empty and all-server-existing BPW6 batches do not invoke the dialog
+ok 50 - empty and all-server-existing BPW6 batches do not invoke the dialog
+  ---
+  duration_ms: 28.1421
+  type: 'test'
+  ...
+# Subtest: BPW6 does not mark deferred or failed backfills as uploaded
+ok 51 - BPW6 does not mark deferred or failed backfills as uploaded
+  ---
+  duration_ms: 32.0961
+  type: 'test'
+  ...
+# Subtest: BPW6 unknown old packet waits for confirmation before marking its live slots: closed
+not ok 52 - BPW6 unknown old packet waits for confirmation before marking its live slots: closed
+  ---
+  duration_ms: 23.3843
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:377:42'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:390:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW6 unknown old packet waits for confirmation before marking its live slots: 500
+not ok 53 - BPW6 unknown old packet waits for confirmation before marking its live slots: 500
+  ---
+  duration_ms: 23.1536
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:377:42'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:390:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW6 unknown old packet waits for confirmation before marking its live slots: 200
+not ok 54 - BPW6 unknown old packet waits for confirmation before marking its live slots: 200
+  ---
+  duration_ms: 18.4865
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:377:42'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:390:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: storage failures prevent sending; receipts are isolated by account and environment
+ok 55 - storage failures prevent sending; receipts are isolated by account and environment
+  ---
+  duration_ms: 10.2569
+  type: 'test'
+  ...
+# Subtest: unknown absolute history requires explicit confirmation even with only one available timezone
+not ok 56 - unknown absolute history requires explicit confirmation even with only one available timezone
+  ---
+  duration_ms: 2.6335
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:407:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:409:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: single-zone dialog needs a click; Cancel uploads with the current zone without changing the instant
+not ok 57 - single-zone dialog needs a click; Cancel uploads with the current zone without changing the instant
+  ---
+  duration_ms: 1.6781
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:418:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:420:24)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: legacy pending payload with an empty timezone is confirmed again before any POST
+not ok 58 - legacy pending payload with an empty timezone is confirmed again before any POST
+  ---
+  duration_ms: 1.7809
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:428:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:431:52)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: unavailable system timezone retains unknown history without sending an empty region
+ok 59 - unavailable system timezone retains unknown history without sending an empty region
+  ---
+  duration_ms: 1.1881
+  type: 'test'
+  ...
+# Subtest: a successful legacy receipt with no zone still suppresses re-upload
+ok 60 - a successful legacy receipt with no zone still suppresses re-upload
+  ---
+  duration_ms: 1.4417
+  type: 'test'
+  ...
+# Subtest: live BPW1/BPW6 without calibration history uses current phone zone without opening history confirmation
+ok 61 - live BPW1/BPW6 without calibration history uses current phone zone without opening history confirmation
+  ---
+  duration_ms: 22.7185
+  type: 'test'
+  ...
+# Subtest: old numeric records through the shared watch entry wait for a zone instead of uploading empty metadata
+not ok 62 - old numeric records through the shared watch entry wait for a zone instead of uploading empty metadata
+  ---
+  duration_ms: 26.9661
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:459:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:463:52)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: batch choice text is present in all app languages
+ok 63 - batch choice text is present in all app languages
+  ---
+  duration_ms: 11.5649
+  type: 'test'
+  ...
+# Subtest: interrupted batch survives restart, is reviewed once, and retries without prompting: submit
+not ok 64 - interrupted batch survives restart, is reviewed once, and retries without prompting: submit
+  ---
+  duration_ms: 5.919
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:476:51'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 10
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 10
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:485:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: interrupted batch survives restart, is reviewed once, and retries without prompting: cancelToCurrent
+not ok 65 - interrupted batch survives restart, is reviewed once, and retries without prompting: cancelToCurrent
+  ---
+  duration_ms: 8.758
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:476:51'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 10
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 10
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:485:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: restored review only includes unresolved rows for the same account, server, device and candidate zones
+not ok 66 - restored review only includes unresolved rows for the same account, server, device and candidate zones
+  ---
+  duration_ms: 4.2302
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-timezone-confirmation.test.cjs:501:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'records')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-timezone-confirmation.test.cjs:511:36)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...

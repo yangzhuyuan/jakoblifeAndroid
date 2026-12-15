@@ -8,6 +8,8 @@
 </template>
 
 <script>
+	import { getLocalizedArticleId } from '@/pages/api/articleLocale.js'
+	import { formatLocalizedArticleContent } from '@/pages/api/articleContent.js'
 	/**
 	 * 协议详情页面
 	 * 根据传入的ID显示不同的协议内容
@@ -115,7 +117,7 @@
 			loadArticle(articleId) {
 				const requestUrl = `${this.$url_APP_IP}${this.$url_article}`
 				const requestData = {
-					articleId
+					articleId: getLocalizedArticleId(articleId, this.$url_APP_IP)
 				}
 				// console.log('根据文章id获取内容详细信息:', requestUrl, requestData)
 				this.$get(requestUrl, requestData, {
@@ -135,7 +137,7 @@
 					data
 				} = response || {}
 				this.articleTitle = data?.title || ''
-				this.articleContent = data?.content || ''
+				this.articleContent = formatLocalizedArticleContent(data?.content || '')
 			},
 
 			/**

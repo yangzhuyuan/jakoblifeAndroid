@@ -1,0 +1,1452 @@
+{
+  "plan": {
+    "version": 1,
+    "reportBasis": "reminders",
+    "medicationStatus": "taking",
+    "confirmedAllDrugs": false,
+    "reminders": [
+      {
+        "id": "med-1796263129115-1",
+        "enabled": true,
+        "times": [
+          "11:20"
+        ],
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ],
+    "versions": [
+      {
+        "id": "regimen-1796263147916-xaq5fokqd",
+        "startedAt": "2026-12-03T01:59:07.916Z",
+        "endedAt": "2026-12-03T02:05:07.672Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "unknown",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "10:20"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796263507672-jrgtwfh4w2",
+        "startedAt": "2026-12-03T02:05:07.672Z",
+        "endedAt": "2026-12-03T02:10:16.566Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "unknown",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "10:20"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796263816566-13v6xjm09w5p",
+        "startedAt": "2026-12-03T02:10:16.566Z",
+        "endedAt": "2026-12-03T02:51:03.541Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "10:20"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796266263541-8d3uqgbsq3g",
+        "startedAt": "2026-12-03T02:51:03.541Z",
+        "endedAt": "2026-12-03T03:46:23.446Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "10:52"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796269583446-lij2sp5cy1j",
+        "startedAt": "2026-12-03T03:46:23.446Z",
+        "endedAt": "2026-12-03T03:47:59.272Z",
+        "timezone": "America/Los_Angeles",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "19:47"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796269679272-aa2rougqnr",
+        "startedAt": "2026-12-03T03:47:59.272Z",
+        "endedAt": "2026-12-03T03:49:33.076Z",
+        "timezone": "America/Los_Angeles",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "19:48"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796269773076-bbig0a30fxp",
+        "startedAt": "2026-12-03T03:49:33.076Z",
+        "endedAt": "2026-12-03T03:53:43.356Z",
+        "timezone": "America/Los_Angeles",
+        "medicationStatus": "not_taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": false,
+            "times": [
+              "19:48"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796270023356-c8bw3pqtfa",
+        "startedAt": "2026-12-03T03:53:43.356Z",
+        "endedAt": "2026-12-03T03:57:12.561Z",
+        "timezone": "America/Los_Angeles",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "19:54"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796270232561-fk7m9ra4pn",
+        "startedAt": "2026-12-03T03:57:12.561Z",
+        "endedAt": "2026-12-03T03:58:18.832Z",
+        "timezone": "America/Los_Angeles",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "19:58"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796270298832-8sfltup50df",
+        "startedAt": "2026-12-03T03:58:18.832Z",
+        "endedAt": "2026-12-03T04:00:51.741Z",
+        "timezone": "America/Los_Angeles",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "19:59"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796270451741-23nxggwepnz",
+        "startedAt": "2026-12-03T04:00:51.741Z",
+        "endedAt": "2026-12-03T04:03:26.904Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "12:03"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796270606904-4v6rvxqwh2",
+        "startedAt": "2026-12-03T04:03:26.904Z",
+        "endedAt": "2026-12-03T04:05:40.523Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "12:05"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796270740523-jrrpbjp1rh",
+        "startedAt": "2026-12-03T04:05:40.523Z",
+        "endedAt": "2026-12-03T06:36:04.445Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "not_taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": false,
+            "times": [
+              "12:05"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796279764445-aoj6uuys2b4",
+        "startedAt": "2026-12-03T06:36:04.445Z",
+        "endedAt": "2026-12-03T06:36:17.591Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "12:05"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796279777591-qwgvbobgtcf",
+        "startedAt": "2026-12-03T06:36:17.591Z",
+        "endedAt": "2026-12-03T09:04:29.176Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "not_taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": false,
+            "times": [
+              "12:05"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796288669176-3dblhm1o3qa",
+        "startedAt": "2026-12-03T09:04:29.176Z",
+        "endedAt": "2026-12-03T09:07:21.548Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "17:30"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796288841548-7ws5et4z12v",
+        "startedAt": "2026-12-03T09:07:21.548Z",
+        "endedAt": "2026-12-03T09:09:20.986Z",
+        "timezone": "America/Los_Angeles",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "01:30"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796288960986-tkibb82aarc",
+        "startedAt": "2026-12-03T09:09:20.986Z",
+        "endedAt": "2026-12-03T09:14:21.297Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "10:30"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796289261297-c6cfcdtj56p",
+        "startedAt": "2026-12-03T09:14:21.297Z",
+        "endedAt": "2026-12-03T09:16:50.656Z",
+        "timezone": "America/Los_Angeles",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "01:10"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796289410656-e0a59cibk67",
+        "startedAt": "2026-12-03T09:16:50.656Z",
+        "endedAt": "2026-12-03T09:23:09.189Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "10:30"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796289789189-sjga9noxtw",
+        "startedAt": "2026-12-03T09:23:09.189Z",
+        "endedAt": "2026-12-03T09:37:57.176Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "17:30"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796290677176-m0fltcmj0re",
+        "startedAt": "2026-12-03T09:37:57.176Z",
+        "endedAt": "2026-12-03T10:26:13.941Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "not_taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": false,
+            "times": [
+              "17:30"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796293573941-vqq4z9ob7x",
+        "startedAt": "2026-12-03T10:26:13.941Z",
+        "endedAt": "2026-12-03T10:27:52.475Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "17:30"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796293672475-kwvyu445hr",
+        "startedAt": "2026-12-03T10:27:52.475Z",
+        "endedAt": "2026-12-07T04:48:40.139Z",
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "not_taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": false,
+            "times": [
+              "17:30"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regimen-1796618920139-0rj35e6v18wl",
+        "startedAt": "2026-12-07T04:48:40.139Z",
+        "endedAt": null,
+        "timezone": "Asia/Shanghai",
+        "medicationStatus": "taking",
+        "confirmedAllDrugs": false,
+        "items": [
+          {
+            "id": "med-1796263129115-1",
+            "enabled": true,
+            "times": [
+              "11:20"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "responses": {
+    "MedicationReminderHistory": {
+      "version": 1,
+      "records": {
+        "376ff50b-be97-4f18-a45c-0d4a4c21a1f5": {
+          "id": "376ff50b-be97-4f18-a45c-0d4a4c21a1f5",
+          "kind": "medication",
+          "date": "2026-12-07",
+          "time": "11:20",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "completed",
+          "at": 1796618965185,
+          "scheduledAt": 1796613600000,
+          "recordedAt": 1796618965185,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480,
+          "confirmedAt": 1796618965185
+        },
+        "613b0be0-85c2-4723-aeee-5aceefc00781": {
+          "id": "613b0be0-85c2-4723-aeee-5aceefc00781",
+          "kind": "medication",
+          "date": "2026-12-03",
+          "time": "17:30",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "completed",
+          "at": 1796290215856,
+          "scheduledAt": 1796290200000,
+          "recordedAt": 1796290215856,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480,
+          "confirmedAt": 1796290215856
+        },
+        "f78b4b14-6e4e-4491-9a83-9e0fcd20d478": {
+          "id": "f78b4b14-6e4e-4491-9a83-9e0fcd20d478",
+          "kind": "medication",
+          "date": "2026-12-03",
+          "time": "17:30",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "reminded",
+          "at": 1796290200069,
+          "scheduledAt": 1796290200000,
+          "recordedAt": 1796290200069,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "0b9f3212-9075-418d-bb66-817faffbfefb": {
+          "id": "0b9f3212-9075-418d-bb66-817faffbfefb",
+          "kind": "medication",
+          "date": "2026-12-03",
+          "time": "01:10",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "completed",
+          "at": 1796289279187,
+          "scheduledAt": 1796289000000,
+          "recordedAt": 1796289279187,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480,
+          "confirmedAt": 1796289279187
+        },
+        "478d2ce9-c550-4daf-9af2-81debda7671b": {
+          "id": "478d2ce9-c550-4daf-9af2-81debda7671b",
+          "kind": "medication",
+          "date": "2026-12-03",
+          "time": "10:30",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "completed",
+          "at": 1796288986753,
+          "scheduledAt": 1796265000000,
+          "recordedAt": 1796288986753,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480,
+          "confirmedAt": 1796288986753
+        },
+        "595EE675-06AD-4428-A54D-65B91C0CE2BE": {
+          "id": "595EE675-06AD-4428-A54D-65B91C0CE2BE",
+          "kind": "medication",
+          "date": "2026-12-03",
+          "time": "12:05",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "completed",
+          "at": 1796270711598,
+          "scheduledAt": 1796270700000,
+          "recordedAt": 1796270711598,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480,
+          "confirmedAt": 1796270711598
+        },
+        "bfacf692-0743-4113-8603-5369fb60d1e8": {
+          "id": "bfacf692-0743-4113-8603-5369fb60d1e8",
+          "kind": "medication",
+          "date": "2026-12-03",
+          "time": "12:05",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "reminded",
+          "at": 1796270700077,
+          "scheduledAt": 1796270700000,
+          "recordedAt": 1796270700077,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "E179CF38-953C-4319-9A30-8265F986E2FC": {
+          "id": "E179CF38-953C-4319-9A30-8265F986E2FC",
+          "kind": "medication",
+          "date": "2026-12-03",
+          "time": "12:05",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "reminded",
+          "at": 1796270700000,
+          "scheduledAt": 1796270700000,
+          "recordedAt": 1796270700000,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "a18fd6f6-20c2-4d79-85b4-25c97d6c70b2": {
+          "id": "a18fd6f6-20c2-4d79-85b4-25c97d6c70b2",
+          "kind": "medication",
+          "date": "2026-12-02",
+          "time": "19:59",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "completed",
+          "at": 1796270365445,
+          "scheduledAt": 1796270340000,
+          "recordedAt": 1796270365445,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480,
+          "confirmedAt": 1796270365445
+        },
+        "2f7dba2f-3480-4ff4-b0f5-1e87f9684372": {
+          "id": "2f7dba2f-3480-4ff4-b0f5-1e87f9684372",
+          "kind": "medication",
+          "date": "2026-12-02",
+          "time": "19:59",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "reminded",
+          "at": 1796270340061,
+          "scheduledAt": 1796270340000,
+          "recordedAt": 1796270340061,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480
+        },
+        "4cb0bde9-5cfe-49e5-b46d-90c488dd975e": {
+          "id": "4cb0bde9-5cfe-49e5-b46d-90c488dd975e",
+          "kind": "medication",
+          "date": "2026-12-02",
+          "time": "19:58",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "completed",
+          "at": 1796270286786,
+          "scheduledAt": 1796270280000,
+          "recordedAt": 1796270286786,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480,
+          "confirmedAt": 1796270286786
+        },
+        "440ec19b-dd44-45ce-b8e8-59972ef4cf8c": {
+          "id": "440ec19b-dd44-45ce-b8e8-59972ef4cf8c",
+          "kind": "medication",
+          "date": "2026-12-02",
+          "time": "19:58",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "reminded",
+          "at": 1796270280070,
+          "scheduledAt": 1796270280000,
+          "recordedAt": 1796270280070,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480
+        },
+        "77de35e0-0e4d-4806-94fc-debee79b0488": {
+          "id": "77de35e0-0e4d-4806-94fc-debee79b0488",
+          "kind": "medication",
+          "date": "2026-12-02",
+          "time": "19:54",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "completed",
+          "at": 1796270052654,
+          "scheduledAt": 1796270040000,
+          "recordedAt": 1796270052654,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480,
+          "confirmedAt": 1796270052654
+        },
+        "f8578c54-6e60-4021-9539-1b8a4717a737": {
+          "id": "f8578c54-6e60-4021-9539-1b8a4717a737",
+          "kind": "medication",
+          "date": "2026-12-02",
+          "time": "19:54",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "reminded",
+          "at": 1796270040032,
+          "scheduledAt": 1796270040000,
+          "recordedAt": 1796270040032,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480
+        },
+        "B1BBDF47-0BDB-4AE3-A1BF-414922FEE946": {
+          "id": "B1BBDF47-0BDB-4AE3-A1BF-414922FEE946",
+          "kind": "medication",
+          "date": "2026-12-02",
+          "time": "19:48",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "reminded",
+          "at": 1796269680000,
+          "scheduledAt": 1796269680000,
+          "recordedAt": 1796269680000,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480
+        },
+        "55D530E8-8EE7-4E17-83E5-9405EF8A7894": {
+          "id": "55D530E8-8EE7-4E17-83E5-9405EF8A7894",
+          "kind": "medication",
+          "date": "2026-12-02",
+          "time": "19:47",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "completed",
+          "at": 1796269636258,
+          "scheduledAt": 1796269620000,
+          "recordedAt": 1796269636258,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480,
+          "confirmedAt": 1796269636258
+        },
+        "D67B2A24-8F8B-4910-B9A0-6935D81A7308": {
+          "id": "D67B2A24-8F8B-4910-B9A0-6935D81A7308",
+          "kind": "medication",
+          "date": "2026-12-02",
+          "time": "19:47",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "reminded",
+          "at": 1796269620000,
+          "scheduledAt": 1796269620000,
+          "recordedAt": 1796269620000,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480
+        },
+        "B6C10966-6191-4397-9465-49CAD2249404": {
+          "id": "B6C10966-6191-4397-9465-49CAD2249404",
+          "kind": "medication",
+          "date": "2026-12-03",
+          "time": "10:52",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "reminded",
+          "at": 1796266320000,
+          "scheduledAt": 1796266320000,
+          "recordedAt": 1796266320000,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "6933C75F-9A02-4A76-B494-DFC74EEC705F": {
+          "id": "6933C75F-9A02-4A76-B494-DFC74EEC705F",
+          "kind": "medication",
+          "date": "2026-12-03",
+          "time": "10:20",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "action": "reminded",
+          "at": 1796264400000,
+          "scheduledAt": 1796264400000,
+          "recordedAt": 1796264400000,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        }
+      }
+    },
+    "MedicationReminderChecks": {
+      "version": 1,
+      "records": {
+        "2026-12-02|19:47|med-1796263129115-1": {
+          "date": "2026-12-02",
+          "time": "19:47",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "at": 1796269620000,
+          "updatedAt": 1796269636258,
+          "completed": true,
+          "recordedAt": 1796269636258,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480,
+          "confirmedAt": 1796269636258
+        },
+        "2026-12-02|19:54|med-1796263129115-1": {
+          "date": "2026-12-02",
+          "time": "19:54",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "at": 1796270040000,
+          "updatedAt": 1796270052654,
+          "completed": true,
+          "recordedAt": 1796270052654,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480,
+          "confirmedAt": 1796270052654
+        },
+        "2026-12-02|19:58|med-1796263129115-1": {
+          "date": "2026-12-02",
+          "time": "19:58",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "at": 1796270280000,
+          "updatedAt": 1796270286786,
+          "completed": true,
+          "recordedAt": 1796270286786,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480,
+          "confirmedAt": 1796270286786
+        },
+        "2026-12-02|19:59|med-1796263129115-1": {
+          "date": "2026-12-02",
+          "time": "19:59",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "at": 1796270340000,
+          "updatedAt": 1796270365445,
+          "completed": true,
+          "recordedAt": 1796270365445,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480,
+          "confirmedAt": 1796270365445
+        },
+        "2026-12-03|12:05|med-1796263129115-1": {
+          "date": "2026-12-03",
+          "time": "12:05",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "at": 1796270700000,
+          "updatedAt": 1796270711598,
+          "completed": true,
+          "recordedAt": 1796270711598,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480,
+          "confirmedAt": 1796270711598
+        },
+        "2026-12-03|10:30|med-1796263129115-1": {
+          "date": "2026-12-03",
+          "time": "10:30",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "at": 1796265000000,
+          "updatedAt": 1796288986753,
+          "completed": true,
+          "recordedAt": 1796288986753,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480,
+          "confirmedAt": 1796288986753
+        },
+        "2026-12-03|01:10|med-1796263129115-1": {
+          "date": "2026-12-03",
+          "time": "01:10",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "at": 1796289000000,
+          "updatedAt": 1796289279187,
+          "completed": true,
+          "recordedAt": 1796289279187,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480,
+          "confirmedAt": 1796289279187
+        },
+        "2026-12-03|17:30|med-1796263129115-1": {
+          "date": "2026-12-03",
+          "time": "17:30",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "at": 1796290200000,
+          "updatedAt": 1796290215856,
+          "completed": true,
+          "recordedAt": 1796290215856,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480,
+          "confirmedAt": 1796290215856
+        },
+        "2026-12-07|11:20|med-1796263129115-1": {
+          "date": "2026-12-07",
+          "time": "11:20",
+          "itemIds": [
+            "med-1796263129115-1"
+          ],
+          "at": 1796613600000,
+          "updatedAt": 1796618965185,
+          "completed": true,
+          "recordedAt": 1796618965185,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480,
+          "confirmedAt": 1796618965185
+        }
+      }
+    },
+    "BloodPressureReminderHistory": {
+      "version": 1,
+      "records": {
+        "9A6F43BE-7693-490F-B7F7-27EED7073D16": {
+          "id": "9A6F43BE-7693-490F-B7F7-27EED7073D16",
+          "kind": "bp",
+          "date": "2026-12-07",
+          "time": "13:20",
+          "itemIds": [
+            "bp-med-1320"
+          ],
+          "action": "completed",
+          "at": 1796620985319,
+          "scheduledAt": 1796620800000,
+          "recordedAt": 1796620985319,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "595dc1a1-95fa-4ee4-b2f9-1530f05f8285": {
+          "id": "595dc1a1-95fa-4ee4-b2f9-1530f05f8285",
+          "kind": "bp",
+          "date": "2026-12-07",
+          "time": "13:20",
+          "itemIds": [
+            "bp-med-1320"
+          ],
+          "action": "reminded",
+          "at": 1796620800049,
+          "scheduledAt": 1796620800000,
+          "recordedAt": 1796620800049,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "FD504D55-6271-456C-9D67-46D2B7A967EF": {
+          "id": "FD504D55-6271-456C-9D67-46D2B7A967EF",
+          "kind": "bp",
+          "date": "2026-12-07",
+          "time": "13:20",
+          "itemIds": [
+            "bp-med-1320"
+          ],
+          "action": "reminded",
+          "at": 1796620800000,
+          "scheduledAt": 1796620800000,
+          "recordedAt": 1796620800000,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "c29eedcb-9ff4-41e2-abaf-36cf26a4ca5d": {
+          "id": "c29eedcb-9ff4-41e2-abaf-36cf26a4ca5d",
+          "kind": "bp",
+          "date": "2026-12-07",
+          "time": "10:50",
+          "itemIds": [
+            "bp-med-1050"
+          ],
+          "action": "completed",
+          "at": 1796618963445,
+          "scheduledAt": 1796611800000,
+          "recordedAt": 1796618963445,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "75f41fd2-adcd-4a20-821a-63f1401a6e22": {
+          "id": "75f41fd2-adcd-4a20-821a-63f1401a6e22",
+          "kind": "bp",
+          "date": "2026-12-03",
+          "time": "00:40",
+          "itemIds": [
+            "bp-med-0040"
+          ],
+          "action": "completed",
+          "at": 1796289278113,
+          "scheduledAt": 1796287200000,
+          "recordedAt": 1796289278113,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480
+        },
+        "67ce09dc-10b8-43d3-a5fd-2b3a17ddb827": {
+          "id": "67ce09dc-10b8-43d3-a5fd-2b3a17ddb827",
+          "kind": "bp",
+          "date": "2026-12-03",
+          "time": "10:00",
+          "itemIds": [
+            "bp-med-1000"
+          ],
+          "action": "completed",
+          "at": 1796288984219,
+          "scheduledAt": 1796263200000,
+          "recordedAt": 1796288984219,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "ce0075f7-49b4-4eaa-ac24-97497172526b": {
+          "id": "ce0075f7-49b4-4eaa-ac24-97497172526b",
+          "kind": "bp",
+          "date": "2026-12-03",
+          "time": "01:00",
+          "itemIds": [
+            "bp-med-0100"
+          ],
+          "action": "completed",
+          "at": 1796288878276,
+          "scheduledAt": 1796288400000,
+          "recordedAt": 1796288878276,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480
+        },
+        "34471d23-8384-4fda-9dea-edfa107695fe": {
+          "id": "34471d23-8384-4fda-9dea-edfa107695fe",
+          "kind": "bp",
+          "date": "2026-12-03",
+          "time": "17:00",
+          "itemIds": [
+            "bp-med-1700"
+          ],
+          "action": "completed",
+          "at": 1796288703240,
+          "scheduledAt": 1796288400000,
+          "recordedAt": 1796288703240,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "D15126AB-25E6-424C-9C67-D39BD0CE13B6": {
+          "id": "D15126AB-25E6-424C-9C67-D39BD0CE13B6",
+          "kind": "bp",
+          "date": "2026-12-03",
+          "time": "12:52",
+          "itemIds": [
+            "bp-med-1252"
+          ],
+          "action": "reminded",
+          "at": 1796273520000,
+          "scheduledAt": 1796273520000,
+          "recordedAt": 1796273520000,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "de0e98a6-0ec4-4d20-b1ac-7ef9766bdf59": {
+          "id": "de0e98a6-0ec4-4d20-b1ac-7ef9766bdf59",
+          "kind": "bp",
+          "date": "2026-12-03",
+          "time": "09:50",
+          "itemIds": [
+            "bp-med-0950"
+          ],
+          "action": "completed",
+          "at": 1796263180311,
+          "scheduledAt": 1796262600000,
+          "recordedAt": 1796263180311,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        }
+      }
+    },
+    "BloodPressureReminderChecks": {
+      "version": 1,
+      "records": {
+        "2026-12-03|09:50|bp-med-0950": {
+          "date": "2026-12-03",
+          "time": "09:50",
+          "itemIds": [
+            "bp-med-0950"
+          ],
+          "at": 1796262600000,
+          "updatedAt": 1796263180311,
+          "completed": true,
+          "recordedAt": 1796263180311,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "2026-12-03|17:00|bp-med-1700": {
+          "date": "2026-12-03",
+          "time": "17:00",
+          "itemIds": [
+            "bp-med-1700"
+          ],
+          "at": 1796288400000,
+          "updatedAt": 1796288703240,
+          "completed": true,
+          "recordedAt": 1796288703240,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "2026-12-03|01:00|bp-med-0100": {
+          "date": "2026-12-03",
+          "time": "01:00",
+          "itemIds": [
+            "bp-med-0100"
+          ],
+          "at": 1796288400000,
+          "updatedAt": 1796288878276,
+          "completed": true,
+          "recordedAt": 1796288878276,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480
+        },
+        "2026-12-03|10:00|bp-med-1000": {
+          "date": "2026-12-03",
+          "time": "10:00",
+          "itemIds": [
+            "bp-med-1000"
+          ],
+          "at": 1796263200000,
+          "updatedAt": 1796288984219,
+          "completed": true,
+          "recordedAt": 1796288984219,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "2026-12-03|00:40|bp-med-0040": {
+          "date": "2026-12-03",
+          "time": "00:40",
+          "itemIds": [
+            "bp-med-0040"
+          ],
+          "at": 1796287200000,
+          "updatedAt": 1796289278113,
+          "completed": true,
+          "recordedAt": 1796289278113,
+          "recordedTimeZone": "America/Los_Angeles",
+          "recordedOffsetMinutes": -480
+        },
+        "2026-12-07|10:50|bp-med-1050": {
+          "date": "2026-12-07",
+          "time": "10:50",
+          "itemIds": [
+            "bp-med-1050"
+          ],
+          "at": 1796611800000,
+          "updatedAt": 1796618963445,
+          "completed": true,
+          "recordedAt": 1796618963445,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        },
+        "2026-12-07|13:20|bp-med-1320": {
+          "date": "2026-12-07",
+          "time": "13:20",
+          "itemIds": [
+            "bp-med-1320"
+          ],
+          "at": 1796620800000,
+          "updatedAt": 1796620985319,
+          "completed": true,
+          "recordedAt": 1796620985319,
+          "recordedTimeZone": "Asia/Shanghai",
+          "recordedOffsetMinutes": 480
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "dateTime": "2026-12-03",
+      "deviceSn": "account",
+      "object": {
+        "details": [
+          {
+            "time": "17:07:41",
+            "timestamp": "1796288861",
+            "highPressure": 132.0,
+            "lowPressure": 72.0
+          },
+          {
+            "time": "17:04:56",
+            "timestamp": "1796288696",
+            "highPressure": 132.0,
+            "lowPressure": 72.0
+          },
+          {
+            "time": "09:59:37",
+            "timestamp": "1796263177",
+            "highPressure": 145.0,
+            "lowPressure": 83.0
+          }
+        ]
+      }
+    },
+    {
+      "dateTime": "2026-12-04",
+      "deviceSn": "account",
+      "object": {
+        "details": [
+          {
+            "time": "17:55:50",
+            "timestamp": "1796378150",
+            "highPressure": 132.0,
+            "lowPressure": 70.0
+          }
+        ]
+      }
+    },
+    {
+      "dateTime": "2026-12-05",
+      "deviceSn": "account",
+      "object": {
+        "details": [
+          {
+            "time": "01:02:56",
+            "timestamp": "1796403776",
+            "highPressure": 120.0,
+            "lowPressure": 86.0
+          },
+          {
+            "time": "01:01:34",
+            "timestamp": "1796403694",
+            "highPressure": 132.0,
+            "lowPressure": 80.0
+          }
+        ]
+      }
+    },
+    {
+      "dateTime": "2026-12-07",
+      "deviceSn": "account",
+      "object": {
+        "details": [
+          {
+            "time": "13:07:48",
+            "timestamp": "1796620068",
+            "highPressure": 132.0,
+            "lowPressure": 72.0
+          },
+          {
+            "time": "12:49:55",
+            "timestamp": "1796618995",
+            "highPressure": 132.0,
+            "lowPressure": 72.0
+          },
+          {
+            "time": "10:50:29",
+            "timestamp": "1796611829",
+            "highPressure": 142.0,
+            "lowPressure": 87.0
+          }
+        ]
+      }
+    }
+  ],
+  "queryAccountId": "account",
+  "displayTimezone": "Asia/Shanghai",
+  "now": 1796622745000
+}

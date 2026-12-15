@@ -509,7 +509,7 @@ test('App background starts common keepalive for Wi-Fi-only devices but no stale
       ensureRunningForAppTimers: () => invoked.push('ensure'), onAppHide: () => invoked.push('hide') }
   });
   const app = methods('App.vue', ['onHide'], h.context, '\t\t');
-  Object.assign(app, { stopInterval: noop, startInterval: noop, syncDeviceKeepAlive: () => invoked.push('stop') });
+  Object.assign(app, { stopNotificationPermissionWatch: noop, stopInterval: noop, startInterval: noop, syncDeviceKeepAlive: () => invoked.push('stop') });
   h.storage.set('BPW6devicemac', 'stale');
   app.onHide();
   assert.deepEqual(invoked, ['stop']);

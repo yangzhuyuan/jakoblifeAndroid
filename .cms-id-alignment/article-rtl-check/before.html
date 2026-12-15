@@ -1,0 +1,505 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0;font-family:sans-serif} uni-rich-text{display:block}
+.agreement-detail-page {
+	color: black;
+	min-height: 100vh;
+	background: #F7F7F7;
+}
+
+/* 文章标题样式 */
+.article-title {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	font-size: 20px;
+	font-weight: 500;
+	padding-top: 40px;
+	text-align: center;
+}
+
+/* 文章内容样式 */
+.article-content {
+	padding: 10px 20px 60px 20px;
+	line-height: 1.6;
+	font-size: 14px;
+}
+
+/* rich-text 内部样式优化 */
+.article-content img {
+	max-width: 100%;
+	height: auto;
+}
+
+.article-content p {
+	margin: 0 0 10px 0;
+}
+
+.article-content h1,
+.article-content h2,
+.article-content h3 {
+	margin: 15px 0 10px 0;
+}
+</style></head><body><div class="agreement-detail-page"><div class="article-title">اتفاقية مستخدم JakobLife</div><div class="article-content"><uni-rich-text><div id="content"></div></uni-rich-text></div></div><script>var startTag = /^<([-A-Za-z0-9_]+)((?:\s+[a-zA-Z_:][-a-zA-Z0-9_:.]*(?:\s*=\s*(?:(?:"[^"]*")|(?:'[^']*')|[^>\s]+))?)*)\s*(\/?)>/;
+var endTag = /^<\/([-A-Za-z0-9_]+)[^>]*>/;
+var attr = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?:\s*=\s*(?:(?:"((?:\\.|[^"])*)")|(?:'((?:\\.|[^'])*)')|([^>\s]+)))?/g; // Empty Elements - HTML 5
+
+var empty = makeMap('area,base,basefont,br,col,frame,hr,img,input,link,meta,param,embed,command,keygen,source,track,wbr'); // Block Elements - HTML 5
+// fixed by xxx 将 ins 标签从块级名单中移除
+
+var block = makeMap('a,address,article,applet,aside,audio,blockquote,button,canvas,center,dd,del,dir,div,dl,dt,fieldset,figcaption,figure,footer,form,frameset,h1,h2,h3,h4,h5,h6,header,hgroup,hr,iframe,isindex,li,map,menu,noframes,noscript,object,ol,output,p,pre,section,script,table,tbody,td,tfoot,th,thead,tr,ul,video'); // Inline Elements - HTML 5
+
+var inline = makeMap('abbr,acronym,applet,b,basefont,bdo,big,br,button,cite,code,del,dfn,em,font,i,iframe,img,input,ins,kbd,label,map,object,q,s,samp,script,select,small,span,strike,strong,sub,sup,textarea,tt,u,var'); // Elements that you can, intentionally, leave open
+// (and which close themselves)
+
+var closeSelf = makeMap('colgroup,dd,dt,li,options,p,td,tfoot,th,thead,tr'); // Attributes that have their values filled in disabled="disabled"
+
+var fillAttrs = makeMap('checked,compact,declare,defer,disabled,ismap,multiple,nohref,noresize,noshade,nowrap,readonly,selected'); // Special Elements (can contain anything)
+
+var special = makeMap('script,style');
+function HTMLParser(html, handler) {
+  var index;
+  var chars;
+  var match;
+  var stack = [];
+  var last = html;
+
+  stack.last = function () {
+    return this[this.length - 1];
+  };
+
+  while (html) {
+    chars = true; // Make sure we're not in a script or style element
+
+    if (!stack.last() || !special[stack.last()]) {
+      // Comment
+      if (html.indexOf('<!--') == 0) {
+        index = html.indexOf('-->');
+
+        if (index >= 0) {
+          if (handler.comment) {
+            handler.comment(html.substring(4, index));
+          }
+
+          html = html.substring(index + 3);
+          chars = false;
+        } // end tag
+
+      } else if (html.indexOf('</') == 0) {
+        match = html.match(endTag);
+
+        if (match) {
+          html = html.substring(match[0].length);
+          match[0].replace(endTag, parseEndTag);
+          chars = false;
+        } // start tag
+
+      } else if (html.indexOf('<') == 0) {
+        match = html.match(startTag);
+
+        if (match) {
+          html = html.substring(match[0].length);
+          match[0].replace(startTag, parseStartTag);
+          chars = false;
+        }
+      }
+
+      if (chars) {
+        index = html.indexOf('<');
+        var text = index < 0 ? html : html.substring(0, index);
+        html = index < 0 ? '' : html.substring(index);
+
+        if (handler.chars) {
+          handler.chars(text);
+        }
+      }
+    } else {
+      html = html.replace(new RegExp('([\\s\\S]*?)<\/' + stack.last() + '[^>]*>'), function (all, text) {
+        text = text.replace(/<!--([\s\S]*?)-->|<!\[CDATA\[([\s\S]*?)]]>/g, '$1$2');
+
+        if (handler.chars) {
+          handler.chars(text);
+        }
+
+        return '';
+      });
+      parseEndTag('', stack.last());
+    }
+
+    if (html == last) {
+      throw 'Parse Error: ' + html;
+    }
+
+    last = html;
+  } // Clean up any remaining tags
+
+
+  parseEndTag();
+
+  function parseStartTag(tag, tagName, rest, unary) {
+    tagName = tagName.toLowerCase();
+
+    if (block[tagName]) {
+      while (stack.last() && inline[stack.last()]) {
+        parseEndTag('', stack.last());
+      }
+    }
+
+    if (closeSelf[tagName] && stack.last() == tagName) {
+      parseEndTag('', tagName);
+    }
+
+    unary = empty[tagName] || !!unary;
+
+    if (!unary) {
+      stack.push(tagName);
+    }
+
+    if (handler.start) {
+      var attrs = [];
+      rest.replace(attr, function (match, name) {
+        var value = arguments[2] ? arguments[2] : arguments[3] ? arguments[3] : arguments[4] ? arguments[4] : fillAttrs[name] ? name : '';
+        attrs.push({
+          name: name,
+          value: value,
+          escaped: value.replace(/(^|[^\\])"/g, '$1\\\"') // "
+
+        });
+      });
+
+      if (handler.start) {
+        handler.start(tagName, attrs, unary);
+      }
+    }
+  }
+
+  function parseEndTag(tag, tagName) {
+    // If no tag name is provided, clean shop
+    if (!tagName) {
+      var pos = 0;
+    } // Find the closest opened tag of the same type
+    else {
+        for (var pos = stack.length - 1; pos >= 0; pos--) {
+          if (stack[pos] == tagName) {
+            break;
+          }
+        }
+      }
+
+    if (pos >= 0) {
+      // Close all the open elements, up the stack
+      for (var i = stack.length - 1; i >= pos; i--) {
+        if (handler.end) {
+          handler.end(stack[i]);
+        }
+      } // Remove the open elements from the stack
+
+
+      stack.length = pos;
+    }
+  }
+}
+;
+
+function makeMap(str) {
+  var obj = {};
+  var items = str.split(',');
+
+  for (var i = 0; i < items.length; i++) {
+    obj[items[i]] = true;
+  }
+
+  return obj;
+}
+
+
+var html_parser = {a: HTMLParser};
+function removeDOCTYPE(html) {
+  return html.replace(/<\?xml.*\?>\n/, '').replace(/<!doctype.*>\n/, '').replace(/<!DOCTYPE.*>\n/, '');
+}
+
+function parseAttrs(attrs) {
+  return attrs.reduce(function (pre, attr) {
+    var value = attr.value;
+    var name = attr.name;
+
+    if (value.match(/ /) && ['style', 'src'].indexOf(name) === -1) {
+      value = value.split(' ');
+    }
+
+    if (pre[name]) {
+      if (Array.isArray(pre[name])) {
+        pre[name].push(value);
+      } else {
+        pre[name] = [pre[name], value];
+      }
+    } else {
+      pre[name] = value;
+    }
+
+    return pre;
+  }, {});
+}
+
+function parseHtml(html) {
+  html = removeDOCTYPE(html);
+  var stacks = [];
+  var results = {
+    node: 'root',
+    children: []
+  };
+  Object(html_parser["a" /* default */])(html, {
+    start: function start(tag, attrs, unary) {
+      var node = {
+        name: tag
+      };
+
+      if (attrs.length !== 0) {
+        node.attrs = parseAttrs(attrs);
+      }
+
+      if (unary) {
+        var parent = stacks[0] || results;
+
+        if (!parent.children) {
+          parent.children = [];
+        }
+
+        parent.children.push(node);
+      } else {
+        stacks.unshift(node);
+      }
+    },
+    end: function end(tag) {
+      var node = stacks.shift();
+      if (node.name !== tag) console.error('invalid state: mismatch end tag');
+
+      if (stacks.length === 0) {
+        results.children.push(node);
+      } else {
+        var parent = stacks[0];
+
+        if (!parent.children) {
+          parent.children = [];
+        }
+
+        parent.children.push(node);
+      }
+    },
+    chars: function chars(text) {
+      var node = {
+        type: 'text',
+        text: text
+      };
+
+      if (stacks.length === 0) {
+        results.children.push(node);
+      } else {
+        var parent = stacks[0];
+
+        if (!parent.children) {
+          parent.children = [];
+        }
+
+        parent.children.push(node);
+      }
+    },
+    comment: function comment(text) {
+      var node = {
+        node: 'comment',
+        text: text
+      };
+      var parent = stacks[0];
+
+      if (parent) {
+        if (!parent.children) {
+          parent.children = [];
+        }
+
+        parent.children.push(node);
+      }
+    }
+  });
+  return results.children;
+}
+
+var shared = { g: (obj, key) => Object.prototype.hasOwnProperty.call(obj, key), i: obj => !!obj && Object.prototype.toString.call(obj) === "[object Object]" };
+var get_real_path = { a: value => value };
+var TAGS = {
+  a: '',
+  abbr: '',
+  address: '',
+  article: '',
+  aside: '',
+  b: '',
+  bdi: '',
+  bdo: ['dir'],
+  big: '',
+  blockquote: '',
+  br: '',
+  caption: '',
+  center: '',
+  cite: '',
+  code: '',
+  col: ['span', 'width'],
+  colgroup: ['span', 'width'],
+  dd: '',
+  del: '',
+  div: '',
+  dl: '',
+  dt: '',
+  em: '',
+  fieldset: '',
+  font: '',
+  footer: '',
+  h1: '',
+  h2: '',
+  h3: '',
+  h4: '',
+  h5: '',
+  h6: '',
+  header: '',
+  hr: '',
+  i: '',
+  img: ['alt', 'src', 'height', 'width'],
+  ins: '',
+  label: '',
+  legend: '',
+  li: '',
+  mark: '',
+  nav: '',
+  ol: ['start', 'type'],
+  p: '',
+  pre: '',
+  q: '',
+  rt: '',
+  ruby: '',
+  s: '',
+  section: '',
+  small: '',
+  span: '',
+  strong: '',
+  sub: '',
+  sup: '',
+  table: ['width'],
+  tbody: '',
+  td: ['colspan', 'height', 'rowspan', 'width'],
+  tfoot: '',
+  th: ['colspan', 'height', 'rowspan', 'width'],
+  thead: '',
+  tr: ['colspan', 'height', 'rowspan', 'width'],
+  tt: '',
+  u: '',
+  ul: ''
+};
+var CHARS = {
+  amp: '&',
+  gt: '>',
+  lt: '<',
+  nbsp: ' ',
+  quot: '"',
+  apos: "'"
+};
+
+function decodeEntities(htmlString) {
+  return htmlString.replace(/&(([a-zA-Z]+)|(#x{0,1}[\da-zA-Z]+));/gi, function (match, stage) {
+    if (Object(shared["g" /* hasOwn */])(CHARS, stage) && CHARS[stage]) {
+      return CHARS[stage];
+    }
+
+    if (/^#[0-9]{1,4}$/.test(stage)) {
+      return String.fromCharCode(stage.slice(1));
+    }
+
+    if (/^#x[0-9a-f]{1,4}$/i.test(stage)) {
+      return String.fromCharCode('0' + stage.slice(1));
+    }
+
+    var wrap = document.createElement('div');
+    wrap.innerHTML = match;
+    return wrap.innerText || wrap.textContent;
+  });
+}
+
+function normalizeValue(tagName, name, value) {
+  if (tagName === 'img' && name === 'src') return Object(get_real_path["a" /* default */])(value);
+  return value;
+}
+
+function parseNodes(nodes, parentNode, scopeId, triggerItemClick) {
+  nodes.forEach(function (node) {
+    if (!Object(shared["i" /* isPlainObject */])(node)) {
+      return;
+    }
+
+    if (!Object(shared["g" /* hasOwn */])(node, 'type') || node.type === 'node') {
+      if (!(typeof node.name === 'string' && node.name)) {
+        return;
+      }
+
+      var tagName = node.name.toLowerCase();
+
+      if (!Object(shared["g" /* hasOwn */])(TAGS, tagName)) {
+        return;
+      }
+
+      var elem = document.createElement(tagName);
+
+      if (!elem) {
+        return;
+      }
+
+      var attrs = node.attrs;
+      scopeId && elem.setAttribute(scopeId, '');
+
+      if (Object(shared["i" /* isPlainObject */])(attrs)) {
+        var tagAttrs = TAGS[tagName] || [];
+        Object.keys(attrs).forEach(function (name) {
+          var value = attrs[name];
+
+          switch (name) {
+            case 'class':
+              /* eslint-disable no-fallthrough */
+              Array.isArray(value) && (value = value.join(' '));
+
+            case 'style':
+              elem.setAttribute(name, value);
+              break;
+
+            default:
+              if (tagAttrs.indexOf(name) !== -1) {
+                elem.setAttribute(name, normalizeValue(tagName, name, value));
+              }
+
+          }
+        });
+      }
+
+      processClickEvent(node, elem, triggerItemClick);
+      var children = node.children;
+
+      if (Array.isArray(children) && children.length) {
+        parseNodes(node.children, elem, scopeId, triggerItemClick);
+      }
+
+      parentNode.appendChild(elem);
+    } else {
+      if (node.type === 'text' && typeof node.text === 'string' && node.text !== '') {
+        parentNode.appendChild(document.createTextNode(decodeEntities(node.text)));
+      }
+    }
+  });
+  return parentNode;
+}
+
+function processClickEvent(node, elem, triggerItemClick) {
+  if (['a', 'img'].includes(node.name) && triggerItemClick) {
+    elem.setAttribute('onClick', 'return false;');
+    elem.addEventListener('click', function (e) {
+      triggerItemClick(e, {
+        node: node
+      });
+      e.stopPropagation();
+    }, true);
+  }
+}
+
+parseNodes(parseHtml("<p class=\"ql-align-right ql-direction-rtl\">مرحبًا بك في الخدمات التي تقدمها شركة جيانبو للإلكترونيات الدقيقة (نانجينغ) المحدودة (剑博微电子（南京）有限公司؛ ويشار إليها فيما يلي باسم «الشركة»).</p><p class=\"ql-align-right ql-direction-rtl\">بالإضافة إلى استخدام هذا التطبيق، يمكن للمستخدمين طلب مشورة الطبيب قبل اتخاذ أي قرار طبي.</p><p class=\"ql-align-right ql-direction-rtl\">يرجى قراءة هذه الاتفاقية كاملة بعناية وفهم أحكامها قبل قبولها، وخاصة الأحكام التي تحد المسؤولية أو تعفي منها، والتي سيُلفت الانتباه إليها بخط عريض أو بطريقة بارزة أخرى. إذا كانت لديك أسئلة، فتواصل مع القسم المعني في الشركة. لا يحق لك استخدام الخدمة ما لم تقرأ وتقبل جميع أحكام هذه الاتفاقية والاتفاقيات والقواعد ذات الصلة. باختيار «الموافقة على الاتفاقية والإرسال» — وفق الصياغة الواردة في صفحة التسجيل — وإكمال التسجيل، أو باستخدام الخدمة بأي طريقة، يُعد أنك قرأت تلك الاتفاقيات والقواعد ووافقت على الالتزام بها.</p><p class=\"ql-align-right ql-direction-rtl\">إذا خالفت هذه الاتفاقية، يحق للشركة، وفقًا لطبيعة المخالفة وفي أي وقت وبصورة منفردة، تقييد الخدمات المقدمة لك أو تعليقها أو إنهاؤها، ومطالبتك بتحمل المسؤولية ذات الصلة.</p><p class=\"ql-align-right ql-direction-rtl\">تُبرم اتفاقية الخدمة هذه («الاتفاقية») بينك وبين الشركة، وتشمل، دون حصر، سياسة خصوصية الشركة. ستُعلن التغييرات برسائل داخل البرنامج المرخص دون إخطار منفصل. تدخل الاتفاقيات والقواعد المعدلة حيز النفاذ تلقائيًا عند نشرها وتصبح جزءًا من الاتفاقية دون طلب موافقتك مجددًا. إذا لم توافق على التغييرات، فتوقف فورًا عن استخدام خدمات الشركة. ويُعد استمرارك في الاستخدام عدم اعتراض على القواعد المعدلة وموافقة على الالتزام بها.</p><p class=\"ql-align-right ql-direction-rtl\"><br></p><h2 class=\"ql-align-right ql-direction-rtl\">أولًا: التعريفات</h2><p class=\"ql-align-right ql-direction-rtl\">1.1. البرنامج المرخص: النظام البرمجي الذي توفره الشركة لتنزيله وتثبيته واستخدامه على الأجهزة المحمولة ذات أنظمة التشغيل المحددة.</p><p class=\"ql-align-right ql-direction-rtl\">1.2. الخدمة: الخدمات التي تقدمها الشركة وموردوها، والتي يمكنك استخدامها على الأجهزة المحمولة من خلال البرنامج المرخص.</p><p class=\"ql-align-right ql-direction-rtl\"><br></p><h2 class=\"ql-align-right ql-direction-rtl\">ثانيًا: الخدمات</h2><p class=\"ql-align-right ql-direction-rtl\">2.1. تقدم الشركة وموردوها خدمات إدارة أجهزة الحياة الذكية. يمكنك من خلال الشركة التحكم في الأجهزة الذكية المتصلة بالمنصة السحابية لمورديها وتحقيق الترابط بين الأجهزة. وتشمل الخدمات إدارة الأجهزة الذكية وترابط السيناريوهات وتقارير التحليل. قد تُحسَّن هذه الوظائف أو تُعدَّل تبعًا لتغير احتياجاتك أو للتقدير المنفرد لمقدم الخدمة، وقد تتوقف مؤقتًا بسبب أعمال الصيانة الدورية أو غير الدورية.</p><p class=\"ql-align-right ql-direction-rtl\"><br></p><h2 class=\"ql-align-right ql-direction-rtl\">ثالثًا: نطاق الخدمة</h2><p class=\"ql-align-right ql-direction-rtl\">3.1. تمنحك الشركة حق استخدام البرنامج المرخص وفقًا لهذه الاتفاقية.</p><p class=\"ql-align-right ql-direction-rtl\">3.2. لا يجوز لك ترخيص البرنامج المرخص أو بيعه أو تأجيره أو نقله أو توزيعه أو استخدامه لأي غرض تجاري آخر.</p><p class=\"ql-align-right ql-direction-rtl\">3.3. بسبب قيود توافق المنصات والأجهزة، لا يجوز استخدام البرنامج إلا على الأنظمة والأجهزة المصرح بها. وقد يؤدي تثبيته على أجهزة أخرى إلى الإضرار بوظائف أجهزتك أو برامجك.</p><p class=\"ql-align-right ql-direction-rtl\">3.4. البرنامج المرخص مخصص للأغراض غير التجارية فقط، ولا يجوز تثبيته أو استخدامه أو تشغيله لأغراض التشغيل التجاري.</p><p class=\"ql-align-right ql-direction-rtl\">3.5. قد تغيّر الشركة وموردوها البرنامج ووظائفه أو تحدّثها أو تنقلها من وقت لآخر، وقد تضيف وظائف أو خدمات جديدة. إذا لم تخضع هذه الوظائف أو الخدمات لاتفاقية مستقلة، فيمكنك الحصول على الترخيص الخاص بها بموجب هذه الاتفاقية.</p><p class=\"ql-align-right ql-direction-rtl\">3.6. أنت مسؤول عن دقة البيانات التي تدخلها وموثوقيتها واكتمالها ومشروعيتها، وعن مشروعية طريقة الحصول عليها. ويجب عليك إجراء نسخ احتياطي دوري للبيانات والمواد، وتتحمل كامل مخاطر تلفها أو فقدانها.</p><p class=\"ql-align-right ql-direction-rtl\">3.7. يجب حماية حسابك وكلمة مرورك بصورة مناسبة. إذا اكتشفت خطرًا أمنيًا، بما في ذلك انكشاف كلمة المرور، فأبلغ الشركة فورًا لمساعدتك في اتخاذ التدابير اللازمة. وإلا فإنك تتحمل المسؤولية الكاملة عن جميع التصرفات التي تتم باستخدام حسابك.</p><p class=\"ql-align-right ql-direction-rtl\"><br></p><h2 class=\"ql-align-right ql-direction-rtl\">رابعًا: الجهات الخارجية</h2><p class=\"ql-align-right ql-direction-rtl\">4.1. تدرك أن بعض خدمات الشركة ومورديها قد تعتمد على برامج أو خدمات تقدمها جهات خارجية، وأنها مخصصة لتسهيل استخدامك ومقدمة بموجب ترخيص قانوني من تلك الجهات.</p><p class=\"ql-align-right ql-direction-rtl\">4.2. يتضمن المنتج بعض المعلومات والخدمات الخاصة بجهات خارجية، ولا تتحكم الشركة وموردوها فيها.</p><p class=\"ql-align-right ql-direction-rtl\">4.3. لا تضمن الشركة وموردوها أن يظل البرنامج يستخدم هذه الخدمات أو يتضمنها بصورة دائمة، أو أن يستمر مستقبلًا في استخدام برامج أو خدمات من الجهة نفسها. وقد تستخدم خدمات مماثلة من جهات أخرى، ويطبق هذا البند على البرامج والخدمات ذات الصلة بمجرد تفعيلها.</p><p class=\"ql-align-right ql-direction-rtl\"><br></p><h2 class=\"ql-align-right ql-direction-rtl\">خامسًا: قواعد استخدام الخدمة</h2><p class=\"ql-align-right ql-direction-rtl\">5.1. يجب استخدام البرنامج بصورة سليمة. وتُعد الأفعال التالية مخالفة: 1) نشر أو مشاركة فيروسات أو ديدان حاسوبية أو تعليمات برمجية خبيثة أو برامج تتعمد إتلاف أنظمة الحاسوب أو بياناته أو تغييرها؛ 2) جمع معلومات المستخدمين الآخرين أو بياناتهم دون تصريح، مثل عناوين البريد الإلكتروني؛ 3) إساءة استخدام المنتج آليًا بما يحمّل الخوادم عبئًا زائدًا أو يعطل خوادم الموقع واتصالات الشبكة أو يضر بها؛ 4) محاولة الوصول دون تصريح إلى بيانات خوادم المنتج أو بيانات الاتصالات؛ 5) التدخل في استخدام المستخدمين الآخرين للمنتج أو تعطيله.</p><p class=\"ql-align-right ql-direction-rtl\">5.2. تفهم وتوافق على ما يلي: 1) تحدد الشركة ما إذا كان يُشتبه في مخالفتك لهذه القواعد، ولها تعليق ترخيصك أو إنهاؤه أو اتخاذ قيود أخرى بموجب الاتفاقية؛ 2) تحذف الشركة مباشرة المعلومات التي تنشرها باستخدام البرنامج إذا اشتبهت في عدم قانونيتها أو انتهاكها لحقوق الآخرين أو مخالفتها للاتفاقية؛ 3) إذا أضرت مخالفتك بجهة خارجية، فعليك تحمل المسؤولية القانونية بصورة مستقلة وباسمك، وضمان عدم تكبد الشركة خسائر أو نفقات إضافية، وإلا جاز لها الرجوع عليك للتعويض؛ 4) إذا أدى انتهاكك للقانون أو الاتفاقية إلى خسائر للشركة أو مورديها، فعليك تعويض الخسائر و/أو النفقات الناتجة.</p><p class=\"ql-align-right ql-direction-rtl\"><br></p><h2 class=\"ql-align-right ql-direction-rtl\">سادسًا: قواعد المحتوى</h2><p class=\"ql-align-right ql-direction-rtl\">6.1. تتعهد بعدم استخدام الخدمات في أي نشاط غير قانوني أو غير ملائم، بما في ذلك الأفعال التالية:</p><p class=\"ql-align-right ql-direction-rtl\">6.1.1. رفع معلومات أو إرسالها أو مشاركتها إذا كانت: 1) تعارض المبادئ الأساسية للدستور؛ 2) تهدد الأمن الوطني أو تكشف أسرار الدولة أو تقوض سلطة الدولة أو وحدتها؛ 3) تضر بشرف الدولة أو مصالحها؛ 4) تحرض على الكراهية أو التمييز العرقي أو تضر بالوحدة بين المجموعات العرقية؛ 5) تقوض سياسة الدولة الدينية أو تروج للطوائف المنحرفة والخرافات الإقطاعية؛ 6) تنشر الشائعات أو تعطل النظام الاجتماعي أو تضر بالاستقرار الاجتماعي؛ 7) تنشر الفحش أو الإباحية أو القمار أو العنف أو القتل أو الإرهاب أو تحرض على الجرائم؛ 8) تهين الآخرين أو تشهر بهم أو تنتهك حقوقهم المشروعة؛ 9) تتضمن محتوى كاذبًا أو احتياليًا أو ضارًا أو قسريًا أو منتهكًا للخصوصية أو مضايقًا أو مؤذيًا أو تشهيريًا أو بذيئًا أو فاحشًا أو مسيئًا أخلاقيًا على نحو آخر؛ 10) تتضمن أي محتوى آخر تقيده أو تحظره القوانين أو اللوائح أو الأنظمة أو القواعد الملزمة قانونًا.</p><p class=\"ql-align-right ql-direction-rtl\"><br></p><h2 class=\"ql-align-right ql-direction-rtl\">سابعًا: سياسة الخصوصية والبيانات</h2><p class=\"ql-align-right ql-direction-rtl\">7.1. حماية معلوماتك الشخصية مهمة للشركة. وقد وضعت سياسة خصوصية تتضمن إفصاحات مهمة عن ملكية حقوق الملكية الفكرية وحمايتها، وجمع معلوماتك واستخدامها ومشاركتها وتخزينها وحمايتها. ونوصيك بقراءة سياسة خصوصية الشركة كاملة.</p><p class=\"ql-align-right ql-direction-rtl\"><br></p><h2 class=\"ql-align-right ql-direction-rtl\">ثامنًا: الإعفاء من المسؤولية</h2><p class=\"ql-align-right ql-direction-rtl\">8.1. ما لم تنص القوانين واللوائح صراحة على خلاف ذلك، ستبذل الشركة أقصى جهودها لضمان أمن البرنامج والتقنيات والمعلومات المرتبطة به وفعاليتها ودقتها وموثوقيتها، ولكنها لا تستطيع ضمان ذلك بسبب حدود التكنولوجيا الحالية.</p><p class=\"ql-align-right ql-direction-rtl\">8.2. لا تستطيع الشركة تحمل المسؤولية عن خسائرك المباشرة أو غير المباشرة الناتجة عن القوة القاهرة أو أسباب ترجع إلى جهات خارجية.</p><p class=\"ql-align-right ql-direction-rtl\">8.3. تتحمل بنفسك الإصابات الشخصية والأضرار العرضية أو غير المباشرة الناشئة عن أو المرتبطة بما يلي: 1) استخدام جهات خارجية للبرنامج دون تصريح أو تغيير بياناتك؛ 2) النفقات والخسائر الناجمة عن الأنشطة التي تنفذها بالبرنامج؛ 3) فهمك الخاطئ للبرنامج؛ 4) الخسائر الأخرى المتعلقة بالبرنامج التي لا تعود إلى الشركة.</p><p class=\"ql-align-right ql-direction-rtl\">8.4. أي برنامج مشتق لم تطوره الشركة أو لم يُطوَّر بإذن منها ويُنشر رسميًا يُعد غير قانوني. وقد يسبب تنزيله أو تثبيته أو استخدامه مخاطر غير متوقعة. ولا تتحمل الشركة المسؤوليات القانونية أو النزاعات الناتجة عنه، ولها تعليق ترخيص الاستخدام أو إنهاؤه و/أو تعليق سائر الخدمات أو إنهاؤها.</p><p class=\"ql-align-right ql-direction-rtl\">8.5. تعلم أن استخدام المنصة السحابية لموردي الشركة يتضمن خدمات الإنترنت التي قد تتأثر بعوامل عدم الاستقرار. وقد تُعلَّق الخدمة أو تنقطع أو تتأخر أو يُقيَّد استخدامها أو يتعذر استخدامها بسبب العيوب الكامنة في الإنترنت والاتصالات الإلكترونية أو أحداث لا تخضع للتحكم المعقول لأي طرف، بما فيها الحرائق والفيضانات والهجمات الإرهابية والأوبئة والكوارث الطبيعية وأعمال الشغب وفيروسات الأجهزة والهجمات الإلكترونية وأعطال الشبكة والأجهزة. وتتحمل هذه المخاطر صراحة وتوافق على عدم مسؤولية الشركة إذا أثرت هذه الأحداث في التشغيل الطبيعي للخدمة.</p><p class=\"ql-align-right ql-direction-rtl\"><br></p><h2 class=\"ql-align-right ql-direction-rtl\">تاسعًا: إنهاء الاتفاقية والمسؤولية عن الإخلال</h2><p class=\"ql-align-right ql-direction-rtl\">9.1. يجب استخدام البرنامج في حدود الترخيص، واحترام حقوق الملكية الفكرية للبرنامج ومحتوياته، واتباع قواعد الاستخدام والوفاء بالتزامات الاتفاقية. وإذا ارتكبت مخالفة جسيمة، فستنهي الشركة ترخيصك وتطالبك بتحمل المسؤولية ذات الصلة.</p><p class=\"ql-align-right ql-direction-rtl\">9.2. يعتمد استخدامك للبرنامج على الخدمات الداعمة التي تقدمها الشركة وموردوها. وقد تؤدي مخالفة شروطهم أو اتفاقياتهم أو قواعدهم أو إشعاراتهم إلى تعذر الاستخدام الطبيعي. وللشركة إنهاء الترخيص أو فرض القيود المنصوص عليها في الاتفاقية على ترخيصك وعلى الحقوق الأخرى التي تتحكم فيها، بما في ذلك تعليق الترخيص أو إنهاؤه.</p><p class=\"ql-align-right ql-direction-rtl\">9.3. إذا خالفت هذه الاتفاقية أو أي اتفاقية أخرى مع الشركة، فلها ولمورديها تقييد حقوقك، بما يشمل تعليق بعض الخدمات أو كلها أو إنهاءها، والإعلان قانونًا عن مخالفتك على المواقع التي يديرونها أو يتحكمون فيها فعليًا.</p><p class=\"ql-align-right ql-direction-rtl\">9.4. تحصل على البرنامج بتنزيله من منصة تنزيل، وعليك الالتزام بشروط وقيود منصة التنزيل ومنصة النظام والشركة المصنعة للجهاز. وإذا أكدت هذه الجهات الخارجية مخالفتك وطلبت من الشركة أو مورديها اتخاذ إجراء، فقد تنهي الشركة ترخيصك بناءً على طلب الجهة الخارجية.</p><p class=\"ql-align-right ql-direction-rtl\">9.5. عند انتهاء الترخيص، يجب التوقف عن استخدام البرنامج وإتلاف جميع نسخه.</p><p class=\"ql-align-right ql-direction-rtl\">9.6. إذا تسببت مخالفتك لشروط الاتفاقية في خسائر للشركة أو مورديها أو المستخدمين الآخرين، فعليك تحمل كامل مسؤولية التعويض.</p><p class=\"ql-align-right ql-direction-rtl\"><br></p><h2 class=\"ql-align-right ql-direction-rtl\">سياسة الاحتفاظ بالبيانات</h2><p class=\"ql-align-right ql-direction-rtl\"><strong>بيانات الحساب:</strong> تُحفظ طوال وجود الحساب وتُحذف نهائيًا خلال <strong>30 يومًا</strong> بعد حذفه.</p><p class=\"ql-align-right ql-direction-rtl\"><strong>بيانات الأمن والاحتيال:</strong> تُحفظ لمدة <strong>12 شهرًا</strong>، بما في ذلك عناوين IP ومعرّفات الأجهزة.</p><p class=\"ql-align-right ql-direction-rtl\"><strong>بيانات الامتثال القانوني:</strong> تُحفظ سجلات المعاملات لمدة <strong>7 سنوات</strong> وفق متطلبات اللوائح الضريبية.</p><p class=\"ql-align-right ql-direction-rtl\"><strong>البيانات المجهّلة:</strong> يمكن الاحتفاظ بالإحصاءات المنزوعة المعرّفات إلى أجل غير مسمى.</p><p class=\"ql-align-right ql-direction-rtl\"><br></p><h2 class=\"ql-align-right ql-direction-rtl\">حق حذف البيانات</h2><p class=\"ql-align-right ql-direction-rtl\"><strong>الحذف داخل التطبيق:</strong> المزيد ← مركز الأمان ← حذف الحساب.</p><p class=\"ql-align-right ql-direction-rtl\"><strong>مدة تنفيذ الحذف:</strong> يكتمل الحذف خلال <strong>30 يومًا</strong> من تقديم الطلب.</p><p class=\"ql-align-right ql-direction-rtl\"><br></p><h2 class=\"ql-align-right ql-direction-rtl\">عاشرًا: القانون الواجب التطبيق وقابلية الفصل</h2><p class=\"ql-align-right ql-direction-rtl\">10.1. تخضع صلاحية الاتفاقية وتفسيرها وتعديلها وتنفيذها وتسوية النزاعات بشأنها لقوانين جمهورية الصين الشعبية. وعند غياب النصوص القانونية ذات الصلة، يُرجع إلى الأعراف التجارية الدولية العامة و/أو أعراف القطاع.</p><p class=\"ql-align-right ql-direction-rtl\">10.2. يمكن تسوية النزاعات الناشئة عن الاتفاقية أو المرتبطة بها بالتفاوض الودي مع الشركة، أو عرضها على المحكمة الشعبية المختصة في مكان إبرام الاتفاقية.</p><p class=\"ql-align-right ql-direction-rtl\">10.3. إذا قضت محكمة شعبية مختصة ببطلان بند، فلا يؤثر ذلك في صلاحية البنود الأخرى أو أي جزء منها، ويجب عليك وعلى الشركة مواصلة تنفيذها بحسن نية.</p><p class=\"ql-align-right ql-direction-rtl\">10.4. مكان إبرام الاتفاقية هو الطابق السابع، المبنى 5A، قاعدة صناعة البرمجيات، طريق هايتيان الأول (海天一路)، حي نانشان، شنتشن، مقاطعة غوانغدونغ، الصين.</p><p><br></p>"), document.getElementById("content"), "", false);</script></body></html>

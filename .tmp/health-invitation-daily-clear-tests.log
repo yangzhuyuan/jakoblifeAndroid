@@ -1,0 +1,36 @@
+✔ literal translation keys used by app pages/components exist in both added languages (60.2884ms)
+✔ system language variants map to all four supported dictionaries (0.4611ms)
+✔ ar covers every existing key and preserves interpolation arguments (4.2982ms)
+✔ ar has both packaged banners and framework registration (2.656ms)
+✔ es covers every existing key and preserves interpolation arguments (2.7592ms)
+✔ es has both packaged banners and framework registration (2.5852ms)
+✔ Chinese and English keep the original banner paths (0.279ms)
+✔ Arabic direction preserves root handlers/styles and restores cached roots for other languages (0.3177ms)
+✔ standalone charts/components keep their existing renderer (0.1489ms)
+✔ legacy bilingual branches keep their exact supplied text (0.2627ms)
+✔ clear hides only the cleared invitations for today without accepting or rejecting them (7.3311ms)
+✔ pending invitations reappear at local midnight: Asia/Shanghai 2026-12-11 (1.3585ms)
+✔ pending invitations reappear at local midnight: America/Los_Angeles 2026-12-11 (1.0694ms)
+✔ pending invitations reappear at local midnight: Asia/Shanghai 2026-12-31 (2.0062ms)
+✔ pending invitations reappear at local midnight: Asia/Shanghai 2028-2-29 (2.0258ms)
+✔ pending invitations reappear at local midnight: America/New_York 2026-3-8 (1.5146ms)
+✔ pending invitations reappear at local midnight: America/New_York 2026-11-1 (0.974ms)
+✔ repeated clears accumulate for today and can be applied again tomorrow (1.7135ms)
+✔ new invitations stay visible and removed server invitations are not restored tomorrow (1.4853ms)
+✔ daily hiding stays isolated by account and environment (1.6971ms)
+✔ old records without a clear date do not continue hiding invitations for seven days (1.0263ms)
+✔ message-page refresh restores the list and message count on the next day (1.9596ms)
+✔ opening an invitation loads its metrics without submitting any response (3.564ms)
+✔ accept sends the complete invitation metrics and ignores any old selection state (1.6025ms)
+✔ reject sends no metrics and returns to the message list (0.9856ms)
+✔ rapid actions submit once; a failed response can be retried with the full metrics (1.8092ms)
+✔ expired, handled, invalid and other-account invitations cannot submit responses (5.9793ms)
+✔ recipient view has no metric selection controls and uses the requested copy (0.463ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 181.3615

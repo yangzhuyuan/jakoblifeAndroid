@@ -1,0 +1,278 @@
+TAP version 13
+# Subtest: BP confirmations are deduplicated, undo-aware and never create BP readings or medication pairs
+ok 1 - BP confirmations are deduplicated, undo-aware and never create BP readings or medication pairs
+  ---
+  duration_ms: 3.4901
+  type: 'test'
+  ...
+# Subtest: existing valid pairs and source requirements do not change when BP reminder confirmations are supplied
+ok 2 - existing valid pairs and source requirements do not change when BP reminder confirmations are supplied
+  ---
+  duration_ms: 2.1644
+  type: 'test'
+  ...
+# Subtest: 1-day report counts same-time medication and BP confirmations once despite separate clicks
+not ok 3 - 1-day report counts same-time medication and BP confirmations once despite separate clicks
+  ---
+  duration_ms: 1.1695
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-observation-assessment.test.cjs:46:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    5 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 5
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-observation-assessment.test.cjs:53:9)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 3-day report counts same-time medication and BP confirmations once despite separate clicks
+not ok 4 - 3-day report counts same-time medication and BP confirmations once despite separate clicks
+  ---
+  duration_ms: 0.7867
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-observation-assessment.test.cjs:46:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    5 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 5
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-observation-assessment.test.cjs:53:9)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 7-day report counts same-time medication and BP confirmations once despite separate clicks
+not ok 5 - 7-day report counts same-time medication and BP confirmations once despite separate clicks
+  ---
+  duration_ms: 0.9974
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-observation-assessment.test.cjs:46:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    5 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 5
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-observation-assessment.test.cjs:53:9)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: medication counts retain distinct dates/times, normalize equivalent clocks and respect per-item undo
+not ok 6 - medication counts retain distinct dates/times, normalize equivalent clocks and respect per-item undo
+  ---
+  duration_ms: 0.3078
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-observation-assessment.test.cjs:65:41'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    4 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 4
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-observation-assessment.test.cjs:77:9)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: bp counts retain distinct dates/times, normalize equivalent clocks and respect per-item undo
+not ok 7 - bp counts retain distinct dates/times, normalize equivalent clocks and respect per-item undo
+  ---
+  duration_ms: 0.1842
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\medication-observation-assessment.test.cjs:65:41'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    4 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 4
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-observation-assessment.test.cjs:77:9)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: confirmation-only report and daily detail acknowledge BP completion without claiming numeric data
+ok 8 - confirmation-only report and daily detail acknowledge BP completion without claiming numeric data
+  ---
+  duration_ms: 12.8303
+  type: 'test'
+  ...
+# Subtest: V2 prioritizes a confirmed doctor target and otherwise uses the document reference range
+ok 9 - V2 prioritizes a confirmed doctor target and otherwise uses the document reference range
+  ---
+  duration_ms: 0.1607
+  type: 'test'
+  ...
+# Subtest: decrease is pre minus post with exact thresholds and opposite-direction handling
+ok 10 - decrease is pre minus post with exact thresholds and opposite-direction handling
+  ---
+  duration_ms: 0.3293
+  type: 'test'
+  ...
+# Subtest: daily matrix covers all ten specified cases without inventing scores
+ok 11 - daily matrix covers all ten specified cases without inventing scores
+  ---
+  duration_ms: 0.2388
+  type: 'test'
+  ...
+# Subtest: V2 seven-day example is computed from actual fixtures: 151/94, 133/83, 18/11, 4/7
+ok 12 - V2 seven-day example is computed from actual fixtures: 151/94, 133/83, 18/11, 4/7
+  ---
+  duration_ms: 0.786
+  type: 'test'
+  ...
+# Subtest: 3- and 7-day 80%/50%/60% boundaries use the actual denominator
+ok 13 - 3- and 7-day 80%/50%/60% boundaries use the actual denominator
+  ---
+  duration_ms: 0.7312
+  type: 'test'
+  ...
+# Subtest: stable control, absent response, persistent rise and direction changes have separate conclusions
+ok 14 - stable control, absent response, persistent rise and direction changes have separate conclusions
+  ---
+  duration_ms: 0.2163
+  type: 'test'
+  ...
+# Subtest: risk priority overrides good average values and repeated low BP is counted by day
+ok 15 - risk priority overrides good average values and repeated low BP is counted by day
+  ---
+  duration_ms: 0.6696
+  type: 'test'
+  ...
+# Subtest: days without measurements are missing and excluded from rates, and one day is not called a multiday trend
+ok 16 - days without measurements are missing and excluded from rates, and one day is not called a multiday trend
+  ---
+  duration_ms: 0.5374
+  type: 'test'
+  ...
+# Subtest: unknown dose time, source, regimen or medication status cannot fabricate valid assessment days
+ok 17 - unknown dose time, source, regimen or medication status cannot fabricate valid assessment days
+  ---
+  duration_ms: 11.9023
+  type: 'test'
+  ...
+# Subtest: AI and separate devices are not pooled; invalid and out-of-window readings do not affect statistics
+ok 18 - AI and separate devices are not pooled; invalid and out-of-window readings do not affect statistics
+  ---
+  duration_ms: 9.3652
+  type: 'test'
+  ...
+# Subtest: an unpaired measurement day has a daily summary while only paired days contribute to medication metrics
+ok 19 - an unpaired measurement day has a daily summary while only paired days contribute to medication metrics
+  ---
+  duration_ms: 0.4579
+  type: 'test'
+  ...
+# Subtest: measurements before a real regimen change are excluded from the current medication report
+ok 20 - measurements before a real regimen change are excluded from the current medication report
+  ---
+  duration_ms: 0.3061
+  type: 'test'
+  ...
+# Subtest: assessment component distinguishes measured days, missing days and paired days in its existing report
+ok 21 - assessment component distinguishes measured days, missing days and paired days in its existing report
+  ---
+  duration_ms: 6.8558
+  type: 'test'
+  ...
+# Subtest: calendar labels follow translated weekdays and device wording never upgrades unknown or AI sources
+ok 22 - calendar labels follow translated weekdays and device wording never upgrades unknown or AI sources
+  ---
+  duration_ms: 8.6391
+  type: 'test'
+  ...
+# Subtest: unconfirmed observations are excluded without comparing daily means
+ok 23 - unconfirmed observations are excluded without comparing daily means
+  ---
+  duration_ms: 0.2559
+  type: 'test'
+  ...
+# Subtest: unpaired readings never produce a rise, drop, stability or inconsistency comparison
+ok 24 - unpaired readings never produce a rise, drop, stability or inconsistency comparison
+  ---
+  duration_ms: 0.2833
+  type: 'test'
+  ...
+# Subtest: a single reading, simultaneous values, invalid quality and separate sources do not fabricate record changes
+ok 25 - a single reading, simultaneous values, invalid quality and separate sources do not fabricate record changes
+  ---
+  duration_ms: 0.3096
+  type: 'test'
+  ...
+# Subtest: daily results use document 1; an incomplete multiday report does not substitute a single-day verdict
+ok 26 - daily results use document 1; an incomplete multiday report does not substitute a single-day verdict
+  ---
+  duration_ms: 6.7561
+  type: 'test'
+  ...
+# Subtest: coadministered drugs share one pair, boundary crossings and equal-distance ambiguities are excluded
+ok 27 - coadministered drugs share one pair, boundary crossings and equal-distance ambiguities are excluded
+  ---
+  duration_ms: 0.218
+  type: 'test'
+  ...
+# Subtest: component translations resolve for all static and dynamic states in four languages without 100-point UI
+ok 28 - component translations resolve for all static and dynamic states in four languages without 100-point UI
+  ---
+  duration_ms: 7.5459
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 23
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 156.0568

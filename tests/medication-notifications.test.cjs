@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+const stripModule = source => source.replace(/^\s*import[\s\S]*?from\s+['"][^'"]+['"];?/gm, '').replace(/\bexport /g, '');
 const flush = () => new Promise(resolve => setImmediate(resolve));
 const reminder = (sound = 'system') => ({ id:'med-1', name:'Drug', dose:'', note:'', enabled:true, sound, times:['08:00'], weekdays:[1,3,5] });
 function setup(available = true) {
@@ -22,8 +23,8 @@ function setup(available = true) {
     cb({ok:true,available:true,notifications:state.notifications!==false,exact:state.exact!==false});
   };
   const context = vm.createContext({ console, setTimeout, clearTimeout, module: {exports:{}} });
-  vm.runInContext(read('pages/tabBar/main/Reminders/api/medicationReminder.js').replace(/^import[^\n]+\n/gm,'').replace(/\bexport /g,''),context);
-  vm.runInContext(read('pages/tabBar/main/Reminders/api/medicationNotifications.js').replace(/^import[^\n]+\n/gm,'').replace(/\bexport /g,'') + '\nmodule.exports={createMedicationNotifications,normalizeMedicationReminders};',context);
+  vm.runInContext(stripModule(read('pages/tabBar/main/Reminders/api/medicationReminder.js')),context);
+  vm.runInContext(stripModule(read('pages/tabBar/main/Reminders/api/medicationNotifications.js')) + '\nmodule.exports={createMedicationNotifications,normalizeMedicationReminders};',context);
   const service = context.module.exports.createMedicationNotifications({ storage, plugin:available?plugin:null,
     getBaseUrl:()=>state.baseUrl, title:()=>state.title || '吃药提醒', reminderName:()=>state.reminderName || 'Drug', post:async()=>{throw Error('No server write permitted');},
     get:async(url,data,headers)=>{
@@ -52,15 +53,17 @@ test('login loads only medication data and arms native notifications, without ed
   assert.equal(h.state.requests.length,1,'unchanged account does not poll the server');
 });
 
-test('Android and iOS retain existing medication schedules with the localized fixed name',async()=>{
+test('Android and iOS retain medication schedules and saved doses while notifications use the localized name without dosage',async()=>{
   const h=setup();
-  const legacy=[{...reminder('alarm'),name:'旧药名',times:['20:00','08:00']},{...reminder(),id:'med-2'}];
+  const legacy=[{...reminder('alarm'),name:'旧药名',dose:'1 mg',times:['20:00','08:00']},{...reminder(),id:'med-2',dose:'2 mg'}];
+  const saved=JSON.stringify(legacy);
   h.state.rows=[{data:JSON.stringify({version:1,reminders:legacy})}];
   h.state.reminderName='服用降压药';
   await h.service.refresh();
   assert.equal(h.state.schedules.length,2);
   assert.equal(h.state.schedules[0].id,'med-1');
   assert.equal(h.state.schedules[0].name,'服用降压药');
+  assert.ok(h.state.schedules.every(item=>item.dose===''));
   assert.deepEqual(h.state.schedules[0].times,['08:00','20:00']);
   h.state.reminderName='Take BP medication';
   await h.service.apply(legacy);
@@ -68,11 +71,14 @@ test('Android and iOS retain existing medication schedules with the localized fi
   assert.equal(h.state.schedules[0].name,'Take BP medication');
   assert.equal(h.state.schedules[0].sound,'alarm');
   assert.deepEqual(h.state.schedules[0].times,['08:00','20:00']);
+  assert.ok(h.state.schedules.every(item=>item.dose===''));
+  assert.equal(JSON.stringify(legacy),saved);
+  assert.equal(h.state.rows[0].data,JSON.stringify({version:1,reminders:legacy}));
 });
 
-test('switching between Chinese and English refreshes native title and body offline without changing schedules or polling the server',async()=>{
+test('switching between all four languages refreshes native title and body offline without changing schedules or polling the server',async()=>{
   const messages=vm.runInNewContext(read('pages/api/language.js').replace('export default','(')+')'),h=setup();
-  for(const [index,locale] of ['zh-CN','en-US','zh-CN'].entries()){
+  for(const [index,locale] of ['zh-CN','en-US','ar','es','en-US','zh-CN'].entries()){
     h.state.title=messages[locale].吃药提醒;h.state.reminderName=messages[locale].健康提醒服用药物;
     if(index===0)await h.service.apply([reminder('alarm')]);else await h.service.checkAccount();
     const payload=h.state.calls.filter(x=>x.name==='replace').at(-1).args;

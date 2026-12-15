@@ -1,19 +1,22 @@
 /**
  * 使用本地时间（用户所在时区）
  */
+import { getDeviceTimezoneOffsetMinutes } from '@/pages/api/unitls/timezone.js'
 
 /**
  * 获取当前本地时间的年月日
  */
 export function getLocalNow() {
 	const now = new Date();
+	// Android WebView may retain its old zone after system settings change.
+	const local = new Date(now.getTime() + getDeviceTimezoneOffsetMinutes(now) * 60000);
 	return {
-		year: now.getFullYear(),
-		month: now.getMonth() + 1, // getMonth 是 0-11
-		day: now.getDate(),
-		hour: now.getHours(),
-		minute: now.getMinutes(),
-		second: now.getSeconds()
+		year: local.getUTCFullYear(),
+		month: local.getUTCMonth() + 1,
+		day: local.getUTCDate(),
+		hour: local.getUTCHours(),
+		minute: local.getUTCMinutes(),
+		second: local.getUTCSeconds()
 	};
 }
 

@@ -1,0 +1,14 @@
+{
+  "changedClasses": [
+    "com/jakob/medication/HealthReminderEngine.class"
+  ],
+  "otherClassesUnchanged": true,
+  "nonClassAarEntriesUnchanged": true,
+  "packagedTestsPassed": [
+    "WeeklyScheduleTest",
+    "ReminderSoundPolicyTest",
+    "MedicationFollowupPolicyTest",
+    "ReminderTextTest"
+  ],
+  "sha256": "c8ac30e3a6b50a4226a06b450b52e32c1fca8565fd66d3ae4632221fe6d3d195"
+}

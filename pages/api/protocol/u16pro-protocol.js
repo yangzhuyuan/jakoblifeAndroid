@@ -6,6 +6,7 @@ import {
 import {
 	getLocalTimeAllJSON
 } from '../unitls/timezone.js'
+import { bpw6DeviceWallTime, bpw6WireDayTimestamp } from '../unitls/bpw6MeasurementTime.js'
 
 export class U16ProProtocol {
 	/**
@@ -142,43 +143,21 @@ export class U16ProProtocol {
 	}
 
 	/**
-	 * 时间戳转日期（本地时间）
-	 * 注意：设备返回的时间戳按本地 Date 解析（与参考 BPW6 解析一致）
+	 * 解码设备钟面：协议秒数固定按 UTC+8 编码，不是真实 Unix 测量时刻。
 	 */
 	static timestampToDate(timestamp) {
-		const date = new Date(timestamp * 1000)
-		return {
-			year: date.getFullYear(),
-			month: date.getMonth() + 1,
-			day: date.getDate(),
-			hour: date.getHours(),
-			minute: date.getMinutes(),
-			second: date.getSeconds(),
-			formatted: `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')} ${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}:${String(date.getSeconds()).padStart(2,'0')}`
-		}
+		const formatted = bpw6DeviceWallTime(timestamp)
+		const [year, month, day, hour, minute, second] = formatted.split(/[- :]/).map(Number)
+		return { year, month, day, hour, minute, second, formatted }
 	}
 
 	/**
-	 * 日期转时间戳（本地时间当天0点）
-	 * 发送给设备时使用本地时间0点
+	 * 本地日历日期转设备协议的零点编码（上传前另按测量时区解码）。
 	 */
 	static dateToTimestamp(date) {
-		const d = new Date(date)
-		// 使用本地时间获取年月日
-		const year = d.getFullYear()
-		const month = d.getMonth()
-		const day = d.getDate()
-
-		// 本地时间0点的时间戳
-		const localDate = new Date(year, month, day)
-		const timestamp = Math.floor(localDate.getTime() / 1000)
-
-		// console.log('【BPW6日期转时间戳】本地:',
-		// 	`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`,
-		// 	'->', timestamp,
-		// 	'对应:', new Date(timestamp * 1000).toLocaleString())
-
-		return timestamp
+		const day = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date :
+			getLocalTimeAllJSON(new Date(date)).YMD
+		return bpw6WireDayTimestamp(day)
 	}
 
 	// ==================== 命令构建 ====================
@@ -259,10 +238,7 @@ export class U16ProProtocol {
 	static buildReadHRHistory(timestamp) {
 		// 确保时间戳有效
 		if (!timestamp || timestamp === 0) {
-			const now = new Date()
-			// 使用本地时间 0 点（与设备 setTime 本地墙钟一致）
-			const localDate = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-			timestamp = Math.floor(localDate.getTime() / 1000)
+			timestamp = this.dateToTimestamp(new Date())
 		}
 		const payload = this.uint32ToLittleEndian(timestamp)
 		return this.buildPacket(CMD.READ_HR_HISTORY, payload)
@@ -378,10 +354,7 @@ export class U16ProProtocol {
 	 */
 	static buildReadSpO2History(timestamp) {
 		if (!timestamp || timestamp === 0) {
-			const now = new Date()
-			// 修复：使用本地时间0点，与心率保持一致
-			const localDate = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-			timestamp = Math.floor(localDate.getTime() / 1000)
+			timestamp = this.dateToTimestamp(new Date())
 			// console.log('【构建血氧请求】使用当前本地日期0点:', timestamp, '对应:', new Date(timestamp * 1000).toLocaleString())
 		}
 		const payload = this.uint32ToLittleEndian(timestamp)
@@ -1192,9 +1165,9 @@ export class U16ProProtocol {
 		const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
 		const dateStr2 = `${String(month).padStart(2, '0')}/${String(day).padStart(2, '0')}`
 		const dateObj = new Date(dateStr)
-		const isValidDate = dateObj.getFullYear() === year &&
-			(dateObj.getMonth() + 1) === month &&
-			dateObj.getDate() === day
+		const isValidDate = dateObj.getUTCFullYear() === year &&
+			(dateObj.getUTCMonth() + 1) === month &&
+			dateObj.getUTCDate() === day
 
 		if (index === 0) {
 			const steps = (bytes[6] << 16) | (bytes[7] << 8) | bytes[8]
@@ -1224,6 +1197,7 @@ export class U16ProProtocol {
 				index,
 				daysAgo,
 				date: dateStr2,
+				dateYmd: dateStr,
 				isValidDate,
 				sleepTotal,
 				sleepDeep,

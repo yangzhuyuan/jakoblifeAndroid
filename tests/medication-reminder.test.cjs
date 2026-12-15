@@ -46,7 +46,7 @@ function setup(runtime = {}) {
     state.rows = [{ dataType: data.dataType, data: data.data }];
     return { code: 200 };
   }
-const context = vm.createContext({ uni, console, Date, module: { exports: {} }, HealthProfileDialog: {}, MedicationDrugFields: {},
+const context = vm.createContext({ uni, console, Date, module: { exports: {} }, HealthProfileDialog: {}, MedicationDrugFields: {}, MedicationTargetFields: {},
 	ReminderIcon: {}, MedicationEffectReport: {}, BloodPressureReminderSettings: {}, HealthReminderHistory: {}, healthReminderDashboard: {}, HEALTH_REMINDERS_CHANGED: 'HEALTH_REMINDERS_CHANGED',
     medicationNotificationAccount: page => ({ scope: page.$url_APP_IP + ':' + storage.get('userid'), token: storage.get('token') }),
     medicationNotificationStatus: async () => ({ available: true, healthActions: true, notifications: true, exact: true, ...state.notificationStatus }),
@@ -63,10 +63,10 @@ const context = vm.createContext({ uni, console, Date, module: { exports: {} }, 
   });
   for (const file of ['pages/api/bpReaderDevice.js','pages/tabBar/main/Reminders/api/bpReminderMeasurement.js',
     'pages/tabBar/main/Reminders/api/bloodPressureReminder.js','pages/tabBar/main/Reminders/api/medicationBloodPressure.js']) {
-    vm.runInContext(read(file).replace(/^import[^\n]+\n/gm,'').replace(/\bexport /g,''),context);
+    vm.runInContext(read(file).replace(/^\s*import[\s\S]*?from\s+['"][^'"]+['"];?/gm,'').replace(/\bexport /g,''),context);
   }
   vm.runInContext(read('pages/api/unitls/timezone.js').replace(/\bexport /g, ''), context);
-  vm.runInContext(read('pages/tabBar/main/Reminders/api/medicationReminder.js').replace(/^import[^\n]+\n/gm, '').replace(/\bexport /g, '') +
+  vm.runInContext(read('pages/tabBar/main/Reminders/api/medicationReminder.js').replace(/^\s*import[\s\S]*?from\s+['"][^'"]+['"];?/gm, '').replace(/\bexport /g, '') +
     '\nmodule.exports = { createMedicationReminderStore, normalizeMedicationReminders };', context);
   const api = context.module.exports;
   const store = api.createMedicationReminderStore({ baseUrl: 'https://test.invalid', get, post, storage: uni });
@@ -82,6 +82,77 @@ const context = vm.createContext({ uni, console, Date, module: { exports: {} }, 
   for (const [name, fn] of Object.entries(component.computed)) Object.defineProperty(page, name, { get: () => fn.call(page) });
   return { page, component, store, api, state, storage };
 }
+
+test('report can mount after plan retrieval while native reminder synchronization continues',async()=>{
+  const h=setup();let release,scheduled=false;
+  h.page.scheduleNotifications=async()=>{scheduled=true;await new Promise(resolve=>release=resolve);};
+  const pending=h.page.loadReminders();await flush();
+  assert.equal(scheduled,true);assert.equal(h.page.loaded,true);assert.equal(h.page.loading,false);
+  assert.equal(h.page._loadingReminders,true);assert.ok(h.page.takeReportPlan());
+  const reads=h.state.gets;await h.page.loadReminders();assert.equal(h.state.gets,reads);
+  release();await pending;assert.equal(h.page._loadingReminders,false);
+});
+
+test('the report receives a one-use saved plan isolated from unsaved reminder and target edits',async()=>{
+  const h=setup();await h.store.save([sample()]);await h.page.loadReminders();
+  h.page.reminders[0].times[0]='19:45';h.page.reminders[0].enabled=false;
+  h.page.personalTarget={sbp:120,dbp:70};
+  const plan=h.page.takeReportPlan();
+  assert.deepEqual(plain(plan.reminders[0].times),['08:00']);assert.equal(plan.reminders[0].enabled,true);
+  assert.notDeepEqual(plan.target,h.page.personalTarget);assert.equal(h.page.takeReportPlan(),null);
+});
+
+for(const cause of ['account','token','server','store','unload'])test('saved report plan is rejected after '+cause+' changes',async()=>{
+  const h=setup();await h.page.loadReminders();
+  if(cause==='account')h.storage.set('userid','other');
+  else if(cause==='token')h.storage.set('token','other');
+  else if(cause==='server')h.page.$url_APP_IP='other';
+  else if(cause==='store')h.page._reminderStore={isCurrent:()=>true};
+  else h.component.onUnload.call(h.page);
+  assert.equal(h.page.takeReportPlan(),null);assert.equal(h.page._reportPlan,null);
+});
+
+test('personal targets save through the existing button, refresh reports, reload and clear without changing the medication schedule',async()=>{
+  const h=setup();await h.page.loadReminders();h.page.reminders=[sample()];h.page.medicationStatus='taking';h.page.analysisLoaded=true;
+  h.page.createHealthStore=()=>({isCurrent:()=>true,saveAnalysis:async()=>{}});h.page.showBloodPressureSuggestion=async()=>false;
+  await h.page.saveHealthSettings();const before=JSON.parse(h.state.rows[0].data),refresh=h.page.reportRefresh;
+  h.page.setPersonalTarget({sbp:'135',dbp:'85',confirmed:true});await h.page.saveHealthSettings();
+  const saved=JSON.parse(h.state.rows[0].data);assert.equal(saved.target.source,'doctor_advice');assert.equal(saved.target.confirmedBy,'user');
+  assert.deepEqual(saved.versions,before.versions);assert.deepEqual(saved.reminders,before.reminders);assert.deepEqual(h.state.scheduled,before.reminders);
+  assert.equal(h.page.reportRefresh,refresh+1);assert.equal(h.page.targetEdited,false);
+  await h.page.loadReminders();assert.equal(h.page.personalTarget.sbp,135);assert.equal(h.page.personalTarget.confirmed,true);
+  h.page.setPersonalTarget(null);await h.page.saveHealthSettings();assert.equal(JSON.parse(h.state.rows[0].data).target,null);
+  assert.equal(h.page.personalTarget,null);assert.equal(h.page.targetEdited,false);
+});
+
+test('an unconfirmed target blocks saving with a specific message and leaves the draft available',async()=>{
+  const h=setup();await h.page.loadReminders();h.page.reminders=[sample()];h.page.analysisLoaded=true;
+  let analysisWrites=0;h.page.createHealthStore=()=>({isCurrent:()=>true,saveAnalysis:async()=>analysisWrites++});
+  h.page.setPersonalTarget({sbp:'135',dbp:'85',confirmed:false});await h.page.saveHealthSettings();
+  assert.equal(h.state.posts,0);assert.equal(analysisWrites,0);assert.equal(h.page.targetEdited,true);assert.equal(h.page.saving,false);
+  assert.ok(h.state.toasts.some(row=>row.title==='个人目标请确认'));
+});
+
+test('a failed target save keeps the previous persisted target and the unsaved edit separate',async()=>{
+  const h=setup();await h.page.loadReminders();h.page.reminders=[sample()];h.page.analysisLoaded=true;
+  h.page.createHealthStore=()=>({isCurrent:()=>true,saveAnalysis:async()=>{}});h.page.showBloodPressureSuggestion=async()=>false;
+  h.page.setPersonalTarget({sbp:'135',dbp:'85',confirmed:true});await h.page.saveHealthSettings();
+  const saved=plain(h.state.rows),refresh=h.page.reportRefresh;h.state.failPost=true;
+  h.page.setPersonalTarget({sbp:'130',dbp:'80',confirmed:true});await h.page.saveHealthSettings();
+  assert.deepEqual(h.state.rows,saved);assert.equal(h.page.targetEdited,true);assert.equal(h.page.personalTarget.sbp,'130');
+  assert.equal(h.page.reportRefresh,refresh);assert.equal(h.page.saving,false);
+});
+
+test('returning to medication settings retains the selected report range and still refreshes the report',()=>{
+  const h=setup();h.page.viewMode='medication';let checked=0;h.page.updateNotificationStatus=()=>{checked++;};
+  assert.equal(h.page.analysisSettings.days,1,'a new page still defaults to today');
+  for(const days of [3,7,30,1]){
+    h.page.analysisSettings.days=days;const before=h.page.reportRefresh;
+    h.component.onShow.call(h.page);
+    assert.equal(h.page.analysisSettings.days,days);assert.equal(h.page.reportRefresh,before+1);
+  }
+  assert.equal(checked,4);assert.equal(h.state.posts,0);
+});
 
 test('new settings use the scan endpoints and headers with only their own dataType', async () => {
   const h = setup();
@@ -149,7 +220,9 @@ for(const locale of ['zh-CN','en-US'])test(locale+': saving enabled medication w
   assert.deepEqual(h.state.bpSaved.reminders.map(row=>row.times[0]),['07:30','10:00']);
   assert.equal(h.state.bpRefreshes,1);assert.equal(h.state.deviceQueries,1);
   assert.equal(h.state.scheduled[0].enabled,true);
-  assert.equal(JSON.parse(h.state.rows[0].data).reminders[0].name,messages[locale].健康提醒服用药物);
+  assert.equal(JSON.parse(h.state.rows[0].data).reminders[0].name,sample().name);
+  assert.equal(JSON.parse(h.state.rows[0].data).medicationStatus,'taking');
+  assert.equal(JSON.parse(h.state.rows[0].data).reportBasis,'reminders');
   assert.ok(h.state.requests.filter(r=>r.method==='POST').every(r=>r.data.dataType==='MedicationReminder'));
 });
 
@@ -227,8 +300,25 @@ for(const locale of ['zh-CN','en-US'])test(locale+': auto BP reminders select cu
     assert.equal(h.state.modal,undefined);assert.equal(h.state.bpSaves,1,'repeated save must not duplicate BP reminders');
     h.page.reminders[0].times=['09:00'];await h.page.saveHealthSettings();
     assert.equal(h.state.modal,undefined);assert.equal(h.state.bpSaves,2);
-    assert.deepEqual(h.state.bpSaved.reminders.map(row=>row.times[0]),['08:30','10:00']);
+    assert.deepEqual(h.state.bpSaved.reminders.map(row=>row.times[0]),['08:30','11:00']);
   }
+});
+
+test('saving 08:00 to 08:03 moves automatic BP, preserves manual rows and refreshes scheduling once',async()=>{
+  const h=setup();await h.page.loadReminders();h.page.reminders=[sample()];h.page.analysisLoaded=true;
+  const manual={...bpSample('18:00'),id:'manual-evening'},store=linkedBPStore(h,{enabled:true,reminders:[manual]});
+  await h.page.saveHealthSettings();
+  assert.deepEqual(h.state.bpSaved.reminders.map(row=>row.times[0]),['18:00','07:30','10:00']);
+  h.page.reminders[0].times=['08:03'];await h.page.saveHealthSettings();
+  assert.deepEqual(h.state.bpSaved.reminders.map(row=>row.times[0]),['18:00','07:33','10:03']);
+  assert.deepEqual(h.state.bpSaved.reminders[0],manual);
+  assert.deepEqual(h.state.bpKeepAlive,h.state.bpSaved);
+  assert.deepEqual(await store.loadBloodPressure(),h.state.bpSaved);
+  assert.deepEqual(h.state.scheduled[0].times,['08:03']);
+  assert.equal(h.state.bpSaves,2);assert.equal(h.state.bpRefreshes,2);
+  assert.equal(h.state.modal,undefined);assert.equal(h.state.deviceQueries,0);
+  await h.page.saveHealthSettings();
+  assert.equal(h.state.bpSaves,2);assert.equal(h.state.bpRefreshes,2);
 });
 
 for(const [times,added] of [[['08:20'],['10:30']],[['09:00'],['08:00']],[['08:20','09:00'],[]],[['07:59','10:31'],['08:00','10:30']]])test('existing BP '+times.join('/')+' directly fills only missing windows without confirmation or navigation',async()=>{
@@ -560,7 +650,7 @@ test('existing medication reminders and times survive loading and saving without
   await h.page.saveReminders();
   const saved = JSON.parse(h.state.rows[0].data).reminders;
   assert.equal(saved.length, 2);
-  assert.equal(saved[0].name, '服用降压药');
+  assert.equal(saved[0].name, legacy[0].name);
   assert.deepEqual(saved[0].times, ['08:00', '20:30']);
   assert.equal(saved[1].id, 'med-2');
   assert.deepEqual(saved[1].times, ['09:00']);
@@ -635,7 +725,7 @@ test('page creates schedules, edits times/days, saves and reloads the server res
   assert.equal(h.state.toasts.at(-1).title, '保存成功');
   h.page.reminders = [];
   await h.page.loadReminders();
-  assert.equal(h.page.reminders[0].name, '服用降压药');
+  assert.equal(h.page.reminders[0].name, '我的药品');
   assert.equal(h.page.reminders[0].enabled, false);
   assert.deepEqual(plain(h.page.reminders[0].times), ['20:30']);
   assert.deepEqual(plain(h.page.reminders[0].weekdays), [1, 2, 3, 4, 5, 6]);
@@ -644,7 +734,7 @@ test('page creates schedules, edits times/days, saves and reloads the server res
   await h.page.loadReminders();
   assert.equal(h.page.reminders.length, 1);
   assert.equal(h.page.reminders[0].enabled, true);
-  assert.equal(JSON.parse(h.state.rows[0].data).reminders[0].name, '服用降压药');
+  assert.equal(JSON.parse(h.state.rows[0].data).reminders[0].name, '我的药品');
 });
 
 test('time selection keeps both columns and rejects the reported hour-only value', async () => {

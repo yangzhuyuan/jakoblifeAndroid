@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Acuerdo de usuario de JakobLife</title>
+	</head>
+	<body>
+		<h1></h1>
+		<div id="content"></div>
+	</body>
+	<style type="text/css">
+		html {
+			width: 100%;
+		}
+		body {
+			box-sizing: border-box;
+			width: 100%;
+			margin: 0;
+			padding: 16px;
+		}
+		h1, #content {
+			max-width: 100%;
+			word-wrap: break-word;
+			overflow-wrap: anywhere;
+		}
+		h1 {
+			text-align: left;
+		}
+	</style>
+	<script type="text/javascript">
+		var xhr = new XMLHttpRequest();
+		xhr.open("GET", "https://jakoblife.jakob-techs.com/prod-api/cms/article/get?articleId=1176", true);
+		xhr.setRequestHeader("Content-Type", "application/json");
+		xhr.onreadystatechange = function() {
+
+			if (xhr.readyState == 4 && xhr.status == 200) {
+				var res = xhr.responseText;
+				res = JSON.parse(res);
+				console.log(res);
+				if (res.code == 200) {
+					let data = res.data
+					document.querySelector('h1').textContent = data.title;
+					document.getElementById('content').innerHTML = data.content;
+				}
+			}
+
+		};
+		xhr.send();
+	</script>
+</html>

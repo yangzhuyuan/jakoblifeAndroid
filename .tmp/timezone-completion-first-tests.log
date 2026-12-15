@@ -1,0 +1,1107 @@
+TAP version 13
+# Subtest: online device lists exclude photo SN regardless of server model, while watch identity remains unchanged
+ok 1 - online device lists exclude photo SN regardless of server model, while watch identity remains unchanged
+  ---
+  duration_ms: 52.0921
+  type: 'test'
+  ...
+# Subtest: a photo-only account has no BLE target, no watch measurement and no shared hardware SN
+ok 2 - a photo-only account has no BLE target, no watch measurement and no shared hardware SN
+  ---
+  duration_ms: 16.865
+  type: 'test'
+  ...
+# Subtest: photo-only and empty accounts never enter monitoring with a default or stale watch count
+ok 3 - photo-only and empty accounts never enter monitoring with a default or stale watch count
+  ---
+  duration_ms: 94.1777
+  type: 'test'
+  ...
+# Subtest: monitoring uses real BPW1/BPW6 bindings even when BLE permission is off or photo devices coexist
+ok 4 - monitoring uses real BPW1/BPW6 bindings even when BLE permission is off or photo devices coexist
+  ---
+  duration_ms: 114.7828
+  type: 'test'
+  ...
+# Subtest: offline reconnect and online/offline service matching never select a photo device
+ok 5 - offline reconnect and online/offline service matching never select a photo device
+  ---
+  duration_ms: 16.4294
+  type: 'test'
+  ...
+# Subtest: legacy hardware caches are cleaned without changing third-party identity or real watch data
+ok 6 - legacy hardware caches are cleaned without changing third-party identity or real watch data
+  ---
+  duration_ms: 13.7171
+  type: 'test'
+  ...
+# Subtest: watch SN fallback rejects photo SN and recovers the real watch from its binding
+ok 7 - watch SN fallback rejects photo SN and recovers the real watch from its binding
+  ---
+  duration_ms: 13.1963
+  type: 'test'
+  ...
+# Subtest: a photo SN cannot be written by hardware selection or serialized into watch binding commands
+ok 8 - a photo SN cannot be written by hardware selection or serialized into watch binding commands
+  ---
+  duration_ms: 14.7903
+  type: 'test'
+  ...
+# Subtest: physical reports reject photo SN before reading sensor data, caching or uploading
+ok 9 - physical reports reject photo SN before reading sensor data, caching or uploading
+  ---
+  duration_ms: 15.5306
+  type: 'test'
+  ...
+# Subtest: photo-only binding does not enable background keepalive or keep it enabled after last watch unbind
+ok 10 - photo-only binding does not enable background keepalive or keep it enabled after last watch unbind
+  ---
+  duration_ms: 37.8609
+  type: 'test'
+  ...
+# Subtest: third-party rows do not select or clear the watch in the trend page
+ok 11 - third-party rows do not select or clear the watch in the trend page
+  ---
+  duration_ms: 14.1838
+  type: 'test'
+  ...
+# Subtest: cold boot: stale sendwatch=1 recovers with schedules off
+ok 12 - cold boot: stale sendwatch=1 recovers with schedules off
+  ---
+  duration_ms: 10.7327
+  type: 'test'
+  ...
+# Subtest: cold boot: stale sendwatch="1" recovers with schedules off
+ok 13 - cold boot: stale sendwatch="1" recovers with schedules off
+  ---
+  duration_ms: 3.7226
+  type: 'test'
+  ...
+# Subtest: cold cleanup retains real BPW1/BPW6 sessions, live schedules, and warm-start behavior
+ok 14 - cold cleanup retains real BPW1/BPW6 sessions, live schedules, and warm-start behavior
+  ---
+  duration_ms: 38.6816
+  type: 'test'
+  ...
+# Subtest: cold cleanup keeps an unbound device disabled and restores a standalone after-BP orphan
+ok 15 - cold cleanup keeps an unbound device disabled and restores a standalone after-BP orphan
+  ---
+  duration_ms: 9.4641
+  type: 'test'
+  ...
+# Subtest: BPW6 scheduled start followed by missing completion recovers at the existing watchdog timeout
+not ok 16 - BPW6 scheduled start followed by missing completion recovers at the existing watchdog timeout
+  ---
+  duration_ms: 5.2712
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\emotion-button-recovery.test.cjs:129:1'
+  failureType: 'testCodeFailure'
+  error: 'beginWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.handleBPW6PPGCommand (evalmachine.<anonymous>:331:7)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:135:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: schedule cleanup cannot clear another active measurement or transfer
+ok 17 - schedule cleanup cannot clear another active measurement or transfer
+  ---
+  duration_ms: 49.5001
+  type: 'test'
+  ...
+# Subtest: scheduled BPW6 completion without a start ACK still reads data on 0x4B success=true
+ok 18 - scheduled BPW6 completion without a start ACK still reads data on 0x4B success=true
+  ---
+  duration_ms: 4.1084
+  type: 'test'
+  ...
+# Subtest: scheduled BPW6 completion without a start ACK still reads data on 0x4B success=false
+ok 19 - scheduled BPW6 completion without a start ACK still reads data on 0x4B success=false
+  ---
+  duration_ms: 3.6294
+  type: 'test'
+  ...
+# Subtest: scheduled completion fallback ignores pre-stop replies, transfers and another device session
+ok 20 - scheduled completion fallback ignores pre-stop replies, transfers and another device session
+  ---
+  duration_ms: 30.301
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after empty without a scheduler watchdog
+ok 21 - restarted BPW6 completion restores button after empty without a scheduler watchdog
+  ---
+  duration_ms: 11.7559
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after read-error without a scheduler watchdog
+ok 22 - restarted BPW6 completion restores button after read-error without a scheduler watchdog
+  ---
+  duration_ms: 9.9672
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after invalid-samples without a scheduler watchdog
+ok 23 - restarted BPW6 completion restores button after invalid-samples without a scheduler watchdog
+  ---
+  duration_ms: 7.3226
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after upload-error without a scheduler watchdog
+not ok 24 - restarted BPW6 completion restores button after upload-error without a scheduler watchdog
+  ---
+  duration_ms: 8.7348
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\emotion-button-recovery.test.cjs:245:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:255:12)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: restarted BPW6 completion restores button after upload-rejected without a scheduler watchdog
+not ok 25 - restarted BPW6 completion restores button after upload-rejected without a scheduler watchdog
+  ---
+  duration_ms: 8.3312
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\emotion-button-recovery.test.cjs:245:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:255:12)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: restarted BPW6 completion restores button after success without a scheduler watchdog
+not ok 26 - restarted BPW6 completion restores button after success without a scheduler watchdog
+  ---
+  duration_ms: 8.5928
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\emotion-button-recovery.test.cjs:245:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:255:12)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: restarted BPW6 start ACK 73 gets one existing five-minute completion timeout
+not ok 27 - restarted BPW6 start ACK 73 gets one existing five-minute completion timeout
+  ---
+  duration_ms: 7.5595
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\emotion-button-recovery.test.cjs:266:3'
+  failureType: 'testCodeFailure'
+  error: 'beginWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.handleBPW6PPGCommand (evalmachine.<anonymous>:331:7)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:268:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: restarted BPW6 start ACK 74 gets one existing five-minute completion timeout
+not ok 28 - restarted BPW6 start ACK 74 gets one existing five-minute completion timeout
+  ---
+  duration_ms: 7.4294
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\emotion-button-recovery.test.cjs:266:3'
+  failureType: 'testCodeFailure'
+  error: 'beginWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.handleBPW6PPGCommand (evalmachine.<anonymous>:331:7)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:268:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: normal startup paths retain their existing completion watchers and UI behavior
+not ok 29 - normal startup paths retain their existing completion watchers and UI behavior
+  ---
+  duration_ms: 7.68
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\emotion-button-recovery.test.cjs:282:1'
+  failureType: 'testCodeFailure'
+  error: 'beginWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.handleBPW6PPGCommand (evalmachine.<anonymous>:331:7)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:293:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: orphan completion fallback preserves another measurement, transfer, upload, or cloud wait
+ok 30 - orphan completion fallback preserves another measurement, transfer, upload, or cloud wait
+  ---
+  duration_ms: 46.4249
+  type: 'test'
+  ...
+# Subtest: recovered completion continues reading/uploading once and invalidates the old timeout
+not ok 31 - recovered completion continues reading/uploading once and invalidates the old timeout
+  ---
+  duration_ms: 6.4536
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\emotion-button-recovery.test.cjs:313:1'
+  failureType: 'testCodeFailure'
+  error: 'beginWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.handleBPW6PPGCommand (evalmachine.<anonymous>:331:7)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:315:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW1 late ACK after cold cleanup cannot disable an idle bound watch without a recovery timer
+not ok 32 - BPW1 late ACK after cold cleanup cannot disable an idle bound watch without a recovery timer
+  ---
+  duration_ms: 8.2839
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\emotion-button-recovery.test.cjs:342:1'
+  failureType: 'testCodeFailure'
+  error: 'beginWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.handleProtocol0e (evalmachine.<anonymous>:26:7)
+    h.ack (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:338:24)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:344:5)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW1 normal scheduled, immediate, after-BP and transfer ACKs retain busy state and original timers
+not ok 33 - BPW1 normal scheduled, immediate, after-BP and transfer ACKs retain busy state and original timers
+  ---
+  duration_ms: 9.3963
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\emotion-button-recovery.test.cjs:353:1'
+  failureType: 'testCodeFailure'
+  error: 'beginWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.handleProtocol0e (evalmachine.<anonymous>:26:7)
+    h.ack (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:338:24)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:362:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW1 orphan ACK preserves BPW6 measurement, transfer and cloud wait without creating another timer
+not ok 34 - BPW1 orphan ACK preserves BPW6 measurement, transfer and cloud wait without creating another timer
+  ---
+  duration_ms: 10.2553
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\emotion-button-recovery.test.cjs:375:1'
+  failureType: 'testCodeFailure'
+  error: 'beginWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.handleProtocol0e (evalmachine.<anonymous>:26:7)
+    h.ack (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:338:24)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:380:7)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW1 card heart rate and ordinary blood pressure ACKs retain their original enabled button
+ok 35 - BPW1 card heart rate and ordinary blood pressure ACKs retain their original enabled button
+  ---
+  duration_ms: 17.0684
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: Asia/Shanghai 2026-11-27 17:05:02
+ok 36 - device local clock to absolute time: Asia/Shanghai 2026-11-27 17:05:02
+  ---
+  duration_ms: 81.6469
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-27 17:05:02
+ok 37 - device local clock to absolute time: America/Los_Angeles 2026-11-27 17:05:02
+  ---
+  duration_ms: 13.0528
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-07-27 17:05:02
+ok 38 - device local clock to absolute time: America/Los_Angeles 2026-07-27 17:05:02
+  ---
+  duration_ms: 13.7479
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/New_York 2026-11-27 17:05:02
+ok 39 - device local clock to absolute time: America/New_York 2026-11-27 17:05:02
+  ---
+  duration_ms: 15.1202
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: Asia/Kathmandu 2026-11-27 17:05:02
+ok 40 - device local clock to absolute time: Asia/Kathmandu 2026-11-27 17:05:02
+  ---
+  duration_ms: 21.2036
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: Pacific/Kiritimati 2026-11-27 17:05:02
+ok 41 - device local clock to absolute time: Pacific/Kiritimati 2026-11-27 17:05:02
+  ---
+  duration_ms: 11.698
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-01 01:30:00
+ok 42 - device local clock to absolute time: America/Los_Angeles 2026-11-01 01:30:00
+  ---
+  duration_ms: 11.5723
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-03-08 02:30:00
+ok 43 - device local clock to absolute time: America/Los_Angeles 2026-03-08 02:30:00
+  ---
+  duration_ms: 11.4848
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-01 03:00:00
+ok 44 - device local clock to absolute time: America/Los_Angeles 2026-11-01 03:00:00
+  ---
+  duration_ms: 14.507
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-03-08 03:00:00
+ok 45 - device local clock to absolute time: America/Los_Angeles 2026-03-08 03:00:00
+  ---
+  duration_ms: 13.0234
+  type: 'test'
+  ...
+# Subtest: native zone is honored even when WebView Date retains its old timezone
+ok 46 - native zone is honored even when WebView Date retains its old timezone
+  ---
+  duration_ms: 14.3636
+  type: 'test'
+  ...
+# Subtest: invalid dates do not silently overflow; missing measurement time uses current absolute clock
+ok 47 - invalid dates do not silently overflow; missing measurement time uses current absolute clock
+  ---
+  duration_ms: 12.4597
+  type: 'test'
+  ...
+# Subtest: card dates use local day for seconds, milliseconds, ISO, and server Beijing strings
+ok 48 - card dates use local day for seconds, milliseconds, ISO, and server Beijing strings
+  ---
+  duration_ms: 13.8941
+  type: 'test'
+  ...
+# Subtest: Chinese card dates are unchanged
+ok 49 - Chinese card dates are unchanged
+  ---
+  duration_ms: 14.2808
+  type: 'test'
+  ...
+# Subtest: query range is translated to server zone; midnight split and same-device day merge follow phone time
+ok 50 - query range is translated to server zone; midnight split and same-device day merge follow phone time
+  ---
+  duration_ms: 13.4769
+  type: 'test'
+  ...
+# Subtest: different devices stay separate, and one Beijing day can become two local days
+ok 51 - different devices stay separate, and one Beijing day can become two local days
+  ---
+  duration_ms: 22.4717
+  type: 'test'
+  ...
+# Subtest: same range covers 23-hour and 25-hour DST days, including fractional-hour zones
+ok 52 - same range covers 23-hour and 25-hour DST days, including fractional-hour zones
+  ---
+  duration_ms: 12.3203
+  type: 'test'
+  ...
+# Subtest: domestic history and unrelated endpoints keep original options and responses
+ok 53 - domestic history and unrelated endpoints keep original options and responses
+  ---
+  duration_ms: 24.8153
+  type: 'test'
+  ...
+# Subtest: query errors are forwarded unchanged
+ok 54 - query errors are forwarded unchanged
+  ---
+  duration_ms: 15.0265
+  type: 'test'
+  ...
+# Subtest: converted history preserves time for upload deduplication and does not match unrelated Beijing clock
+ok 55 - converted history preserves time for upload deduplication and does not match unrelated Beijing clock
+  ---
+  duration_ms: 14.6906
+  type: 'test'
+  ...
+# Subtest: medication report consumes converted day and absolute instant together
+ok 56 - medication report consumes converted day and absolute instant together
+  ---
+  duration_ms: 14.3721
+  type: 'test'
+  ...
+# Subtest: Watch_Historical_data preserves the measured instant when replayed in America/Los_Angeles
+not ok 57 - Watch_Historical_data preserves the measured instant when replayed in America/Los_Angeles
+  ---
+  duration_ms: 12.9403
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-local-time.test.cjs:123:127'
+  failureType: 'testCodeFailure'
+  error: 'resolveHistoricalMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.Watch_Historical_data (evalmachine.<anonymous>:10:25)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-local-time.test.cjs:126:21)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: Watch_Historical_data preserves the measured instant when replayed in Asia/Shanghai
+not ok 58 - Watch_Historical_data preserves the measured instant when replayed in Asia/Shanghai
+  ---
+  duration_ms: 15.9812
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-local-time.test.cjs:123:127'
+  failureType: 'testCodeFailure'
+  error: 'resolveHistoricalMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.Watch_Historical_data (evalmachine.<anonymous>:10:25)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-local-time.test.cjs:126:21)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: jakoblife_fat_scale22 preserves the measured instant when replayed in America/Los_Angeles
+ok 59 - jakoblife_fat_scale22 preserves the measured instant when replayed in America/Los_Angeles
+  ---
+  duration_ms: 12.3342
+  type: 'test'
+  ...
+# Subtest: jakoblife_fat_scale22 preserves the measured instant when replayed in Asia/Shanghai
+ok 60 - jakoblife_fat_scale22 preserves the measured instant when replayed in Asia/Shanghai
+  ---
+  duration_ms: 11.9804
+  type: 'test'
+  ...
+# Subtest: history export callback wrappers are connected and normal requests use the same adapter
+ok 61 - history export callback wrappers are connected and normal requests use the same adapter
+  ---
+  duration_ms: 0.6339
+  type: 'test'
+  ...
+# Subtest: BPW6 Bp history pipeline keeps original measurement instant and dedup: true
+ok 62 - BPW6 Bp history pipeline keeps original measurement instant and dedup: true
+  ---
+  duration_ms: 28.0235
+  type: 'test'
+  ...
+# Subtest: BPW6 Bp history pipeline keeps original measurement instant and dedup: false
+not ok 63 - BPW6 Bp history pipeline keeps original measurement instant and dedup: false
+  ---
+  duration_ms: 26.0198
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-local-time.test.cjs:136:70'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '2026-11-27 17:05:02'
+    - 1795827902
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1795827902
+  actual: '2026-11-27 17:05:02'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-local-time.test.cjs:143:37)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW6 Hr history pipeline keeps original measurement instant and dedup: true
+ok 64 - BPW6 Hr history pipeline keeps original measurement instant and dedup: true
+  ---
+  duration_ms: 35.3869
+  type: 'test'
+  ...
+# Subtest: BPW6 Hr history pipeline keeps original measurement instant and dedup: false
+not ok 65 - BPW6 Hr history pipeline keeps original measurement instant and dedup: false
+  ---
+  duration_ms: 27.9105
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\measurement-local-time.test.cjs:136:70'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '2026-11-27 17:05:02'
+    - 1795827902
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1795827902
+  actual: '2026-11-27 17:05:02'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-local-time.test.cjs:143:37)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: the shared request module converts history without changing headers, failure behavior or other request data
+ok 66 - the shared request module converts history without changing headers, failure behavior or other request data
+  ---
+  duration_ms: 11.618
+  type: 'test'
+  ...
+# Subtest: a request retains its timezone if the phone changes zones before the response arrives
+ok 67 - a request retains its timezone if the phone changes zones before the response arrives
+  ---
+  duration_ms: 10.8747
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-11-27
+ok 68 - date-only history export includes the whole local day: America/Los_Angeles 2026-11-27
+  ---
+  duration_ms: 14.5203
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-03-08
+ok 69 - date-only history export includes the whole local day: America/Los_Angeles 2026-03-08
+  ---
+  duration_ms: 12.0558
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-11-01
+ok 70 - date-only history export includes the whole local day: America/Los_Angeles 2026-11-01
+  ---
+  duration_ms: 11.0788
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: Asia/Kathmandu 2026-11-27
+ok 71 - date-only history export includes the whole local day: Asia/Kathmandu 2026-11-27
+  ---
+  duration_ms: 11.8338
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: Pacific/Kiritimati 2026-11-27
+ok 72 - date-only history export includes the whole local day: Pacific/Kiritimati 2026-11-27
+  ---
+  duration_ms: 11.031
+  type: 'test'
+  ...
+# Subtest: domestic date-only exports keep their original date parameters
+ok 73 - domestic date-only exports keep their original date parameters
+  ---
+  duration_ms: 11.1169
+  type: 'test'
+  ...
+# Subtest: an explicit ISO offset is retained even when the phone is in another zone
+ok 74 - an explicit ISO offset is retained even when the phone is in another zone
+  ---
+  duration_ms: 11.1314
+  type: 'test'
+  ...
+# Subtest: BPW1: history wait expires after 20s + 12s and queues one watch PPG command
+ok 75 - BPW1: history wait expires after 20s + 12s and queues one watch PPG command
+  ---
+  duration_ms: 23.7609
+  type: 'test'
+  ...
+# Subtest: BPW1: normal delay and early history completion retain their original timing
+ok 76 - BPW1: normal delay and early history completion retain their original timing
+  ---
+  duration_ms: 34.8307
+  type: 'test'
+  ...
+# Subtest: BPW1: pressure switched off during the delay restores buttons without a false start
+ok 77 - BPW1: pressure switched off during the delay restores buttons without a false start
+  ---
+  duration_ms: 31.8424
+  type: 'test'
+  ...
+# Subtest: BPW1: timed-out history does not bypass an active immediate/transfer/scheduled measurement
+ok 78 - BPW1: timed-out history does not bypass an active immediate/transfer/scheduled measurement
+  ---
+  duration_ms: 63.175
+  type: 'test'
+  ...
+# Subtest: BPW1: direct after-BP requests still wait for history; immediate and scheduled starts still work
+ok 79 - BPW1: direct after-BP requests still wait for history; immediate and scheduled starts still work
+  ---
+  duration_ms: 45.1878
+  type: 'test'
+  ...
+# Subtest: BPW1: foreground recovery and its delayed retry preserve the original after-BP deadline
+ok 80 - BPW1: foreground recovery and its delayed retry preserve the original after-BP deadline
+  ---
+  duration_ms: 18.3796
+  type: 'test'
+  ...
+# Subtest: BPW1: direct foreground reconnect does not close while waiting, collecting, or transferring
+ok 81 - BPW1: direct foreground reconnect does not close while waiting, collecting, or transferring
+  ---
+  duration_ms: 46.4666
+  type: 'test'
+  ...
+# Subtest: BPW1: cloud-only, expired, and disconnected sessions still allow pending recovery
+ok 82 - BPW1: cloud-only, expired, and disconnected sessions still allow pending recovery
+  ---
+  duration_ms: 96.4634
+  type: 'test'
+  ...
+# Subtest: BPW1: completing or timing out the protected measurement releases the queued recovery
+ok 83 - BPW1: completing or timing out the protected measurement releases the queued recovery
+  ---
+  duration_ms: 32.0312
+  type: 'test'
+  ...
+# Subtest: BPW1: stalled transfer retains its existing recovery timeout
+ok 84 - BPW1: stalled transfer retains its existing recovery timeout
+  ---
+  duration_ms: 14.3712
+  type: 'test'
+  ...
+# Subtest: BPW1: failed after-BP upload retries the same payload and polls once on success
+not ok 85 - BPW1: failed after-BP upload retries the same payload and polls once on success
+  ---
+  duration_ms: 13.4983
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\ppg-after-bp-reliability.test.cjs:311:3'
+  failureType: 'testCodeFailure'
+  error: 'takeWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.ppgdata (evalmachine.<anonymous>:29:25)
+    h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:304:45)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:313:7)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW1: three failed after-BP requests stop retrying and restore buttons
+not ok 86 - BPW1: three failed after-BP requests stop retrying and restore buttons
+  ---
+  duration_ms: 15.6067
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\ppg-after-bp-reliability.test.cjs:339:3'
+  failureType: 'testCodeFailure'
+  error: 'takeWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.ppgdata (evalmachine.<anonymous>:29:25)
+    h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:304:45)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:341:7)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW1: normal upload and business/aborted failures do not retry
+not ok 87 - BPW1: normal upload and business/aborted failures do not retry
+  ---
+  duration_ms: 13.1487
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\ppg-after-bp-reliability.test.cjs:351:3'
+  failureType: 'testCodeFailure'
+  error: 'takeWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.ppgdata (evalmachine.<anonymous>:29:25)
+    h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:304:45)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:355:9)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW1: retries stop if account changes or page is destroyed
+not ok 88 - BPW1: retries stop if account changes or page is destroyed
+  ---
+  duration_ms: 13.0954
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\ppg-after-bp-reliability.test.cjs:363:3'
+  failureType: 'testCodeFailure'
+  error: 'takeWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.ppgdata (evalmachine.<anonymous>:29:25)
+    h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:304:45)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:366:9)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW1: immediate and scheduled uploads retain single-request behavior
+not ok 89 - BPW1: immediate and scheduled uploads retain single-request behavior
+  ---
+  duration_ms: 12.5014
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\ppg-after-bp-reliability.test.cjs:376:3'
+  failureType: 'testCodeFailure'
+  error: 'takeWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.ppgdata (evalmachine.<anonymous>:29:25)
+    h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:304:45)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:382:11)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW6: failed after-BP upload retries the same payload and polls once on success
+not ok 90 - BPW6: failed after-BP upload retries the same payload and polls once on success
+  ---
+  duration_ms: 12.8493
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\ppg-after-bp-reliability.test.cjs:311:3'
+  failureType: 'testCodeFailure'
+  error: 'takeWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.bpw6PpgRawData (evalmachine.<anonymous>:154:25)
+    h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:306:15)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:313:7)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW6: three failed after-BP requests stop retrying and restore buttons
+not ok 91 - BPW6: three failed after-BP requests stop retrying and restore buttons
+  ---
+  duration_ms: 13.459
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\ppg-after-bp-reliability.test.cjs:339:3'
+  failureType: 'testCodeFailure'
+  error: 'takeWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.bpw6PpgRawData (evalmachine.<anonymous>:154:25)
+    h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:306:15)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:341:7)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW6: normal upload and business/aborted failures do not retry
+not ok 92 - BPW6: normal upload and business/aborted failures do not retry
+  ---
+  duration_ms: 11.9672
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\ppg-after-bp-reliability.test.cjs:351:3'
+  failureType: 'testCodeFailure'
+  error: 'takeWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.bpw6PpgRawData (evalmachine.<anonymous>:154:25)
+    h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:306:15)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:355:9)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW6: retries stop if account changes or page is destroyed
+not ok 93 - BPW6: retries stop if account changes or page is destroyed
+  ---
+  duration_ms: 13.2426
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\ppg-after-bp-reliability.test.cjs:363:3'
+  failureType: 'testCodeFailure'
+  error: 'takeWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.bpw6PpgRawData (evalmachine.<anonymous>:154:25)
+    h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:306:15)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:366:9)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW6: immediate and scheduled uploads retain single-request behavior
+not ok 94 - BPW6: immediate and scheduled uploads retain single-request behavior
+  ---
+  duration_ms: 12.1613
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\ppg-after-bp-reliability.test.cjs:376:3'
+  failureType: 'testCodeFailure'
+  error: 'takeWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.bpw6PpgRawData (evalmachine.<anonymous>:154:25)
+    h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:306:15)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:382:11)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: BPW6: muted after-BP UI still retries based on the measurement marker
+not ok 95 - BPW6: muted after-BP UI still retries based on the measurement marker
+  ---
+  duration_ms: 12.7796
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\ppg-after-bp-reliability.test.cjs:392:1'
+  failureType: 'testCodeFailure'
+  error: 'takeWaveformMeasurement is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.bpw6PpgRawData (evalmachine.<anonymous>:154:25)
+    h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:306:15)
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:397:5)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: a reading keeps its original zone across travel and an app restart
+ok 96 - a reading keeps its original zone across travel and an app restart
+  ---
+  duration_ms: 49.5017
+  type: 'test'
+  ...
+# Subtest: offline wall clocks use the device calibration interval before travel, including DST
+ok 97 - offline wall clocks use the device calibration interval before travel, including DST
+  ---
+  duration_ms: 3.929
+  type: 'test'
+  ...
+# Subtest: unknown old wall clocks are retained by account without inventing upload time
+ok 98 - unknown old wall clocks are retained by account without inventing upload time
+  ---
+  duration_ms: 2.5573
+  type: 'test'
+  ...
+# Subtest: waveform upload retains acquisition time and timezone through delayed transfer
+ok 99 - waveform upload retains acquisition time and timezone through delayed transfer
+  ---
+  duration_ms: 2.2412
+  type: 'test'
+  ...
+# Subtest: already-localized report strings are preserved while absolute values are converted
+ok 100 - already-localized report strings are preserved while absolute values are converted
+  ---
+  duration_ms: 2.7233
+  type: 'test'
+  ...
+# Subtest: share history calendar range stays 14 local days: Asia/Shanghai
+not ok 101 - share history calendar range stays 14 local days: Asia/Shanghai
+  ---
+  duration_ms: 2.0909
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\timezone-provenance.test.cjs:72:80'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'call')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\timezone-provenance.test.cjs:79:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: share history calendar range stays 14 local days: America/Los_Angeles
+not ok 102 - share history calendar range stays 14 local days: America/Los_Angeles
+  ---
+  duration_ms: 1.9101
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\timezone-provenance.test.cjs:72:80'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'call')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\timezone-provenance.test.cjs:79:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: share history calendar range stays 14 local days: Pacific/Kiritimati
+not ok 103 - share history calendar range stays 14 local days: Pacific/Kiritimati
+  ---
+  duration_ms: 1.6778
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\timezone-provenance.test.cjs:72:80'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'call')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\timezone-provenance.test.cjs:79:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: measurement time, not request time, supplies both Unix-second fields
+ok 104 - measurement time, not request time, supplies both Unix-second fields
+  ---
+  duration_ms: 4.1196
+  type: 'test'
+  ...
+# Subtest: timezone metadata uses the native IANA identifier even with a stale WebView zone
+ok 105 - timezone metadata uses the native IANA identifier even with a stale WebView zone
+  ---
+  duration_ms: 2.6924
+  type: 'test'
+  ...
+# Subtest: iOS without Intl resolves the measurement date offset: 2026-11-01 03:00:00
+ok 106 - iOS without Intl resolves the measurement date offset: 2026-11-01 03:00:00
+  ---
+  duration_ms: 30.6987
+  type: 'test'
+  ...
+# Subtest: iOS without Intl resolves the measurement date offset: 2026-03-08 03:00:00
+ok 107 - iOS without Intl resolves the measurement date offset: 2026-03-08 03:00:00
+  ---
+  duration_ms: 1.6347
+  type: 'test'
+  ...
+# Subtest: iOS without Intl resolves the measurement date offset: 2026-07-27 17:05:02
+ok 108 - iOS without Intl resolves the measurement date offset: 2026-07-27 17:05:02
+  ---
+  duration_ms: 2.3113
+  type: 'test'
+  ...
+# Subtest: iOS without Intl resolves the measurement date offset: 2026-11-27 17:05:02
+ok 109 - iOS without Intl resolves the measurement date offset: 2026-11-27 17:05:02
+  ---
+  duration_ms: 1.1392
+  type: 'test'
+  ...
+# Subtest: a failed iOS native invocation releases objects and falls back instead of returning UTC
+ok 110 - a failed iOS native invocation releases objects and falls back instead of returning UTC
+  ---
+  duration_ms: 0.9941
+  type: 'test'
+  ...
+# Subtest: Android GMT metadata uses the actual offset instead of always adding daylight savings
+ok 111 - Android GMT metadata uses the actual offset instead of always adding daylight savings
+  ---
+  duration_ms: 1.0102
+  type: 'test'
+  ...
+1..111
+# tests 111
+# suites 0
+# pass 82
+# fail 29
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 774.3702

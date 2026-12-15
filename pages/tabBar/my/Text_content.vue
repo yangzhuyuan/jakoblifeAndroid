@@ -8,6 +8,8 @@
 </template>
 
 <script>
+	import { getLocalizedArticleId } from '@/pages/api/articleLocale.js'
+	import { formatLocalizedArticleContent } from '@/pages/api/articleContent.js'
 	const lan = uni.getLocale();
 
 	export default {
@@ -143,7 +145,7 @@
 					url: this.$url_APP_IP + this.$url_article,
 					method: 'GET',
 					data: {
-						articleId
+						articleId: getLocalizedArticleId(articleId, this.$url_APP_IP)
 					},
 					header: {
 						'content-type': 'application/json'
@@ -178,7 +180,7 @@
 					}
 					return `<img${before}src="${newSrc}"${after} style="max-width: 100%; height: auto; display: block;" />`;
 				});
-				return formattedHtml;
+				return formatLocalizedArticleContent(formattedHtml);
 			}
 		}
 	};

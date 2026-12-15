@@ -1,0 +1,18 @@
+✔ literal translation keys used by app pages/components exist in both added languages (201.1508ms)
+✔ system language variants map to all four supported dictionaries (0.4537ms)
+✔ ar covers every existing key and preserves interpolation arguments (2.8096ms)
+✔ ar has both packaged banners and framework registration (3.4944ms)
+✔ es covers every existing key and preserves interpolation arguments (1.5428ms)
+✔ es has both packaged banners and framework registration (1.4987ms)
+✔ Chinese and English keep the original banner paths (0.119ms)
+✔ Arabic direction preserves root handlers/styles and restores cached roots for other languages (0.3227ms)
+✔ standalone charts/components keep their existing renderer (0.1016ms)
+✔ legacy bilingual branches keep their exact supplied text (0.179ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 318.2542

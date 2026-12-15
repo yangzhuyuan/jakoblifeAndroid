@@ -50,6 +50,9 @@
 				else this.stopHealthDashboard()
 			}
 		},
+
+
+
 		beforeDestroy() {
 			this.stopHealthDashboard()
 		}

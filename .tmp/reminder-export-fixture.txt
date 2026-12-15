@@ -1,0 +1,6 @@
+// 血压照片识别/手动输入的虚拟设备不能作为真实血压计或手表。
+export function excludeBPReaderDevices(rows) {
+	return Array.isArray(rows)
+		? rows.filter(row => row && !/^10005[0-9]+CARM$/.test(String(row.deviceSn || '')))
+		: rows
+}

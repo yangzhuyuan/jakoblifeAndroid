@@ -1,0 +1,208 @@
+✔ timezone changes notify visible reminders once, including immediately on foreground return, without writing plans (10.3559ms)
+✔ queued confirmations keep the tap time and original phone timezone before network waits (4.7208ms)
+✔ checks-only report recovery preserves confirmation time and timezone after history write failure (3.0413ms)
+✔ BP report confirmations load their own history and checks, retaining checks-only undo after sync failure (3.1846ms)
+✔ BP settings are opt-in, save independently and disabling retains times without touching medication (2.9353ms)
+✔ BP rejects overlapping active times and invalid dates before writing, but allows disjoint weekdays (3.7101ms)
+✔ notification history, checks and schedules use distinct server records, replay is idempotent (4.5439ms)
+✔ real BP measurements only retain legacy history and never fill manual checkboxes (2.1205ms)
+✔ out-of-order retries cannot restore an older manual completion after undo (2.3945ms)
+✔ legacy grouped checks flatten using latest per-medicine status (3.7852ms)
+✔ BP and medication keepalive owners are independent and account-scoped (3.0735ms)
+✔ runtime acknowledges a native action only after both check and history server saves succeed (4.9938ms)
+✔ manual BP and medication checks persist without the new native module, with independent undo and history (19.9971ms)
+✔ a missing native plugin or a rejected native plan cannot block manual server records (7.7322ms)
+✔ manual cloud fallback still reports server failure and does not fabricate a successful check (4.2308ms)
+✔ account changes during a check cannot write the previous tap to the next account (15.053ms)
+✔ native success followed by cloud failure retains its event without writing a second manual history (3.6908ms)
+✔ snoozing still requires native notification support and cannot create a fake server-only reminder (4.0753ms)
+✔ native BP notification taps are acknowledged without fabricating a completion or history entry (4.1043ms)
+✔ ignoring a medication popup schedules native follow-ups with current translations without checking it (9.972ms)
+✔ medication notification tap taken preserves the original occurrence through the runtime (3.3542ms)
+✔ medication notification tap once preserves the original occurrence through the runtime (3.7515ms)
+✔ medication notification tap stop preserves the original occurrence through the runtime (2.3963ms)
+✔ native due events reach the foreground prompt once even when reminder history cannot sync (3.1255ms)
+✔ bp popup confirmation persists the occurrence and refreshes reminder checkboxes (5.5531ms)
+✔ medication popup confirmation persists the occurrence and refreshes reminder checkboxes (3.9393ms)
+✔ home checkbox uses the real runtime fallback and reloads checked/unchecked state without failure toast (11.5775ms)
+✔ normal arriving during a checkbox save replays once after rollback (4.6093ms)
+✔ normal arriving during a checkbox save stays suppressed after success (8.0197ms)
+✔ follow-up arriving during a checkbox save replays once after rollback (6.3774ms)
+✔ follow-up arriving during a checkbox save stays suppressed after success (9.4295ms)
+✔ normal-popup completion suppresses all remaining medication follow-up popups for that time (7.1479ms)
+✔ home completion suppresses all remaining medication follow-up popups for that time (11.4697ms)
+✔ plan completion suppresses all remaining medication follow-up popups for that time (7.1905ms)
+✔ home-after-ignore completion suppresses all remaining medication follow-up popups for that time (5.9802ms)
+✔ plan-after-ignore completion suppresses all remaining medication follow-up popups for that time (4.8938ms)
+✔ account switch during a pending event sync never acknowledges or saves for the new account (2.4937ms)
+✔ runtime retains every configured BP time despite a real same-day measurement (1.9613ms)
+✔ historical, incomplete and absent BP data do not cancel today (7.6008ms)
+✔ logout removes only BP keepalive ownership and suppresses late measurement callbacks (2.3191ms)
+✔ successful BP upload observation preserves request semantics and excludes unrelated/failed/old readings (2.6007ms)
+✔ BP page starts disabled without writing defaults and adds a non-overlapping time (2.9447ms)
+✔ automatic ownership survives real server save/load and simply opening or saving BP settings (4.7293ms)
+✔ reused unchecked BP rows restore after server persistence and reopening, master=true (4.2326ms)
+✔ reused unchecked BP rows restore after server persistence and reopening, master=false (2.6729ms)
+✔ manual master of a reused row is preserved when medication is removed (3.187ms)
+✔ manual row of a reused row is preserved when medication is removed (4.9441ms)
+✔ manual off of a reused row is preserved when medication is removed (2.799ms)
+✔ manual time of a reused row is preserved when medication is removed (2.8257ms)
+✔ manual weekday of a reused row is preserved when medication is removed (2.9028ms)
+✔ manual everyday of a reused row is preserved when medication is removed (3.9706ms)
+✔ manual sound of a reused row is preserved when medication is removed (5.4685ms)
+✔ manual remove of a reused row is preserved when medication is removed (4.3221ms)
+✔ malformed restoration metadata is rejected before BP storage writes (1.826ms)
+✔ new manually added BP times keep the master enabled after borrowed rows are restored (3.2356ms)
+✔ manually switching off BP master still allows medication shutdown to restore borrowed checkboxes (2.9845ms)
+✔ deleted automatic BP rows stay absent after reopening and native refresh cancels the empty plan (3.5727ms)
+✔ updating automatic times preserves manual rows through server persistence and later automatic deletion (2.5006ms)
+✔ manual master action releases auto ownership only for the affected BP reminders after saving (2.2852ms)
+✔ manual row action releases auto ownership only for the affected BP reminders after saving (2.1493ms)
+✔ manual time action releases auto ownership only for the affected BP reminders after saving (2.6395ms)
+✔ manual weekday action releases auto ownership only for the affected BP reminders after saving (2.4595ms)
+✔ manual everyday action releases auto ownership only for the affected BP reminders after saving (5.8623ms)
+✔ manual sound action releases auto ownership only for the affected BP reminders after saving (2.3282ms)
+✔ failed or locked BP edits do not release persisted auto ownership (2.2243ms)
+✔ server normalizer retains manual ownership for legacy generated IDs and rejects malformed auto links (1.9014ms)
+✔ BP page saves edited time/repeat settings separately; failed save keeps edits available (2.7232ms)
+✔ BP page cannot write a previously loaded account after account/server changes (2.613ms)
+✔ legacy BP settings default to system sound and unsupported selections never reach the server (2.5141ms)
+✔ BP sound selection, preview and settings are per reminder and persist without changing medication (2.2039ms)
+✔ BP native plan retains selected sounds and localized channel labels without replacing medication plans (1.8946ms)
+✔ BP warns on old modules and routes blocked sound channels to the BP settings entry (1.9087ms)
+✔ BP sound warnings target the affected alarm category or system volume without touching schedules (1.9017ms)
+✔ reminder name labels, placeholder and validation text use the requested Chinese and English terms (0.0589ms)
+✔ a saved measurement confirmation refreshes an open report and detaches on leaving (29.9522ms)
+✔ timezone notifications reload the open report without resetting the range and detach on destroy (4.3822ms)
+✔ a report request from before a timezone refresh cannot overwrite the newer result (4.1663ms)
+✔ matrix report exposes 1/3/7-day tabs and queries existing pressure API without writes (4.5917ms)
+✔ BP confirmation history updates the existing report independently, including a day with no numeric readings (3.5315ms)
+✔ BP confirmation failure leaves pressure data visible and reports a retryable status (3.9011ms)
+✔ late BP confirmations cannot overwrite the account report (3.1508ms)
+✔ late BP confirmations cannot overwrite the range report (2.5657ms)
+✔ disabled analysis issues no request and stale range results cannot replace the current report (3.524ms)
+✔ account changes suppress pending report results (2.6614ms)
+✔ server changes suppress pending report results (2.9432ms)
+✔ destroy changes suppress pending report results (1.6695ms)
+✔ pressure failure clears an old report and cannot export stale data (2.3237ms)
+✔ today excludes earlier readings and the range tabs can select their date range (3.7844ms)
+✔ legacy readings retain their chart and explain missing analysis information in zh-CN (2.5409ms)
+✔ legacy readings retain their chart and explain missing analysis information in en-US (2.542ms)
+✔ a genuinely empty response clears the latest-reading hint and exposes no history shortcut (4.742ms)
+✔ legacy measurements populate the assessment summary and daily cards without inventing medication pairs (6.8573ms)
+✔ measurement summaries reset on range changes and disappear for an empty response (3.4934ms)
+✔ history shortcut for 2026-11-18 selects only an available range (2.1011ms)
+✔ history shortcut for 2026-11-14 selects only an available range (3.0346ms)
+✔ history shortcut for 2026-11-05 selects only an available range (3.9459ms)
+✔ history shortcut for 2026-10-01 selects only an available range (1.5498ms)
+✔ history shortcut for 2026-11-19 selects only an available range (1.817ms)
+✔ qualified paired readings keep their means and omit the incomplete-means message (1.9074ms)
+✔ V5 taking report displays record coverage and exports a descriptive report using only existing endpoints (5.6259ms)
+✔ report displays and exports reminder observations without altering clinical means, plan or checks (2.3377ms)
+✔ the assessment is displayed and exported without new writes or changes to raw readings (5.7747ms)
+✔ slow or failed BP-settings reads do not delay or remove the original BP report (8.165ms)
+✔ account changes suppress pending reminder observation results (5.9672ms)
+✔ token changes suppress pending reminder observation results (3.106ms)
+✔ server changes suppress pending reminder observation results (2.5903ms)
+✔ destroy changes suppress pending reminder observation results (2.1167ms)
+✔ range changes suppress pending reminder observation results (6.6155ms)
+✔ disabled changes suppress pending reminder observation results (2.846ms)
+✔ drug text/search debounce keeps free text and product choice never fills dose or frequency (1.4309ms)
+✔ new profile, drug and report labels resolve in both languages and class labels follow live $t changes (1.8831ms)
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 1795651200000
+- 1795708800000
+      ^
+
+    at [stdin]:1429:9
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [stdin]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_stdin:51:5
+    at Socket.<anonymous> (node:internal/process/execution:205:5)
+    at Socket.emit (node:events:520:35) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1795651200000,
+  expected: 1795708800000,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.14.0
+✔ current reminder dates change both ways without restarting a WebView cached in Asia/Shanghai (103.6486ms)
+✔ current reminder dates change both ways without restarting a WebView cached in America/Los_Angeles (99.9985ms)
+✔ original measurements, confirmations and attainment stay unchanged while the live viewing timezone changes (83.9912ms)
+✖ native-zone conversion retains DST gap/fold rules and non-integer-hour offsets despite a cached JS zone (67.8744ms)
+✔ same current offset does not hide different future DST rules (66.7006ms)
+ℹ tests 116
+ℹ suites 0
+ℹ pass 115
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 540.2105
+
+✖ failing tests:
+
+test at tests\reminder-timezone-refresh.test.cjs:54:1
+✖ native-zone conversion retains DST gap/fold rules and non-integer-hour offsets despite a cached JS zone (67.8744ms)
+  Error: Command failed: C:\Program Files\nodejs\node.exe -
+  node:assert:152
+    throw new AssertionError(obj);
+    ^
+  
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1795651200000
+  - 1795708800000
+        ^
+  
+      at [stdin]:1429:9
+      at runScriptInThisContext (node:internal/vm:219:10)
+      at node:internal/process/execution:451:12
+      at [stdin]-wrapper:6:24
+      at runScriptInContext (node:internal/process/execution:449:60)
+      at evalFunction (node:internal/process/execution:283:30)
+      at evalTypeScript (node:internal/process/execution:295:3)
+      at node:internal/main/eval_stdin:51:5
+      at Socket.<anonymous> (node:internal/process/execution:205:5)
+      at Socket.emit (node:events:520:35) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1795651200000,
+    expected: 1795708800000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+  
+  Node.js v24.14.0
+  
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at checkExecSyncError (node:child_process:925:11)
+      at execFileSync (node:child_process:961:15)
+      at run (D:\workdemo\jianbo3\jakoblifeandroidn\tests\reminder-timezone-refresh.test.cjs:16:9)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\reminder-timezone-refresh.test.cjs:55:15)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19) {
+    status: 1,
+    signal: null,
+    output: [ null, '', "node:assert:152\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\r\n+ actual - expected\r\n\r\n+ 1795651200000\r\n- 1795708800000\r\n      ^\r\n\r\n    at [stdin]:1429:9\r\n    at runScriptInThisContext (node:internal/vm:219:10)\r\n    at node:internal/process/execution:451:12\r\n    at [stdin]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:449:60)\r\n    at evalFunction (node:internal/process/execution:283:30)\r\n    at evalTypeScript (node:internal/process/execution:295:3)\r\n    at node:internal/main/eval_stdin:51:5\r\n    at Socket.<anonymous> (node:internal/process/execution:205:5)\r\n    at Socket.emit (node:events:520:35) {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 1795651200000,\r\n  expected: 1795708800000,\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v24.14.0\r\n" ],
+    pid: 23472,
+    stdout: '',
+    stderr: "node:assert:152\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\r\n+ actual - expected\r\n\r\n+ 1795651200000\r\n- 1795708800000\r\n      ^\r\n\r\n    at [stdin]:1429:9\r\n    at runScriptInThisContext (node:internal/vm:219:10)\r\n    at node:internal/process/execution:451:12\r\n    at [stdin]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:449:60)\r\n    at evalFunction (node:internal/process/execution:283:30)\r\n    at evalTypeScript (node:internal/process/execution:295:3)\r\n    at node:internal/main/eval_stdin:51:5\r\n    at Socket.<anonymous> (node:internal/process/execution:205:5)\r\n    at Socket.emit (node:events:520:35) {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 1795651200000,\r\n  expected: 1795708800000,\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v24.14.0\r\n"
+  }

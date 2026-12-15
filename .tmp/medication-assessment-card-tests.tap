@@ -1,0 +1,940 @@
+TAP version 13
+# Subtest: uploaded app entries at 13:15 and 14:51 produce an assessment before the 15:20 target
+ok 1 - uploaded app entries at 13:15 and 14:51 produce an assessment before the 15:20 target
+  ---
+  duration_ms: 8.2247
+  type: 'test'
+  ...
+# Subtest: app entries still require a confirmed dose, valid window, and valid readings from the same source
+ok 2 - app entries still require a confirmed dose, valid window, and valid readings from the same source
+  ---
+  duration_ms: 8.1666
+  type: 'test'
+  ...
+# Subtest: entered records prefer the target or later half-hour, never alter uploads
+ok 3 - entered records prefer the target or later half-hour, never alter uploads
+  ---
+  duration_ms: 1.5969
+  type: 'test'
+  ...
+# Subtest: entered measurements retain separate single-day and multiday document matrices
+ok 4 - entered measurements retain separate single-day and multiday document matrices
+  ---
+  duration_ms: 10.0927
+  type: 'test'
+  ...
+# Subtest: account pressure API response selects 13:15:52 and the nearer 14:56, excluding summary and other records
+ok 5 - account pressure API response selects 13:15:52 and the nearer 14:56, excluding summary and other records
+  ---
+  duration_ms: 2.2277
+  type: 'test'
+  ...
+# Subtest: account fallback requires matching query context and never upgrades other devices or explicit AI sources
+ok 6 - account fallback requires matching query context and never upgrades other devices or explicit AI sources
+  ---
+  duration_ms: 6.5307
+  type: 'test'
+  ...
+# Subtest: explicit measurement device identity still separates account API details into distinct groups
+ok 7 - explicit measurement device identity still separates account API details into distinct groups
+  ---
+  duration_ms: 3.6746
+  type: 'test'
+  ...
+# Subtest: document 1 daily conclusions never become document 2 multiday response categories
+ok 8 - document 1 daily conclusions never become document 2 multiday response categories
+  ---
+  duration_ms: 14.2356
+  type: 'test'
+  ...
+# Subtest: without a personal target the document ideal reference range has exact boundaries and independent risk checks
+ok 9 - without a personal target the document ideal reference range has exact boundaries and independent risk checks
+  ---
+  duration_ms: 3.6302
+  type: 'test'
+  ...
+# Subtest: current reminder time anchors matching even if confirmation or explicit intake differs; records remain unchanged
+ok 10 - current reminder time anchors matching even if confirmation or explicit intake differs; records remain unchanged
+  ---
+  duration_ms: 4.2851
+  type: 'test'
+  ...
+# Subtest: each phase prefers after-target readings even in equal-distance ties and regardless of input order
+ok 11 - each phase prefers after-target readings even in equal-distance ties and regardless of input order
+  ---
+  duration_ms: 3.9908
+  type: 'test'
+  ...
+# Subtest: 1/3/7-day reports prefer each target through +30 minutes, otherwise use the closest preceding half-hour
+ok 12 - 1/3/7-day reports prefer each target through +30 minutes, otherwise use the closest preceding half-hour
+  ---
+  duration_ms: 41.1522
+  type: 'test'
+  ...
+# Subtest: future preferred readings cannot replace the available earlier reading until they have occurred
+ok 13 - future preferred readings cannot replace the available earlier reading until they have occurred
+  ---
+  duration_ms: 1.7751
+  type: 'test'
+  ...
+# Subtest: confirmed window includes -60/0/+90/+150 minutes and excludes readings one second outside
+ok 14 - confirmed window includes -60/0/+90/+150 minutes and excludes readings one second outside
+  ---
+  duration_ms: 8.567
+  type: 'test'
+  ...
+# Subtest: same-time medications share one pair; disabled times, weekdays, other devices and AI cannot supply a pair
+ok 15 - same-time medications share one pair; disabled times, weekdays, other devices and AI cannot supply a pair
+  ---
+  duration_ms: 6.1906
+  type: 'test'
+  ...
+# Subtest: a reading equidistant between two different medication slots is not reused or assigned arbitrarily
+ok 16 - a reading equidistant between two different medication slots is not reused or assigned arbitrarily
+  ---
+  duration_ms: 3.7395
+  type: 'test'
+  ...
+# Subtest: midnight pair can include a pre-dose reading from the preceding recorded calendar date
+ok 17 - midnight pair can include a pre-dose reading from the preceding recorded calendar date
+  ---
+  duration_ms: 2.2023
+  type: 'test'
+  ...
+# Subtest: document multiday matrix uses only paired days and reference attainment without a personal target
+ok 18 - document multiday matrix uses only paired days and reference attainment without a personal target
+  ---
+  duration_ms: 15.5385
+  type: 'test'
+  ...
+# Subtest: document 2 sustained control uses 80% of valid paired days, rather than requiring 100%
+ok 19 - document 2 sustained control uses 80% of valid paired days, rather than requiring 100%
+  ---
+  duration_ms: 26.3991
+  type: 'test'
+  ...
+# Subtest: document 2 partial and insufficient control require the specified 60% clear-response days
+ok 20 - document 2 partial and insufficient control require the specified 60% clear-response days
+  ---
+  duration_ms: 24.9437
+  type: 'test'
+  ...
+# Subtest: a nonselected severe reading still raises an independent warning instead of disappearing in nearest-only matching
+ok 21 - a nonselected severe reading still raises an independent warning instead of disappearing in nearest-only matching
+  ---
+  duration_ms: 1.9488
+  type: 'test'
+  ...
+# Subtest: report shows document conclusion, reference-range basis and a clear no-matching-pair message in all languages
+ok 22 - report shows document conclusion, reference-range basis and a clear no-matching-pair message in all languages
+  ---
+  duration_ms: 22.3794
+  type: 'test'
+  ...
+# Subtest: 1-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+ok 23 - 1-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 7.4642
+  type: 'test'
+  ...
+# Subtest: 1-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+ok 24 - 1-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 9.3579
+  type: 'test'
+  ...
+# Subtest: 1-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+ok 25 - 1-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.9558
+  type: 'test'
+  ...
+# Subtest: 1-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+ok 26 - 1-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 7.2885
+  type: 'test'
+  ...
+# Subtest: 1-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+ok 27 - 1-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 7.5381
+  type: 'test'
+  ...
+# Subtest: 1-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+ok 28 - 1-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 9.9646
+  type: 'test'
+  ...
+# Subtest: 1-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+ok 29 - 1-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 6.6604
+  type: 'test'
+  ...
+# Subtest: 1-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+ok 30 - 1-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 6.437
+  type: 'test'
+  ...
+# Subtest: 1-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+ok 31 - 1-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 6.5693
+  type: 'test'
+  ...
+# Subtest: 1-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+ok 32 - 1-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 9.0934
+  type: 'test'
+  ...
+# Subtest: 3-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+ok 33 - 3-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 7.5237
+  type: 'test'
+  ...
+# Subtest: 3-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+ok 34 - 3-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 6.9046
+  type: 'test'
+  ...
+# Subtest: 3-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+ok 35 - 3-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 7.1894
+  type: 'test'
+  ...
+# Subtest: 3-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+ok 36 - 3-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 9.2543
+  type: 'test'
+  ...
+# Subtest: 3-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+ok 37 - 3-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 10.4485
+  type: 'test'
+  ...
+# Subtest: 3-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+ok 38 - 3-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 9.6485
+  type: 'test'
+  ...
+# Subtest: 3-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+ok 39 - 3-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 15.2487
+  type: 'test'
+  ...
+# Subtest: 3-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+ok 40 - 3-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 10.6492
+  type: 'test'
+  ...
+# Subtest: 3-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+ok 41 - 3-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 11.0244
+  type: 'test'
+  ...
+# Subtest: 3-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+ok 42 - 3-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.9011
+  type: 'test'
+  ...
+# Subtest: 7-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+ok 43 - 7-day report: 降压反应良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.6977
+  type: 'test'
+  ...
+# Subtest: 7-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+ok 44 - 7-day report: 有反应，但控制不足 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.465
+  type: 'test'
+  ...
+# Subtest: 7-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+ok 45 - 7-day report: 部分降压反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.6899
+  type: 'test'
+  ...
+# Subtest: 7-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+ok 46 - 7-day report: 未观察到明显反应 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 11.6559
+  type: 'test'
+  ...
+# Subtest: 7-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+ok 47 - 7-day report: 血压控制不佳 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.7434
+  type: 'test'
+  ...
+# Subtest: 7-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+ok 48 - 7-day report: 血压维持良好 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.5021
+  type: 'test'
+  ...
+# Subtest: 7-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+ok 49 - 7-day report: 注意下降过多 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.4359
+  type: 'test'
+  ...
+# Subtest: 7-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+ok 50 - 7-day report: 低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.7389
+  type: 'test'
+  ...
+# Subtest: 7-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+ok 51 - 7-day report: 血压异常升高 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.006
+  type: 'test'
+  ...
+# Subtest: 7-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+ok 52 - 7-day report: 持续低血压风险 reaches the daily card without a personal target and has the correct color
+  ---
+  duration_ms: 8.2232
+  type: 'test'
+  ...
+# Subtest: persistent low on multiple paired days stays the multiday recurrent-low conclusion, with severe BP taking priority
+ok 53 - persistent low on multiple paired days stays the multiday recurrent-low conclusion, with severe BP taking priority
+  ---
+  duration_ms: 4.7457
+  type: 'test'
+  ...
+# Subtest: 1-day report never compares a 14:10 reading with a 17:00 dose
+ok 54 - 1-day report never compares a 14:10 reading with a 17:00 dose
+  ---
+  duration_ms: 2.3558
+  type: 'test'
+  ...
+# Subtest: 3-day report never compares a 14:10 reading with a 17:00 dose
+ok 55 - 3-day report never compares a 14:10 reading with a 17:00 dose
+  ---
+  duration_ms: 4.4072
+  type: 'test'
+  ...
+# Subtest: 7-day report never compares a 14:10 reading with a 17:00 dose
+ok 56 - 7-day report never compares a 14:10 reading with a 17:00 dose
+  ---
+  duration_ms: 9.893
+  type: 'test'
+  ...
+# Subtest: document change thresholds include large drops and post-minus-pre deltas
+ok 57 - document change thresholds include large drops and post-minus-pre deltas
+  ---
+  duration_ms: 0.3646
+  type: 'test'
+  ...
+# Subtest: reference bands remain distinct from personal targets and uncovered matrix combinations stay unclassified
+ok 58 - reference bands remain distinct from personal targets and uncovered matrix combinations stay unclassified
+  ---
+  duration_ms: 0.1838
+  type: 'test'
+  ...
+# Subtest: report UI exposes only paired changes and shows the matched post-dose mean on paired days
+ok 59 - report UI exposes only paired changes and shows the matched post-dose mean on paired days
+  ---
+  duration_ms: 10.2886
+  type: 'test'
+  ...
+# Subtest: assessment card summarizes the supplied pre/post states, personal targets and valid days without changing conclusions
+ok 60 - assessment card summarizes the supplied pre/post states, personal targets and valid days without changing conclusions
+  ---
+  duration_ms: 25.5168
+  type: 'test'
+  ...
+# Subtest: post-dose attainment and separate daily/multiday conclusions are explicit for paired, incomplete and unclassified reports
+ok 61 - post-dose attainment and separate daily/multiday conclusions are explicit for paired, incomplete and unclassified reports
+  ---
+  duration_ms: 38.4478
+  type: 'test'
+  ...
+# Subtest: pre-dose severe readings remain independent warnings without changing actual post-dose attainment
+ok 62 - pre-dose severe readings remain independent warnings without changing actual post-dose attainment
+  ---
+  duration_ms: 2.0853
+  type: 'test'
+  ...
+# Subtest: BP confirmations are deduplicated, undo-aware and never create BP readings or medication pairs
+ok 63 - BP confirmations are deduplicated, undo-aware and never create BP readings or medication pairs
+  ---
+  duration_ms: 3.8625
+  type: 'test'
+  ...
+# Subtest: existing valid pairs and source requirements do not change when BP reminder confirmations are supplied
+ok 64 - existing valid pairs and source requirements do not change when BP reminder confirmations are supplied
+  ---
+  duration_ms: 2.5734
+  type: 'test'
+  ...
+# Subtest: confirmation-only report and daily detail acknowledge BP completion without claiming numeric data
+ok 65 - confirmation-only report and daily detail acknowledge BP completion without claiming numeric data
+  ---
+  duration_ms: 14.8285
+  type: 'test'
+  ...
+# Subtest: V2 prioritizes a confirmed doctor target and otherwise uses the document reference range
+ok 66 - V2 prioritizes a confirmed doctor target and otherwise uses the document reference range
+  ---
+  duration_ms: 0.2014
+  type: 'test'
+  ...
+# Subtest: decrease is pre minus post with exact thresholds and opposite-direction handling
+ok 67 - decrease is pre minus post with exact thresholds and opposite-direction handling
+  ---
+  duration_ms: 0.2248
+  type: 'test'
+  ...
+# Subtest: daily matrix covers all ten specified cases without inventing scores
+ok 68 - daily matrix covers all ten specified cases without inventing scores
+  ---
+  duration_ms: 0.2385
+  type: 'test'
+  ...
+# Subtest: V2 seven-day example is computed from actual fixtures: 151/94, 133/83, 18/11, 4/7
+ok 69 - V2 seven-day example is computed from actual fixtures: 151/94, 133/83, 18/11, 4/7
+  ---
+  duration_ms: 0.9023
+  type: 'test'
+  ...
+# Subtest: 3- and 7-day 80%/50%/60% boundaries use the actual denominator
+ok 70 - 3- and 7-day 80%/50%/60% boundaries use the actual denominator
+  ---
+  duration_ms: 0.7179
+  type: 'test'
+  ...
+# Subtest: stable control, absent response, persistent rise and direction changes have separate conclusions
+ok 71 - stable control, absent response, persistent rise and direction changes have separate conclusions
+  ---
+  duration_ms: 0.3085
+  type: 'test'
+  ...
+# Subtest: risk priority overrides good average values and repeated low BP is counted by day
+ok 72 - risk priority overrides good average values and repeated low BP is counted by day
+  ---
+  duration_ms: 0.857
+  type: 'test'
+  ...
+# Subtest: days without measurements are missing and excluded from rates, and one day is not called a multiday trend
+ok 73 - days without measurements are missing and excluded from rates, and one day is not called a multiday trend
+  ---
+  duration_ms: 0.7439
+  type: 'test'
+  ...
+# Subtest: unknown dose time, source, regimen or medication status cannot fabricate valid assessment days
+ok 74 - unknown dose time, source, regimen or medication status cannot fabricate valid assessment days
+  ---
+  duration_ms: 12.3177
+  type: 'test'
+  ...
+# Subtest: AI and separate devices are not pooled; invalid and out-of-window readings do not affect statistics
+ok 75 - AI and separate devices are not pooled; invalid and out-of-window readings do not affect statistics
+  ---
+  duration_ms: 1.0818
+  type: 'test'
+  ...
+# Subtest: an unpaired measurement day has a daily summary while only paired days contribute to medication metrics
+ok 76 - an unpaired measurement day has a daily summary while only paired days contribute to medication metrics
+  ---
+  duration_ms: 0.3302
+  type: 'test'
+  ...
+# Subtest: measurements before a real regimen change are excluded from the current medication report
+ok 77 - measurements before a real regimen change are excluded from the current medication report
+  ---
+  duration_ms: 0.33
+  type: 'test'
+  ...
+# Subtest: assessment component distinguishes measured days, missing days and paired days in its existing report
+ok 78 - assessment component distinguishes measured days, missing days and paired days in its existing report
+  ---
+  duration_ms: 7.3177
+  type: 'test'
+  ...
+# Subtest: calendar labels follow translated weekdays and device wording never upgrades unknown or AI sources
+ok 79 - calendar labels follow translated weekdays and device wording never upgrades unknown or AI sources
+  ---
+  duration_ms: 8.6373
+  type: 'test'
+  ...
+# Subtest: unconfirmed observations are excluded without comparing daily means
+ok 80 - unconfirmed observations are excluded without comparing daily means
+  ---
+  duration_ms: 0.2798
+  type: 'test'
+  ...
+# Subtest: unpaired readings never produce a rise, drop, stability or inconsistency comparison
+ok 81 - unpaired readings never produce a rise, drop, stability or inconsistency comparison
+  ---
+  duration_ms: 0.3266
+  type: 'test'
+  ...
+# Subtest: a single reading, simultaneous values, invalid quality and separate sources do not fabricate record changes
+ok 82 - a single reading, simultaneous values, invalid quality and separate sources do not fabricate record changes
+  ---
+  duration_ms: 0.31
+  type: 'test'
+  ...
+# Subtest: daily results use document 1; an incomplete multiday report does not substitute a single-day verdict
+ok 83 - daily results use document 1; an incomplete multiday report does not substitute a single-day verdict
+  ---
+  duration_ms: 7.528
+  type: 'test'
+  ...
+# Subtest: coadministered drugs share one pair, boundary crossings and equal-distance ambiguities are excluded
+ok 84 - coadministered drugs share one pair, boundary crossings and equal-distance ambiguities are excluded
+  ---
+  duration_ms: 0.2355
+  type: 'test'
+  ...
+# Subtest: component translations resolve for all static and dynamic states in four languages without 100-point UI
+ok 85 - component translations resolve for all static and dynamic states in four languages without 100-point UI
+  ---
+  duration_ms: 8.0718
+  type: 'test'
+  ...
+# Subtest: reported 119/85 to 135/100 case keeps the 85/55 alert without replacing its selected-pair verdict
+ok 86 - reported 119/85 to 135/100 case keeps the 85/55 alert without replacing its selected-pair verdict
+  ---
+  duration_ms: 21.6652
+  type: 'test'
+  ...
+# Subtest: zh-CN keeps the risk heading and shows the actual pair result and tone below it
+ok 87 - zh-CN keeps the risk heading and shows the actual pair result and tone below it
+  ---
+  duration_ms: 2.0895
+  type: 'test'
+  ...
+# Subtest: en-US keeps the risk heading and shows the actual pair result and tone below it
+ok 88 - en-US keeps the risk heading and shows the actual pair result and tone below it
+  ---
+  duration_ms: 2.0953
+  type: 'test'
+  ...
+# Subtest: ar keeps the risk heading and shows the actual pair result and tone below it
+ok 89 - ar keeps the risk heading and shows the actual pair result and tone below it
+  ---
+  duration_ms: 1.9621
+  type: 'test'
+  ...
+# Subtest: es keeps the risk heading and shows the actual pair result and tone below it
+ok 90 - es keeps the risk heading and shows the actual pair result and tone below it
+  ---
+  duration_ms: 1.7082
+  type: 'test'
+  ...
+# Subtest: selected 119/85 to 85/55 retains its own LOW_RISK assessment
+ok 91 - selected 119/85 to 85/55 retains its own LOW_RISK assessment
+  ---
+  duration_ms: 1.2287
+  type: 'test'
+  ...
+# Subtest: selected 85/55 to 119/85 retains its own LOW_RISK assessment
+ok 92 - selected 85/55 to 119/85 retains its own LOW_RISK assessment
+  ---
+  duration_ms: 1.133
+  type: 'test'
+  ...
+# Subtest: selected 85/55 to 80/50 retains its own PERSISTENT_LOW assessment
+ok 93 - selected 85/55 to 80/50 retains its own PERSISTENT_LOW assessment
+  ---
+  duration_ms: 2.3056
+  type: 'test'
+  ...
+# Subtest: selected 119/85 to 185/125 retains its own SEVERE_HIGH assessment
+ok 94 - selected 119/85 to 185/125 retains its own SEVERE_HIGH assessment
+  ---
+  duration_ms: 1.0198
+  type: 'test'
+  ...
+# Subtest: selected 185/125 to 119/85 retains its own SEVERE_HIGH assessment
+ok 95 - selected 185/125 to 119/85 retains its own SEVERE_HIGH assessment
+  ---
+  duration_ms: 0.9222
+  type: 'test'
+  ...
+# Subtest: 3-day selected pairs preserve document-2 results alongside RECORDED_LOW
+ok 96 - 3-day selected pairs preserve document-2 results alongside RECORDED_LOW
+  ---
+  duration_ms: 3.5391
+  type: 'test'
+  ...
+# Subtest: 3-day selected pairs preserve document-2 results alongside SEVERE_HIGH
+ok 97 - 3-day selected pairs preserve document-2 results alongside SEVERE_HIGH
+  ---
+  duration_ms: 3.2771
+  type: 'test'
+  ...
+# Subtest: 7-day selected pairs preserve document-2 results alongside RECORDED_LOW
+ok 98 - 7-day selected pairs preserve document-2 results alongside RECORDED_LOW
+  ---
+  duration_ms: 8.2675
+  type: 'test'
+  ...
+# Subtest: 7-day selected pairs preserve document-2 results alongside SEVERE_HIGH
+ok 99 - 7-day selected pairs preserve document-2 results alongside SEVERE_HIGH
+  ---
+  duration_ms: 8.1471
+  type: 'test'
+  ...
+# Subtest: an unselected alert cannot force a conclusion for a matrix combination the document does not cover
+ok 100 - an unselected alert cannot force a conclusion for a matrix combination the document does not cover
+  ---
+  duration_ms: 1.4522
+  type: 'test'
+  ...
+# Subtest: missing or unconfirmed measurements still do not create an assessable pair
+ok 101 - missing or unconfirmed measurements still do not create an assessable pair
+  ---
+  duration_ms: 4.1029
+  type: 'test'
+  ...
+# Subtest: risk-free results and component fallback remain compatible with reports lacking the new field
+ok 102 - risk-free results and component fallback remain compatible with reports lacking the new field
+  ---
+  duration_ms: 1.402
+  type: 'test'
+  ...
+# Subtest: disabled tracking keeps an explicit read-only history entry without re-enabling reminders
+ok 103 - disabled tracking keeps an explicit read-only history entry without re-enabling reminders
+  ---
+  duration_ms: 27.2779
+  type: 'test'
+  ...
+# Subtest: deleting a reminder automatically shows its previous result and allows selecting the current empty plan
+ok 104 - deleting a reminder automatically shows its previous result and allows selecting the current empty plan
+  ---
+  duration_ms: 3.9537
+  type: 'test'
+  ...
+# Subtest: 1-day page combines a completed morning and a later-added afternoon reminder in one assessment
+ok 105 - 1-day page combines a completed morning and a later-added afternoon reminder in one assessment
+  ---
+  duration_ms: 5.4932
+  type: 'test'
+  ...
+# Subtest: 3-day page combines a completed morning and a later-added afternoon reminder in one assessment
+ok 106 - 3-day page combines a completed morning and a later-added afternoon reminder in one assessment
+  ---
+  duration_ms: 6.6583
+  type: 'test'
+  ...
+# Subtest: 7-day page combines a completed morning and a later-added afternoon reminder in one assessment
+ok 107 - 7-day page combines a completed morning and a later-added afternoon reminder in one assessment
+  ---
+  duration_ms: 8.0899
+  type: 'test'
+  ...
+# Subtest: historical reports receive BP confirmation completion status
+ok 108 - historical reports receive BP confirmation completion status
+  ---
+  duration_ms: 7.8465
+  type: 'test'
+  ...
+# Subtest: historical reports receive BP confirmation failure status
+ok 109 - historical reports receive BP confirmation failure status
+  ---
+  duration_ms: 4.8696
+  type: 'test'
+  ...
+# Subtest: late historical results are rejected after the account changes
+ok 110 - late historical results are rejected after the account changes
+  ---
+  duration_ms: 7.7357
+  type: 'test'
+  ...
+# Subtest: historical report controls have labels in every supported locale
+ok 111 - historical report controls have labels in every supported locale
+  ---
+  duration_ms: 0.4317
+  type: 'test'
+  ...
+# Subtest: a saved measurement confirmation refreshes an open report and detaches on leaving
+ok 112 - a saved measurement confirmation refreshes an open report and detaches on leaving
+  ---
+  duration_ms: 6.0076
+  type: 'test'
+  ...
+# Subtest: timezone notifications reload the open report without resetting the range and detach on destroy
+ok 113 - timezone notifications reload the open report without resetting the range and detach on destroy
+  ---
+  duration_ms: 3.5348
+  type: 'test'
+  ...
+# Subtest: a report request from before a timezone refresh cannot overwrite the newer result
+ok 114 - a report request from before a timezone refresh cannot overwrite the newer result
+  ---
+  duration_ms: 3.8773
+  type: 'test'
+  ...
+# Subtest: after a timezone notification BP queries use the native current date rather than the cached JavaScript date
+ok 115 - after a timezone notification BP queries use the native current date rather than the cached JavaScript date
+  ---
+  duration_ms: 3.5193
+  type: 'test'
+  ...
+# Subtest: matrix report exposes 1/3/7-day tabs and queries existing pressure API without writes
+ok 116 - matrix report exposes 1/3/7-day tabs and queries existing pressure API without writes
+  ---
+  duration_ms: 3.5401
+  type: 'test'
+  ...
+# Subtest: BP confirmation history updates the existing report independently, including a day with no numeric readings
+ok 117 - BP confirmation history updates the existing report independently, including a day with no numeric readings
+  ---
+  duration_ms: 2.1059
+  type: 'test'
+  ...
+# Subtest: BP confirmation failure leaves pressure data visible and reports a retryable status
+ok 118 - BP confirmation failure leaves pressure data visible and reports a retryable status
+  ---
+  duration_ms: 2.8228
+  type: 'test'
+  ...
+# Subtest: late BP confirmations cannot overwrite the account report
+ok 119 - late BP confirmations cannot overwrite the account report
+  ---
+  duration_ms: 1.7674
+  type: 'test'
+  ...
+# Subtest: late BP confirmations cannot overwrite the range report
+ok 120 - late BP confirmations cannot overwrite the range report
+  ---
+  duration_ms: 2.5474
+  type: 'test'
+  ...
+# Subtest: disabled analysis issues no request and stale range results cannot replace the current report
+ok 121 - disabled analysis issues no request and stale range results cannot replace the current report
+  ---
+  duration_ms: 2.5373
+  type: 'test'
+  ...
+# Subtest: account changes suppress pending report results
+ok 122 - account changes suppress pending report results
+  ---
+  duration_ms: 2.4435
+  type: 'test'
+  ...
+# Subtest: server changes suppress pending report results
+ok 123 - server changes suppress pending report results
+  ---
+  duration_ms: 1.9494
+  type: 'test'
+  ...
+# Subtest: destroy changes suppress pending report results
+ok 124 - destroy changes suppress pending report results
+  ---
+  duration_ms: 1.0602
+  type: 'test'
+  ...
+# Subtest: pressure failure clears an old report and cannot export stale data
+ok 125 - pressure failure clears an old report and cannot export stale data
+  ---
+  duration_ms: 2.2481
+  type: 'test'
+  ...
+# Subtest: today excludes earlier readings and the range tabs can select their date range
+ok 126 - today excludes earlier readings and the range tabs can select their date range
+  ---
+  duration_ms: 4.8853
+  type: 'test'
+  ...
+# Subtest: legacy readings retain their chart and explain missing analysis information in zh-CN
+ok 127 - legacy readings retain their chart and explain missing analysis information in zh-CN
+  ---
+  duration_ms: 2.0144
+  type: 'test'
+  ...
+# Subtest: legacy readings retain their chart and explain missing analysis information in en-US
+ok 128 - legacy readings retain their chart and explain missing analysis information in en-US
+  ---
+  duration_ms: 1.998
+  type: 'test'
+  ...
+# Subtest: a genuinely empty response clears the latest-reading hint and exposes no history shortcut
+ok 129 - a genuinely empty response clears the latest-reading hint and exposes no history shortcut
+  ---
+  duration_ms: 2.6719
+  type: 'test'
+  ...
+# Subtest: legacy measurements populate the assessment summary and daily cards without inventing medication pairs
+ok 130 - legacy measurements populate the assessment summary and daily cards without inventing medication pairs
+  ---
+  duration_ms: 5.8847
+  type: 'test'
+  ...
+# Subtest: measurement summaries reset on range changes and disappear for an empty response
+ok 131 - measurement summaries reset on range changes and disappear for an empty response
+  ---
+  duration_ms: 5.1971
+  type: 'test'
+  ...
+# Subtest: history shortcut for 2026-11-18 selects only an available range
+ok 132 - history shortcut for 2026-11-18 selects only an available range
+  ---
+  duration_ms: 2.0099
+  type: 'test'
+  ...
+# Subtest: history shortcut for 2026-11-14 selects only an available range
+ok 133 - history shortcut for 2026-11-14 selects only an available range
+  ---
+  duration_ms: 1.7984
+  type: 'test'
+  ...
+# Subtest: history shortcut for 2026-11-05 selects only an available range
+ok 134 - history shortcut for 2026-11-05 selects only an available range
+  ---
+  duration_ms: 1.6688
+  type: 'test'
+  ...
+# Subtest: history shortcut for 2026-10-01 selects only an available range
+ok 135 - history shortcut for 2026-10-01 selects only an available range
+  ---
+  duration_ms: 1.7992
+  type: 'test'
+  ...
+# Subtest: history shortcut for 2026-11-19 selects only an available range
+ok 136 - history shortcut for 2026-11-19 selects only an available range
+  ---
+  duration_ms: 1.7439
+  type: 'test'
+  ...
+# Subtest: qualified paired readings keep their means and omit the incomplete-means message
+ok 137 - qualified paired readings keep their means and omit the incomplete-means message
+  ---
+  duration_ms: 2.2306
+  type: 'test'
+  ...
+# Subtest: V5 taking report displays record coverage and exports a descriptive report using only existing endpoints
+ok 138 - V5 taking report displays record coverage and exports a descriptive report using only existing endpoints
+  ---
+  duration_ms: 3.5122
+  type: 'test'
+  ...
+# Subtest: report displays and exports reminder observations without altering clinical means, plan or checks
+ok 139 - report displays and exports reminder observations without altering clinical means, plan or checks
+  ---
+  duration_ms: 2.3348
+  type: 'test'
+  ...
+# Subtest: the assessment is displayed and exported without new writes or changes to raw readings
+ok 140 - the assessment is displayed and exported without new writes or changes to raw readings
+  ---
+  duration_ms: 4.9943
+  type: 'test'
+  ...
+# Subtest: manual upload API rows show an assessment and attainment in every locale, and export the same pair
+ok 141 - manual upload API rows show an assessment and attainment in every locale, and export the same pair
+  ---
+  duration_ms: 6.4255
+  type: 'test'
+  ...
+# Subtest: account pressure buckets reach the page assessment after BP confirmations load and preserve export query context
+ok 142 - account pressure buckets reach the page assessment after BP confirmations load and preserve export query context
+  ---
+  duration_ms: 17.202
+  type: 'test'
+  ...
+# Subtest: slow or failed BP-settings reads do not delay or remove the original BP report
+ok 143 - slow or failed BP-settings reads do not delay or remove the original BP report
+  ---
+  duration_ms: 5.7263
+  type: 'test'
+  ...
+# Subtest: account changes suppress pending reminder observation results
+ok 144 - account changes suppress pending reminder observation results
+  ---
+  duration_ms: 4.2523
+  type: 'test'
+  ...
+# Subtest: token changes suppress pending reminder observation results
+ok 145 - token changes suppress pending reminder observation results
+  ---
+  duration_ms: 2.8481
+  type: 'test'
+  ...
+# Subtest: server changes suppress pending reminder observation results
+ok 146 - server changes suppress pending reminder observation results
+  ---
+  duration_ms: 1.7617
+  type: 'test'
+  ...
+# Subtest: destroy changes suppress pending reminder observation results
+ok 147 - destroy changes suppress pending reminder observation results
+  ---
+  duration_ms: 1.6965
+  type: 'test'
+  ...
+# Subtest: range changes suppress pending reminder observation results
+ok 148 - range changes suppress pending reminder observation results
+  ---
+  duration_ms: 3.1093
+  type: 'test'
+  ...
+# Subtest: disabled changes suppress pending reminder observation results
+ok 149 - disabled changes suppress pending reminder observation results
+  ---
+  duration_ms: 1.8727
+  type: 'test'
+  ...
+# Subtest: drug text/search debounce keeps free text and product choice never fills dose or frequency
+ok 150 - drug text/search debounce keeps free text and product choice never fills dose or frequency
+  ---
+  duration_ms: 1.2707
+  type: 'test'
+  ...
+# Subtest: new profile, drug and report labels resolve in both languages and class labels follow live $t changes
+ok 151 - new profile, drug and report labels resolve in both languages and class labels follow live $t changes
+  ---
+  duration_ms: 2.1565
+  type: 'test'
+  ...
+# Subtest: start date columns handle month lengths and leap years without saving until confirmation
+ok 152 - start date columns handle month lengths and leap years without saving until confirmation
+  ---
+  duration_ms: 3.3812
+  type: 'test'
+  ...
+# Subtest: start date picker retains saved dates on cancel or external changes and respects disabled state
+ok 153 - start date picker retains saved dates on cancel or external changes and respects disabled state
+  ---
+  duration_ms: 0.7778
+  type: 'test'
+  ...
+# Subtest: empty start date defaults to current phone date each opening without auto-filling the form
+ok 154 - empty start date defaults to current phone date each opening without auto-filling the form
+  ---
+  duration_ms: 1.3335
+  type: 'test'
+  ...
+# Subtest: confirmed-window details, assessment and export stay consistent after asynchronous confirmation history loads
+ok 155 - confirmed-window details, assessment and export stay consistent after asynchronous confirmation history loads
+  ---
+  duration_ms: 8.2765
+  type: 'test'
+  ...
+1..155
+# tests 155
+# suites 0
+# pass 155
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 693.3702

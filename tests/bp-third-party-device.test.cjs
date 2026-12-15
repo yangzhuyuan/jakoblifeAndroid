@@ -15,6 +15,7 @@ function setup() {
     getStorageSync: key => storage.get(key) || '',
     setStorageSync: (key, value) => storage.set(key, JSON.parse(JSON.stringify(value))),
     clearStorageSync: () => storage.clear(),
+    $emit: (...args) => state.events.push(args),
     setNavigationBarTitle() {}, getLocale: () => 'zh-Hans', closeBluetoothAdapter() {},
     showToast: value => state.toasts.push(value), showModal: value => state.modals.push(value),
     request: value => state.nativeRequests.push(value)
@@ -26,6 +27,8 @@ function setup() {
     getDeviceBindingContext: () => ({}),
     getLocalTimeAllJSON: () => ({ YMDHMS: '2026-10-28 12:00:00' })
   });
+  runtime.getDeviceTimeZone = () => 'Asia/Shanghai';
+  vm.runInContext(read('pages/api/unitls/measurementTime.js').replace(/^import .*$/gm, '').replace(/export /g, ''), runtime);
   for (const file of ['bpReaderDevice', 'bpReaderUsage', 'bpReaderExpiry']) {
     vm.runInContext(read('pages/api/' + file + '.js').replace(/^import .*\n/gm, '').replace(/export /g, ''), runtime);
   }

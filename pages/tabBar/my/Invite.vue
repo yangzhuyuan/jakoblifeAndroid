@@ -1,22 +1,27 @@
 <template>
-	<view style="color: black;height: 100vh;width: 100vw;">
+	<view v-if="!healthInvitationId" style="color: black;height: 100vh;width: 100vw;">
 		<view class="view_bg">
 			<image :src="avatar" class="img_bg"></image>
 		</view>
 		<view class="name_bg_1">{{name}}</view>
 		<view style="text-align: center;font-size: 14px;color: gray;margin-top: 15px;">{{sharePhone}}</view>
-		<view class="name_bg">{{$t('想和您共享健康数据')}}</view>
+		<view class="name_bg">{{inviteText('invitationRequestSummary')}}</view>
 		<view class="bt_bg">
-			<button class="bt_Accept" @click="Accept()">{{$t('接受')}}</button>
+			<button class="bt_Accept" @click="Accept()">{{inviteText('invitationAccept')}}</button>
 			<button class="bt_Turn_down" @click="Turn_down()">{{$t('拒绝')}}</button>
 		</view>
 	</view>
+	<HealthInvitation v-else :invitation-id="healthInvitationId" />
 </template>
 
 <script>
+	import HealthInvitation from "../../../components/sharevue/HealthInvitation.vue";
+	import { invitationText } from "../../api/healthInvitations.js";
 	export default {
+		components: { HealthInvitation },
 		data() {
 			return {
+				healthInvitationId: '',
 				avatar: "../../../static/icons/40x40.png",
 				name: '',
 				id: '',
@@ -29,7 +34,10 @@
 			})
 		},
 		onLoad: function(option) {
-			console.log(option)
+			if (option.HEALTH_INVITATION_ID) {
+                this.healthInvitationId = String(option.HEALTH_INVITATION_ID)
+                return
+            }
 			this.avatar = option.AVATAR === "" ? '../../../static/icons/40x40.png' : option.AVATAR
 			this.name = option.NAME === "null" ? this.$t("未设置会员名") : option.NAME
 			this.id = option.ID
@@ -37,6 +45,9 @@
 		},
 
 		methods: {
+			inviteText(key) {
+				return invitationText(this.$i18n.locale, key)
+			},
 			Turn_down() {
 				this.accepted(false)
 			},

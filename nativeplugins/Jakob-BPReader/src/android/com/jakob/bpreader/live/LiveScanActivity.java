@@ -230,7 +230,7 @@ public final class LiveScanActivity extends Activity {
     private Size chooseCommonSize(Size[] yuv,Size[] texture){if(yuv==null||yuv.length==0)return new Size(1280,720);Size best=yuv[0];long bestScore=Long.MAX_VALUE;for(Size size:yuv){boolean common=false;if(texture!=null)for(Size candidate:texture)if(candidate.equals(size)){common=true;break;}if(!common)continue;long pixels=(long)size.getWidth()*size.getHeight();if(pixels>1920L*1080L)continue;long score=Math.abs(size.getWidth()-1280L)+Math.abs(size.getHeight()-720L);if(score<bestScore){best=size;bestScore=score;}}return best;}
     private void vibrate(){Vibrator v=(Vibrator)getSystemService(VIBRATOR_SERVICE);if(v!=null&&v.hasVibrator())v.vibrate(VibrationEffect.createOneShot(120,VibrationEffect.DEFAULT_AMPLITUDE));}
     private Intent resultIntent(){return new Intent().putExtra("captureId",getIntent().getStringExtra("captureId"));}
-    private void showError(String message){runOnUiThread(()->{if(!isFinishing()){setResult(RESULT_CANCELED,resultIntent().putExtra(EXTRA_ERROR,message==null?"Camera unavailable":messages.text(message)));finish();}});}
+    private void showError(String message){runOnUiThread(()->{if(!isFinishing()){setResult(RESULT_CANCELED,resultIntent().putExtra(EXTRA_ERROR,messages.text(message==null?"Camera unavailable":message)));finish();}});}
     private void configureTransform(){
         int vw=preview.getWidth(),vh=preview.getHeight();if(vw==0||vh==0)return;
         int display=getWindowManager().getDefaultDisplay().getRotation();

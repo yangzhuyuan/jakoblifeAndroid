@@ -7,6 +7,8 @@
 </template>
 
 <script>
+	import { getLocalizedArticleId } from '@/pages/api/articleLocale.js'
+	import { formatLocalizedArticleContent } from '@/pages/api/articleContent.js'
 	export default {
 		data() {
 			return {
@@ -43,7 +45,7 @@
 					url: that.$url_APP_IP + that.$url_article,
 					method: 'GET',
 					data: {
-						articleId: id
+						articleId: getLocalizedArticleId(id, that.$url_APP_IP)
 					},
 					header: {
 						'content-type': 'application/json' //自定义请求头信息
@@ -73,7 +75,7 @@
 					}
 					return `<img src="${newSrc}" style="max-width: 100%; height: auto; display: block;" />`;
 				});
-				return processedHtml;
+				return formatLocalizedArticleContent(processedHtml);
 			}
 		}
 	}

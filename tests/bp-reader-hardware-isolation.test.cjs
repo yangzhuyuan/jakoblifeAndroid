@@ -43,6 +43,7 @@ function setup() {
   const storage = new Map([['userid', 'user'], ['token', 'token'], ['appQX', '1']]);
   const calls = { requests: [], bindings: [], matched: [], history: [], info: [] };
   const context = vm.createContext({ console: { log: noop, warn: noop }, setTimeout: noop,
+    getDeviceTimeZone: () => 'Asia/Shanghai',
     getDeviceBindingContext: () => ({}), recordBoundDevices: rows => calls.bindings.push(rows),
     uni: { getStorageSync: key => storage.get(key) ?? '', setStorageSync: (key, value) => storage.set(key, value),
       removeStorageSync: key => storage.delete(key), getSystemInfoSync: () => ({ platform: 'android' }),
@@ -50,6 +51,8 @@ function setup() {
       $on: noop, $emit: noop }
   });
   vm.runInContext(read('pages/api/bpReaderDevice.js').replace(/export /g, ''), context);
+  vm.runInContext(read('pages/api/unitls/measurementTime.js').replace(/^import .*$/gm, '').replace(/export /g, ''), context);
+  vm.runInContext(read('pages/api/unitls/measurementProvenance.js').replace(/^import .*$/gm,'').replace(/export /g,''), context);
   const helpers = vm.runInContext('({ excludeBPReaderDevices, clearBPReaderHardwareCache })', context);
   const page = Object.assign(methods(mainFile, ['queryDevices', 'resolveZk872BleRows', 'aaaa',
     'geturl_queryDevices', 'handleDeviceType10And13', 'handleDeviceType11', 'get_device_info',

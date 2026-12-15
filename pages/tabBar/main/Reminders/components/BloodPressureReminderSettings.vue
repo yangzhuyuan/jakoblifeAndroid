@@ -48,6 +48,10 @@
 						</view>
 						<button class="bp-sound-settings" :disabled="saving"
 							@click="openSoundSettings(item.sound)">{{ $t('吃药提醒系统声音设置') }}</button>
+						<view v-if="expanded !== index" class="bp-remove-row">
+							<button class="bp-remove-time" :disabled="saving"
+								@click="remove(index)">{{ hrt('removeTime') }}</button>
+						</view>
 						<view v-if="expanded === index" class="bp-repeat-editor">
 							<view class="bp-days"><button v-for="day in weekdays" :key="day.value"
 									:class="{selected:item.weekdays.includes(day.value)}" :disabled="saving"
@@ -572,6 +576,25 @@
 
 	.bp-repeat-editor {
 		padding: 0 4px 14px
+	}
+
+	.bp-remove-row {
+		display: flex;
+		justify-content: flex-end;
+		padding: 0 4px 10px
+	}
+
+	.bp-remove-time {
+		margin: 0;
+		padding: 0;
+		line-height: 30px;
+		font-size: 12px;
+		color: #087ac6;
+		background: transparent
+	}
+
+	.bp-remove-time::after {
+		border: 0
 	}
 
 	.bp-days {

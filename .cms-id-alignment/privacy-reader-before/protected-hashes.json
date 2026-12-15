@@ -1,0 +1,11 @@
+{
+  "static/htmls/androidPrivacy.html": "c6402a1780d78c286f6c799c6ee25f33682ebce642312df7fd6ab4962009c8f4",
+  "static/htmls/androidPrivacy_zh.html": "a46e9e42407d8fa7b7e4c99d9c8b70818003be1964bd6bae9b12d6cb61e07c05",
+  "static/htmls/androidPrivacy1.html": "b0d93d9b6b1df90fb2f6706a94d2bc1fdc1e2ba8928cb436f40097e4c67f4e87",
+  "static/htmls/androidPrivacy1_zh.html": "4de5f7ba8e7c2f9d21e6dc2952bde93027139191fa761c4cc19cae8b217eaa0c",
+  "androidPrivacy.json": "249489a8c672abcefefc914a33211abacf7fe269f4eb3a28c6a41064e4e94d70",
+  "pages/api/articleLocale.js": "10078ba4c025697bd82d3e8e331ebd7c46aecd82e1af949764c9119b79b3fc5b",
+  "pages/service/Usage_agreement.vue": "d8efd76a60305b6e1e4b4cbba835d91dd10a348c7928b9c6cc74e2d477065d6e",
+  "pages/service/Service_Agreement.vue": "88b0e406be8416bd2cd55c7bb356508d5d082251611da605f3b8b9c2c011d77a",
+  "pages/tabBar/my/Text_content.vue": "d1c6c6a0b331fbc057c0d2d966c41265c04b7087ddfe7088b2bea6d03395bded"
+}

@@ -15,11 +15,12 @@ const event = extra => ({id:'event1',kind:'bp',date:'2026-11-11',time:'08:00',at
 function setup() {
   const memory = new Map([['token','token1'],['userid','user1'],['URL_APP_IP','https://test.invalid']]);
   const rows = new Map(), calls = [], queue = [], emitted = [], listeners = new Map(), timers = [];
-  let failType = '', todayRows = [], wait = null;
+  let failType = '', todayRows = [], wait = null, clock = now;
   const uni = {getStorageSync:k=>memory.get(k)||'',setStorageSync:(k,v)=>memory.set(k,v),removeStorageSync:k=>memory.delete(k),getLocale:()=> 'zh-CN',showModal:options=>options.success({confirm:true}),
     $emit:(name,data)=>{emitted.push({name,data});(listeners.get(name)||[]).slice().forEach(fn=>fn(data));},$on:(name,fn)=>listeners.set(name,[...(listeners.get(name)||[]),fn]),$off:(name,fn)=>listeners.set(name,(listeners.get(name)||[]).filter(value=>value!==fn))};
   const context = vm.createContext({uni,console,setTimeout,clearTimeout,getDeviceBindingContext:()=>({scope:'scope1',revision:0}),setInterval:fn=>{timers.push(fn);return timers.length;},clearInterval:()=>{},
-    Date:class extends Date {constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}}});
+    Date:class extends Date {constructor(...args){super(...(args.length?args:[clock]));}static now(){return clock;}}});
+  vm.runInContext(read('pages/api/unitls/timezone.js').replace(/\bexport /g,''),context);
   vm.runInContext(read('pages/api/bpReaderDevice.js').replace(/\bexport /g,''),context);
   for (const file of ['medicationReminder','bloodPressureReminder','medicationBloodPressure','healthReminders','healthReminderText','medicationEffectTrend','reminderKeepAliveState','bpReminderMeasurement','healthReminderPending'])
     vm.runInContext(read('pages/tabBar/main/Reminders/api/'+file+'.js').replace(imports,'').replace(/\bexport /g,''),context);
@@ -41,8 +42,56 @@ function setup() {
   };
   vm.runInContext(read('pages/tabBar/main/Reminders/api/healthReminderRuntime.js').replace(imports,'').replace(/\bexport /g,''),context);
   const runtime=vm.runInContext('createHealthReminderRuntime',context)(page);
-  return {...api,api,context,page,runtime,store,rows,calls,queue,memory,uni,emitted,timers,fail:type=>{failType=type;},today:value=>{todayRows=value;},wait:value=>{wait=value;}};
+  return {...api,api,context,page,runtime,store,rows,calls,queue,memory,uni,emitted,timers,advance:ms=>{clock+=ms;},fail:type=>{failType=type;},today:value=>{todayRows=value;},wait:value=>{wait=value;}};
 }
+test('timezone changes notify visible reminders once, including immediately on foreground return, without writing plans',async()=>{
+  const h=setup();let zone='Asia/Shanghai',offset=480;
+  h.context.getDeviceTimeZone=()=>zone;h.context.getDeviceTimezoneOffsetMinutes=()=>offset;
+  const notices=()=>h.emitted.filter(e=>e.name==='HEALTH_REMINDER_TIMEZONE_CHANGED').length;
+  h.runtime.start();await h.runtime.flush();assert.equal(notices(),0);
+  zone='America/Los_Angeles';offset=-480;h.timers[0]();assert.equal(notices(),1);
+  h.timers[0]();assert.equal(notices(),1,'unchanged timezone must not repeatedly reload the report');
+  h.uni.$emit('APP_SCREEN_AWAKE',false);zone='Asia/Shanghai';offset=480;h.timers[0]();assert.equal(notices(),1);
+  h.uni.$emit('APP_SCREEN_AWAKE',true);assert.equal(notices(),2,'foreground detection must not wait for the polling timer or network');
+  offset=420;h.timers[0]();assert.equal(notices(),3,'an offset change within one zone must also refresh');
+  await h.runtime.flush();assert.equal(h.calls.filter(c=>c.method==='post').length,0);assert.equal(h.rows.size,0);
+});
+
+test('queued confirmations keep the tap time and original phone timezone before network waits',async()=>{
+  const h=setup();let release;
+  h.context.getDeviceTimeZone=()=> 'America/New_York';h.context.getDeviceTimezoneOffsetMinutes=()=>-300;
+  const pending=new Promise(resolve=>{release=resolve;});
+  h.context.medicationNotificationStatus=async()=>{await pending;return {healthActions:false};};
+  const slot={kind:'medication',date:'2026-11-11',time:'09:00',at:now+1800000,items:[med]};
+  const first=h.runtime.perform(slot,'completed');
+  h.advance(1000);const second=h.runtime.perform(slot,'undone');
+  h.advance(120000);h.context.getDeviceTimeZone=()=> 'Asia/Shanghai';h.context.getDeviceTimezoneOffsetMinutes=()=>480;
+  release();await first;await second;
+  const history=await h.store.loadHistory(),completed=history.find(e=>e.action==='completed'),undone=history.find(e=>e.action==='undone');
+  assert.equal(completed.at,now);assert.equal(completed.confirmedAt,now);assert.equal(completed.actualAt,undefined);
+  assert.equal(completed.recordedTimeZone,'America/New_York');assert.equal(completed.recordedOffsetMinutes,-300);
+  assert.equal(undone.at,now+1000);assert.equal(undone.confirmedAt,undefined);
+  assert.equal(h.rows.get('MedicationReminderChecks').records['2026-11-11|09:00|med9'].completed,false);
+});
+test('checks-only report recovery preserves confirmation time and timezone after history write failure',async()=>{
+  const h=setup();h.context.medicationNotificationStatus=async()=>({healthActions:false});
+  h.context.getDeviceTimeZone=()=> 'Asia/Kathmandu';h.context.getDeviceTimezoneOffsetMinutes=()=>345;
+  h.fail('MedicationReminderHistory');
+  await assert.rejects(h.runtime.perform({kind:'medication',date:'2026-11-11',time:'09:00',at:now+1800000,items:[med]},'completed'));
+  const recovered=await h.store.loadMedicationReportHistory();assert.equal(recovered.length,1);
+  assert.equal(recovered[0].confirmedAt,now);assert.equal(recovered[0].recordedAt,now);
+  assert.equal(recovered[0].recordedOffsetMinutes,345);assert.equal(recovered[0].recordedTimeZone,'Asia/Kathmandu');
+  assert.equal(recovered[0].actualAt,undefined);assert.equal(recovered[0].action,'completed');
+});
+test('BP report confirmations load their own history and checks, retaining checks-only undo after sync failure',async()=>{
+  const h=setup();await h.store.recordEvent(event());
+  h.fail('BloodPressureReminderHistory');await assert.rejects(h.store.recordEvent(event({id:'undo',action:'undone',at:now+1})));
+  h.calls.length=0;const recovered=await h.store.loadBloodPressureReportHistory();
+  assert.equal(recovered.length,2);assert.ok(recovered.every(row=>row.kind==='bp'));
+  assert.equal(recovered.find(row=>row.id.startsWith('check-')).action,'undone');
+  assert.deepEqual(h.calls.map(row=>row.data.dataType).sort(),['BloodPressureReminderChecks','BloodPressureReminderHistory']);
+  assert.ok(h.calls.every(row=>row.method==='get'));
+});
 test('BP settings are opt-in, save independently and disabling retains times without touching medication',async()=>{
   const h=setup();h.rows.set('MedicationReminder',{version:1,reminders:[med]});
   assert.deepEqual(plain(await h.store.loadBloodPressure()),{version:1,enabled:false,reminders:[]});
@@ -164,7 +213,7 @@ test('ignoring a medication popup schedules native follow-ups with current trans
   for(const locale of ['zh-CN','en-US']){
     const h=setup();h.page.$i18n.locale=locale;
     h.rows.set('MedicationReminder',{version:1,reminders:[med]});
-    h.uni.showModal=args=>args.success({cancel:true});
+    h.uni.showModal=args=>args.success(args.content===messages[locale].健康提醒未确认用药不评估?{confirm:true}:{cancel:true});
     await h.runtime.refresh();
     const input=event({kind:'medication',time:'09:00',itemIds:['med9'],action:'reminded',notificationToken:'original'});
     h.queue.push(input);await h.runtime.flush();await new Promise(resolve=>setImmediate(resolve));
@@ -285,16 +334,30 @@ for(const extra of [false,true])for(const succeeds of [false,true])test((extra?'
   assert.equal(h.calls.some(call=>call.method==='medicationFollowup'&&call.args.operation==='start'),false);
 });
 
-for(const entry of ['normal-popup','home','plan','home-after-ignore','plan-after-ignore'])test(entry+' completion suppresses all remaining medication follow-up popups for that time',async()=>{
+for(const entry of ['normal-popup','cancel-ignore','home','plan','home-after-ignore','plan-after-ignore'])test(entry+' completion suppresses follow-ups and restores report pairing for that occurrence',async()=>{
   const h=setup(),modals=[],medication={...med,times:['08:00','20:00']};
   h.rows.set('MedicationReminder',{version:1,reminders:[medication]});
-  let answer=entry.endsWith('after-ignore')?{cancel:true}:{confirm:true};
-  h.uni.showModal=args=>{modals.push(args);args.success(answer);};
+  let answer=entry.endsWith('after-ignore')||entry==='cancel-ignore'?{cancel:true}:{confirm:true};
+  h.uni.showModal=args=>{modals.push(args);args.success(args.content===messages['zh-CN'].健康提醒未确认用药不评估?
+    entry==='cancel-ignore'?{cancel:true}:{confirm:true}:answer);};
   await h.runtime.refresh();
   const input=event({kind:'medication',time:'08:00',itemIds:['med9'],action:'reminded',notificationToken:'original'});
   const drain=async()=>{await h.runtime.flush();await new Promise(resolve=>setImmediate(resolve));await h.runtime.flush();};
-  if(entry==='normal-popup'||entry.endsWith('after-ignore')){h.queue.push(input);await drain();}
-  if(entry!=='normal-popup'){
+  for(const file of ['medicationAnalysisV3','medicationObservationAssessment','medicationReportV5'])
+    vm.runInContext(read('pages/tabBar/main/Reminders/api/'+file+'.js').replace(imports,'').replace(/\bexport /g,''),h.context);
+  const build=vm.runInContext('buildMedicationReportV5',h.context);
+  const pairCount=async()=>{
+    const result=build({reminderBased:true,plan:h.rows.get('MedicationReminder'),days:1,
+      now:now+2*3600000,displayTimezone:Intl.DateTimeFormat().resolvedOptions().timeZone,
+      history:await h.store.loadMedicationReportHistory(),rows:[
+        {measuredAt:new Date(2026,10,11,7,30).toISOString(),sbp:140,dbp:85},
+        {measuredAt:new Date(2026,10,11,10).toISOString(),sbp:120,dbp:75}
+      ].map(row=>({...row,device_id:'test-cuff',source:'cuff',timezone:Intl.DateTimeFormat().resolvedOptions().timeZone}))});
+    return result.observation_assessment.groups.reduce((sum,group)=>sum+group.pairs.length,0);
+  };
+  if(entry==='normal-popup'||entry==='cancel-ignore'||entry.endsWith('after-ignore')){h.queue.push(input);await drain();}
+  if(entry.endsWith('after-ignore'))assert.equal(await pairCount(),0,'confirmed ignore must leave this occurrence out of the report');
+  if(!['normal-popup','cancel-ignore'].includes(entry)){
     h.context.performHealthReminderAction=(_,slot,action)=>h.runtime.perform(slot,action);
     vm.runInContext(read('pages/tabBar/main/Reminders/api/healthReminderDashboard.js').replace(imports,'').replace('export default','globalThis.dashboardComponent ='),h.context);
     const mixin=h.context.dashboardComponent,page={...h.page,...mixin.data(),$set:(o,k,v)=>{o[k]=v;}};
@@ -309,6 +372,7 @@ for(const entry of ['normal-popup','home','plan','home-after-ignore','plan-after
   assert.equal(checks['2026-11-11|08:00|med9'].completed,true);
   assert.equal(checks['2026-11-11|20:00|med9'],undefined);
   assert.equal(checks['2026-11-12|08:00|med9'],undefined);
+  assert.equal(await pairCount(),1,'the persisted confirmation must restore its original scheduled BP pair');
   const actions=h.calls.filter(call=>call.method==='healthAction').map(call=>JSON.parse(call.args.event));
   assert.equal(actions.length,1);assert.equal(actions[0].action,'completed');assert.equal(actions[0].time,'08:00');
   assert.equal(h.calls.filter(call=>call.method==='medicationFollowup'&&call.args.operation==='start').length,entry.endsWith('after-ignore')?1:0);
@@ -350,6 +414,8 @@ test('successful BP upload observation preserves request semantics and excludes 
   const h=setup();let request;
   h.uni.request=args=>{request=args;};
   vm.runInContext(read('pages/tabBar/main/Reminders/api/healthMeasurement.js').replace(/\bexport /g,''),h.context);
+  for (const file of ['pages/api/unitls/measurementTime.js'])
+    vm.runInContext(read(file).replace(imports,'').replace(/\bexport /g,''),h.context);
   vm.runInContext(read('pages/api/request.js').replace(imports,'').replace(/\bexport /g,''),h.context);
   const post=vm.runInContext('postRequest',h.context),payload={time:now/1000,slaveData:{highPressure:130,lowPressure:80}},response={code:200,data:'unchanged'};
   const run=async(url,data,result=response)=>{const promise=post(url,data,{test:'header'});assert.equal(request.data,data);request.success({statusCode:200,data:result});assert.equal(await promise,result);};

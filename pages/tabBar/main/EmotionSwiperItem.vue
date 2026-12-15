@@ -3,9 +3,9 @@
 		<view class="emotion-top-section">
 			<view class="hs-header">
 				<view class="emotion-header">
-					<text class="emotion-title">{{ isZhLocale ? '心理健康趋势' : 'Mental Wellness Tracking' }}</text>
+					<text class="emotion-title">{{ $localeText('心理健康趋势', isZhLocale ? '心理健康趋势' : 'Mental Wellness Tracking') }}</text>
 					<text
-						class="emotion-subtitle">{{ isZhLocale ? '近期情绪与健康趋势' : 'Recent mood & wellness trends' }}</text>
+						class="emotion-subtitle">{{ $localeText('近期情绪与健康趋势', isZhLocale ? '近期情绪与健康趋势' : 'Recent mood & wellness trends') }}</text>
 				</view>
 				<image class="hero-img" src="/static/page_icon/app_icon_all.jpg" mode="aspectFit"></image>
 			</view>
@@ -17,9 +17,9 @@
 						<uni-icons type="heart-filled" size="20" color="#ffffff"></uni-icons>
 					</view>
 					<view class="emotion-track-info">
-						<text class="emotion-track-title">{{ isZhLocale ? '自动情绪追踪' : 'Automatic Mood Tracking' }}</text>
+						<text class="emotion-track-title">{{ $localeText('自动情绪追踪', isZhLocale ? '自动情绪追踪' : 'Automatic Mood Tracking') }}</text>
 						<text
-							class="emotion-track-desc">{{ isZhLocale ? '使用可用的HRV测量数据' : 'Uses available HRV measurement data' }}</text>
+							class="emotion-track-desc">{{ $localeText('使用可用的HRV测量数据', isZhLocale ? '使用可用的HRV测量数据' : 'Uses available HRV measurement data') }}</text>
 					</view>
 					<view class="emotion-track-btn">{{ $t('去开启') }}</view>
 				</view>
@@ -34,7 +34,7 @@
 		</view>
 		<view class="data_bg_ppg_set">
 			<view v-show="ppgnewpoint" class="summary-card">
-				<text class="summary-card-title">{{ isZhLocale ? '今日健康摘要' : "Today's Wellness Summary" }}</text>
+				<text class="summary-card-title">{{ $localeText('今日健康摘要', isZhLocale ? '今日健康摘要' : "Today's Wellness Summary") }}</text>
 				<view class="summary-row">
 					<view class="summary-icon summary-icon-green">😊</view>
 					<view class="summary-info">
@@ -54,7 +54,7 @@
 				<view class="summary-row">
 					<view class="summary-icon summary-icon-yellow">●</view>
 					<view class="summary-info">
-						<text class="summary-row-title">{{ isZhLocale ? '近期变化' : 'Recent Pattern' }}</text>
+						<text class="summary-row-title">{{ $localeText('近期变化', isZhLocale ? '近期变化' : 'Recent Pattern') }}</text>
 						<text class="summary-row-desc">{{ mood_level }}</text>
 					</view>
 				</view>
@@ -136,7 +136,7 @@
 					</view>
 				</view>
 				<view class="ai-detail-btn" @click="goTrendDetail">
-					<text class="ai-detail-btn-text">{{ isZhLocale ? '查看详细趋势' : 'View Detailed Trends' }}</text>
+					<text class="ai-detail-btn-text">{{ $localeText('查看详细趋势', isZhLocale ? '查看详细趋势' : 'View Detailed Trends') }}</text>
 					<text class="ai-detail-btn-arrow">›</text>
 				</view>
 			</view>
@@ -253,7 +253,7 @@
 				return this.$t('当前相关测量数据都很稳定')
 			},
 			emergencyHelpText() {
-				return this.isZhLocale ?
+				return this.$isAddedLocale ? this.$t('情绪紧急帮助') : this.isZhLocale ?
 					'如果您感到情绪困扰或有自伤想法，请立即寻求专业帮助或联系当地紧急服务。' :
 					'If you feel emotionally distressed or have thoughts of self-harm, please seek professional help or contact local emergency services immediately.'
 			}

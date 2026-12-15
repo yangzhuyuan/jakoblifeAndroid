@@ -1,0 +1,635 @@
+✖ home camera opens the selection page and manual input opens the existing popup without a photo access check (3.6128ms)
+✖ manual entry retains its request values and date, resets the popup and refreshes home (今天) (2.2435ms)
+✖ manual entry retains its request values and date, resets the popup and refreshes home (2026-10-20) (1.4175ms)
+✖ missing manual readings do not submit and a rejected report keeps the popup values for correction (1.3165ms)
+✖ manual kPa entry follows number/string settings and submits converted mmHg values (1.5329ms)
+✖ unit setting changes retain original readings and edits after conversion use the edited values (1.0204ms)
+✖ unit setting changes convert partially entered readings and do not fill empty fields (1.2274ms)
+✖ each opening follows current settings and converts any saved draft (1.108ms)
+✖ invalid manual readings cannot be submitted or reinterpreted after settings change (1.5388ms)
+✖ manual input submits equal or reversed pressures without swapping values, including kPa conversion (1.2871ms)
+✖ manual settings and photo units retain their conversions while photo-only pressure ordering stays enforced (2.5863ms)
+✔ online device lists exclude photo SN regardless of server model, while watch identity remains unchanged (25.5747ms)
+✔ a photo-only account has no BLE target, no watch measurement and no shared hardware SN (19.9615ms)
+✔ photo-only and empty accounts never enter monitoring with a default or stale watch count (116.9467ms)
+✔ monitoring uses real BPW1/BPW6 bindings even when BLE permission is off or photo devices coexist (121.4294ms)
+✔ offline reconnect and online/offline service matching never select a photo device (13.9669ms)
+✔ legacy hardware caches are cleaned without changing third-party identity or real watch data (13.7515ms)
+✔ watch SN fallback rejects photo SN and recovers the real watch from its binding (13.5147ms)
+✔ a photo SN cannot be written by hardware selection or serialized into watch binding commands (13.4991ms)
+✖ physical reports reject photo SN before reading sensor data, caching or uploading (14.499ms)
+✔ photo-only binding does not enable background keepalive or keep it enabled after last watch unbind (14.2467ms)
+✔ third-party rows do not select or clear the watch in the trend page (15.731ms)
+✔ 1d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period (30.4225ms)
+✔ 1d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period (3.7978ms)
+✔ 1d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period (4.8448ms)
+✔ 1d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period (7.7517ms)
+✔ 1d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period (8.0315ms)
+✔ 1d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period (5.4079ms)
+✔ 1d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period (5.3357ms)
+✔ 1d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period (4.8896ms)
+✔ 1d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period (5.855ms)
+✔ 1d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period (6.5339ms)
+✔ 1d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period (3.515ms)
+✔ 1d China: crossing 07:00 cannot split one request batch; returning refreshes it (4.2589ms)
+✔ 1d America/Los_Angeles: existing dates, hours and profDate remain unchanged (4.0127ms)
+✔ 1d Europe/Berlin: existing dates, hours and profDate remain unchanged (6.376ms)
+✔ 1d Asia/Kolkata: existing dates, hours and profDate remain unchanged (3.2343ms)
+✔ 1d Asia/Singapore: existing dates, hours and profDate remain unchanged (2.459ms)
+✔ 1d Australia/Perth: existing dates, hours and profDate remain unchanged (2.9246ms)
+✔ 1d overseas: the existing empty-report fallback still uses the previous profDate (7.8506ms)
+✔ 7d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period (8.716ms)
+✔ 7d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period (4.1365ms)
+✔ 7d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period (4.9262ms)
+✔ 7d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period (5.3892ms)
+✔ 7d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period (5.7383ms)
+✔ 7d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period (4.3759ms)
+✔ 7d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period (5.7631ms)
+✔ 7d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period (4.9107ms)
+✔ 7d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period (5.0679ms)
+✔ 7d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period (4.0459ms)
+✔ 7d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period (4.6806ms)
+✔ 7d China: crossing 07:00 cannot split one request batch; returning refreshes it (3.8908ms)
+✔ 7d America/Los_Angeles: existing dates, hours and profDate remain unchanged (3.0961ms)
+✔ 7d Europe/Berlin: existing dates, hours and profDate remain unchanged (2.9717ms)
+✔ 7d Asia/Kolkata: existing dates, hours and profDate remain unchanged (3.488ms)
+✔ 7d Asia/Singapore: existing dates, hours and profDate remain unchanged (3.2504ms)
+✔ 7d Australia/Perth: existing dates, hours and profDate remain unchanged (2.8663ms)
+✔ 7d overseas: the existing empty-report fallback still uses the previous profDate (7.4073ms)
+✔ the shared ready-date rule for other reports still switches at 01:00 (2.1058ms)
+✔ domestic smooth report: 2026-10-23T00:00:00+08:00 keeps details, request and tip together (29.7921ms)
+✔ domestic continuous report: 2026-10-23T00:00:00+08:00 defaults to the phone date and keeps 07:00 readiness (3.5395ms)
+✔ domestic smooth report: 2026-10-23T01:01:00+08:00 keeps details, request and tip together (6.029ms)
+✔ domestic continuous report: 2026-10-23T01:01:00+08:00 defaults to the phone date and keeps 07:00 readiness (3.5581ms)
+✔ domestic smooth report: 2026-10-23T06:59:59+08:00 keeps details, request and tip together (5.46ms)
+✔ domestic continuous report: 2026-10-23T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness (3.729ms)
+✔ domestic smooth report: 2026-10-23T07:00:00+08:00 keeps details, request and tip together (7.5304ms)
+✔ domestic continuous report: 2026-10-23T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness (4.9897ms)
+✔ domestic smooth report: 2026-10-23T07:01:00+08:00 keeps details, request and tip together (4.8781ms)
+✔ domestic continuous report: 2026-10-23T07:01:00+08:00 defaults to the phone date and keeps 07:00 readiness (2.688ms)
+✔ domestic smooth report: 2027-01-01T06:59:59+08:00 keeps details, request and tip together (4.2093ms)
+✔ domestic continuous report: 2027-01-01T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness (3.3147ms)
+✔ domestic smooth report: 2027-01-01T07:00:00+08:00 keeps details, request and tip together (5.9452ms)
+✔ domestic continuous report: 2027-01-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness (2.1047ms)
+✔ domestic smooth report: 2028-03-01T07:00:00+08:00 keeps details, request and tip together (3.5457ms)
+✔ domestic continuous report: 2028-03-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness (2.3143ms)
+✔ domestic smooth report freezes one request window across 07:00 and refreshes on re-entry (4.9683ms)
+✔ domestic continuous report preserves historical/future date selection with a 07:00 threshold (3.5852ms)
+✔ continuous report and PDF retain selected periods and use one report date: 2026-10-23T06:59:59+08:00 (20.7211ms)
+✔ continuous report and PDF retain selected periods and use one report date: 2026-10-23T07:00:00+08:00 (21.2671ms)
+✔ America/Los_Angeles: smooth and continuous reports retain their existing overseas dates (24.6869ms)
+✔ Europe/Berlin: smooth and continuous reports retain their existing overseas dates (17.3485ms)
+✔ Asia/Kolkata: smooth and continuous reports retain their existing overseas dates (17.2936ms)
+✔ Asia/Singapore: smooth and continuous reports retain their existing overseas dates (15.0898ms)
+✔ Australia/Perth: smooth and continuous reports retain their existing overseas dates (14.476ms)
+✔ cold boot: stale sendwatch=1 recovers with schedules off (8.1888ms)
+✔ cold boot: stale sendwatch="1" recovers with schedules off (5.6371ms)
+✔ cold cleanup retains real BPW1/BPW6 sessions, live schedules, and warm-start behavior (51.5513ms)
+✔ cold cleanup keeps an unbound device disabled and restores a standalone after-BP orphan (8.202ms)
+✔ BPW6 scheduled start followed by missing completion recovers at the existing watchdog timeout (4.461ms)
+✔ schedule cleanup cannot clear another active measurement or transfer (50.2271ms)
+✔ scheduled BPW6 completion without a start ACK still reads data on 0x4B success=true (4.9455ms)
+✔ scheduled BPW6 completion without a start ACK still reads data on 0x4B success=false (4.2144ms)
+✔ scheduled completion fallback ignores pre-stop replies, transfers and another device session (30.0741ms)
+✔ restarted BPW6 completion restores button after empty without a scheduler watchdog (14.8593ms)
+✔ restarted BPW6 completion restores button after read-error without a scheduler watchdog (10.1914ms)
+✔ restarted BPW6 completion restores button after invalid-samples without a scheduler watchdog (7.1385ms)
+✖ restarted BPW6 completion restores button after upload-error without a scheduler watchdog (8.1034ms)
+✖ restarted BPW6 completion restores button after upload-rejected without a scheduler watchdog (7.9636ms)
+✖ restarted BPW6 completion restores button after success without a scheduler watchdog (8.821ms)
+✔ restarted BPW6 start ACK 73 gets one existing five-minute completion timeout (7.8206ms)
+✔ restarted BPW6 start ACK 74 gets one existing five-minute completion timeout (6.99ms)
+✔ normal startup paths retain their existing completion watchers and UI behavior (51.369ms)
+✔ orphan completion fallback preserves another measurement, transfer, upload, or cloud wait (45.3526ms)
+✖ recovered completion continues reading/uploading once and invalidates the old timeout (10.0859ms)
+✔ BPW1 late ACK after cold cleanup cannot disable an idle bound watch without a recovery timer (8.8613ms)
+✔ BPW1 normal scheduled, immediate, after-BP and transfer ACKs retain busy state and original timers (42.6292ms)
+✔ BPW1 orphan ACK preserves BPW6 measurement, transfer and cloud wait without creating another timer (28.4216ms)
+✔ BPW1 card heart rate and ordinary blood pressure ACKs retain their original enabled button (14.1003ms)
+✔ 24-hour report keeps server local clocks unchanged: Asia/Shanghai with WebView Asia/Shanghai (33.9406ms)
+✔ 24-hour report keeps server local clocks unchanged: America/Los_Angeles with WebView America/Los_Angeles (5.3829ms)
+✔ 24-hour report keeps server local clocks unchanged: America/Los_Angeles with WebView Asia/Shanghai (3.5664ms)
+✔ 24-hour report keeps server local clocks unchanged: Asia/Shanghai with WebView America/Los_Angeles (3.0431ms)
+✔ 24-hour report keeps server local clocks unchanged: Asia/Kathmandu with WebView Asia/Shanghai (3.1282ms)
+✔ 24-hour window follows DST elapsed time and excludes points just beyond its boundaries (10.9021ms)
+✔ late detail and summary responses cannot replace a report after changing zones (9.2953ms)
+✔ a pending old-zone detail response and another account response are ignored (10.4659ms)
+✔ fallback detail and summary continue to request the same report date (3.7311ms)
+✔ home card dates recalculate both ways offline without altering values or upload time keys (11.3054ms)
+✔ a changed value or different account never borrows an unrelated cached card timestamp (2.288ms)
+✔ server heart and oxygen values retain their own times instead of an unrelated device upload timestamp (16.2271ms)
+✔ summary panel re-renders existing API and local dates in the current zone without changing values (5.2209ms)
+✔ device local clock to absolute time: Asia/Shanghai 2026-11-27 17:05:02 (40.5529ms)
+✔ device local clock to absolute time: America/Los_Angeles 2026-11-27 17:05:02 (13.8899ms)
+✔ device local clock to absolute time: America/Los_Angeles 2026-07-27 17:05:02 (13.429ms)
+✔ device local clock to absolute time: America/New_York 2026-11-27 17:05:02 (12.466ms)
+✔ device local clock to absolute time: Asia/Kathmandu 2026-11-27 17:05:02 (13.1371ms)
+✔ device local clock to absolute time: Pacific/Kiritimati 2026-11-27 17:05:02 (12.5207ms)
+✔ device local clock to absolute time: America/Los_Angeles 2026-11-01 01:30:00 (13.2495ms)
+✔ device local clock to absolute time: America/Los_Angeles 2026-03-08 02:30:00 (11.893ms)
+✔ device local clock to absolute time: America/Los_Angeles 2026-11-01 03:00:00 (10.5533ms)
+✔ device local clock to absolute time: America/Los_Angeles 2026-03-08 03:00:00 (12.1392ms)
+✔ native zone is honored even when WebView Date retains its old timezone (11.5005ms)
+✔ invalid dates do not silently overflow; missing measurement time uses current absolute clock (9.2424ms)
+✔ card dates use local day for seconds, milliseconds, ISO, and server Beijing strings (11.1002ms)
+✔ Chinese card dates are unchanged (10.3529ms)
+✔ query range is translated to server zone; midnight split and same-device day merge follow phone time (11.5796ms)
+✔ different devices stay separate, and one Beijing day can become two local days (11.0215ms)
+✔ same range covers 23-hour and 25-hour DST days, including fractional-hour zones (9.8318ms)
+✔ domestic history and unrelated endpoints keep original options and responses (17.7805ms)
+✔ query errors are forwarded unchanged (9.316ms)
+✔ converted history preserves time for upload deduplication and does not match unrelated Beijing clock (12.0138ms)
+✔ medication report consumes converted day and absolute instant together (10.782ms)
+✔ Watch_Historical_data sends measurement time without replacing it by upload time (10.5411ms)
+✔ jakoblife_fat_scale22 sends measurement time without replacing it by upload time (9.8765ms)
+✔ history export callback wrappers are connected and normal requests use the same adapter (0.5729ms)
+✔ BPW6 Bp history pipeline keeps original measurement instant and dedup: true (26.5155ms)
+✔ BPW6 Bp history pipeline keeps original measurement instant and dedup: false (26.3518ms)
+✔ BPW6 Hr history pipeline keeps original measurement instant and dedup: true (32.9539ms)
+✔ BPW6 Hr history pipeline keeps original measurement instant and dedup: false (31.521ms)
+✔ the shared request module converts history without changing headers, failure behavior or other request data (10.051ms)
+✔ a request retains its timezone if the phone changes zones before the response arrives (9.5096ms)
+✔ date-only history export includes the whole local day: America/Los_Angeles 2026-11-27 (9.5908ms)
+✔ date-only history export includes the whole local day: America/Los_Angeles 2026-03-08 (9.6378ms)
+✔ date-only history export includes the whole local day: America/Los_Angeles 2026-11-01 (9.2032ms)
+✔ date-only history export includes the whole local day: Asia/Kathmandu 2026-11-27 (9.3493ms)
+✔ date-only history export includes the whole local day: Pacific/Kiritimati 2026-11-27 (9.1653ms)
+✔ domestic date-only exports keep their original date parameters (8.679ms)
+✔ Smooth_BP_Data.vue: server clock retained in Asia/Shanghai, WebView Asia/Shanghai (28.352ms)
+✔ day_monitoring_report_7.vue: server clock retained in Asia/Shanghai, WebView Asia/Shanghai (11.2556ms)
+✔ Smooth_BP_Data.vue: server clock retained in America/Los_Angeles, WebView America/Los_Angeles (5.6526ms)
+✔ day_monitoring_report_7.vue: server clock retained in America/Los_Angeles, WebView America/Los_Angeles (8.9526ms)
+✔ Smooth_BP_Data.vue: server clock retained in America/Los_Angeles, WebView Asia/Shanghai (5.4769ms)
+✔ day_monitoring_report_7.vue: server clock retained in America/Los_Angeles, WebView Asia/Shanghai (7.2476ms)
+✔ Smooth_BP_Data.vue: server clock retained in Asia/Shanghai, WebView America/Los_Angeles (4.9895ms)
+✔ day_monitoring_report_7.vue: server clock retained in Asia/Shanghai, WebView America/Los_Angeles (6.5682ms)
+✔ Smooth_BP_Data.vue: server clock retained in Asia/Kathmandu, WebView Asia/Shanghai (5.6357ms)
+✔ day_monitoring_report_7.vue: server clock retained in Asia/Kathmandu, WebView Asia/Shanghai (7.4605ms)
+✔ smooth report freezes dates across midnight and refreshes on a timezone event (12.173ms)
+✔ Smooth_BP_Data.vue: old detail/failed requests cannot replace refreshed data (7.024ms)
+✔ day_monitoring_report_7.vue: old detail/failed requests cannot replace refreshed data (10.434ms)
+✔ 7-day trend groups absolute timestamps by the native local date and ignores old trend/average responses (11.6588ms)
+✔ Report.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work (6.9034ms)
+✔ Report.vue: weight query calendar periods remain identical in China, LA and stale WebViews (15.7249ms)
+✔ dtyulanya.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work (5.8811ms)
+✔ dtyulanya.vue: weight query calendar periods remain identical in China, LA and stale WebViews (11.5243ms)
+✔ Smooth_BP_Data.vue: account change or leaving a page rejects pending report data (5.1467ms)
+✔ day_monitoring_report_7.vue: account change or leaving a page rejects pending report data (10.7682ms)
+✔ Report.vue: account change or leaving a page rejects pending report data (4.8303ms)
+✔ dtyulanya.vue: account change or leaving a page rejects pending report data (3.7897ms)
+✔ BPW1: history wait expires after 20s + 12s and queues one watch PPG command (22.8338ms)
+✔ BPW1: normal delay and early history completion retain their original timing (36.8944ms)
+✔ BPW1: pressure switched off during the delay restores buttons without a false start (36.2157ms)
+✔ BPW1: timed-out history does not bypass an active immediate/transfer/scheduled measurement (57.6556ms)
+✔ BPW1: direct after-BP requests still wait for history; immediate and scheduled starts still work (39.7227ms)
+✔ BPW1: foreground recovery and its delayed retry preserve the original after-BP deadline (16.8667ms)
+✔ BPW1: direct foreground reconnect does not close while waiting, collecting, or transferring (43.8341ms)
+✔ BPW1: cloud-only, expired, and disconnected sessions still allow pending recovery (88.2218ms)
+✔ BPW1: completing or timing out the protected measurement releases the queued recovery (29.7134ms)
+✔ BPW1: stalled transfer retains its existing recovery timeout (14.6571ms)
+✖ BPW1: failed after-BP upload retries the same payload and polls once on success (13.5447ms)
+✖ BPW1: three failed after-BP requests stop retrying and restore buttons (12.3735ms)
+✖ BPW1: normal upload and business/aborted failures do not retry (12.4586ms)
+✖ BPW1: retries stop if account changes or page is destroyed (12.5965ms)
+✖ BPW1: immediate and scheduled uploads retain single-request behavior (12.6506ms)
+✖ BPW6: failed after-BP upload retries the same payload and polls once on success (12.8294ms)
+✖ BPW6: three failed after-BP requests stop retrying and restore buttons (12.3377ms)
+✖ BPW6: normal upload and business/aborted failures do not retry (11.7973ms)
+✖ BPW6: retries stop if account changes or page is destroyed (11.8966ms)
+✖ BPW6: immediate and scheduled uploads retain single-request behavior (11.4899ms)
+✖ BPW6: muted after-BP UI still retries based on the measurement marker (11.5489ms)
+✔ measurement time, not request time, supplies both Unix-second fields (4.1062ms)
+✔ timezone metadata uses the native IANA identifier even with a stale WebView zone (2.6858ms)
+✔ iOS without Intl resolves the measurement date offset: 2026-11-01 03:00:00 (16.9535ms)
+✔ iOS without Intl resolves the measurement date offset: 2026-03-08 03:00:00 (2.9035ms)
+✔ iOS without Intl resolves the measurement date offset: 2026-07-27 17:05:02 (3.6508ms)
+✔ iOS without Intl resolves the measurement date offset: 2026-11-27 17:05:02 (1.6497ms)
+✔ a failed iOS native invocation releases objects and falls back instead of returning UTC (1.4518ms)
+✔ Android GMT metadata uses the actual offset instead of always adding daylight savings (1.3112ms)
+ℹ tests 208
+ℹ suites 0
+ℹ pass 181
+ℹ fail 27
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 726.6267
+
+✖ failing tests:
+
+test at tests\bp-measurement-entry.test.cjs:78:1
+✖ home camera opens the selection page and manual input opens the existing popup without a photo access check (3.6128ms)
+  evalmachine.<anonymous>:11
+  			HealthReminderCard
+  			^
+  
+  ReferenceError: HealthReminderCard is not defined
+      at evalmachine.<anonymous>:11:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:79:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests\bp-measurement-entry.test.cjs:90:3
+✖ manual entry retains its request values and date, resets the popup and refreshes home (今天) (2.2435ms)
+  evalmachine.<anonymous>:11
+  			HealthReminderCard
+  			^
+  
+  ReferenceError: HealthReminderCard is not defined
+      at evalmachine.<anonymous>:11:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:91:15)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+
+test at tests\bp-measurement-entry.test.cjs:90:3
+✖ manual entry retains its request values and date, resets the popup and refreshes home (2026-10-20) (1.4175ms)
+  evalmachine.<anonymous>:11
+  			HealthReminderCard
+  			^
+  
+  ReferenceError: HealthReminderCard is not defined
+      at evalmachine.<anonymous>:11:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:91:15)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+
+test at tests\bp-measurement-entry.test.cjs:117:1
+✖ missing manual readings do not submit and a rejected report keeps the popup values for correction (1.3165ms)
+  evalmachine.<anonymous>:11
+  			HealthReminderCard
+  			^
+  
+  ReferenceError: HealthReminderCard is not defined
+      at evalmachine.<anonymous>:11:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:118:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+
+test at tests\bp-measurement-entry.test.cjs:135:1
+✖ manual kPa entry follows number/string settings and submits converted mmHg values (1.5329ms)
+  evalmachine.<anonymous>:11
+  			HealthReminderCard
+  			^
+  
+  ReferenceError: HealthReminderCard is not defined
+      at evalmachine.<anonymous>:11:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:137:15)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+
+test at tests\bp-measurement-entry.test.cjs:153:1
+✖ unit setting changes retain original readings and edits after conversion use the edited values (1.0204ms)
+  evalmachine.<anonymous>:11
+  			HealthReminderCard
+  			^
+  
+  ReferenceError: HealthReminderCard is not defined
+      at evalmachine.<anonymous>:11:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:154:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+
+test at tests\bp-measurement-entry.test.cjs:174:1
+✖ unit setting changes convert partially entered readings and do not fill empty fields (1.2274ms)
+  evalmachine.<anonymous>:11
+  			HealthReminderCard
+  			^
+  
+  ReferenceError: HealthReminderCard is not defined
+      at evalmachine.<anonymous>:11:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:176:15)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+
+test at tests\bp-measurement-entry.test.cjs:192:1
+✖ each opening follows current settings and converts any saved draft (1.108ms)
+  evalmachine.<anonymous>:11
+  			HealthReminderCard
+  			^
+  
+  ReferenceError: HealthReminderCard is not defined
+      at evalmachine.<anonymous>:11:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:193:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+
+test at tests\bp-measurement-entry.test.cjs:206:1
+✖ invalid manual readings cannot be submitted or reinterpreted after settings change (1.5388ms)
+  evalmachine.<anonymous>:11
+  			HealthReminderCard
+  			^
+  
+  ReferenceError: HealthReminderCard is not defined
+      at evalmachine.<anonymous>:11:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:214:15)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+
+test at tests\bp-measurement-entry.test.cjs:227:1
+✖ manual input submits equal or reversed pressures without swapping values, including kPa conversion (1.2871ms)
+  evalmachine.<anonymous>:11
+  			HealthReminderCard
+  			^
+  
+  ReferenceError: HealthReminderCard is not defined
+      at evalmachine.<anonymous>:11:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:233:15)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+
+test at tests\bp-measurement-entry.test.cjs:246:1
+✖ manual settings and photo units retain their conversions while photo-only pressure ordering stays enforced (2.5863ms)
+  evalmachine.<anonymous>:11
+  			HealthReminderCard
+  			^
+  
+  ReferenceError: HealthReminderCard is not defined
+      at evalmachine.<anonymous>:11:4
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at instance (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:31:8)
+      at setup (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:41:17)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:257:15)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+
+test at tests\bp-reader-hardware-isolation.test.cjs:208:1
+✖ physical reports reject photo SN before reading sensor data, caching or uploading (14.499ms)
+  ReferenceError: measurementUploadFields is not defined
+      at Object.share_data_fat_scale (evalmachine.<anonymous>:624:9)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-reader-hardware-isolation.test.cjs:222:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\emotion-button-recovery.test.cjs:244:3
+✖ restarted BPW6 completion restores button after upload-error without a scheduler watchdog (8.1034ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:254:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\emotion-button-recovery.test.cjs:244:3
+✖ restarted BPW6 completion restores button after upload-rejected without a scheduler watchdog (7.9636ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:254:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\emotion-button-recovery.test.cjs:244:3
+✖ restarted BPW6 completion restores button after success without a scheduler watchdog (8.821ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:254:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\emotion-button-recovery.test.cjs:312:1
+✖ recovered completion continues reading/uploading once and invalidates the old timeout (10.0859ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\emotion-button-recovery.test.cjs:320:42)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\ppg-after-bp-reliability.test.cjs:310:3
+✖ BPW1: failed after-BP upload retries the same payload and polls once on success (13.5447ms)
+  ReferenceError: getDeviceTimeZone is not defined
+      at Object.ppgdata (evalmachine.<anonymous>:75:27)
+      at h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:303:45)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:312:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\ppg-after-bp-reliability.test.cjs:338:3
+✖ BPW1: three failed after-BP requests stop retrying and restore buttons (12.3735ms)
+  ReferenceError: getDeviceTimeZone is not defined
+      at Object.ppgdata (evalmachine.<anonymous>:75:27)
+      at h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:303:45)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:340:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\ppg-after-bp-reliability.test.cjs:350:3
+✖ BPW1: normal upload and business/aborted failures do not retry (12.4586ms)
+  ReferenceError: getDeviceTimeZone is not defined
+      at Object.ppgdata (evalmachine.<anonymous>:75:27)
+      at h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:303:45)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:354:9)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\ppg-after-bp-reliability.test.cjs:362:3
+✖ BPW1: retries stop if account changes or page is destroyed (12.5965ms)
+  ReferenceError: getDeviceTimeZone is not defined
+      at Object.ppgdata (evalmachine.<anonymous>:75:27)
+      at h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:303:45)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:365:9)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\ppg-after-bp-reliability.test.cjs:375:3
+✖ BPW1: immediate and scheduled uploads retain single-request behavior (12.6506ms)
+  ReferenceError: getDeviceTimeZone is not defined
+      at Object.ppgdata (evalmachine.<anonymous>:75:27)
+      at h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:303:45)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:381:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\ppg-after-bp-reliability.test.cjs:310:3
+✖ BPW6: failed after-BP upload retries the same payload and polls once on success (12.8294ms)
+  ReferenceError: getDeviceTimeZone is not defined
+      at Object.bpw6PpgRawData (evalmachine.<anonymous>:177:27)
+      at h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:305:15)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:312:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\ppg-after-bp-reliability.test.cjs:338:3
+✖ BPW6: three failed after-BP requests stop retrying and restore buttons (12.3377ms)
+  ReferenceError: getDeviceTimeZone is not defined
+      at Object.bpw6PpgRawData (evalmachine.<anonymous>:177:27)
+      at h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:305:15)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:340:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\ppg-after-bp-reliability.test.cjs:350:3
+✖ BPW6: normal upload and business/aborted failures do not retry (11.7973ms)
+  ReferenceError: getDeviceTimeZone is not defined
+      at Object.bpw6PpgRawData (evalmachine.<anonymous>:177:27)
+      at h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:305:15)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:354:9)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\ppg-after-bp-reliability.test.cjs:362:3
+✖ BPW6: retries stop if account changes or page is destroyed (11.8966ms)
+  ReferenceError: getDeviceTimeZone is not defined
+      at Object.bpw6PpgRawData (evalmachine.<anonymous>:177:27)
+      at h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:305:15)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:365:9)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\ppg-after-bp-reliability.test.cjs:375:3
+✖ BPW6: immediate and scheduled uploads retain single-request behavior (11.4899ms)
+  ReferenceError: getDeviceTimeZone is not defined
+      at Object.bpw6PpgRawData (evalmachine.<anonymous>:177:27)
+      at h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:305:15)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:381:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\ppg-after-bp-reliability.test.cjs:391:1
+✖ BPW6: muted after-BP UI still retries based on the measurement marker (11.5489ms)
+  ReferenceError: getDeviceTimeZone is not defined
+      at Object.bpw6PpgRawData (evalmachine.<anonymous>:177:27)
+      at h.start (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:305:15)
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\ppg-after-bp-reliability.test.cjs:396:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)

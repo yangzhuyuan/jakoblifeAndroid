@@ -1,0 +1,21 @@
+✔ 24-hour report keeps server local clocks unchanged: Asia/Shanghai with WebView Asia/Shanghai (19.6668ms)
+✔ 24-hour report keeps server local clocks unchanged: America/Los_Angeles with WebView America/Los_Angeles (2.8077ms)
+✔ 24-hour report keeps server local clocks unchanged: America/Los_Angeles with WebView Asia/Shanghai (2.6769ms)
+✔ 24-hour report keeps server local clocks unchanged: Asia/Shanghai with WebView America/Los_Angeles (2.4699ms)
+✔ 24-hour report keeps server local clocks unchanged: Asia/Kathmandu with WebView Asia/Shanghai (2.7438ms)
+✔ 24-hour window follows DST elapsed time and excludes points just beyond its boundaries (5.3955ms)
+✔ late detail and summary responses cannot replace a report after changing zones (3.6281ms)
+✔ a pending old-zone detail response and another account response are ignored (5.2629ms)
+✔ fallback detail and summary continue to request the same report date (2.461ms)
+✔ home card dates recalculate both ways offline without altering values or upload time keys (6.9101ms)
+✔ a changed value or different account never borrows an unrelated cached card timestamp (1.3447ms)
+✔ server heart and oxygen values retain their own times instead of an unrelated device upload timestamp (10.3097ms)
+✔ summary panel re-renders existing API and local dates in the current zone without changing values (2.5844ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.5505

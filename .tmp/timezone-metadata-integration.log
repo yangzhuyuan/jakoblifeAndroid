@@ -1,0 +1,502 @@
+TAP version 13
+# Subtest: home camera opens the selection page and manual input opens the existing popup without a photo access check
+ok 1 - home camera opens the selection page and manual input opens the existing popup without a photo access check
+  ---
+  duration_ms: 5.631
+  type: 'test'
+  ...
+# Subtest: manual entry retains its request values and date, resets the popup and refreshes home (今天)
+not ok 2 - manual entry retains its request values and date, resets the popup and refreshes home (今天)
+  ---
+  duration_ms: 6.5948
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\bp-measurement-entry.test.cjs:92:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   deviceModel: 'ZK-B872',
+        deviceSn: '1000507374640117CARM',
+    +   deviceTypeId: '1',
+        measurementTimezone: 'Asia/Shanghai',
+        measurementTs: 1793148300,
+        slaveData: {
+          heartrate: '71',
+          highPressure: '128',
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    deviceSn: '1000507374640117CARM'
+    slaveSn: '0'
+    slaveData:
+      lowPressure: '82'
+      highPressure: '128'
+      heartrate: '71'
+    time: 1793148300
+    measurementTs: 1793148300
+    measurementTimezone: 'Asia/Shanghai'
+  actual:
+    slaveSn: '0'
+    deviceModel: 'ZK-B872'
+    deviceTypeId: '1'
+    slaveData:
+      lowPressure: '82'
+      highPressure: '128'
+      heartrate: '71'
+    time: 1793148300
+    measurementTs: 1793148300
+    measurementTimezone: 'Asia/Shanghai'
+    deviceSn: '1000507374640117CARM'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:103:12)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: manual entry retains its request values and date, resets the popup and refreshes home (2026-10-20)
+not ok 3 - manual entry retains its request values and date, resets the popup and refreshes home (2026-10-20)
+  ---
+  duration_ms: 3.5745
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\bp-measurement-entry.test.cjs:92:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   deviceModel: 'ZK-B872',
+        deviceSn: '1000532345405866CARM',
+    +   deviceTypeId: '1',
+        measurementTimezone: 'Asia/Shanghai',
+        measurementTs: 1792457100,
+        slaveData: {
+          heartrate: '71',
+          highPressure: '128',
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    deviceSn: '1000532345405866CARM'
+    slaveSn: '0'
+    slaveData:
+      lowPressure: '82'
+      highPressure: '128'
+      heartrate: '71'
+    time: 1792457100
+    measurementTs: 1792457100
+    measurementTimezone: 'Asia/Shanghai'
+  actual:
+    slaveSn: '0'
+    deviceModel: 'ZK-B872'
+    deviceTypeId: '1'
+    slaveData:
+      lowPressure: '82'
+      highPressure: '128'
+      heartrate: '71'
+    time: 1792457100
+    measurementTs: 1792457100
+    measurementTimezone: 'Asia/Shanghai'
+    deviceSn: '1000532345405866CARM'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\bp-measurement-entry.test.cjs:103:12)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: missing manual readings do not submit and a rejected report keeps the popup values for correction
+ok 4 - missing manual readings do not submit and a rejected report keeps the popup values for correction
+  ---
+  duration_ms: 2.3555
+  type: 'test'
+  ...
+# Subtest: manual kPa entry follows number/string settings and submits converted mmHg values
+ok 5 - manual kPa entry follows number/string settings and submits converted mmHg values
+  ---
+  duration_ms: 5.0515
+  type: 'test'
+  ...
+# Subtest: unit setting changes retain original readings and edits after conversion use the edited values
+ok 6 - unit setting changes retain original readings and edits after conversion use the edited values
+  ---
+  duration_ms: 1.8546
+  type: 'test'
+  ...
+# Subtest: unit setting changes convert partially entered readings and do not fill empty fields
+ok 7 - unit setting changes convert partially entered readings and do not fill empty fields
+  ---
+  duration_ms: 4.3821
+  type: 'test'
+  ...
+# Subtest: each opening follows current settings and converts any saved draft
+ok 8 - each opening follows current settings and converts any saved draft
+  ---
+  duration_ms: 1.6966
+  type: 'test'
+  ...
+# Subtest: invalid manual readings cannot be submitted or reinterpreted after settings change
+ok 9 - invalid manual readings cannot be submitted or reinterpreted after settings change
+  ---
+  duration_ms: 11.0976
+  type: 'test'
+  ...
+# Subtest: manual input submits equal or reversed pressures without swapping values, including kPa conversion
+ok 10 - manual input submits equal or reversed pressures without swapping values, including kPa conversion
+  ---
+  duration_ms: 8.3272
+  type: 'test'
+  ...
+# Subtest: manual settings and photo units retain their conversions while photo-only pressure ordering stays enforced
+ok 11 - manual settings and photo units retain their conversions while photo-only pressure ordering stays enforced
+  ---
+  duration_ms: 6.4933
+  type: 'test'
+  ...
+# Subtest: online device lists exclude photo SN regardless of server model, while watch identity remains unchanged
+ok 12 - online device lists exclude photo SN regardless of server model, while watch identity remains unchanged
+  ---
+  duration_ms: 20.7635
+  type: 'test'
+  ...
+# Subtest: a photo-only account has no BLE target, no watch measurement and no shared hardware SN
+ok 13 - a photo-only account has no BLE target, no watch measurement and no shared hardware SN
+  ---
+  duration_ms: 13.3187
+  type: 'test'
+  ...
+# Subtest: photo-only and empty accounts never enter monitoring with a default or stale watch count
+ok 14 - photo-only and empty accounts never enter monitoring with a default or stale watch count
+  ---
+  duration_ms: 68.4223
+  type: 'test'
+  ...
+# Subtest: monitoring uses real BPW1/BPW6 bindings even when BLE permission is off or photo devices coexist
+ok 15 - monitoring uses real BPW1/BPW6 bindings even when BLE permission is off or photo devices coexist
+  ---
+  duration_ms: 98.905
+  type: 'test'
+  ...
+# Subtest: offline reconnect and online/offline service matching never select a photo device
+ok 16 - offline reconnect and online/offline service matching never select a photo device
+  ---
+  duration_ms: 16.6554
+  type: 'test'
+  ...
+# Subtest: legacy hardware caches are cleaned without changing third-party identity or real watch data
+ok 17 - legacy hardware caches are cleaned without changing third-party identity or real watch data
+  ---
+  duration_ms: 12.8899
+  type: 'test'
+  ...
+# Subtest: watch SN fallback rejects photo SN and recovers the real watch from its binding
+ok 18 - watch SN fallback rejects photo SN and recovers the real watch from its binding
+  ---
+  duration_ms: 14.2892
+  type: 'test'
+  ...
+# Subtest: a photo SN cannot be written by hardware selection or serialized into watch binding commands
+ok 19 - a photo SN cannot be written by hardware selection or serialized into watch binding commands
+  ---
+  duration_ms: 17.1424
+  type: 'test'
+  ...
+# Subtest: physical reports reject photo SN before reading sensor data, caching or uploading
+ok 20 - physical reports reject photo SN before reading sensor data, caching or uploading
+  ---
+  duration_ms: 13.8142
+  type: 'test'
+  ...
+# Subtest: photo-only binding does not enable background keepalive or keep it enabled after last watch unbind
+ok 21 - photo-only binding does not enable background keepalive or keep it enabled after last watch unbind
+  ---
+  duration_ms: 13.1141
+  type: 'test'
+  ...
+# Subtest: third-party rows do not select or clear the watch in the trend page
+ok 22 - third-party rows do not select or clear the watch in the trend page
+  ---
+  duration_ms: 13.112
+  type: 'test'
+  ...
+# Subtest: cold boot: stale sendwatch=1 recovers with schedules off
+ok 23 - cold boot: stale sendwatch=1 recovers with schedules off
+  ---
+  duration_ms: 5.6822
+  type: 'test'
+  ...
+# Subtest: cold boot: stale sendwatch="1" recovers with schedules off
+ok 24 - cold boot: stale sendwatch="1" recovers with schedules off
+  ---
+  duration_ms: 3.6836
+  type: 'test'
+  ...
+# Subtest: cold cleanup retains real BPW1/BPW6 sessions, live schedules, and warm-start behavior
+ok 25 - cold cleanup retains real BPW1/BPW6 sessions, live schedules, and warm-start behavior
+  ---
+  duration_ms: 34.0558
+  type: 'test'
+  ...
+# Subtest: cold cleanup keeps an unbound device disabled and restores a standalone after-BP orphan
+ok 26 - cold cleanup keeps an unbound device disabled and restores a standalone after-BP orphan
+  ---
+  duration_ms: 6.5426
+  type: 'test'
+  ...
+# Subtest: BPW6 scheduled start followed by missing completion recovers at the existing watchdog timeout
+ok 27 - BPW6 scheduled start followed by missing completion recovers at the existing watchdog timeout
+  ---
+  duration_ms: 3.814
+  type: 'test'
+  ...
+# Subtest: schedule cleanup cannot clear another active measurement or transfer
+ok 28 - schedule cleanup cannot clear another active measurement or transfer
+  ---
+  duration_ms: 39.7919
+  type: 'test'
+  ...
+# Subtest: scheduled BPW6 completion without a start ACK still reads data on 0x4B success=true
+ok 29 - scheduled BPW6 completion without a start ACK still reads data on 0x4B success=true
+  ---
+  duration_ms: 3.4218
+  type: 'test'
+  ...
+# Subtest: scheduled BPW6 completion without a start ACK still reads data on 0x4B success=false
+ok 30 - scheduled BPW6 completion without a start ACK still reads data on 0x4B success=false
+  ---
+  duration_ms: 3.293
+  type: 'test'
+  ...
+# Subtest: scheduled completion fallback ignores pre-stop replies, transfers and another device session
+ok 31 - scheduled completion fallback ignores pre-stop replies, transfers and another device session
+  ---
+  duration_ms: 26.0134
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after empty without a scheduler watchdog
+ok 32 - restarted BPW6 completion restores button after empty without a scheduler watchdog
+  ---
+  duration_ms: 10.5217
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after read-error without a scheduler watchdog
+ok 33 - restarted BPW6 completion restores button after read-error without a scheduler watchdog
+  ---
+  duration_ms: 6.8963
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after invalid-samples without a scheduler watchdog
+ok 34 - restarted BPW6 completion restores button after invalid-samples without a scheduler watchdog
+  ---
+  duration_ms: 6.8172
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after upload-error without a scheduler watchdog
+ok 35 - restarted BPW6 completion restores button after upload-error without a scheduler watchdog
+  ---
+  duration_ms: 6.8921
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after upload-rejected without a scheduler watchdog
+ok 36 - restarted BPW6 completion restores button after upload-rejected without a scheduler watchdog
+  ---
+  duration_ms: 6.8186
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 completion restores button after success without a scheduler watchdog
+ok 37 - restarted BPW6 completion restores button after success without a scheduler watchdog
+  ---
+  duration_ms: 6.7462
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 start ACK 73 gets one existing five-minute completion timeout
+ok 38 - restarted BPW6 start ACK 73 gets one existing five-minute completion timeout
+  ---
+  duration_ms: 7.542
+  type: 'test'
+  ...
+# Subtest: restarted BPW6 start ACK 74 gets one existing five-minute completion timeout
+ok 39 - restarted BPW6 start ACK 74 gets one existing five-minute completion timeout
+  ---
+  duration_ms: 6.4788
+  type: 'test'
+  ...
+# Subtest: normal startup paths retain their existing completion watchers and UI behavior
+ok 40 - normal startup paths retain their existing completion watchers and UI behavior
+  ---
+  duration_ms: 53.6331
+  type: 'test'
+  ...
+# Subtest: orphan completion fallback preserves another measurement, transfer, upload, or cloud wait
+ok 41 - orphan completion fallback preserves another measurement, transfer, upload, or cloud wait
+  ---
+  duration_ms: 46.9231
+  type: 'test'
+  ...
+# Subtest: recovered completion continues reading/uploading once and invalidates the old timeout
+ok 42 - recovered completion continues reading/uploading once and invalidates the old timeout
+  ---
+  duration_ms: 7.9321
+  type: 'test'
+  ...
+# Subtest: BPW1 late ACK after cold cleanup cannot disable an idle bound watch without a recovery timer
+ok 43 - BPW1 late ACK after cold cleanup cannot disable an idle bound watch without a recovery timer
+  ---
+  duration_ms: 7.7012
+  type: 'test'
+  ...
+# Subtest: BPW1 normal scheduled, immediate, after-BP and transfer ACKs retain busy state and original timers
+ok 44 - BPW1 normal scheduled, immediate, after-BP and transfer ACKs retain busy state and original timers
+  ---
+  duration_ms: 40.4874
+  type: 'test'
+  ...
+# Subtest: BPW1 orphan ACK preserves BPW6 measurement, transfer and cloud wait without creating another timer
+ok 45 - BPW1 orphan ACK preserves BPW6 measurement, transfer and cloud wait without creating another timer
+  ---
+  duration_ms: 26.8671
+  type: 'test'
+  ...
+# Subtest: BPW1 card heart rate and ordinary blood pressure ACKs retain their original enabled button
+ok 46 - BPW1 card heart rate and ordinary blood pressure ACKs retain their original enabled button
+  ---
+  duration_ms: 13.1769
+  type: 'test'
+  ...
+# Subtest: BPW1: history wait expires after 20s + 12s and queues one watch PPG command
+ok 47 - BPW1: history wait expires after 20s + 12s and queues one watch PPG command
+  ---
+  duration_ms: 19.1903
+  type: 'test'
+  ...
+# Subtest: BPW1: normal delay and early history completion retain their original timing
+ok 48 - BPW1: normal delay and early history completion retain their original timing
+  ---
+  duration_ms: 27.1729
+  type: 'test'
+  ...
+# Subtest: BPW1: pressure switched off during the delay restores buttons without a false start
+ok 49 - BPW1: pressure switched off during the delay restores buttons without a false start
+  ---
+  duration_ms: 27.3236
+  type: 'test'
+  ...
+# Subtest: BPW1: timed-out history does not bypass an active immediate/transfer/scheduled measurement
+ok 50 - BPW1: timed-out history does not bypass an active immediate/transfer/scheduled measurement
+  ---
+  duration_ms: 57.4925
+  type: 'test'
+  ...
+# Subtest: BPW1: direct after-BP requests still wait for history; immediate and scheduled starts still work
+ok 51 - BPW1: direct after-BP requests still wait for history; immediate and scheduled starts still work
+  ---
+  duration_ms: 38.3918
+  type: 'test'
+  ...
+# Subtest: BPW1: foreground recovery and its delayed retry preserve the original after-BP deadline
+ok 52 - BPW1: foreground recovery and its delayed retry preserve the original after-BP deadline
+  ---
+  duration_ms: 16.381
+  type: 'test'
+  ...
+# Subtest: BPW1: direct foreground reconnect does not close while waiting, collecting, or transferring
+ok 53 - BPW1: direct foreground reconnect does not close while waiting, collecting, or transferring
+  ---
+  duration_ms: 42.7083
+  type: 'test'
+  ...
+# Subtest: BPW1: cloud-only, expired, and disconnected sessions still allow pending recovery
+ok 54 - BPW1: cloud-only, expired, and disconnected sessions still allow pending recovery
+  ---
+  duration_ms: 85.2084
+  type: 'test'
+  ...
+# Subtest: BPW1: completing or timing out the protected measurement releases the queued recovery
+ok 55 - BPW1: completing or timing out the protected measurement releases the queued recovery
+  ---
+  duration_ms: 28.2328
+  type: 'test'
+  ...
+# Subtest: BPW1: stalled transfer retains its existing recovery timeout
+ok 56 - BPW1: stalled transfer retains its existing recovery timeout
+  ---
+  duration_ms: 13.6179
+  type: 'test'
+  ...
+# Subtest: BPW1: failed after-BP upload retries the same payload and polls once on success
+ok 57 - BPW1: failed after-BP upload retries the same payload and polls once on success
+  ---
+  duration_ms: 13.3601
+  type: 'test'
+  ...
+# Subtest: BPW1: three failed after-BP requests stop retrying and restore buttons
+ok 58 - BPW1: three failed after-BP requests stop retrying and restore buttons
+  ---
+  duration_ms: 12.7128
+  type: 'test'
+  ...
+# Subtest: BPW1: normal upload and business/aborted failures do not retry
+ok 59 - BPW1: normal upload and business/aborted failures do not retry
+  ---
+  duration_ms: 59.0902
+  type: 'test'
+  ...
+# Subtest: BPW1: retries stop if account changes or page is destroyed
+ok 60 - BPW1: retries stop if account changes or page is destroyed
+  ---
+  duration_ms: 36.0397
+  type: 'test'
+  ...
+# Subtest: BPW1: immediate and scheduled uploads retain single-request behavior
+ok 61 - BPW1: immediate and scheduled uploads retain single-request behavior
+  ---
+  duration_ms: 48.6465
+  type: 'test'
+  ...
+# Subtest: BPW6: failed after-BP upload retries the same payload and polls once on success
+ok 62 - BPW6: failed after-BP upload retries the same payload and polls once on success
+  ---
+  duration_ms: 12.7587
+  type: 'test'
+  ...
+# Subtest: BPW6: three failed after-BP requests stop retrying and restore buttons
+ok 63 - BPW6: three failed after-BP requests stop retrying and restore buttons
+  ---
+  duration_ms: 12.7292
+  type: 'test'
+  ...
+# Subtest: BPW6: normal upload and business/aborted failures do not retry
+ok 64 - BPW6: normal upload and business/aborted failures do not retry
+  ---
+  duration_ms: 64.462
+  type: 'test'
+  ...
+# Subtest: BPW6: retries stop if account changes or page is destroyed
+ok 65 - BPW6: retries stop if account changes or page is destroyed
+  ---
+  duration_ms: 34.5575
+  type: 'test'
+  ...
+# Subtest: BPW6: immediate and scheduled uploads retain single-request behavior
+ok 66 - BPW6: immediate and scheduled uploads retain single-request behavior
+  ---
+  duration_ms: 49.5563
+  type: 'test'
+  ...
+# Subtest: BPW6: muted after-BP UI still retries based on the measurement marker
+ok 67 - BPW6: muted after-BP UI still retries based on the measurement marker
+  ---
+  duration_ms: 12.8678
+  type: 'test'
+  ...
+1..67
+# tests 67
+# suites 0
+# pass 65
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 814.904

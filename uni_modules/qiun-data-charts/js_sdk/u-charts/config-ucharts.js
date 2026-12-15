@@ -54,6 +54,23 @@ const cfu = {
   "option":{},
   //下面是自定义format配置，因除H5端外的其他端无法通过props传递函数，只能通过此属性对应下标的方式来替换
   "formatter":{
+    "weightLb":function(val){return val == null || val === '' ? '' : Number(val).toFixed(1)},
+    "weightTrendTime":function(val, index, opts){
+      // 只精简横轴，保留原始 categories 供点按时查看完整时间。
+      const last = opts.categories.length - 1;
+      if (index > 0 && index < last) {
+        const spacing = opts.chartData.xAxisData.eachSpacing;
+        const minGap = opts.xAxis.fontSize * opts.pix * 4;
+        const stride = Math.max(1, Math.ceil(minGap / spacing));
+        const intervals = Math.floor(last / stride);
+        // 在首尾之间均匀取点，避免最后两个标签过近。
+        const tick = Math.round(index * intervals / last);
+        if (!intervals || Math.round(tick * last / intervals) !== index) return '';
+      }
+      const text = String(val || '').trim();
+      const time = text.match(/(?:^|[\sT])(\d{1,2}):(\d{2})/);
+      return time ? time[1].padStart(2, '0') + ':' + time[2] : text.replace(/^\d{4}[-/]/, '');
+    },
     "yAxisDemo1":function(val, index, opts){return val+'元'},
     "yAxisDemo2":function(val, index, opts){return val.toFixed(2)},
     "xAxisDemo1":function(val, index, opts){return val+'年';},

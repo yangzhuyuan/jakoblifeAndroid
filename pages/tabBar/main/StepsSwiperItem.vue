@@ -137,9 +137,14 @@
 </template>
 
 <script>
+	import { getLocalTimeAllJSON, shiftCalendarDay } from '../../api/unitls/timezone.js';
 	export default {
 		name: 'StepsSwiperItem',
 		props: {
+			todayYmd: {
+				type: String,
+				default: () => getLocalTimeAllJSON().YMD
+			},
 			bushu: {
 				type: [String, Number],
 				default: '--/--'
@@ -258,12 +263,10 @@
 				} else if (!(todayKey in source)) {
 					source[todayKey] = 0
 				}
-				const now = new Date()
 				const categories = []
 				const data = []
 				for (let i = 6; i >= 0; i--) {
-					const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i)
-					const key = this.formatMd(d.getMonth() + 1, d.getDate())
+					const key = shiftCalendarDay(this.todayYmd, -i).slice(5).replace('-', '/')
 					categories.push(key)
 					data.push(Number(source[key]) || 0)
 				}
@@ -312,12 +315,7 @@
 				})
 			},
 			dateLabel() {
-				const raw = String(this.bushu_time || '').trim()
-				if (!raw || raw === '--/--' || raw === '-/-') {
-					return this.localTodayMd()
-				}
-				const key = this.normalizeMdKey(raw)
-				return key || this.localTodayMd()
+				return this.localTodayMd()
 			}
 		},
 		methods: {
@@ -331,8 +329,7 @@
 				return `${String(month).padStart(2, '0')}/${String(day).padStart(2, '0')}`
 			},
 			localTodayMd() {
-				const now = new Date()
-				return this.formatMd(now.getMonth() + 1, now.getDate())
+				return this.todayYmd.slice(5).replace('-', '/')
 			},
 			normalizeMdKey(raw) {
 				const s = String(raw == null ? '' : raw).trim()

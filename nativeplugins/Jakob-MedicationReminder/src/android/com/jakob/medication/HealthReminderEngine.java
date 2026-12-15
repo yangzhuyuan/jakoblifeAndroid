@@ -28,10 +28,26 @@ public final class HealthReminderEngine {
         return object(c, "health.checks").optBoolean(key(kind(row), row.getString("id"), date(at), time(at)));
     }
     static JSONObject event(JSONObject row, long at, String action) throws JSONException {
-        return new JSONObject().put("id", UUID.randomUUID().toString()).put("kind", kind(row))
+        return captureTime(new JSONObject().put("id", UUID.randomUUID().toString()).put("kind", kind(row))
             .put("date", date(at)).put("time", time(at)).put("scheduledAt", at).put("at", System.currentTimeMillis())
             .put("action", action).put("itemIds", new JSONArray().put(row.getString("id")))
-            .put("label", row.optString("name")).put("dose", row.optString("dose"));
+            .put("label", row.optString("name")).put("dose", row.optString("dose")), System.currentTimeMillis());
+    }
+    static JSONObject captureTime(JSONObject value, long at) throws JSONException {
+        TimeZone zone = TimeZone.getDefault();
+        return value.put("at", at).put("recordedAt", at).put("recordedTimeZone", zone.getID())
+            .put("recordedOffsetMinutes", zone.getOffset(at) / 60000);
+    }
+    static void captureActionTime(JSONObject value, long now) throws JSONException {
+        long captured = value.optLong("recordedAt", 0);
+        if (value.optBoolean("actionTimestampCaptured") && captured > 0 && captured <= now && value.has("recordedOffsetMinutes")) {
+            value.put("at", captured);
+        } else captureTime(value, now);
+        // A later notification tap must take a new snapshot, including snoozes.
+        value.remove("actionTimestampCaptured");
+        if ("medication".equals(value.optString("kind")) && "completed".equals(value.optString("action")))
+            value.put("confirmedAt", value.getLong("at"));
+        else value.remove("confirmedAt");
     }
     static synchronized void enqueue(Context c, JSONObject event) throws JSONException {
         JSONArray old = new JSONArray(prefs(c).getString("health.events", "[]")), result = new JSONArray();
@@ -121,7 +137,8 @@ public final class HealthReminderEngine {
         return addActions(c,builder,row,at,null);
     }
     static JSONObject addActions(Context c,Notification.Builder builder,JSONObject row,long at,JSONObject followup) throws JSONException {
-        boolean zh=Locale.getDefault().getLanguage().startsWith("zh"),bp="bp".equals(kind(row));
+        boolean bp="bp".equals(kind(row));
+        ReminderText text=MedicationScheduler.reminderText();
         JSONObject value=event(row,at,"reminded");
         if(followup!=null) {
             value.put("itemIds",followup.getJSONArray("itemIds"));
@@ -132,8 +149,8 @@ public final class HealthReminderEngine {
         extras.putString("jakob.reminder.scope", prefs(c).getString("scope", ""));
         extras.putString("jakob.reminder.token", value.getString("notificationToken"));
         builder.addExtras(extras);
-        builder.addAction(new Notification.Action.Builder(null,followup!=null?followup.getString("followupTaken"):zh?(bp?"已测量":"已服药"):(bp?"Measured":"Taken"),actionIntent(c,value,DONE)).build());
-        if(followup==null)builder.addAction(new Notification.Action.Builder(null,zh?"10分钟后提醒":"Remind in 10 min",actionIntent(c,value,LATER)).build());
+        builder.addAction(new Notification.Action.Builder(null,followup!=null?followup.getString("followupTaken"):text.completed(bp),actionIntent(c,value,DONE)).build());
+        if(followup==null)builder.addAction(new Notification.Action.Builder(null,text.later(),actionIntent(c,value,LATER)).build());
         enqueue(c,value);
         return value;
     }
@@ -154,7 +171,8 @@ public final class HealthReminderEngine {
         current(c,scope);String action=value.getString("action"),kind=value.getString("kind");
         if(!Arrays.asList("completed","undone","snoozed","measured").contains(action) || !Arrays.asList("bp","medication").contains(kind)) throw new IllegalArgumentException("Invalid action");
         if(!"measured".equals(action) && !valid(c,value)) throw new IllegalArgumentException("Reminder changed");
-        value.put("id",UUID.randomUUID().toString()).put("at",System.currentTimeMillis());
+        value.put("id",UUID.randomUUID().toString());
+        captureActionTime(value,System.currentTimeMillis());
         // Compatibility with older JS: a real measurement does not complete scheduled reminders.
         if("measured".equals(action)) { enqueue(c,value); return; }
         JSONArray ids=value.optJSONArray("itemIds");if(ids==null) ids=new JSONArray();

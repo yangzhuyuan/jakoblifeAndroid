@@ -72,6 +72,21 @@ test('native scanner opens once without JS camera, screenshots or default unit i
   assert.equal(/createLivePusher|snapshot\(|bp-live-stability/.test(source), false);
 });
 
+test('Arabic and Spanish locales reach the native scanner without changing recognized readings', () => {
+  for (const locale of ['ar', 'ar-SA', 'ar_EG', 'es', 'es-ES', 'es-MX']) {
+    const h = setup();
+    h.page.$i18n = { locale };
+    h.start();
+    assert.equal(h.state.starts[0].options.locale, locale);
+    h.complete();
+    assert.equal(h.state.starts.length, 1);
+    const result = h.events('bpLiveCandidate')[0];
+    assert.ok(result, 'recognized result reaches the existing page');
+    assert.deepEqual(JSON.parse(JSON.stringify(result.value.result.readings)), { systolic: 134, diastolic: 89, pulse: 86 });
+    assert.equal(result.value.result.unit, 'mmHg');
+  }
+});
+
 test('native onHide does not cancel; recognized result waits for visibility and returns exactly once on unload', () => {
   const h = setup(); h.start();
   h.component.onHide.call(h.page);

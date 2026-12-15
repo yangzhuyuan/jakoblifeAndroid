@@ -60,7 +60,7 @@
 		<view class="section-card measure-card" @click="$emit('body-measure-click')">
 			<view class="measure-card-header">
 				<text class="measure-card-title">{{ $t('身体围度') }}</text>
-				<text class="measure-unit">{{ $t('单位') }}</text>
+				<text class="measure-unit">{{ $t('单位', { unit: circumferenceUnit }) }}</text>
 			</view>
 			<view class="measure-grid">
 				<view class="measure-item">
@@ -270,6 +270,10 @@
 				type: Boolean,
 				default: false
 			},
+			circumferenceUnit: {
+				type: String,
+				default: 'cm'
+			},
 			Chest_circumference: {
 				type: [String, Number],
 				default: '--/--'
@@ -299,7 +303,6 @@
 			return {
 				trendLoaded: false,
 				trendRawData: null,
-				initialWeightKg: null,
 				targetWeightKg: null,
 				latestWeightKgFallback: null,
 				trendChartData: {
@@ -311,13 +314,16 @@
 				},
 				trendOpts: {
 					color: ['#3298F7'],
-					padding: [15, 15, 0, 5],
+					padding: [15, 18, 0, 5],
 					enableScroll: false,
 					legend: {
 						show: false
 					},
 					xAxis: {
-						disableGrid: true
+						disableGrid: true,
+						format: 'weightTrendTime',
+						fontSize: 11,
+						marginTop: 4
 					},
 					yAxis: {
 						splitNumber: 4,
@@ -349,12 +355,6 @@
 					if (this.tabActive && !this.refreshing) {
 						this.fetchTodayTrend()
 					}
-				}
-			},
-			Initial_weight: {
-				immediate: true,
-				handler(val) {
-					this.cacheWeightKgFromDisplay(val, 'initialWeightKg', this.chuhsikg)
 				}
 			},
 			Target_weight: {
@@ -415,10 +415,8 @@
 				return latestWeight
 			},
 			displayInitialWeight() {
-				if (this.isValidWeightNum(this.initialWeightKg)) {
-					return this.formatWeightFromKg(this.initialWeightKg, this.chuhsikg)
-				}
-				return this.Initial_weight
+				return this.isValidWeightNum(this.Initial_weight) ?
+					this.formatWeightFromKg(this.Initial_weight, this.chuhsikg) : '--'
 			},
 			displayTargetWeight() {
 				if (this.isValidWeightNum(this.targetWeightKg)) {
@@ -446,7 +444,7 @@
 				if (this.isKgUnitLabel(unit)) {
 					return Number(value.toFixed(1))
 				}
-				return WeightConverter.kgToLb(value, 1)
+				return WeightConverter.formatLbFromKg(value)
 			},
 			cacheWeightKgFromDisplay(displayVal, field, unit) {
 				if (!this.isValidWeightNum(displayVal)) return
@@ -456,6 +454,9 @@
 			formatMeasure(val) {
 				const raw = String(val == null ? '' : val).trim()
 				if (!raw || raw === '--/--' || raw === '-/-' || raw === 'NA') return '—'
+				if (this.circumferenceUnit === 'inch' && Number.isFinite(Number(raw))) {
+					return WeightConverter.cmToInch(raw).toFixed(1)
+				}
 				return raw
 			},
 			formatDateLabel(rawDate) {
@@ -568,6 +569,7 @@
 					categories: points.map(item => item.label || '--'),
 					series: [{
 						name: this.$t('体重'),
+						format: this.isKgUnit() ? '' : 'weightLb',
 						data: points.map(item => item.weight)
 					}]
 				}

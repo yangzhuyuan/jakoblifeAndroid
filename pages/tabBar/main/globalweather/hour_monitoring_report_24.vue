@@ -222,7 +222,7 @@
 					<view class="list-body">
 						<view v-for="(item, idx) in group" :key="idx"
 							:class="['data-row', item.period === 'night' ? 'night-row' : '']">
-							<text class="row-item time">{{item.time.split(' ')[1]}}</text>
+							<text class="row-item time">{{item.detailClock}}</text>
 							<text class="row-item type">
 								<text :class="['period-tag', item.period]">{{item.periodText}}</text>
 							</text>
@@ -478,7 +478,7 @@
 										<text class="print-th">{{$t('状态')}}</text>
 									</view>
 									<view v-for="(item, index) in printDataList" :key="index" class="print-table-row">
-										<text class="print-td">{{item.time}}</text>
+										<text class="print-td">{{item.detailTime}}</text>
 										<text class="print-td">{{item.periodText}}</text>
 										<text class="print-td">{{formatRecordValue(item)}}</text>
 										<text class="print-td"
@@ -515,14 +515,25 @@
 	// #endif
 	import {
 		getChinaTimeAllJSON,
-		isChinaTimezone,
+		getLocalTimeAllJSON,
 		resolveAbroadHour24EndYmd,
 		resolveReportProfYmd,
+		resolveFinalReportProfYmd,
 		resolveChinaMonitorReportRange,
 		shiftCalendarDay,
-		canFallbackAbroadProfDate,
-		hasRetVarListPayload
+		isChinaTimezone
 	} from '@/pages/api/unitls/timezone.js'
+	import {
+		measurementClock
+	} from '@/pages/api/unitls/measurementTime.js'
+	import {
+		reportMeasurementTime,
+		fetchMonitorReportBatches,
+		logMonitorReportSelection
+	} from '@/pages/api/unitls/monitorReport.js'
+	import {
+		reportRequestGuard
+	} from '@/pages/api/unitls/reportTimezone.js'
 	import {
 		imageToPdf,
 		savePdfToFile
@@ -586,9 +597,10 @@
 				pacitime: getChinaTimeAllJSON().YMD + ' 00:00:00',
 				reportProfYmd: '',
 				chinaMonitorRange: null,
-				filterVarList: "JLvFLGvJL01v2D",
-				period: "2D",
-				finlretVarList1: 'BPvSBPvCNTv2DvCNTv0002,BPvSBPvCNTv2DvCNTv0003,BPvSBPvCNTv2DvCNTv0004,BPvSBPvCNTv2DvCNTv0001,JLvRULEv2DvDATACHECKv0001,JLvRULEv2DvDATACHECKv0002,JLvRULEv2DvDATACHECKv0003,BPvSBPvAVGv2DvAVGv0002,BPvDBPvAVGv2DvAVGv0002,BPvHRvAVGv2DvAVGv0002,BPvSBPvAVGv2DvAVGv0003,BPvDBPvAVGv2DvAVGv0003,BPvHRvAVGv2DvAVGv0003,BPvSBPvAVGv2DvAVGv0004,BPvDBPvAVGv2DvAVGv0004,BPvHRvAVGv2DvAVGv0004,BPvSBPvAVGv2DvAVGv0001,BPvDBPvAVGv2DvAVGv0001,BPvHRvAVGv2DvAVGv0001,JLvRULEv2DvBPCHECKv0004,JLvRULEv2DvBPCHECKv0005,JLvRULEv2DvBPCHECKv0007,JLvRULEv2DvBPCHECKv0008,JLvRULEv2DvBPCHECKv0010,JLvRULEv2DvBPCHECKv0011,JLvRULEv2DvBPCHECKv0001,JLvRULEv2DvBPCHECKv0002,BPvSBPvSTDv2DvSTDv0002,BPvDBPvSTDv2DvSTDv0002,BPvHRvSTDv2DvSTDv0002,BPvSBPvSTDv2DvSTDv0003,BPvDBPvSTDv2DvSTDv0003,BPvHRvSTDv2DvSTDv0003,BPvSBPvSTDv2DvSTDv0004,BPvDBPvSTDv2DvSTDv0004,BPvHRvSTDv2DvSTDv0004,BPvSBPvSTDv2DvSTDv0001,BPvDBPvSTDv2DvSTDv0001,BPvHRvSTDv2DvSTDv0001,BPvSBPvMAXv2DvMAXv0002,BPvDBPvMAXv2DvMAXv0002,BPvHRvMAXv2DvMAXv0002,BPvSBPvMAXv2DvMAXv0003,BPvDBPvMAXv2DvMAXv0003,BPvHRvMAXv2DvMAXv0003,BPvSBPvMAXv2DvMAXv0004,BPvDBPvMAXv2DvMAXv0004,BPvHRvMAXv2DvMAXv0004,BPvSBPvMAXv2DvMAXv0001,BPvDBPvMAXv2DvMAXv0001,BPvHRvMAXv2DvMAXv0001,BPvSBPvMEDv2DvMEDv0002,BPvDBPvMEDv2DvMEDv0002,BPvHRvMEDv2DvMEDv0002,BPvSBPvMEDv2DvMEDv0003,BPvDBPvMEDv2DvMEDv0003,BPvHRvMEDv2DvMEDv0003,BPvSBPvMEDv2DvMEDv0004,BPvDBPvMEDv2DvMEDv0004,BPvHRvMEDv2DvMEDv0004,BPvSBPvMEDv2DvMEDv0001,BPvDBPvMEDv2DvMEDv0001,BPvHRvMEDv2DvMEDv0001,BPvSBPvMINv2DvMINv0002,BPvDBPvMINv2DvMINv0002,BPvHRvMINv2DvMINv0002,BPvSBPvMINv2DvMINv0003,BPvDBPvMINv2DvMINv0003,BPvHRvMINv2DvMINv0003,BPvSBPvMINv2DvMINv0004,BPvDBPvMINv2DvMINv0004,BPvHRvMINv2DvMINv0004,BPvSBPvMINv2DvMINv0001,BPvDBPvMINv2DvMINv0001,BPvHRvMINv2DvMINv0001,BPvSBPvLOADv2DvRATIOv0002,BPvDBPvLOADv2DvRATIOv0002,BPvSBPvLOADv2DvRATIOv0003,BPvDBPvLOADv2DvRATIOv0003,BPvSBPvLOADv2DvRATIOv0004,BPvDBPvLOADv2DvRATIOv0004,BPvSBPvLOADv2DvRATIOv0001,BPvDBPvLOADv2DvRATIOv0001,JLvRULEv2DvBPCHECKv0022,JLvRULEv2DvBPCHECKv0027,JLvRULEv2DvBPCHECKv0023,JLvRULEv2DvBPCHECKv0028,JLvRULEv2DvBPCHECKv0024,JLvRULEv2DvBPCHECKv0029,JLvRULEv2DvBPCHECKv0021,JLvRULEv2DvBPCHECKv0026,BPvSBPvNBRv2DvRATIOv0001,BPvDBPvNBRv2DvRATIOv0001,JLvRULEv2DvBPCHECKv0013,JLvRULEv2DvBPCHECKv0014,JLvRULEv2DvBPCHECKv0015,JLvRULEv2DvBPCHECKv0016,JLvRULEv2DvBPCHECKv0017,JLvRULEv2DvBPCHECKv0018, JLvRULEv2DvBPCHECKv0019, JLvRULEv2DvBPCHECKv0020,BPvSBPvMBSv2DvMINUSv0001,BPvDBPvMBSv2DvMINUSv0001,JLvRULEv2DvBPCHECKv0031,BPvSBPvCVv2DvRATIO2v0002,BPvDBPvCVv2DvRATIO2v0002,BPvHRvCVv2DvRATIO2v0002,BPvSBPvCVv2DvRATIO2v0003,BPvDBPvCVv2DvRATIO2v0003,BPvHRvCVv2DvRATIO2v0003,BPvSBPvCVv2DvRATIO2v0004,BPvDBPvCVv2DvRATIO2v0004,BPvHRvCVv2DvRATIO2v0004,BPvSBPvCVv2DvRATIO2v0001,BPvDBPvCVv2DvRATIO2v0001,BPvHRvCVv2DvRATIO2v0001,BPvAASIv2D,JLvRULEv2DvBPCHECKv0032',
+				filterVarList: "JLvFLGvJL01v1D",
+				period: "1D",
+				finlretVarList1: 'BPvSBPvCNTv1DvCNTv0002,BPvSBPvCNTv1DvCNTv0003,BPvSBPvCNTv1DvCNTv0004,BPvSBPvCNTv1DvCNTv0001,JLvRULEv1DvDATACHECKv0001,JLvRULEv1DvDATACHECKv0002,JLvRULEv1DvDATACHECKv0003,BPvSBPvAVGv1DvAVGv0002,BPvDBPvAVGv1DvAVGv0002,BPvHRvAVGv1DvAVGv0002,BPvSBPvAVGv1DvAVGv0003,BPvDBPvAVGv1DvAVGv0003,BPvHRvAVGv1DvAVGv0003,BPvSBPvAVGv1DvAVGv0004,BPvDBPvAVGv1DvAVGv0004,BPvHRvAVGv1DvAVGv0004,BPvSBPvAVGv1DvAVGv0001,BPvDBPvAVGv1DvAVGv0001,BPvHRvAVGv1DvAVGv0001,JLvRULEv1DvBPCHECKv0004,JLvRULEv1DvBPCHECKv0005,JLvRULEv1DvBPCHECKv0007,JLvRULEv1DvBPCHECKv0008,JLvRULEv1DvBPCHECKv0010,JLvRULEv1DvBPCHECKv0011,JLvRULEv1DvBPCHECKv0001,JLvRULEv1DvBPCHECKv0002,BPvSBPvSTDv1DvSTDv0002,BPvDBPvSTDv1DvSTDv0002,BPvHRvSTDv1DvSTDv0002,BPvSBPvSTDv1DvSTDv0003,BPvDBPvSTDv1DvSTDv0003,BPvHRvSTDv1DvSTDv0003,BPvSBPvSTDv1DvSTDv0004,BPvDBPvSTDv1DvSTDv0004,BPvHRvSTDv1DvSTDv0004,BPvSBPvSTDv1DvSTDv0001,BPvDBPvSTDv1DvSTDv0001,BPvHRvSTDv1DvSTDv0001,BPvSBPvMAXv1DvMAXv0002,BPvDBPvMAXv1DvMAXv0002,BPvHRvMAXv1DvMAXv0002,BPvSBPvMAXv1DvMAXv0003,BPvDBPvMAXv1DvMAXv0003,BPvHRvMAXv1DvMAXv0003,BPvSBPvMAXv1DvMAXv0004,BPvDBPvMAXv1DvMAXv0004,BPvHRvMAXv1DvMAXv0004,BPvSBPvMAXv1DvMAXv0001,BPvDBPvMAXv1DvMAXv0001,BPvHRvMAXv1DvMAXv0001,BPvSBPvMEDv1DvMEDv0002,BPvDBPvMEDv1DvMEDv0002,BPvHRvMEDv1DvMEDv0002,BPvSBPvMEDv1DvMEDv0003,BPvDBPvMEDv1DvMEDv0003,BPvHRvMEDv1DvMEDv0003,BPvSBPvMEDv1DvMEDv0004,BPvDBPvMEDv1DvMEDv0004,BPvHRvMEDv1DvMEDv0004,BPvSBPvMEDv1DvMEDv0001,BPvDBPvMEDv1DvMEDv0001,BPvHRvMEDv1DvMEDv0001,BPvSBPvMINv1DvMINv0002,BPvDBPvMINv1DvMINv0002,BPvHRvMINv1DvMINv0002,BPvSBPvMINv1DvMINv0003,BPvDBPvMINv1DvMINv0003,BPvHRvMINv1DvMINv0003,BPvSBPvMINv1DvMINv0004,BPvDBPvMINv1DvMINv0004,BPvHRvMINv1DvMINv0004,BPvSBPvMINv1DvMINv0001,BPvDBPvMINv1DvMINv0001,BPvHRvMINv1DvMINv0001,BPvSBPvLOADv1DvRATIOv0002,BPvDBPvLOADv1DvRATIOv0002,BPvSBPvLOADv1DvRATIOv0003,BPvDBPvLOADv1DvRATIOv0003,BPvSBPvLOADv1DvRATIOv0004,BPvDBPvLOADv1DvRATIOv0004,BPvSBPvLOADv1DvRATIOv0001,BPvDBPvLOADv1DvRATIOv0001,JLvRULEv1DvBPCHECKv0022,JLvRULEv1DvBPCHECKv0027,JLvRULEv1DvBPCHECKv0023,JLvRULEv1DvBPCHECKv0028,JLvRULEv1DvBPCHECKv0024,JLvRULEv1DvBPCHECKv0029,JLvRULEv1DvBPCHECKv0021,JLvRULEv1DvBPCHECKv0026,BPvSBPvNBRv1DvRATIOv0001,BPvDBPvNBRv1DvRATIOv0001,JLvRULEv1DvBPCHECKv0013,JLvRULEv1DvBPCHECKv0014,JLvRULEv1DvBPCHECKv0015,JLvRULEv1DvBPCHECKv0016,JLvRULEv1DvBPCHECKv0017,JLvRULEv1DvBPCHECKv0018, JLvRULEv1DvBPCHECKv0019, JLvRULEv1DvBPCHECKv0020,BPvSBPvMBSv1DvMINUSv0001,BPvDBPvMBSv1DvMINUSv0001,JLvRULEv1DvBPCHECKv0031,BPvSBPvCVv1DvRATIO2v0002,BPvDBPvCVv1DvRATIO2v0002,BPvHRvCVv1DvRATIO2v0002,BPvSBPvCVv1DvRATIO2v0003,BPvDBPvCVv1DvRATIO2v0003,BPvHRvCVv1DvRATIO2v0003,BPvSBPvCVv1DvRATIO2v0004,BPvDBPvCVv1DvRATIO2v0004,BPvHRvCVv1DvRATIO2v0004,BPvSBPvCVv1DvRATIO2v0001,BPvDBPvCVv1DvRATIO2v0001,BPvHRvCVv1DvRATIO2v0001,BPvAASIv1D,JLvRULEv1DvBPCHECKv0032'
+					.toLowerCase(),
 				dayRatio: 0,
 				nightRatio: 0,
 				Blood: uni.getStorageSync("Blood") === 0 || uni.getStorageSync("Blood") === "" ? "mmHg" : "kPa",
@@ -623,15 +635,15 @@
 			groupedData() {
 				const groups = {};
 				this.filteredData.forEach(item => {
-					const date = item.time.split(' ')[0];
+					const date = item.detailDate;
 					if (!groups[date]) groups[date] = [];
 					groups[date].push(item);
 				});
 				const itemTimeMs = (item) => {
 					const ts = Number(item && item.timestamp);
 					if (ts && !Number.isNaN(ts)) return ts;
-					const raw = String((item && (item.fullTime || item.time)) || '').replace(/-/g, '/');
-					const parsed = new Date(raw).getTime();
+					const raw = String((item && (item.fullTime || item.time)) || '');
+					const parsed = reportMeasurementTime(raw).timestamp;
 					return Number.isNaN(parsed) ? 0 : parsed;
 				};
 				return Object.keys(groups)
@@ -657,6 +669,8 @@
 			}
 		},
 		onShow() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			uni.$on('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
 			let that = this
 			uni.setNavigationBarTitle({
 				title: that.$t("小时监测报告24")
@@ -665,7 +679,20 @@
 			that.updateCurrentDateTime();
 			that.get_retVarList();
 		},
+		onHide() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			this._reportRequestId = (this._reportRequestId || 0) + 1;
+		},
+		onUnload() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			this._reportRequestId = (this._reportRequestId || 0) + 1;
+		},
 		methods: {
+			refreshReportTimezone() {
+				this.calculateTimeRange();
+				this.updateCurrentDateTime();
+				this.get_retVarList();
+			},
 			// ==================== 工具方法 ====================
 			getsex(sex) {
 				if (sex === "男" || sex === "Male") {
@@ -677,8 +704,7 @@
 
 
 			updateCurrentDateTime() {
-				const now = new Date();
-				this.currentDateTime = now.toLocaleString('zh-CN');
+				this.currentDateTime = getLocalTimeAllJSON().YMDHMS;
 			},
 			getCurrentTime() {
 				const now = new Date();
@@ -699,18 +725,17 @@
 				return timesssaa
 			},
 			calculateTimeRange() {
-				this.chinaMonitorRange = resolveChinaMonitorReportRange(1, new Date(), true);
+				this._reportClock = measurementClock();
+				const now = new Date();
+				this._reportOverseas = !isChinaTimezone(now);
+				this.chinaMonitorRange = resolveChinaMonitorReportRange(1, now, true);
+				this.reportProfYmd = resolveReportProfYmd(now);
 				if (this.chinaMonitorRange) {
 					this.monitorInfo.startTime = this.chinaMonitorRange.startTime;
 					this.monitorInfo.endTime = this.chinaMonitorRange.endTime;
 					return;
 				}
-				const pad = (n) => String(n).padStart(2, '0');
-				const now = new Date();
-				let endYmd = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-				if (!isChinaTimezone()) {
-					endYmd = resolveAbroadHour24EndYmd();
-				}
+				const endYmd = resolveAbroadHour24EndYmd(now);
 				const startYmd = shiftCalendarDay(endYmd, -1);
 				this.monitorInfo.startTime = `${startYmd} 06:00:00`;
 				this.monitorInfo.endTime = `${endYmd} 06:00:00`;
@@ -832,8 +857,12 @@
 				for (const row of rows) {
 					const parts = row.split(',').map(item => item.trim());
 					if (parts.length < 4) continue;
-					const fullTime = parts[0];
-					if (seen.has(fullTime)) continue;
+					const reportTime = reportMeasurementTime(parts[0]);
+					const timestamp = reportTime.timestamp;
+					if (!Number.isFinite(timestamp)) continue;
+					const fullTime = reportTime.fullTime;
+					const key = JSON.stringify([timestamp, Number(parts[1]), Number(parts[2]), parts[3]]);
+					if (seen.has(key)) continue;
 					const hasBp = !isInvalid(parts[1]) && !isInvalid(parts[2]);
 					const hasHr = !isInvalid(parts[3]);
 					if (!hasBp && !hasHr) continue;
@@ -841,11 +870,11 @@
 					const date = timeSegments[0] || fullTime;
 					const timeStr = timeSegments[1] || '';
 					if (!hasBp && hasHr) continue;
-					seen.add(fullTime);
+					seen.add(key);
 					const periodInfo = this.getPeriod(timeStr);
-					const timestamp = new Date(fullTime.replace(/-/g, '/')).getTime();
 					const status = this.getStatus(parts[1], parts[2]);
 					processedData.push({
+						...reportTime,
 						fullTime: `${date} ${timeStr}`,
 						time: `${date} ${timeStr.substring(0, 5)}`,
 						period: periodInfo.period,
@@ -863,12 +892,13 @@
 			},
 			filterByMonitorTimeRange(data) {
 				if (!data || !data.length) return [];
-				const startTs = new Date(this.monitorInfo.startTime.replace(/-/g, '/')).getTime();
-				const endTs = new Date(this.monitorInfo.endTime.replace(/-/g, '/')).getTime();
-				if (Number.isNaN(startTs) || Number.isNaN(endTs)) return data;
+				const start = reportMeasurementTime(this.monitorInfo.startTime).fullTime;
+				const end = reportMeasurementTime(this.monitorInfo.endTime).fullTime;
+				if (!start || !end || end < start) return [];
 				return data.filter(item => {
-					const ts = item.timestamp ?? new Date(String(item.fullTime).replace(/-/g, '/')).getTime();
-					return !Number.isNaN(ts) && ts >= startTs && ts <= endTs;
+					const reportTime = item.fullTime || item.time;
+					const time = reportMeasurementTime(reportTime || item.timestamp).fullTime;
+					return time && time >= start && time <= end;
 				});
 			},
 			updateStatistics(data) {
@@ -990,19 +1020,22 @@
 				};
 			},
 			// ==================== API 请求 ====================
-			get_finalRetVarList() {
+			get_finalRetVarList(isCurrent = () => true) {
 				let that = this;
 				that.pacitime = (that.reportProfYmd || resolveReportProfYmd()) + ' 00:00:00'
 				let data = {
 					userId: uni.getStorageSync("userid"),
-					profDate: that.pacitime,
+					profDate: resolveFinalReportProfYmd(that.pacitime) + ' 00:00:00',
 					period: that.period,
 					retVarList: that.finlretVarList1.toLowerCase()
 				};
+				console.log("24小时报告跑批数据参数", data)
 				that.$post(that.$url_APP_IP + "/prod-api/device_app/get_finalRetVarList", data, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/x-www-form-urlencoded'
 				}).then((get_finalRetVarList) => {
+					console.log("24小时报告跑批数据返回", get_finalRetVarList)
+					if (!isCurrent()) return;
 					if (get_finalRetVarList.code === 200) {
 						if (get_finalRetVarList.data.retVarList !== "") {
 							let resultArray = get_finalRetVarList.data.retVarList.split(";");
@@ -1030,38 +1063,38 @@
 
 
 			get_retVarList() {
-				this.fetchRetVarList(this.chinaMonitorRange ? this.chinaMonitorRange.profYmd : resolveReportProfYmd(), true)
+				const id = this._reportRequestId = (this._reportRequestId || 0) + 1;
+				// A refreshed range must not inherit the previous report's averages.
+				for (const key of ['avg24h', 'dayAvg', 'nightAvg']) this.stats[key] = {
+					systolic: '-',
+					diastolic: '-'
+				};
+				this.monitorData = [];
+				this.dayRatio = this.nightRatio = 0;
+				this.updateStatistics([]);
+				return this.fetchRetVarList(this.reportProfYmd || resolveReportProfYmd(), id)
 			},
-			fetchRetVarList(profYmd, allowFallback) {
+			fetchRetVarList(profYmd, id = this._reportRequestId) {
 				let that = this
+				const currentContext = reportRequestGuard(this);
+				const isCurrent = () => id === that._reportRequestId && currentContext();
 				that.reportProfYmd = profYmd
-				let data = {
-					userId: uni.getStorageSync("userid"),
-					profDate: profYmd + ' 00:00:00',
-					filterVarList: that.filterVarList,
-					retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
-				}
-				that.$post(that.$url_APP_IP + "/prod-api/device_app/get_retVarList", data, {
-					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
-					'content-type': 'application/x-www-form-urlencoded'
-				}).then((get_retVarList) => {
-					const processedData = hasRetVarListPayload(get_retVarList) ?
-						that.filterByMonitorTimeRange(
-							that.processRetVarList(get_retVarList.data.retVarList)
-						) : []
-					if (!processedData.length && allowFallback && canFallbackAbroadProfDate()) {
-						that.fetchRetVarList(shiftCalendarDay(profYmd, -1), false)
-						return
-					}
+				const dates = [profYmd];
+				return fetchMonitorReportBatches(this, dates).then(raw => {
+					if (!isCurrent()) return;
+					const parsedData = that.processRetVarList(raw);
+					const processedData = that.filterByMonitorTimeRange(parsedData);
+					logMonitorReportSelection('hour24', that.monitorInfo, parsedData, processedData);
 					that.monitorData = processedData;
 					that.updateStatistics(processedData);
-					that.get_finalRetVarList();
-					if (!processedData.length) {
-						console.warn('[hour24] get_retVarList 无明细', that.monitorInfo.startTime,
-							that.monitorInfo.endTime, get_retVarList);
-					}
+					that.get_finalRetVarList(isCurrent);
 				}).catch((err) => {
+					if (!isCurrent()) return;
 					console.warn('[hour24] get_retVarList', err);
+					uni.showToast({
+						title: this.$t('请求失败'),
+						icon: 'none'
+					});
 				});
 			},
 
@@ -1431,7 +1464,7 @@
 
 							ctx.fillStyle = statusColor;
 							ctx.fillText(
-								`${item.time}  ${item.periodText}  ${this.formatRecordValue(item)}  ${item.statusText}`,
+								`${item.detailTime}  ${item.periodText}  ${this.formatRecordValue(item)}  ${item.statusText}`,
 								40, y);
 							y += 45;
 						});
@@ -2604,7 +2637,7 @@
 
 							let cellX = 45;
 							const cells = [
-								item.time.split(' ')[1] || item.time,
+								item.detailClock || item.detailTime,
 								item.periodText,
 								this.formatRecordValue(item),
 								item.statusText
@@ -2966,8 +2999,10 @@
 
 		.extreme-item {
 			flex: 1;
+			min-width: 0;
+			box-sizing: border-box;
 			border-radius: 12rpx;
-			padding: 25rpx;
+			padding: 20rpx;
 
 			&.high {
 				background: #fff5f5;
@@ -2985,6 +3020,7 @@
 				margin-bottom: 15rpx;
 
 				.label-icon {
+					flex-shrink: 0;
 					font-size: 36rpx;
 					margin-right: 10rpx;
 
@@ -2998,6 +3034,8 @@
 				}
 
 				text:last-child {
+					min-width: 0;
+					overflow-wrap: break-word;
 					font-size: 26rpx;
 					color: #666;
 				}
@@ -3006,8 +3044,10 @@
 			.extreme-value {
 				.bp-value {
 					display: block;
-					font-size: 44rpx;
+					font-size: 36rpx;
 					font-weight: bold;
+					line-height: 1.4;
+					overflow-wrap: break-word;
 
 					.high & {
 						color: #e74c3c;
@@ -3020,6 +3060,7 @@
 
 				.bp-time {
 					display: block;
+					overflow-wrap: break-word;
 					font-size: 22rpx;
 					color: #999;
 					margin-top: 8rpx;

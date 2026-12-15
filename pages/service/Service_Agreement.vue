@@ -34,6 +34,8 @@
 </template>
 
 <script>
+	import { getLocalizedArticleId } from '@/pages/api/articleLocale.js'
+	import { formatLocalizedArticleContent } from '@/pages/api/articleContent.js'
 	export default {
 		name: 'AgreementPage',
 		data() {
@@ -91,7 +93,7 @@
 					url: requestUrl,
 					method: 'GET',
 					data: {
-						articleId
+						articleId: getLocalizedArticleId(articleId, this.apiUrl)
 					},
 					header: {
 						'content-type': 'application/json'
@@ -108,7 +110,7 @@
 				} = response.data || {}
 				if (data) {
 					this.articleTitle = data.title || ''
-					this.articleContent = data.content || ''
+					this.articleContent = formatLocalizedArticleContent(data.content || '')
 				}
 			},
 

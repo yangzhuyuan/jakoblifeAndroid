@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: BPW1 Asia/Shanghai: exactly three new successful BP uploads show one tip
+ok 1 - BPW1 Asia/Shanghai: exactly three new successful BP uploads show one tip
+  ---
+  duration_ms: 64.3589
+  type: 'test'
+  ...
+# Subtest: BPW1 America/Los_Angeles: exactly three new successful BP uploads show one tip
+ok 2 - BPW1 America/Los_Angeles: exactly three new successful BP uploads show one tip
+  ---
+  duration_ms: 62.1907
+  type: 'test'
+  ...
+# Subtest: BPW1: existing server BP does not count; fewer than three missing readings stay silent
+ok 3 - BPW1: existing server BP does not count; fewer than three missing readings stay silent
+  ---
+  duration_ms: 32.0476
+  type: 'test'
+  ...
+# Subtest: BPW1: reopening with successful receipts skips both upload and the offline tip
+ok 4 - BPW1: reopening with successful receipts skips both upload and the offline tip
+  ---
+  duration_ms: 141.6169
+  type: 'test'
+  ...
+# Subtest: BPW1: network dedup lookup suppresses only the tip
+ok 5 - BPW1: network dedup lookup suppresses only the tip
+  ---
+  duration_ms: 31.0131
+  type: 'test'
+  ...
+# Subtest: BPW1: server dedup lookup suppresses only the tip
+ok 6 - BPW1: server dedup lookup suppresses only the tip
+  ---
+  duration_ms: 46.905
+  type: 'test'
+  ...
+# Subtest: BPW1: malformed dedup lookup suppresses only the tip
+ok 7 - BPW1: malformed dedup lookup suppresses only the tip
+  ---
+  duration_ms: 45.9263
+  type: 'test'
+  ...
+# Subtest: BPW1: network upload failure remains retryable without a false tip
+ok 8 - BPW1: network upload failure remains retryable without a false tip
+  ---
+  duration_ms: 61.2768
+  type: 'test'
+  ...
+# Subtest: BPW1: server upload failure remains retryable without a false tip
+ok 9 - BPW1: server upload failure remains retryable without a false tip
+  ---
+  duration_ms: 46.0011
+  type: 'test'
+  ...
+# Subtest: BPW1: same-time records count once and do not change upload values
+ok 10 - BPW1: same-time records count once and do not change upload values
+  ---
+  duration_ms: 13.1874
+  type: 'test'
+  ...
+# Subtest: BPW1: a deferred timezone decision does not count or lose pending records
+ok 11 - BPW1: a deferred timezone decision does not count or lose pending records
+  ---
+  duration_ms: 14.0379
+  type: 'test'
+  ...
+# Subtest: BPW1: a previous sync's late response cannot add to a new tip session
+ok 12 - BPW1: a previous sync's late response cannot add to a new tip session
+  ---
+  duration_ms: 82.2599
+  type: 'test'
+  ...
+# Subtest: BPW1: background sync defers one tip until foreground without blocking uploads
+ok 13 - BPW1: background sync defers one tip until foreground without blocking uploads
+  ---
+  duration_ms: 62.804
+  type: 'test'
+  ...
+# Subtest: BPW1: account switch while posting cannot count toward the tip
+ok 14 - BPW1: account switch while posting cannot count toward the tip
+  ---
+  duration_ms: 14.3869
+  type: 'test'
+  ...
+# Subtest: BPW6 Asia/Shanghai: exactly three new successful BP uploads show one tip
+ok 15 - BPW6 Asia/Shanghai: exactly three new successful BP uploads show one tip
+  ---
+  duration_ms: 64.4634
+  type: 'test'
+  ...
+# Subtest: BPW6 America/Los_Angeles: exactly three new successful BP uploads show one tip
+ok 16 - BPW6 America/Los_Angeles: exactly three new successful BP uploads show one tip
+  ---
+  duration_ms: 78.4544
+  type: 'test'
+  ...
+# Subtest: BPW6: existing server BP does not count; fewer than three missing readings stay silent
+ok 17 - BPW6: existing server BP does not count; fewer than three missing readings stay silent
+  ---
+  duration_ms: 30.9982
+  type: 'test'
+  ...
+# Subtest: BPW6: reopening with successful receipts skips both upload and the offline tip
+ok 18 - BPW6: reopening with successful receipts skips both upload and the offline tip
+  ---
+  duration_ms: 126.7793
+  type: 'test'
+  ...
+# Subtest: BPW6: network dedup lookup suppresses only the tip
+ok 19 - BPW6: network dedup lookup suppresses only the tip
+  ---
+  duration_ms: 46.5125
+  type: 'test'
+  ...
+# Subtest: BPW6: server dedup lookup suppresses only the tip
+ok 20 - BPW6: server dedup lookup suppresses only the tip
+  ---
+  duration_ms: 33.1418
+  type: 'test'
+  ...
+# Subtest: BPW6: malformed dedup lookup suppresses only the tip
+ok 21 - BPW6: malformed dedup lookup suppresses only the tip
+  ---
+  duration_ms: 44.336
+  type: 'test'
+  ...
+# Subtest: BPW6: network upload failure remains retryable without a false tip
+ok 22 - BPW6: network upload failure remains retryable without a false tip
+  ---
+  duration_ms: 47.2344
+  type: 'test'
+  ...
+# Subtest: BPW6: server upload failure remains retryable without a false tip
+ok 23 - BPW6: server upload failure remains retryable without a false tip
+  ---
+  duration_ms: 60.1526
+  type: 'test'
+  ...
+# Subtest: BPW6: same-time records count once and do not change upload values
+ok 24 - BPW6: same-time records count once and do not change upload values
+  ---
+  duration_ms: 19.9956
+  type: 'test'
+  ...
+# Subtest: BPW6: a deferred timezone decision does not count or lose pending records
+ok 25 - BPW6: a deferred timezone decision does not count or lose pending records
+  ---
+  duration_ms: 18.3846
+  type: 'test'
+  ...
+# Subtest: BPW6: a previous sync's late response cannot add to a new tip session
+ok 26 - BPW6: a previous sync's late response cannot add to a new tip session
+  ---
+  duration_ms: 30.1497
+  type: 'test'
+  ...
+# Subtest: BPW6: background sync defers one tip until foreground without blocking uploads
+ok 27 - BPW6: background sync defers one tip until foreground without blocking uploads
+  ---
+  duration_ms: 54.1249
+  type: 'test'
+  ...
+# Subtest: BPW6: account switch while posting cannot count toward the tip
+ok 28 - BPW6: account switch while posting cannot count toward the tip
+  ---
+  duration_ms: 16.2832
+  type: 'test'
+  ...
+# Subtest: BPW1 unmatched BP is retained without being counted as a new upload
+ok 29 - BPW1 unmatched BP is retained without being counted as a new upload
+  ---
+  duration_ms: 16.1265
+  type: 'test'
+  ...
+# Subtest: BPW1 failed refresh does not reuse a previously verified lookup for the tip
+ok 30 - BPW1 failed refresh does not reuse a previously verified lookup for the tip
+  ---
+  duration_ms: 61.3828
+  type: 'test'
+  ...
+# Subtest: BPW6 window real-time BP remains outside the offline tip
+ok 31 - BPW6 window real-time BP remains outside the offline tip
+  ---
+  duration_ms: 46.015
+  type: 'test'
+  ...
+# Subtest: BPW6 measurement real-time BP remains outside the offline tip
+ok 32 - BPW6 measurement real-time BP remains outside the offline tip
+  ---
+  duration_ms: 30.845
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1621.836

@@ -1,0 +1,20 @@
+{
+  "changed": [
+    "pages\\api\\language.js",
+    "pages\\api\\protocol\\u16pro-ble-manager.js",
+    "pages\\api\\unitls\\measurementTime.js",
+    "pages\\Bind\\Bing_xueya\\lanyashebe.vue",
+    "pages\\tabBar\\main\\BPReader.vue",
+    "pages\\tabBar\\main\\ecgFull.vue",
+    "pages\\tabBar\\main\\ecgFullUpright.vue",
+    "pages\\tabBar\\main\\Health_Summary_Panel.vue",
+    "pages\\tabBar\\main\\Main.vue",
+    "pages\\tabBar\\share\\share_history.vue",
+    "pages\\tabBar\\share\\share_history_BOOL.vue",
+    "pages/api/unitls/measurementProvenance.js",
+    "pages/api/unitls/reportClock.js"
+  ],
+  "problems": [],
+  "pluginFilesChecked": 919,
+  "pluginChanges": []
+}

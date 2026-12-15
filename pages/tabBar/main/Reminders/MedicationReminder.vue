@@ -54,7 +54,9 @@
 			<view v-if="loading" class="state-card">{{ hrt('loading') }}</view>
 			<view v-else-if="loadError" class="state-card" @click="loadReminders">{{ hrt('loadFailed') }}</view>
 			<template v-else-if="loaded">
+				<!-- 暂停手动声明服药状态，改由已启用的用药提醒判断。
 				<view class="regimen-status"><text>{{ $t('药单当前服药状态') }}</text><picker :range="[$t('药单尚未确认'),$t('药单正在服药'),$t('药单未服药')]" :value="['unknown','taking','not_taking'].indexOf(medicationStatus)" :disabled="saving" @change="medicationStatus=['unknown','taking','not_taking'][Number($event.detail.value)]"><view>{{ $t(medicationStatus==='taking'?'药单正在服药':medicationStatus==='not_taking'?'药单未服药':'药单尚未确认') }} ›</view></picker><text class="regimen-note">{{ $t('药单状态说明') }}</text></view>
+				-->
 				<view v-if="notificationHint" class="notification-status"><text>{{ $t(notificationHint) }}</text><button
 						v-if="notificationState.available"
 						@click="openNotificationIssueSettings">{{ $t(notificationState.soundDisabled ? '吃药提醒系统声音设置' : '吃药提醒开启通知') }}</button>
@@ -70,7 +72,9 @@
 							@change="setEnabled(index, $event)" />
 					</view>
 					<view class="medicine-fields">
+						<!-- 暂停药品信息录入，保留已有数据以便恢复。
 						<MedicationDrugFields v-model="item.clinical" :disabled="saving" />
+						-->
 						<!-- 名称入口暂不开放，默认使用“服用降压药”。
 						<view class="medicine-row"><uni-icons type="compose" size="25" color="#0097ff" /><text
 							class="row-label">{{ hrt('name') }}</text><input v-model="item.name" class="row-input"
@@ -133,7 +137,9 @@
 					</view>
 				</view>
 				<view v-if="!reminders.length" class="state-card">{{ hrt('unset') }}</view>
+				<!-- 药品信息停用期间不再要求确认药单完整性。
 				<view v-if="medicationStatus==='taking'" class="regimen-confirm"><checkbox :checked="confirmedAllDrugs" :disabled="saving" @click="!saving && (confirmedAllDrugs = !confirmedAllDrugs)" /><text>{{ $t('药单全部确认') }}</text></view>
+				-->
 				<button class="add-button" :disabled="saving || reminders.length >= maxReminders" @click="addReminder">+ {{ hrt('add') }}</button>
 				<view class="analysis-card">
 					<view class="analysis-heading">
@@ -142,13 +148,16 @@
 							color="#596478" @click="showAnalysisHelp" />
 						<switch :checked="analysisSettings.enabled" :disabled="saving || analysisLoadError"
 							color="#26b80b" @change="analysisSettings.enabled = $event.detail.value" />
-					</view><text class="analysis-description">{{ hrt('analysisIntro') }}</text><text
+					</view><text class="analysis-description">{{ $t('矩阵开启说明') }}</text><text
 						v-if="analysisLoadError" class="analysis-error"
 						@click="loadAnalysisSettings">{{ hrt('loadFailed') }}</text>
 				</view>
+				<!-- 暂时隐藏个人目标入口，保留已保存目标与原有保存逻辑。 -->
+				<MedicationTargetFields v-if="false" :value="personalTarget" :disabled="saving" :dirty="targetEdited" @input="setPersonalTarget" />
 				<button class="save-button" :disabled="saving" :loading="saving"
 					@click="saveHealthSettings">{{ hrt(saving ? 'saving' : 'save') }}</button>
-				<MedicationEffectReport :enabled="savedAnalysisEnabled" :days="analysisSettings.days"
+				<MedicationEffectReport daily-navigation v-if="analysisLoaded || analysisLoadError" :enabled="savedAnalysisEnabled" :days="analysisSettings.days"
+					:take-saved-plan="takeReportPlan"
 					:refreshKey="reportRefresh" @days-change="analysisSettings.days = $event" />
 				<!-- 当前只开放默认一条用药提醒；恢复此入口即可继续添加，数据和通知逻辑保留多条支持。
 				<button class="add-button" :disabled="saving || reminders.length >= maxReminders" @click="addReminder">+
@@ -171,6 +180,7 @@
 	import MedicationEffectReport from './components/MedicationReportV3.vue'
 	import HealthProfileDialog from './components/HealthProfileDialog.vue'
 	import MedicationDrugFields from './components/MedicationDrugFields.vue'
+	import MedicationTargetFields from './components/MedicationTargetFields.vue'
 	import { createMedicationBPSettings, medicationBPNeedsAdjustment, removeInactiveMedicationBP } from './api/medicationBloodPressure.js'
 	import { selectBPReminderDevice } from './api/bpReminderMeasurement.js'
 	import { refreshHealthReminderRuntime } from './api/healthReminderRuntime.js'
@@ -191,6 +201,7 @@
 
 	export default {
 		components: {
+			MedicationTargetFields,
 			MedicationDrugFields,
 			HealthProfileDialog,
 			ReminderIcon,
@@ -215,6 +226,8 @@
 				reminders: [],
 				medicationStatus: 'unknown',
 				confirmedAllDrugs: false,
+				personalTarget: null,
+				targetEdited: false,
 				loading: false,
 				saving: false,
 				loaded: false,
@@ -315,13 +328,17 @@
 				return
 			}
 			this.updateNotificationStatus()
-			this.analysisSettings.days = 1
 			this.reportRefresh++
 			// 从系统权限设置返回后，重新安排已经保存的记录，不使用未保存草稿。
 			if (this._savedReminders && this.isCurrent()) this.scheduleNotifications(this._savedReminders, this
 				._savedNotificationAccount)
 		},
 		methods: {
+			setPersonalTarget(value) {
+				if (this.saving) return
+				this.personalTarget = value
+				this.targetEdited = true
+			},
 			async configureMedicationBPAndOpen(reminders, store, base, current, sameAccount) {
 				if (!current() || this._bpAdjustmentPending) return
 				this._bpAdjustmentPending = true
@@ -572,14 +589,20 @@
 				return !this._disposed && this._reminderStore && this._reminderStore.isCurrent() &&
 					this._reminderBaseUrl === this.$url_APP_IP
 			},
+			takeReportPlan() {
+				const snapshot = this._reportPlan
+				this._reportPlan = null
+				return snapshot && snapshot.store === this._reminderStore && this.isCurrent() ? snapshot.plan : null
+			},
 			async loadReminders() {
-				if (this.loading || this.saving) return
+				if (this._loadingReminders || this.loading || this.saving) return
 				if (!uni.getStorageSync('token') || !uni.getStorageSync('userid')) {
 					uni.redirectTo({
 						url: '/pages/login/login_land'
 					})
 					return
 				}
+				this._loadingReminders = true
 				this.loading = true
 				this.loaded = false
 				this.loadError = false
@@ -594,8 +617,13 @@
 				try {
 					const plan = await this._reminderStore.loadPlan(), reminders = plan.reminders
 					if (!this.isCurrent()) return
+					// The newly mounted report can consume this saved snapshot once.
+					// Keep it separate from the editable reminder fields.
+					this._reportPlan = {store: this._reminderStore, plan: JSON.parse(JSON.stringify(plan))}
 					this.medicationStatus = plan.medicationStatus
 					this.confirmedAllDrugs = plan.confirmedAllDrugs
+					this.personalTarget = plan.target ? { ...plan.target } : null
+					this.targetEdited = false
 					this.reminders = reminders.map(item => ({ ...item, clinical:item.clinical || {drugName:'',market:'CN',ingredients:[]} }))
 					this._savedReminders = JSON.parse(JSON.stringify(reminders))
 					this._savedNotificationAccount = notificationAccount
@@ -604,10 +632,13 @@
 						this.addReminder()
 						this.reminders[0].enabled = false
 					}
+					// Native notification synchronization must not block report loading.
+					this.loading = false
 					await this.scheduleNotifications(reminders, notificationAccount)
 				} catch (error) {
 					if (!this._disposed) this.loadError = true
 				} finally {
+					this._loadingReminders = false
 					if (!this._disposed) this.loading = false
 				}
 			},
@@ -695,9 +726,9 @@
 				const notificationAccount = medicationNotificationAccount(this)
 				try {
 					const plan = await this._reminderStore.savePlan(this.reminders.map(item => ({ ...item,
-						name: (item.clinical && item.clinical.drugName || '').trim() || this.hrt('take'),
-						dose: item.clinical && item.clinical.doseValue ? item.clinical.doseValue+' '+(item.clinical.doseUnit||'') : item.dose
-					})), {medicationStatus:this.medicationStatus,confirmedAllDrugs:this.confirmedAllDrugs})
+						name: item.name || this.hrt('take')
+					})), {reminderBased:true,confirmedAllDrugs:this.confirmedAllDrugs,
+						...(this.targetEdited ? {target:this.personalTarget} : {})})
 					const reminders = plan.reminders
 					// 保存请求成功后即安排通知，离开设置页也不丢失此次安排。
 					await this.scheduleNotifications(reminders, notificationAccount)
@@ -705,6 +736,8 @@
 						HEALTH_REMINDERS_CHANGED)
 					if (!this.isCurrent()) return silent ? reminders : undefined
 					this.reminders = reminders
+					this.personalTarget = plan.target ? { ...plan.target } : null
+					this.targetEdited = false
 					this._savedReminders = JSON.parse(JSON.stringify(reminders))
 					this._savedNotificationAccount = notificationAccount
 					if (!silent) uni.showToast({
@@ -715,6 +748,8 @@
 				} catch (error) {
 					if (!this.isCurrent()) return
 					const messages = {
+						target: '个人目标检查数值',
+						targetConfirmation: '个人目标请确认',
 						clinical: '药单检查信息',
 						name: '吃药提醒填写药名',
 						reminders: '吃药提醒数量上限',

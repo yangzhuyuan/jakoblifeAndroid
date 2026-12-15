@@ -1,7 +1,7 @@
 <template>
 	<view class="fankui-page">
 		<view class="uni-textarea input-card">
-			<textarea class="feedback-textarea" placeholder="请输入反馈和建议" v-model="jianyicongtext" />
+			<textarea class="feedback-textarea" :placeholder="$localeText('请输入反馈和建议', '请输入反馈和建议')" v-model="jianyicongtext" />
 		</view>
 		<button class="bt_Accept" @click="Accept()">{{$t('提交')}}</button>
 		<!-- <view class="lianxibg" @click="lianxibt()">联系我们</view> -->

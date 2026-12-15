@@ -51,6 +51,8 @@ function setup(mode = 'replace') {
     }
   });
   vm.runInContext(read('pages/api/bpReaderDevice.js').replace(/export /g, ''), context);
+  for (const file of ['timezone.js', 'measurementTime.js', 'measurementProvenance.js'])
+    vm.runInContext(read('pages/api/unitls/' + file).replace(/^import .*$/gm, '').replace(/export /g, ''), context);
   const manager = Object.assign(extract(managerSource,
     ['setForwardNotifyHandler', 'addScopedNotifyHandler', 'removeScopedNotifyHandler',
       'clearForwardNotifyRouting', '_registerUnifiedBleListener', '_isSameBleUuid'], context, '\t', true), {

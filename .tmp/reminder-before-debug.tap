@@ -1,0 +1,83 @@
+✔ manual debug saves once, then reads and checks the current plan using the same auth (5.0529ms)
+✔ production, lookalike gateways and missing authentication never send requests (2.5217ms)
+✖ LocalTime arrays remain in redacted responses and compare to the submitted clock times (5.5121ms)
+✖ failed or uncertain POST never triggers GET or automatically creates another revision (0.7211ms)
+✖ GET failure preserves the saved response without retrying the write (0.7005ms)
+✔ timezone failures retain the message and Beijing request time without retrying (1.0281ms)
+✔ missing, mismatched or consistently incorrect response fields do not pass verification (2.2763ms)
+✖ returned and logged responses omit personal fields and redact credentials even in selected fields (1.243ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 4
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.3121
+
+✖ failing tests:
+
+test at tests\measurement-plan-debug.test.cjs:88:1
+✖ LocalTime arrays remain in redacted responses and compare to the submitted clock times (5.5121ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(!JSON.stringify({ failed, logs: h.state.logs }).includes(token))
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-plan-debug.test.cjs:102:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\measurement-plan-debug.test.cjs:106:1
+✖ failed or uncertain POST never triggers GET or automatically creates another revision (0.7211ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(!JSON.stringify(state.logs).includes(token))
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-plan-debug.test.cjs:114:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\measurement-plan-debug.test.cjs:118:1
+✖ GET failure preserves the saved response without retrying the write (0.7005ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(!JSON.stringify(state.logs).includes(token))
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-plan-debug.test.cjs:128:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\measurement-plan-debug.test.cjs:170:1
+✖ returned and logged responses omit personal fields and redact credentials even in selected fields (1.243ms)
+  AssertionError [ERR_ASSERTION]: private-test-token
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\measurement-plan-debug.test.cjs:180:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

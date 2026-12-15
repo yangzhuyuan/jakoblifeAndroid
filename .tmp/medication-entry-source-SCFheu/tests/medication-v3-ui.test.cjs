@@ -1,0 +1,351 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.join(__dirname,'../pages/tabBar/main/Reminders');
+const read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const messages=vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../pages/api/language.js'),'utf8').replace('export default','(')+')');
+const plain=value=>JSON.parse(JSON.stringify(value));
+const reportNow=new Date(2026,10,18,16,26,29,470).getTime();
+class ReportDate extends Date {constructor(...args){super(...(args.length?args:[reportNow]));}static now(){return reportNow;}}
+const localReminderDate=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+const analysis=vm.runInNewContext(['healthReminders','medicationEffectTrend','medicationAnalysisV3','medicationObservationAssessment','medicationReportV5','medicationReminderObservation'].map(name=>read('api/'+name+'.js').replace(/import[^\n]*\n/g,'').replace(/\bexport /g,'')).join('\n')+';({buildMedicationReportV5,normalizeAnalysisReadings,buildReminderObservation,reminderPhoneDate})',
+  {Date:ReportDate,Intl,localReminderDate,getDeviceTimeZone:()=>Intl.DateTimeFormat().resolvedOptions().timeZone});
+function component(name,extra={}){return vm.runInNewContext(read('components/'+name+'.vue').split('<script>')[1].split('</script>')[0].replace(/import[\s\S]*?from ['"][^'"]+['"]/g,'').replace('export default','component='),{console,Date,...extra});}
+const flush=()=>new Promise(resolve=>setImmediate(resolve));
+function setupReport(){
+  const memory=new Map([['token','t'],['userid','u']]);const state={requests:[],clipboard:[],builds:[],events:[],bpReads:0,bpSettings:{enabled:false,reminders:[]},plan:{medicationStatus:'unknown',reminders:[],versions:[]},history:[],bpHistory:[]};
+  const listeners=new Map();const uni={getStorageSync:k=>memory.get(k),setClipboardData:o=>state.clipboard.push(o.data),$on:(key,fn)=>listeners.set(key,fn),$off:(key,fn)=>{if(listeners.get(key)===fn)listeners.delete(key);}};
+  const mod=component('MedicationReportV3',{uni,Date:ReportDate,MedicationObservationAssessment:{},
+    getDeviceTimeZone:()=>state.phoneZone||Intl.DateTimeFormat().resolvedOptions().timeZone,
+    HEALTH_REMINDERS_CHANGED:'HEALTH_REMINDERS_CHANGED',HEALTH_REMINDER_TIMEZONE_CHANGED:'HEALTH_REMINDER_TIMEZONE_CHANGED',reminderPhoneDate:at=>state.phoneDate||analysis.reminderPhoneDate(at),localReminderDate,normalizeAnalysisReadings:analysis.normalizeAnalysisReadings,buildReminderObservation:analysis.buildReminderObservation,
+    createMedicationReminderStore:()=>({loadPlan:async()=>{if(state.waitPlan)await state.waitPlan;return state.plan;}}),
+    createHealthReminderStore:()=>({loadMedicationReportHistory:async()=>state.history,
+      loadBloodPressureReportHistory:async()=>{if(state.waitBPHistory)await state.waitBPHistory;if(state.failBPHistory)throw Error('BP confirmation read failed');return state.bpHistory;},
+      loadBloodPressure:async()=>{state.bpReads++;if(state.waitBP)await state.waitBP;if(state.failBP)throw Error('reminder read failed');return state.bpSettings;}}),
+    buildMedicationReportV5:input=>{state.builds.push(input);return analysis.buildMedicationReportV5(input);}});
+  const page={enabled:true,days:7,$emit:(...args)=>state.events.push(args),$url_APP_IP:'test',$url_query_log_v2:'/query',$t:key=>messages['en-US'][key]||key,$get:async()=>{},$post:async(url,data)=>{state.requests.push({url,data});if(state.waitPressure)await state.waitPressure;return {code:state.fail?500:200,data:state.rows||[{dateTime:'2026-11-16',object:{details:[{time:'08:00',highPressure:130,lowPressure:80}]}}]};}};
+  Object.assign(page,mod.data());for(const [key,fn]of Object.entries(mod.methods))page[key]=fn.bind(page);
+  for(const [key,fn]of Object.entries(mod.computed))Object.defineProperty(page,key,{get:()=>fn.call(page),configurable:true});
+  return {page,mod,state,memory,listeners};
+}
+test('a saved measurement confirmation refreshes an open report and detaches on leaving',async()=>{
+  const h=setupReport();h.mod.mounted.call(h.page);await flush();
+  h.state.bpHistory=[{kind:'bp',date:'2026-11-18',time:'10:00',at:reportNow-1000,itemIds:['bp'],action:'completed'}];
+  await h.listeners.get('HEALTH_REMINDERS_CHANGED')();
+  assert.equal(h.page.report.observation_assessment.bpConfirmedCount,1);
+  h.mod.beforeDestroy.call(h.page);assert.equal(h.listeners.size,0);
+});
+test('timezone notifications reload the open report without resetting the range and detach on destroy',async()=>{
+  const h=setupReport();h.page.days=3;h.mod.mounted.call(h.page);await flush();
+  const count=h.state.requests.length;await h.listeners.get('HEALTH_REMINDER_TIMEZONE_CHANGED')();
+  assert.equal(h.state.requests.length,count+1);assert.equal(h.page.days,3);assert.equal(h.page.report.window.days,3);
+  h.mod.beforeDestroy.call(h.page);assert.equal(h.listeners.size,0);
+});
+
+test('a report request from before a timezone refresh cannot overwrite the newer result',async()=>{
+  const h=setupReport();let release;h.state.waitPressure=new Promise(resolve=>release=resolve);
+  h.mod.mounted.call(h.page);await flush();h.state.waitPressure=null;
+  await h.listeners.get('HEALTH_REMINDER_TIMEZONE_CHANGED')();const fresh=h.page.report;
+  release();await flush();assert.equal(h.page.report,fresh);assert.equal(h.state.builds.length,1);
+});
+
+test('after a timezone notification BP queries use the native current date rather than the cached JavaScript date',async()=>{
+  const h=setupReport();h.mod.mounted.call(h.page);await flush();
+  h.state.phoneDate='2026-11-17';await h.listeners.get('HEALTH_REMINDER_TIMEZONE_CHANGED')();
+  const query=h.state.requests.at(-1).data;assert.equal(query.startTime,'2026-11-04 00:00:00');assert.equal(query.endTime,'2026-11-19 23:59:59');
+});
+
+test('matrix report exposes 1/3/7-day tabs and queries existing pressure API without writes',async()=>{
+  const h=setupReport();assert.deepEqual(plain(h.page.ranges),[1,3,7]);
+  for(const days of h.page.ranges){h.page.days=days;await h.page.loadReport();assert.equal(h.page.report.window.days,days);}
+  assert.ok(h.state.requests.every(r=>r.url==='test/query'&&r.data.dataType==='pressure'));
+	assert.ok(h.state.requests.every(r=>r.data.endTime==='2026-11-20 23:59:59'),'include saved dates ahead of the current phone date after travel');
+  assert.ok(h.state.builds.every(input=>input.history===h.state.history&&input.plan===h.state.plan));
+  h.page.exportReport();const exported=JSON.parse(h.state.clipboard[0]);assert.equal(exported.input.rows.length,1);assert.equal(exported.input.plan.medicationStatus,'unknown');
+});
+test('BP confirmation history updates the existing report independently, including a day with no numeric readings',async()=>{
+  const h=setupReport();h.page.days=1;h.state.rows=[];
+  h.state.bpHistory=[{kind:'bp',date:'2026-11-18',time:'10:00',at:reportNow-1000,itemIds:['bp'],action:'completed'}];
+  let release;h.state.waitBPHistory=new Promise(resolve=>release=resolve);
+  const pending=h.page.loadReport();await flush();assert.equal(h.page.loading,false);
+  assert.equal(h.page.report.observation_assessment.bpHistoryStatus,'loading');assert.equal(h.page.failed,false);
+  release();await pending;assert.equal(h.page.report.observation_assessment.bpConfirmedCount,1);
+  assert.equal(h.page.report.observation_assessment.groups.length,0);assert.equal(h.page.report.observation_assessment.bpHistoryStatus,'ready');
+  h.page.exportReport();assert.deepEqual(JSON.parse(h.state.clipboard[0]).input.bpHistory,h.state.bpHistory);
+});
+test('BP confirmation failure leaves pressure data visible and reports a retryable status',async()=>{
+  const h=setupReport();h.state.failBPHistory=true;await h.page.loadReport();
+  assert.equal(h.page.failed,false);assert.equal(h.page.report.readings.length,1);
+  assert.equal(h.page.report.observation_assessment.bpHistoryStatus,'failed');
+  h.state.failBPHistory=false;await h.page.loadReport();assert.equal(h.page.report.observation_assessment.bpHistoryStatus,'ready');
+});
+for(const cause of ['account','range'])test('late BP confirmations cannot overwrite the '+cause+' report',async()=>{
+  const h=setupReport();let release;h.state.waitBPHistory=new Promise(resolve=>release=resolve);
+  const pending=h.page.loadReport();await flush();
+  h.state.bpHistory=[{kind:'bp',date:'2026-11-18',time:'10:00',at:reportNow-1000,itemIds:['bp'],action:'completed'}];
+  if(cause==='account')h.memory.set('userid','other');else{h.state.waitBPHistory=null;h.page.days=1;await h.page.loadReport();}
+  const report=h.page.report;release();await pending;
+  assert.equal(h.page.report,report);
+  assert.equal(h.page.report.observation_assessment.bpConfirmedCount,cause==='account'?0:1);
+  if(cause==='range')assert.equal(h.page.report.window.days,1);
+});
+test('disabled analysis issues no request and stale range results cannot replace the current report',async()=>{
+  const h=setupReport();h.page.enabled=false;await h.page.loadReport();assert.equal(h.state.requests.length,0);
+  h.page.enabled=true;let release;h.state.waitPressure=new Promise(resolve=>release=resolve);const first=h.page.loadReport();await flush();
+  h.page.days=3;h.state.waitPressure=null;await h.page.loadReport();release();await first;assert.equal(h.page.report.window.days,3);assert.equal(h.state.builds.length,1);
+});
+for(const cause of ['account','server','destroy'])test(cause+' changes suppress pending report results',async()=>{
+  const h=setupReport();let release;h.state.waitPressure=new Promise(resolve=>release=resolve);const pending=h.page.loadReport();await flush();
+  if(cause==='account')h.memory.set('userid','other');else if(cause==='server')h.page.$url_APP_IP='other';else h.mod.beforeDestroy.call(h.page);
+  release();await pending;assert.equal(h.page.report,null);assert.equal(h.state.builds.length,0);
+});
+test('pressure failure clears an old report and cannot export stale data',async()=>{
+  const h=setupReport();await h.page.loadReport();h.state.fail=true;await h.page.loadReport();assert.equal(h.page.failed,true);assert.equal(h.page.report,null);
+  assert.equal(h.page.latestReading,null);assert.equal(h.page.historyRange,0);
+  h.page.exportReport();assert.equal(h.state.clipboard.length,0);
+});
+
+// De-identified measurements from the reported case: the response contains no November 18 reading.
+const exportedRows=()=>[
+  {dateTime:'2026-11-14',deviceSn:'test-device',object:{details:[{time:'17:15:34',timestamp:'1794647734',highPressure:126,lowPressure:86}]}},
+  {dateTime:'2026-11-17',deviceSn:'test-device',object:{details:[{time:'16:56:58',timestamp:'1794905818',highPressure:120,lowPressure:78}]}}
+];
+test('today excludes earlier readings and the range tabs can select their date range',async()=>{
+  const h=setupReport();h.state.rows=exportedRows();h.page.days=1;
+  const before=plain(h.state.rows);await h.page.loadReport();
+  assert.equal(h.page.report.window.start,'2026-11-18');assert.equal(h.page.report.readings.length,0);
+  assert.equal(h.page.latestReading.date,'2026-11-17');assert.equal(h.page.latestReading.time,'16:56:58');assert.equal(h.page.historyRange,3);
+  assert.equal(h.state.events.length,0,'an empty day must not silently change the selected range');
+  assert.ok(h.page.reportReasons.includes(messages['en-US']['报告原因MEDICATION_STATUS_UNKNOWN']));
+  assert.ok(!h.page.reportReasons.includes(messages['en-US']['报告暂无分析数据']));
+  const click=read('components/MedicationReportV3.vue').match(/class="matrix-tab"[^>]*@click="([^"]+)"/)[1];
+  vm.runInNewContext(click,{$emit:h.page.$emit,range:3});assert.deepEqual(h.state.events,[['days-change',3]]);
+  h.page.days=h.state.events[0][1];await h.page.loadReport();
+  assert.equal(h.page.report.readings.length,1);assert.equal(h.page.historyRange,0);
+  assert.deepEqual(plain(h.page.chartData.series.map(s=>s.data)),[[120],[78]]);
+  h.page.days=7;await h.page.loadReport();assert.equal(h.page.report.readings.length,1);
+  assert.deepEqual(plain(h.page.report.window),{start:'2026-11-16',end:'2026-11-22',days:7});
+  assert.equal(h.page.report.readings[0].date,'2026-11-17','previous-week measurements are outside this calendar week');
+  assert.deepEqual(plain(h.page.report.observation_assessment.groups[0].daily.map(day=>day.status)),
+    ['MISSING','MISSING','MISSING','UPCOMING','UPCOMING','UPCOMING','UPCOMING']);
+  assert.deepEqual(h.state.rows,before);assert.equal(h.state.plan.medicationStatus,'unknown');
+  assert.ok(h.state.requests.every(r=>r.url==='test/query'&&r.data.dataType==='pressure'));
+});
+for(const lang of ['zh-CN','en-US'])test('legacy readings retain their chart and explain missing analysis information in '+lang,async()=>{
+  const h=setupReport();h.state.rows=exportedRows();h.page.days=3;h.page.$t=key=>messages[lang][key]||key;
+  await h.page.loadReport();
+  assert.equal(h.page.report.readings.length,1);assert.equal(h.page.report.metrics.morning,null);assert.equal(h.page.report.metrics.evening,null);
+  assert.equal(h.page.reportReasons[0],messages[lang]['报告暂无分析数据']);
+  for(const reason of ['QUALITY_EXCLUDED','SESSION_METADATA_MISSING','MEDICATION_STATUS_UNKNOWN'])assert.ok(h.page.reportReasons.includes(messages[lang]['报告原因'+reason]));
+  assert.ok(!h.page.reportReasons.includes(messages[lang]['报告原因NO_BP']));
+  assert.equal(h.page.report.tier,'L0');assert.equal(h.page.report.regimen,null);assert.equal(h.page.report.readings[0].qualified,false);
+  h.page.exportReport();assert.equal(JSON.parse(h.state.clipboard[0]).report.readings.length,1);
+});
+test('a genuinely empty response clears the latest-reading hint and exposes no history shortcut',async()=>{
+  const h=setupReport();h.state.rows=exportedRows();h.page.days=1;await h.page.loadReport();
+  h.state.rows=[];await h.page.loadReport();
+  assert.equal(h.page.report.readings.length,0);assert.equal(h.page.latestReading,null);assert.equal(h.page.historyRange,0);
+  assert.ok(!h.page.reportReasons.includes(messages['en-US']['报告暂无分析数据']));
+});
+
+test('legacy measurements populate the assessment summary and daily cards without inventing medication pairs',async()=>{
+  for(const status of ['unknown','not_taking','taking']){
+    const h=setupReport();h.state.rows=exportedRows();h.page.days=3;h.state.plan.medicationStatus=status;
+    const input=plain(h.state.rows);await h.page.loadReport();
+    const group=h.page.report.observation_assessment.groups[0];
+    assert.equal(group.measurementCount,0);assert.equal(group.measuredDays,0);
+    assert.equal(group.measurementMean,null);assert.equal(group.kind,'UNKNOWN');
+    assert.equal(group.pairedDays,0);assert.equal(group.before,null);assert.equal(group.after,null);assert.equal(group.postTargetRate,null);
+    assert.deepEqual(plain(group.daily.map(day=>day.status)),['MISSING','MISSING','MISSING']);
+    assert.equal(group.daily[1].measurementMean,null);
+    assert.deepEqual(h.state.rows,input);assert.equal(h.state.plan.medicationStatus,status);
+  }
+});
+
+test('measurement summaries reset on range changes and disappear for an empty response',async()=>{
+  const h=setupReport();h.state.rows=[{dateTime:'2026-11-18',deviceSn:'test-device',object:{details:
+    Array.from({length:8},(_,i)=>({time:'08:0'+i+':00',highPressure:120+i,lowPressure:80}))}}];
+  await h.page.loadReport();let group=h.page.report.observation_assessment.groups[0];
+  assert.equal(group.measurementCount,0);assert.equal(group.measuredDays,0);
+  assert.equal(group.measurementMean,null);assert.equal(group.daily.length,7);
+  h.page.days=1;await h.page.loadReport();group=h.page.report.observation_assessment.groups[0];
+  assert.equal(group.measurementCount,0);assert.equal(group.daily.length,1);assert.equal(group.daily[0].measurementCount,0);
+  h.state.rows=[];await h.page.loadReport();assert.equal(h.page.report.observation_assessment.groups.length,0);
+  assert.ok(!read('components/MedicationReportV3.vue').split('</template>')[0].includes('report-readings'));
+});
+for(const [date,expected] of [['2026-11-18',0],['2026-11-14',7],['2026-11-05',0],['2026-10-01',0],['2026-11-19',0]])test('history shortcut for '+date+' selects only an available range',async()=>{
+  const h=setupReport();h.state.rows=[{dateTime:date,object:{details:[{time:'08:00:00',highPressure:125,lowPressure:80}]}}];h.page.days=1;
+  await h.page.loadReport();assert.equal(h.page.historyRange,expected);
+});
+test('qualified paired readings keep their means and omit the incomplete-means message',async()=>{
+  const h=setupReport();h.page.days=1;h.state.rows=[0,1].map(minute=>({measuredAt:new Date(2026,10,18,8,minute).toISOString(),sbp:120,dbp:80,
+    device_id:'cuff-test',mode:'manual',quality_flag:'valid',period:'morning',session_id:'morning-session'}));
+  await h.page.loadReport();assert.equal(h.page.report.metrics.morning.sbp,120);assert.equal(h.page.report.quality.morningDays,1);
+  assert.ok(!h.page.reportReasons.includes(messages['en-US']['报告暂无分析数据']));assert.equal(h.page.historyRange,0);
+});
+
+function enableObservation(h){
+  const weekdays=[1,2,3,4,5,6,7];
+  h.page.days=1;h.state.plan.reminders=[{id:'med',enabled:true,times:['12:00'],weekdays}];
+  h.state.bpSettings={enabled:true,reminders:[
+    {id:'manual-before',enabled:true,times:['11:30'],weekdays},
+    {id:'bp-med-after',enabled:true,times:['14:00'],weekdays,source:'medication',medicationLinks:[{id:'med',weekdays}]}
+  ]};
+  h.state.rows=[{dateTime:'2026-11-18',deviceSn:'test-device',object:{details:[
+    {time:'11:37:00',highPressure:126,lowPressure:82},{time:'13:41:00',highPressure:108,lowPressure:78}
+  ]}}];
+}
+
+test('V5 taking report displays record coverage and exports a descriptive report using only existing endpoints',async()=>{
+  const h=setupReport();enableObservation(h);
+  h.state.plan.medicationStatus='taking';
+  h.state.plan.versions=[{id:'current',startedAt:new Date(2026,10,18).toISOString(),endedAt:null,
+    timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,medicationStatus:'taking',items:h.state.plan.reminders}];
+  h.state.history=[{kind:'medication',itemIds:['med'],date:'2026-11-18',time:'12:00',action:'completed',at:reportNow-60000}];
+  await h.page.loadReport();
+  assert.equal(h.page.report.tier,'L1');assert.equal(h.page.report.effect_status,'unassessable');
+  assert.equal(h.page.report.dose_record_coverage.planned,1);assert.equal(h.page.report.dose_record_coverage.confirmed_fraction,1);
+  assert.equal(h.page.report.current_regimen.day,1);assert.equal(h.page.report.comparison,null);
+  assert.equal(h.page.formatFraction(1),'100.0%');assert.equal(h.page.formatFraction(null),'—');
+  assert.equal(h.page.formatMean({sbp:129,dbp:81.4}),'129.0/81.4 mmHg');
+  h.page.exportReport();const exported=JSON.parse(h.state.clipboard[0]);
+  assert.equal(exported.report.clinical_assessment_available,false);assert.equal(exported.report.dose_record_coverage.confirmed,1);
+  assert.deepEqual(exported.input.history,h.state.history);assert.deepEqual(exported.input.rows,h.state.rows);
+  assert.ok(h.state.requests.every(r=>r.url==='test/query'));
+});
+test('report displays and exports reminder observations without altering clinical means, plan or checks',async()=>{
+  const h=setupReport();enableObservation(h);const original=plain({rows:h.state.rows,plan:h.state.plan,settings:h.state.bpSettings,history:h.state.history});
+  await h.page.loadReport();
+  assert.equal(h.state.bpReads,1);assert.equal(h.page.reminderObservation.matchedSlots,2);assert.equal(h.page.reminderObservation.readingCount,2);
+  assert.equal(h.page.reminderObservation.phases.before.mean.sbp,126);assert.equal(h.page.reminderObservation.phases.after.mean.sbp,108);
+  assert.deepEqual(plain(h.page.observationChartData.series.map(s=>s.data)),[[126,108],[82,78]]);
+  assert.equal(h.page.report.metrics.morning,null);assert.equal(h.page.report.metrics.evening,null);assert.equal(h.page.report.tier,'L0');
+  assert.equal(h.page.report.readings.length,2);assert.equal(h.page.observationFailed,false);
+  assert.deepEqual(plain({rows:h.state.rows,plan:h.state.plan,settings:h.state.bpSettings,history:h.state.history}),original);
+  h.page.exportReport();const exported=JSON.parse(h.state.clipboard[0]);
+  assert.equal(exported.report.reminder_observation.readingCount,2);assert.deepEqual(exported.input.bpSettings,original.settings);
+  assert.ok(h.state.requests.every(r=>r.url==='test/query'&&r.data.dataType==='pressure'));
+});
+
+test('the assessment is displayed and exported without new writes or changes to raw readings',async()=>{
+  const h=setupReport();enableObservation(h);h.state.plan.medicationStatus='taking';
+  h.state.plan.target={source:'doctor',confirmed:true,sbp:135,dbp:85};
+  h.state.plan.versions=[{id:'current',startedAt:new Date(2026,10,18).toISOString(),endedAt:null,
+    timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,medicationStatus:'taking',items:h.state.plan.reminders}];
+  h.state.history=[{kind:'medication',itemIds:['med'],date:'2026-11-18',time:'12:00',action:'completed',
+    at:new Date(2026,10,18,12).getTime(),actualAt:new Date(2026,10,18,12).toISOString()}];
+  h.state.rows=[{measuredAt:new Date(2026,10,18,11,30).toISOString(),sbp:148,dbp:92,device_id:'cuff',source:'cuff'},
+    {measuredAt:new Date(2026,10,18,14).toISOString(),sbp:124,dbp:77,device_id:'cuff',source:'cuff'}];
+  const original=plain({rows:h.state.rows,plan:h.state.plan,history:h.state.history});
+  await h.page.loadReport();
+  assert.equal(h.page.report.observation_assessment.groups[0].conclusion,'GOOD_RESPONSE');
+  assert.equal(h.page.report.observation_assessment.groups[0].change.sbp,24);
+  assert.equal(h.page.report.metrics.morning,null);assert.equal(h.page.report.readings.length,2);
+  assert.ok(!h.page.reportReasons.includes(messages['en-US']['报告原因CLINICAL_REPORT_PENDING']));
+  h.page.exportReport();assert.equal(JSON.parse(h.state.clipboard[0]).report.observation_assessment.groups[0].postTargetRate,1);
+  assert.deepEqual(plain({rows:h.state.rows,plan:h.state.plan,history:h.state.history}),original);
+  assert.ok(h.state.requests.every(r=>r.url==='test/query'));
+  h.page.days=30;await h.page.loadReport();assert.equal(h.page.report.window.days,1);
+});
+test('slow or failed BP-settings reads do not delay or remove the original BP report',async()=>{
+  const h=setupReport();enableObservation(h);let release;h.state.waitBP=new Promise(resolve=>release=resolve);
+  const pending=h.page.loadReport();await flush();
+  assert.equal(h.page.loading,false);assert.equal(h.page.report.readings.length,2);assert.equal(h.page.observationLoading,true);
+  assert.equal(h.page.reminderObservation,null);h.state.failBP=true;release();await pending;
+  assert.equal(h.page.failed,false);assert.equal(h.page.observationFailed,true);assert.equal(h.page.observationLoading,false);
+  assert.equal(h.page.report.readings.length,2);h.page.exportReport();assert.equal(JSON.parse(h.state.clipboard[0]).report.readings.length,2);
+});
+for(const cause of ['account','token','server','destroy','range','disabled'])test(cause+' changes suppress pending reminder observation results',async()=>{
+  const h=setupReport();enableObservation(h);let release;h.state.waitBP=new Promise(resolve=>release=resolve);
+  const pending=h.page.loadReport();await flush();
+  if(cause==='account')h.memory.set('userid','other');
+  if(cause==='token')h.memory.set('token','other');
+  if(cause==='server')h.page.$url_APP_IP='other';
+  if(cause==='destroy')h.mod.beforeDestroy.call(h.page);
+  if(cause==='range'){h.page.days=3;h.state.waitBP=null;await h.page.loadReport();}
+  if(cause==='disabled'){h.page.enabled=false;await h.page.loadReport();}
+  const before=plain(h.page.report);release();await pending;
+  assert.deepEqual(plain(h.page.report),before);
+  if(cause==='range')assert.equal(h.page.reminderObservation.window.days,3);
+  else assert.ok(!h.page.reminderObservation);
+});
+test('drug text/search debounce keeps free text and product choice never fills dose or frequency',()=>{
+  let timer,latest;const queries=[];const classes=[{code:'ARB'},{code:'CCB_DHP'}];
+  const mod=component('MedicationDrugFields',{MEDICATION_CLASSES:classes,suggestMedicationTerms:(...args)=>{queries.push(args);return [{name:'candidate'}]},setTimeout:(fn,ms)=>{assert.equal(ms,300);timer=fn;return 1},clearTimeout:()=>{timer=null}});
+  const page={...mod.data(),value:{drugName:'',doseValue:'2',doseUnit:'tablets',confirmed:true},disabled:false,$emit:(event,value)=>{latest=value;page.value=value}};
+  Object.assign(page,Object.fromEntries(Object.entries(mod.methods).map(([key,fn])=>[key,fn.bind(page)])));
+  page.nameChanged('Unlisted text');assert.equal(queries.length,0);assert.equal(latest.drugName,'Unlisted text');assert.equal(latest.confirmed,false);timer();assert.equal(queries.length,1);
+  page.select({name:'New medication',classCode:'ARB',market:'CN'});assert.equal(latest.doseValue,'2');assert.equal(latest.times,undefined);assert.equal(latest.reviewStatus,'unverified');
+  page.disabled=true;const before=latest;page.set('doseValue','3');assert.equal(latest,before);
+});
+test('new profile, drug and report labels resolve in both languages and class labels follow live $t changes',()=>{
+  const seeds=vm.runInNewContext(read('api/medicationCatalogSeeds.js').replace(/export /g,'')+';MEDICATION_CLASSES');
+  const mod=component('MedicationDrugFields',{MEDICATION_CLASSES:seeds});let locale='zh-CN';const page={classes:seeds,$t:key=>messages[locale][key]||key};
+  const zh=mod.computed.classLabels.call(page);locale='en-US';const en=mod.computed.classLabels.call(page);assert.notEqual(zh[1],en[1]);
+  const keys=new Set();for(const name of ['HealthProfileDialog','MedicationDrugFields','MedicationReportV3'])for(const match of read('components/'+name+'.vue').matchAll(/['"]((?:药单|健康档案|报告|健康提醒)[^'"\s]*?)['"]/g))keys.add(match[1]);
+  for(const prefix of ['报告范围','报告等级','报告摘要','报告原因','药单类别'])keys.delete(prefix);
+  for(const lang of ['zh-CN','en-US'])for(const key of keys)assert.ok(messages[lang][key],lang+': '+key);
+  for(const day of [1,3,7,30])for(const lang of ['zh-CN','en-US'])assert.ok(messages[lang]['报告范围'+day]);
+});
+
+function drugStartDatePicker(startAt) {
+  let today='2026-12-01';const changes=[];
+  const mod=component('MedicationDrugFields',{MEDICATION_CLASSES:[],getLocalTimeAllJSON:()=>({YMD:today})});
+  const page={...mod.data(),value:{startAt,endAt:'',doseValue:'1',confirmed:true},disabled:false,$t:key=>messages['zh-CN'][key]||key,
+    $emit:(event,value)=>{changes.push({event,value});page.value=value}};
+  for(const [name,method]of Object.entries(mod.methods))page[name]=method.bind(page);
+  for(const [name,get]of Object.entries(mod.computed))Object.defineProperty(page,name,{get:()=>get.call(page)});
+  return {page,changes,mod,setToday:value=>{today=value}};
+}
+
+test('start date columns handle month lengths and leap years without saving until confirmation',()=>{
+  for(const [year,lastDay]of [[2026,28],[2028,29],[2100,28],[2000,29]]){
+    const h=drugStartDatePicker(year+'-01-31'),p=h.page;p.prepareStartDatePicker();
+    p.changeStartDateColumn({detail:{column:1,value:1}});
+    assert.equal(h.changes.length,0);assert.equal(p.value.startAt,year+'-01-31');
+    assert.equal(p.startDateRanges[2].length,lastDay);assert.equal(p.startDateIndexes[2],lastDay-1);
+    p.confirmStartDate({detail:{value:p.startDateIndexes}});
+    assert.equal(h.changes.length,1);assert.equal(p.value.startAt,year+'-02-'+lastDay);
+    assert.equal(p.value.doseValue,'1');assert.equal(p.value.endAt,'');assert.equal(p.value.confirmed,false);
+    assert.equal(p.value.reviewStatus,'unverified');
+  }
+});
+
+test('start date picker retains saved dates on cancel or external changes and respects disabled state',()=>{
+  const h=drugStartDatePicker('2026-11-18'),p=h.page;p.prepareStartDatePicker();
+  p.changeStartDateColumn({detail:{column:1,value:0}});p.startDateDraft=null;
+  assert.equal(h.changes.length,0);assert.deepEqual(plain(p.startDateParts),[2026,11,18]);
+  p.changeStartDateColumn({detail:{column:1,value:2}});p.value={...p.value,startAt:'2028-02-29'};
+  h.mod.watch['value.startAt'].call(p);assert.deepEqual(plain(p.startDateParts),[2028,2,29]);
+  p.disabled=true;p.changeStartDateColumn({detail:{column:1,value:8}});p.confirmStartDate({detail:{value:[126,8,1]}});
+  assert.equal(p.value.startAt,'2028-02-29');assert.equal(h.changes.length,0);
+});
+
+test('empty start date defaults to current phone date each opening without auto-filling the form',()=>{
+  const h=drugStartDatePicker(''),p=h.page;p.prepareStartDatePicker();
+  assert.deepEqual(plain(p.startDateParts),[2026,12,1]);assert.equal(p.value.startAt,'');assert.equal(h.changes.length,0);
+  h.setToday('2026-11-30');p.prepareStartDatePicker();assert.deepEqual(plain(p.startDateParts),[2026,11,30]);
+  for(const locale of ['zh-CN','en-US','ar','es']){
+    p.$t=key=>messages[locale][key]||key;
+    for(const [i,key]of ['年','月','日'].entries())assert.ok(p.startDateRanges[i][0].endsWith(p.$t(key)));
+  }
+});
+
+
+test('confirmed-window details, assessment and export stay consistent after asynchronous confirmation history loads',async()=>{
+ const h=setupReport();h.page.days=1;h.state.plan.medicationStatus='taking';
+ const item={id:'med',enabled:true,times:['12:00'],weekdays:[1,2,3,4,5,6,7]};h.state.plan.reminders=[item];
+ h.state.plan.versions=[{id:'v',startedAt:new Date(2026,10,1).toISOString(),medicationStatus:'taking',timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,items:[item]}];
+ h.state.history=[{kind:'medication',itemIds:['med'],date:'2026-11-18',time:'12:00',action:'completed',at:new Date(2026,10,18,12).getTime()}];
+ h.state.rows=[[8,0,185,125],[11,20,150,95],[14,4,125,75],[16,0,85,55]].map(([hour,minute,sbp,dbp])=>({
+   measuredAt:new Date(2026,10,18,hour,minute).toISOString(),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,device_id:'cuff',source:'cuff',sbp,dbp}));
+ h.state.bpHistory=[{kind:'bp',itemIds:['bp'],date:'2026-11-18',time:'14:00',action:'completed',at:new Date(2026,10,18,14).getTime()}];
+ let release;h.state.waitBPHistory=new Promise(resolve=>release=resolve);
+ const loading=h.page.loadReport();await flush();assert.equal(h.page.loading,false);assert.equal(h.page.report.readings.length,2);
+ release();await loading;const g=h.page.report.observation_assessment.groups[0];
+ assert.equal(g.pairedDays,1);assert.equal(g.postTargetRate,1);assert.equal(g.conclusion,'GOOD_RESPONSE');
+ assert.equal(h.page.report.observation_assessment.risks.length,0);assert.equal(h.page.report.readings.length,2);
+ h.page.exportReport();const exported=JSON.parse(h.state.clipboard.at(-1));
+ assert.deepEqual(exported.report,plain(h.page.report));assert.equal(exported.input.rows.length,4);
+ h.state.history.push({...h.state.history[0],action:'undone',at:reportNow-1});h.state.waitBPHistory=null;
+ await h.page.loadReport();assert.equal(h.page.report.readings.length,0);assert.equal(h.page.latestReading,null);
+ assert.equal(h.page.report.observation_assessment.groups[0].pairedDays,0);
+});

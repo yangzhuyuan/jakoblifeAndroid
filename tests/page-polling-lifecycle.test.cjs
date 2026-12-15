@@ -18,12 +18,14 @@ function methods(source, names, indent = 3) {
 }
 
 function setup() {
-  const timers = new Map(), requests = [];
+  const delayed = new Map(), timers = new Map(), requests = [];
   let timerId = 0;
   const storage = new Map([['token', 'token-1'], ['userid', 'user-1']]);
   const context = vm.createContext({
     setInterval(fn, ms) { timers.set(++timerId, { fn, ms }); return timerId; },
     clearInterval(id) { timers.delete(id); },
+    setTimeout(fn, ms) { delayed.set(++timerId,{fn,ms}); return timerId; },
+    clearTimeout(id) { delayed.delete(id); },
     uni: {
       getStorageSync: key => storage.get(key),
       setStorageSync: (key, value) => storage.set(key, value),
@@ -34,6 +36,7 @@ function setup() {
       }
     }
   });
+  vm.runInContext(read('pages/api/unitls/tabRefresh.js').replace(/\bexport /g, ''), context);
   const page = vm.runInContext('({' + methods(share, [
     'startTimer', 'clearTimer', 'cancelShareRequest', 'refreshShareList',
     'shareList', 'receiverList', 'clicked1', 'clicked2'
@@ -46,13 +49,14 @@ function setup() {
     request.complete();
   };
   const tick = () => [...timers.values()].forEach(timer => timer.fn());
-  return { page, timers, requests, storage, context, finish, tick };
+  const enter = () => { page.onShow(); for(const [key,t] of [...delayed]) { delayed.delete(key); t.fn(); } };
+  return { page, timers, requests, storage, context, finish, tick, enter, delayed };
 }
 
 test('slow sharing requests stay bounded across repeated polling ticks', () => {
   const h = setup();
-  h.page.onShow();
-  assert.equal(h.requests.length, 1, 'fetch immediately on entry');
+  h.enter();
+  assert.equal(h.requests.length, 1, 'fetch after the tab entry frame');
   for (let i = 0; i < 100; i++) h.tick();
   assert.equal(h.requests.length, 1, 'no request pile-up while the network is slow');
   assert.equal(h.requests[0].timeout, 15000);
@@ -66,7 +70,7 @@ test('slow sharing requests stay bounded across repeated polling ticks', () => {
 
 test('sharing timeout or network failure permits a later retry', () => {
   const h = setup();
-  h.page.onShow();
+  h.enter();
   h.requests[0].complete({ errMsg: 'request:fail timeout' });
   h.tick();
   assert.equal(h.requests.length, 2);
@@ -77,13 +81,13 @@ test('sharing timeout or network failure permits a later retry', () => {
 for (const hook of ['onHide', 'onUnload']) {
   test(`${hook} cancels sharing polling and ignores responses arriving after exit`, () => {
     const h = setup();
-    h.page.onShow();
+    h.enter();
     h.page[hook]();
     assert.equal(h.timers.size, 0);
     assert.equal(h.requests[0].aborted, true);
     h.finish(h.requests[0], [{ id: 'stale' }]);
     assert.equal(h.page.swiperlist.length, 0);
-    h.page.onShow();
+    h.enter();
     h.requests[0].complete();
     h.tick();
     assert.equal(h.requests.length, 2, 'old completion cannot clear the new request lock');
@@ -92,7 +96,7 @@ for (const hook of ['onHide', 'onUnload']) {
 
 test('changing sharing direction cancels the old request and loads the new tab immediately', () => {
   const h = setup();
-  h.page.onShow();
+  h.enter();
   h.page.clicked2();
   assert.equal(h.requests.length, 2);
   assert.equal(h.requests[0].aborted, true);
@@ -110,13 +114,13 @@ test('changing sharing direction cancels the old request and loads the new tab i
 
 test('repeated sharing page entry leaves one timer and uses current login credentials', () => {
   const h = setup();
-  h.page.onShow();
+  h.enter();
   h.storage.set('token', 'token-2');
   h.storage.set('userid', 'user-2');
   h.finish(h.requests[0], [{ id: 'old-account' }]);
   assert.equal(h.page.swiperlist.length, 0);
-  h.page.onShow();
-  h.page.onShow();
+  h.enter();
+  h.enter();
   assert.equal(h.timers.size, 1);
   assert.equal(h.requests[1].aborted, true);
   assert.equal(h.requests[2].header.Authorization, 'Bearer token-2');

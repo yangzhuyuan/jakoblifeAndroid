@@ -1,0 +1,2394 @@
+TAP version 13
+# Subtest: 1d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period
+not ok 1 - 1d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 33.5296
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\china-monitor-report-range.test.cjs:55:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'JLvFLGvJL01v2D'
+    - 'JLvFLGvJL01v1D'
+                   ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'JLvFLGvJL01v1D'
+  actual: 'JLvFLGvJL01v2D'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: 1d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period
+not ok 2 - 1d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 5.9315
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\china-monitor-report-range.test.cjs:55:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'JLvFLGvJL01v2D'
+    - 'JLvFLGvJL01v1D'
+                   ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'JLvFLGvJL01v1D'
+  actual: 'JLvFLGvJL01v2D'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: 1d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period
+not ok 3 - 1d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 7.0702
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\china-monitor-report-range.test.cjs:55:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'JLvFLGvJL01v2D'
+    - 'JLvFLGvJL01v1D'
+                   ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'JLvFLGvJL01v1D'
+  actual: 'JLvFLGvJL01v2D'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 1d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period
+not ok 4 - 1d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 6.6619
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\china-monitor-report-range.test.cjs:55:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'JLvFLGvJL01v2D'
+    - 'JLvFLGvJL01v1D'
+                   ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'JLvFLGvJL01v1D'
+  actual: 'JLvFLGvJL01v2D'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 1d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period
+not ok 5 - 1d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 7.4401
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\china-monitor-report-range.test.cjs:55:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'JLvFLGvJL01v2D'
+    - 'JLvFLGvJL01v1D'
+                   ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'JLvFLGvJL01v1D'
+  actual: 'JLvFLGvJL01v2D'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 1d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period
+not ok 6 - 1d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 6.5492
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\china-monitor-report-range.test.cjs:55:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'JLvFLGvJL01v2D'
+    - 'JLvFLGvJL01v1D'
+                   ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'JLvFLGvJL01v1D'
+  actual: 'JLvFLGvJL01v2D'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 1d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period
+not ok 7 - 1d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 5.2231
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\china-monitor-report-range.test.cjs:55:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'JLvFLGvJL01v2D'
+    - 'JLvFLGvJL01v1D'
+                   ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'JLvFLGvJL01v1D'
+  actual: 'JLvFLGvJL01v2D'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 1d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period
+not ok 8 - 1d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 8.6545
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\china-monitor-report-range.test.cjs:55:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'JLvFLGvJL01v2D'
+    - 'JLvFLGvJL01v1D'
+                   ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'JLvFLGvJL01v1D'
+  actual: 'JLvFLGvJL01v2D'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 1d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period
+not ok 9 - 1d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 9.2982
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\china-monitor-report-range.test.cjs:55:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'JLvFLGvJL01v2D'
+    - 'JLvFLGvJL01v1D'
+                   ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'JLvFLGvJL01v1D'
+  actual: 'JLvFLGvJL01v2D'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 1d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period
+not ok 10 - 1d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 8.4908
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\china-monitor-report-range.test.cjs:55:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'JLvFLGvJL01v2D'
+    - 'JLvFLGvJL01v1D'
+                   ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'JLvFLGvJL01v1D'
+  actual: 'JLvFLGvJL01v2D'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 1d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period
+not ok 11 - 1d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 8.757
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\china-monitor-report-range.test.cjs:55:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'JLvFLGvJL01v2D'
+    - 'JLvFLGvJL01v1D'
+                   ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'JLvFLGvJL01v1D'
+  actual: 'JLvFLGvJL01v2D'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\china-monitor-report-range.test.cjs:61:14)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 1d China: crossing 07:00 cannot split one request batch; returning refreshes it
+ok 12 - 1d China: crossing 07:00 cannot split one request batch; returning refreshes it
+  ---
+  duration_ms: 43.5712
+  type: 'test'
+  ...
+# Subtest: 1d America/Los_Angeles: 06:59:59 uses the local completed batch
+ok 13 - 1d America/Los_Angeles: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 5.7423
+  type: 'test'
+  ...
+# Subtest: 1d America/Los_Angeles: 07:00:00 uses the local completed batch
+ok 14 - 1d America/Los_Angeles: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 6.6331
+  type: 'test'
+  ...
+# Subtest: 1d America/Los_Angeles: 07:00:01 uses the local completed batch
+ok 15 - 1d America/Los_Angeles: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 9.424
+  type: 'test'
+  ...
+# Subtest: 1d Europe/Berlin: 06:59:59 uses the local completed batch
+ok 16 - 1d Europe/Berlin: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 6.6779
+  type: 'test'
+  ...
+# Subtest: 1d Europe/Berlin: 07:00:00 uses the local completed batch
+ok 17 - 1d Europe/Berlin: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 6.0669
+  type: 'test'
+  ...
+# Subtest: 1d Europe/Berlin: 07:00:01 uses the local completed batch
+ok 18 - 1d Europe/Berlin: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 5.2871
+  type: 'test'
+  ...
+# Subtest: 1d Asia/Kolkata: 06:59:59 uses the local completed batch
+ok 19 - 1d Asia/Kolkata: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 6.6366
+  type: 'test'
+  ...
+# Subtest: 1d Asia/Kolkata: 07:00:00 uses the local completed batch
+ok 20 - 1d Asia/Kolkata: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 4.3435
+  type: 'test'
+  ...
+# Subtest: 1d Asia/Kolkata: 07:00:01 uses the local completed batch
+ok 21 - 1d Asia/Kolkata: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 3.5435
+  type: 'test'
+  ...
+# Subtest: 1d Asia/Kathmandu: 06:59:59 uses the local completed batch
+ok 22 - 1d Asia/Kathmandu: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 5.9437
+  type: 'test'
+  ...
+# Subtest: 1d Asia/Kathmandu: 07:00:00 uses the local completed batch
+ok 23 - 1d Asia/Kathmandu: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 7.5207
+  type: 'test'
+  ...
+# Subtest: 1d Asia/Kathmandu: 07:00:01 uses the local completed batch
+ok 24 - 1d Asia/Kathmandu: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 4.0015
+  type: 'test'
+  ...
+# Subtest: 1d Asia/Singapore: 06:59:59 uses the local completed batch
+ok 25 - 1d Asia/Singapore: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 6.5417
+  type: 'test'
+  ...
+# Subtest: 1d Asia/Singapore: 07:00:00 uses the local completed batch
+ok 26 - 1d Asia/Singapore: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 4.1639
+  type: 'test'
+  ...
+# Subtest: 1d Asia/Singapore: 07:00:01 uses the local completed batch
+ok 27 - 1d Asia/Singapore: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 3.8687
+  type: 'test'
+  ...
+# Subtest: 1d Australia/Perth: 06:59:59 uses the local completed batch
+ok 28 - 1d Australia/Perth: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 7.567
+  type: 'test'
+  ...
+# Subtest: 1d Australia/Perth: 07:00:00 uses the local completed batch
+ok 29 - 1d Australia/Perth: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 7.1956
+  type: 'test'
+  ...
+# Subtest: 1d Australia/Perth: 07:00:01 uses the local completed batch
+ok 30 - 1d Australia/Perth: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 8.1867
+  type: 'test'
+  ...
+# Subtest: 1d Pacific/Kiritimati: 06:59:59 uses the local completed batch
+ok 31 - 1d Pacific/Kiritimati: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 5.0504
+  type: 'test'
+  ...
+# Subtest: 1d Pacific/Kiritimati: 07:00:00 uses the local completed batch
+ok 32 - 1d Pacific/Kiritimati: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 10.3244
+  type: 'test'
+  ...
+# Subtest: 1d Pacific/Kiritimati: 07:00:01 uses the local completed batch
+ok 33 - 1d Pacific/Kiritimati: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 5.2117
+  type: 'test'
+  ...
+# Subtest: 1d Pacific/Pago_Pago: 06:59:59 uses the local completed batch
+ok 34 - 1d Pacific/Pago_Pago: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 3.2099
+  type: 'test'
+  ...
+# Subtest: 1d Pacific/Pago_Pago: 07:00:00 uses the local completed batch
+ok 35 - 1d Pacific/Pago_Pago: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 6.1677
+  type: 'test'
+  ...
+# Subtest: 1d Pacific/Pago_Pago: 07:00:01 uses the local completed batch
+ok 36 - 1d Pacific/Pago_Pago: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 8.7277
+  type: 'test'
+  ...
+# Subtest: 1d overseas: empty data does not fall back again during Beijing midnight
+ok 37 - 1d overseas: empty data does not fall back again during Beijing midnight
+  ---
+  duration_ms: 23.7493
+  type: 'test'
+  ...
+# Subtest: 1d overseas: 2026-03-08 changes batch only at local 07:00
+ok 38 - 1d overseas: 2026-03-08 changes batch only at local 07:00
+  ---
+  duration_ms: 14.4697
+  type: 'test'
+  ...
+# Subtest: 1d overseas: 2026-11-01 changes batch only at local 07:00
+ok 39 - 1d overseas: 2026-11-01 changes batch only at local 07:00
+  ---
+  duration_ms: 14.6824
+  type: 'test'
+  ...
+# Subtest: 1d overseas: 2027-01-01 changes batch only at local 07:00
+ok 40 - 1d overseas: 2027-01-01 changes batch only at local 07:00
+  ---
+  duration_ms: 6.3504
+  type: 'test'
+  ...
+# Subtest: 1d overseas: 2028-03-01 changes batch only at local 07:00
+ok 41 - 1d overseas: 2028-03-01 changes batch only at local 07:00
+  ---
+  duration_ms: 6.6116
+  type: 'test'
+  ...
+# Subtest: 1d overseas: a request started before 07:00 keeps its range until refresh
+ok 42 - 1d overseas: a request started before 07:00 keeps its range until refresh
+  ---
+  duration_ms: 4.8425
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period
+ok 43 - 7d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 12.2641
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period
+ok 44 - 7d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 7.4997
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period
+ok 45 - 7d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 14.5923
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period
+ok 46 - 7d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 10.9235
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period
+ok 47 - 7d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 7.0657
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period
+ok 48 - 7d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 8.901
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period
+ok 49 - 7d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 9.6571
+  type: 'test'
+  ...
+# Subtest: 7d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period
+ok 50 - 7d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 8.5661
+  type: 'test'
+  ...
+# Subtest: 7d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period
+ok 51 - 7d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 5.3532
+  type: 'test'
+  ...
+# Subtest: 7d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period
+ok 52 - 7d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 4.38
+  type: 'test'
+  ...
+# Subtest: 7d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period
+ok 53 - 7d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period
+  ---
+  duration_ms: 4.8334
+  type: 'test'
+  ...
+# Subtest: 7d China: crossing 07:00 cannot split one request batch; returning refreshes it
+ok 54 - 7d China: crossing 07:00 cannot split one request batch; returning refreshes it
+  ---
+  duration_ms: 6.2359
+  type: 'test'
+  ...
+# Subtest: 7d America/Los_Angeles: 06:59:59 uses the local completed batch
+ok 55 - 7d America/Los_Angeles: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 5.3153
+  type: 'test'
+  ...
+# Subtest: 7d America/Los_Angeles: 07:00:00 uses the local completed batch
+ok 56 - 7d America/Los_Angeles: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 4.857
+  type: 'test'
+  ...
+# Subtest: 7d America/Los_Angeles: 07:00:01 uses the local completed batch
+ok 57 - 7d America/Los_Angeles: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 4.627
+  type: 'test'
+  ...
+# Subtest: 7d Europe/Berlin: 06:59:59 uses the local completed batch
+ok 58 - 7d Europe/Berlin: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 3.6605
+  type: 'test'
+  ...
+# Subtest: 7d Europe/Berlin: 07:00:00 uses the local completed batch
+ok 59 - 7d Europe/Berlin: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 3.1616
+  type: 'test'
+  ...
+# Subtest: 7d Europe/Berlin: 07:00:01 uses the local completed batch
+ok 60 - 7d Europe/Berlin: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 3.5927
+  type: 'test'
+  ...
+# Subtest: 7d Asia/Kolkata: 06:59:59 uses the local completed batch
+ok 61 - 7d Asia/Kolkata: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 4.6985
+  type: 'test'
+  ...
+# Subtest: 7d Asia/Kolkata: 07:00:00 uses the local completed batch
+ok 62 - 7d Asia/Kolkata: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 2.9936
+  type: 'test'
+  ...
+# Subtest: 7d Asia/Kolkata: 07:00:01 uses the local completed batch
+ok 63 - 7d Asia/Kolkata: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 3.7628
+  type: 'test'
+  ...
+# Subtest: 7d Asia/Kathmandu: 06:59:59 uses the local completed batch
+ok 64 - 7d Asia/Kathmandu: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 3.2926
+  type: 'test'
+  ...
+# Subtest: 7d Asia/Kathmandu: 07:00:00 uses the local completed batch
+ok 65 - 7d Asia/Kathmandu: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 3.2426
+  type: 'test'
+  ...
+# Subtest: 7d Asia/Kathmandu: 07:00:01 uses the local completed batch
+ok 66 - 7d Asia/Kathmandu: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 3.3652
+  type: 'test'
+  ...
+# Subtest: 7d Asia/Singapore: 06:59:59 uses the local completed batch
+ok 67 - 7d Asia/Singapore: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 3.6992
+  type: 'test'
+  ...
+# Subtest: 7d Asia/Singapore: 07:00:00 uses the local completed batch
+ok 68 - 7d Asia/Singapore: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 3.1933
+  type: 'test'
+  ...
+# Subtest: 7d Asia/Singapore: 07:00:01 uses the local completed batch
+ok 69 - 7d Asia/Singapore: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 3.2137
+  type: 'test'
+  ...
+# Subtest: 7d Australia/Perth: 06:59:59 uses the local completed batch
+ok 70 - 7d Australia/Perth: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 3.1011
+  type: 'test'
+  ...
+# Subtest: 7d Australia/Perth: 07:00:00 uses the local completed batch
+ok 71 - 7d Australia/Perth: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 3.7311
+  type: 'test'
+  ...
+# Subtest: 7d Australia/Perth: 07:00:01 uses the local completed batch
+ok 72 - 7d Australia/Perth: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 3.6992
+  type: 'test'
+  ...
+# Subtest: 7d Pacific/Kiritimati: 06:59:59 uses the local completed batch
+ok 73 - 7d Pacific/Kiritimati: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 6.2191
+  type: 'test'
+  ...
+# Subtest: 7d Pacific/Kiritimati: 07:00:00 uses the local completed batch
+ok 74 - 7d Pacific/Kiritimati: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 3.0303
+  type: 'test'
+  ...
+# Subtest: 7d Pacific/Kiritimati: 07:00:01 uses the local completed batch
+ok 75 - 7d Pacific/Kiritimati: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 2.9889
+  type: 'test'
+  ...
+# Subtest: 7d Pacific/Pago_Pago: 06:59:59 uses the local completed batch
+ok 76 - 7d Pacific/Pago_Pago: 06:59:59 uses the local completed batch
+  ---
+  duration_ms: 5.3228
+  type: 'test'
+  ...
+# Subtest: 7d Pacific/Pago_Pago: 07:00:00 uses the local completed batch
+ok 77 - 7d Pacific/Pago_Pago: 07:00:00 uses the local completed batch
+  ---
+  duration_ms: 4.2267
+  type: 'test'
+  ...
+# Subtest: 7d Pacific/Pago_Pago: 07:00:01 uses the local completed batch
+ok 78 - 7d Pacific/Pago_Pago: 07:00:01 uses the local completed batch
+  ---
+  duration_ms: 4.4273
+  type: 'test'
+  ...
+# Subtest: 7d overseas: empty data does not fall back again during Beijing midnight
+ok 79 - 7d overseas: empty data does not fall back again during Beijing midnight
+  ---
+  duration_ms: 9.9227
+  type: 'test'
+  ...
+# Subtest: 7d overseas: 2026-03-08 changes batch only at local 07:00
+ok 80 - 7d overseas: 2026-03-08 changes batch only at local 07:00
+  ---
+  duration_ms: 4.5976
+  type: 'test'
+  ...
+# Subtest: 7d overseas: 2026-11-01 changes batch only at local 07:00
+ok 81 - 7d overseas: 2026-11-01 changes batch only at local 07:00
+  ---
+  duration_ms: 4.5539
+  type: 'test'
+  ...
+# Subtest: 7d overseas: 2027-01-01 changes batch only at local 07:00
+ok 82 - 7d overseas: 2027-01-01 changes batch only at local 07:00
+  ---
+  duration_ms: 5.7585
+  type: 'test'
+  ...
+# Subtest: 7d overseas: 2028-03-01 changes batch only at local 07:00
+ok 83 - 7d overseas: 2028-03-01 changes batch only at local 07:00
+  ---
+  duration_ms: 6.8923
+  type: 'test'
+  ...
+# Subtest: 7d overseas: a request started before 07:00 keeps its range until refresh
+ok 84 - 7d overseas: a request started before 07:00 keeps its range until refresh
+  ---
+  duration_ms: 5.1104
+  type: 'test'
+  ...
+# Subtest: the shared ready-date rule for all reports switches at phone-local 07:00
+ok 85 - the shared ready-date rule for all reports switches at phone-local 07:00
+  ---
+  duration_ms: 2.8897
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2026-10-23T00:00:00+08:00 keeps details, request and tip together
+ok 86 - domestic smooth report: 2026-10-23T00:00:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 46.9222
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T00:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 87 - domestic continuous report: 2026-10-23T00:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 4.1487
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2026-10-23T01:01:00+08:00 keeps details, request and tip together
+ok 88 - domestic smooth report: 2026-10-23T01:01:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 8.9905
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T01:01:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 89 - domestic continuous report: 2026-10-23T01:01:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 3.428
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2026-10-23T06:59:59+08:00 keeps details, request and tip together
+ok 90 - domestic smooth report: 2026-10-23T06:59:59+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 9.7085
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 91 - domestic continuous report: 2026-10-23T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 5.2706
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2026-10-23T07:00:00+08:00 keeps details, request and tip together
+ok 92 - domestic smooth report: 2026-10-23T07:00:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 4.1096
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 93 - domestic continuous report: 2026-10-23T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 5.7309
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2026-10-23T07:01:00+08:00 keeps details, request and tip together
+ok 94 - domestic smooth report: 2026-10-23T07:01:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 11.1221
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2026-10-23T07:01:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 95 - domestic continuous report: 2026-10-23T07:01:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 6.78
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2027-01-01T06:59:59+08:00 keeps details, request and tip together
+ok 96 - domestic smooth report: 2027-01-01T06:59:59+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 8.4652
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2027-01-01T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 97 - domestic continuous report: 2027-01-01T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 5.9615
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2027-01-01T07:00:00+08:00 keeps details, request and tip together
+ok 98 - domestic smooth report: 2027-01-01T07:00:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 14.2853
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2027-01-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 99 - domestic continuous report: 2027-01-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 7.0407
+  type: 'test'
+  ...
+# Subtest: domestic smooth report: 2028-03-01T07:00:00+08:00 keeps details, request and tip together
+ok 100 - domestic smooth report: 2028-03-01T07:00:00+08:00 keeps details, request and tip together
+  ---
+  duration_ms: 6.4674
+  type: 'test'
+  ...
+# Subtest: domestic continuous report: 2028-03-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+ok 101 - domestic continuous report: 2028-03-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness
+  ---
+  duration_ms: 5.6483
+  type: 'test'
+  ...
+# Subtest: domestic smooth report freezes one request window across 07:00 and refreshes on re-entry
+ok 102 - domestic smooth report freezes one request window across 07:00 and refreshes on re-entry
+  ---
+  duration_ms: 17.4172
+  type: 'test'
+  ...
+# Subtest: domestic continuous report preserves historical dates, clamps future dates and keeps the 07:00 threshold
+ok 103 - domestic continuous report preserves historical dates, clamps future dates and keeps the 07:00 threshold
+  ---
+  duration_ms: 6.7296
+  type: 'test'
+  ...
+# Subtest: continuous report and PDF retain selected periods and use one report date: Asia/Shanghai 2026-10-23T06:59:59
+ok 104 - continuous report and PDF retain selected periods and use one report date: Asia/Shanghai 2026-10-23T06:59:59
+  ---
+  duration_ms: 49.3981
+  type: 'test'
+  ...
+# Subtest: continuous report and PDF retain selected periods and use one report date: Asia/Shanghai 2026-10-23T07:00:00
+ok 105 - continuous report and PDF retain selected periods and use one report date: Asia/Shanghai 2026-10-23T07:00:00
+  ---
+  duration_ms: 38.9123
+  type: 'test'
+  ...
+# Subtest: continuous report and PDF retain selected periods and use one report date: America/Los_Angeles 2026-10-23T06:59:59
+ok 106 - continuous report and PDF retain selected periods and use one report date: America/Los_Angeles 2026-10-23T06:59:59
+  ---
+  duration_ms: 61.7057
+  type: 'test'
+  ...
+# Subtest: continuous report and PDF retain selected periods and use one report date: America/Los_Angeles 2026-10-23T07:00:00
+ok 107 - continuous report and PDF retain selected periods and use one report date: America/Los_Angeles 2026-10-23T07:00:00
+  ---
+  duration_ms: 43.062
+  type: 'test'
+  ...
+# Subtest: America/Los_Angeles: smooth and continuous reports use local 07:00 batch dates
+ok 108 - America/Los_Angeles: smooth and continuous reports use local 07:00 batch dates
+  ---
+  duration_ms: 50.787
+  type: 'test'
+  ...
+# Subtest: Europe/Berlin: smooth and continuous reports use local 07:00 batch dates
+ok 109 - Europe/Berlin: smooth and continuous reports use local 07:00 batch dates
+  ---
+  duration_ms: 36.2091
+  type: 'test'
+  ...
+# Subtest: Asia/Kolkata: smooth and continuous reports use local 07:00 batch dates
+ok 110 - Asia/Kolkata: smooth and continuous reports use local 07:00 batch dates
+  ---
+  duration_ms: 26.0353
+  type: 'test'
+  ...
+# Subtest: Asia/Singapore: smooth and continuous reports use local 07:00 batch dates
+ok 111 - Asia/Singapore: smooth and continuous reports use local 07:00 batch dates
+  ---
+  duration_ms: 18.9559
+  type: 'test'
+  ...
+# Subtest: Australia/Perth: smooth and continuous reports use local 07:00 batch dates
+ok 112 - Australia/Perth: smooth and continuous reports use local 07:00 batch dates
+  ---
+  duration_ms: 18.6746
+  type: 'test'
+  ...
+# Subtest: Asia/Kathmandu: smooth and continuous reports use local 07:00 batch dates
+ok 113 - Asia/Kathmandu: smooth and continuous reports use local 07:00 batch dates
+  ---
+  duration_ms: 19.3022
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: supplied Beijing batch localizes once and refreshes after a phone timezone change
+ok 114 - Smooth_BP_Data.vue: supplied Beijing batch localizes once and refreshes after a phone timezone change
+  ---
+  duration_ms: 45.2857
+  type: 'test'
+  ...
+# Subtest: Report.vue: supplied Beijing batch localizes once and refreshes after a phone timezone change
+ok 115 - Report.vue: supplied Beijing batch localizes once and refreshes after a phone timezone change
+  ---
+  duration_ms: 17.7835
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: supplied Beijing batch localizes once and refreshes after a phone timezone change
+ok 116 - dtyulanya.vue: supplied Beijing batch localizes once and refreshes after a phone timezone change
+  ---
+  duration_ms: 14.544
+  type: 'test'
+  ...
+# Subtest: smooth report uses one ready batch for its two calendar days, preserving seconds
+ok 117 - smooth report uses one ready batch for its two calendar days, preserving seconds
+  ---
+  duration_ms: 8.5186
+  type: 'test'
+  ...
+# Subtest: smooth report preserves different raw values even when kPa rounding makes them look identical
+ok 118 - smooth report preserves different raw values even when kPa rounding makes them look identical
+  ---
+  duration_ms: 10.0794
+  type: 'test'
+  ...
+# Subtest: smooth detail shows the phone-local day and full seconds within its report window
+ok 119 - smooth detail shows the phone-local day and full seconds within its report window
+  ---
+  duration_ms: 12.801
+  type: 'test'
+  ...
+# Subtest: Report.vue: details and PDF localize the retained API readings
+ok 120 - Report.vue: details and PDF localize the retained API readings
+  ---
+  duration_ms: 11.7041
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: details and PDF localize the retained API readings
+ok 121 - dtyulanya.vue: details and PDF localize the retained API readings
+  ---
+  duration_ms: 13.2574
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: an empty batch stays on the selected date and refresh can retrieve new readings
+ok 122 - Smooth_BP_Data.vue: an empty batch stays on the selected date and refresh can retrieve new readings
+  ---
+  duration_ms: 10.8743
+  type: 'test'
+  ...
+# Subtest: Report.vue: an empty batch stays on the selected date and refresh can retrieve new readings
+ok 123 - Report.vue: an empty batch stays on the selected date and refresh can retrieve new readings
+  ---
+  duration_ms: 14.0225
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: an empty batch stays on the selected date and refresh can retrieve new readings
+ok 124 - dtyulanya.vue: an empty batch stays on the selected date and refresh can retrieve new readings
+  ---
+  duration_ms: 5.9694
+  type: 'test'
+  ...
+# Subtest: Report.vue: selected historical date keeps its resolved batch and 06:00 window
+ok 125 - Report.vue: selected historical date keeps its resolved batch and 06:00 window
+  ---
+  duration_ms: 11.7853
+  type: 'test'
+  ...
+# Subtest: Report.vue: a selected-calendar change invalidates responses even when both dates resolve to the same batch
+ok 126 - Report.vue: a selected-calendar change invalidates responses even when both dates resolve to the same batch
+  ---
+  duration_ms: 6.6988
+  type: 'test'
+  ...
+# Subtest: Report.vue: chart, detail, base statistics and PDF use the same API-clock window
+ok 127 - Report.vue: chart, detail, base statistics and PDF use the same API-clock window
+  ---
+  duration_ms: 10.1595
+  type: 'test'
+  ...
+# Subtest: Report.vue: repeated autumn clocks retain separate instants and match chart/table order
+ok 128 - Report.vue: repeated autumn clocks retain separate instants and match chart/table order
+  ---
+  duration_ms: 5.0402
+  type: 'test'
+  ...
+# Subtest: Report.vue: a multi-month period uses one batch and can retry a failed request
+ok 129 - Report.vue: a multi-month period uses one batch and can retry a failed request
+  ---
+  duration_ms: 11.7853
+  type: 'test'
+  ...
+# Subtest: Report.vue: account change discards pending batches and stops queued work
+ok 130 - Report.vue: account change discards pending batches and stops queued work
+  ---
+  duration_ms: 5.3202
+  type: 'test'
+  ...
+# Subtest: Report.vue: timezone change discards pending batches and stops queued work
+ok 131 - Report.vue: timezone change discards pending batches and stops queued work
+  ---
+  duration_ms: 10.4073
+  type: 'test'
+  ...
+# Subtest: Report.vue: period change discards pending batches and stops queued work
+ok 132 - Report.vue: period change discards pending batches and stops queued work
+  ---
+  duration_ms: 5.0799
+  type: 'test'
+  ...
+# Subtest: Report.vue: date change discards pending batches and stops queued work
+ok 133 - Report.vue: date change discards pending batches and stops queued work
+  ---
+  duration_ms: 9.3875
+  type: 'test'
+  ...
+# Subtest: Report.vue: hide change discards pending batches and stops queued work
+ok 134 - Report.vue: hide change discards pending batches and stops queued work
+  ---
+  duration_ms: 6.7582
+  type: 'test'
+  ...
+# Subtest: Report.vue: empty refresh clears prior overseas values and advice
+ok 135 - Report.vue: empty refresh clears prior overseas values and advice
+  ---
+  duration_ms: 10.942
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: selected historical date keeps its resolved batch and 06:00 window
+ok 136 - dtyulanya.vue: selected historical date keeps its resolved batch and 06:00 window
+  ---
+  duration_ms: 23.9233
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: a selected-calendar change invalidates responses even when both dates resolve to the same batch
+ok 137 - dtyulanya.vue: a selected-calendar change invalidates responses even when both dates resolve to the same batch
+  ---
+  duration_ms: 15.2858
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: chart, detail, base statistics and PDF use the same API-clock window
+ok 138 - dtyulanya.vue: chart, detail, base statistics and PDF use the same API-clock window
+  ---
+  duration_ms: 9.8789
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: repeated autumn clocks retain separate instants and match chart/table order
+ok 139 - dtyulanya.vue: repeated autumn clocks retain separate instants and match chart/table order
+  ---
+  duration_ms: 5.3252
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: a multi-month period uses one batch and can retry a failed request
+ok 140 - dtyulanya.vue: a multi-month period uses one batch and can retry a failed request
+  ---
+  duration_ms: 6.8156
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: account change discards pending batches and stops queued work
+ok 141 - dtyulanya.vue: account change discards pending batches and stops queued work
+  ---
+  duration_ms: 7.5977
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: timezone change discards pending batches and stops queued work
+ok 142 - dtyulanya.vue: timezone change discards pending batches and stops queued work
+  ---
+  duration_ms: 3.876
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: period change discards pending batches and stops queued work
+ok 143 - dtyulanya.vue: period change discards pending batches and stops queued work
+  ---
+  duration_ms: 5.9846
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: date change discards pending batches and stops queued work
+ok 144 - dtyulanya.vue: date change discards pending batches and stops queued work
+  ---
+  duration_ms: 4.7131
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: hide change discards pending batches and stops queued work
+ok 145 - dtyulanya.vue: hide change discards pending batches and stops queued work
+  ---
+  duration_ms: 4.9792
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: empty refresh clears prior overseas values and advice
+ok 146 - dtyulanya.vue: empty refresh clears prior overseas values and advice
+  ---
+  duration_ms: 9.1119
+  type: 'test'
+  ...
+# Subtest: continuous ranges retain batch boundaries and separate weight calendar boundaries including DST
+ok 147 - continuous ranges retain batch boundaries and separate weight calendar boundaries including DST
+  ---
+  duration_ms: 8.458
+  type: 'test'
+  ...
+# Subtest: Report.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-11-30 07:00:00
+ok 148 - Report.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-11-30 07:00:00
+  ---
+  duration_ms: 6.9579
+  type: 'test'
+  ...
+# Subtest: Report.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-12-01 06:59:59
+ok 149 - Report.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-12-01 06:59:59
+  ---
+  duration_ms: 6.3405
+  type: 'test'
+  ...
+# Subtest: Report.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-11-30 07:00:00
+ok 150 - Report.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-11-30 07:00:00
+  ---
+  duration_ms: 8.4534
+  type: 'test'
+  ...
+# Subtest: Report.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-12-01 06:59:59
+ok 151 - Report.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-12-01 06:59:59
+  ---
+  duration_ms: 7.2379
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-11-30 07:00:00
+ok 152 - dtyulanya.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-11-30 07:00:00
+  ---
+  duration_ms: 8.6849
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-12-01 06:59:59
+ok 153 - dtyulanya.vue: returned 1D batch shows both supplied readings at Asia/Shanghai 2026-12-01 06:59:59
+  ---
+  duration_ms: 6.2566
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-11-30 07:00:00
+ok 154 - dtyulanya.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-11-30 07:00:00
+  ---
+  duration_ms: 5.7332
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-12-01 06:59:59
+ok 155 - dtyulanya.vue: returned 1D batch shows both supplied readings at America/Los_Angeles 2026-12-01 06:59:59
+  ---
+  duration_ms: 4.7503
+  type: 'test'
+  ...
+# 血压报告明细传参 {
+#   userId: 'one',
+#   profDate: '2026-11-28 00:00:00',
+#   filterVarList: 'JLvFLGvJL01v2D',
+#   retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+# }
+# 报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 08:30:00,125,75,70' } }
+# 血压报告明细传参 {
+#   userId: 'one',
+#   profDate: '2026-11-28 00:00:00',
+#   filterVarList: 'JLvFLGvJL01v2D',
+#   retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+# }
+# 报告血压血压明细 { code: 200, data: { retVarList: '2026-11-26 08:30:00,125,75,70' } }
+# Subtest: 24-hour report keeps API calendar clocks in every phone timezone: Asia/Shanghai with WebView Asia/Shanghai
+ok 156 - 24-hour report keeps API calendar clocks in every phone timezone: Asia/Shanghai with WebView Asia/Shanghai
+  ---
+  duration_ms: 44.7161
+  type: 'test'
+  ...
+# 血压报告明细传参 {
+#   userId: 'one',
+#   profDate: '2026-11-28 00:00:00',
+#   filterVarList: 'JLvFLGvJL01v2D',
+#   retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+# }
+# 报告血压血压明细 { code: 200, data: { retVarList: '2026-11-26 08:30:00,125,75,70' } }
+# Subtest: 24-hour report keeps API calendar clocks in every phone timezone: America/Los_Angeles with WebView America/Los_Angeles
+ok 157 - 24-hour report keeps API calendar clocks in every phone timezone: America/Los_Angeles with WebView America/Los_Angeles
+  ---
+  duration_ms: 11.0446
+  type: 'test'
+  ...
+# 血压报告明细传参 {
+#   userId: 'one',
+#   profDate: '2026-11-28 00:00:00',
+#   filterVarList: 'JLvFLGvJL01v2D',
+#   retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+# }
+# 报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 08:30:00,125,75,70' } }
+# Subtest: 24-hour report keeps API calendar clocks in every phone timezone: America/Los_Angeles with WebView Asia/Shanghai
+ok 158 - 24-hour report keeps API calendar clocks in every phone timezone: America/Los_Angeles with WebView Asia/Shanghai
+  ---
+  duration_ms: 11.4755
+  type: 'test'
+  ...
+# 血压报告明细传参 {
+#   userId: 'one',
+#   profDate: '2026-11-29 00:00:00',
+#   filterVarList: 'JLvFLGvJL01v2D',
+#   retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+# }
+# 报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 08:30:00,125,75,70' } }
+# Subtest: 24-hour report keeps API calendar clocks in every phone timezone: Asia/Shanghai with WebView America/Los_Angeles
+ok 159 - 24-hour report keeps API calendar clocks in every phone timezone: Asia/Shanghai with WebView America/Los_Angeles
+  ---
+  duration_ms: 12.2498
+  type: 'test'
+  ...
+# 血压报告明细传参 {
+#   userId: 'one',
+#   profDate: '2026-11-28 00:00:00',
+#   filterVarList: 'JLvFLGvJL01v2D',
+#   retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+# }
+# 报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 08:00:00,120,80,70' } }
+# Subtest: 24-hour report keeps API calendar clocks in every phone timezone: Asia/Kathmandu with WebView Asia/Shanghai
+ok 160 - 24-hour report keeps API calendar clocks in every phone timezone: Asia/Kathmandu with WebView Asia/Shanghai
+  ---
+  duration_ms: 17.55
+  type: 'test'
+  ...
+# Subtest: 24-hour raw-clock window excludes points just beyond its boundaries, including DST dates
+ok 161 - 24-hour raw-clock window excludes points just beyond its boundaries, including DST dates
+  ---
+  duration_ms: 10.6392
+  type: 'test'
+  ...
+# 血压报告明细传参 {
+#   userId: 'one',
+#   profDate: '2026-11-28 00:00:00',
+#   filterVarList: 'JLvFLGvJL01v2D',
+#   retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+# }
+# 报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 00:00:00,130,85,75' } }
+# 血压报告明细传参 {
+#   userId: 'one',
+#   profDate: '2026-11-28 00:00:00',
+#   filterVarList: 'JLvFLGvJL01v2D',
+#   retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+# }
+# 报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 00:00:00,190,125,80' } }
+# 血压报告明细传参 {
+#   userId: 'one',
+#   profDate: '2026-11-28 00:00:00',
+#   filterVarList: 'JLvFLGvJL01v2D',
+#   retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+# }
+# 报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 08:00:00,180,120,70' } }
+# Subtest: late detail and summary responses cannot replace a report after changing zones
+ok 162 - late detail and summary responses cannot replace a report after changing zones
+  ---
+  duration_ms: 21.9078
+  type: 'test'
+  ...
+# 血压报告明细传参 {
+#   userId: 'one',
+#   profDate: '2026-11-28 00:00:00',
+#   filterVarList: 'JLvFLGvJL01v2D',
+#   retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+# }
+# 报告血压血压明细 { code: 200, data: { retVarList: '2026-11-27 08:00:00,180,120,70' } }
+# 血压报告明细传参 {
+#   userId: 'one',
+#   profDate: '2026-11-28 00:00:00',
+#   filterVarList: 'JLvFLGvJL01v2D',
+#   retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+# }
+# 报告血压血压明细 { code: 200, data: { retVarList: '' } }
+# Subtest: a pending old-zone detail response and another account response are ignored
+ok 163 - a pending old-zone detail response and another account response are ignored
+  ---
+  duration_ms: 20.5916
+  type: 'test'
+  ...
+# Subtest: overseas empty batches do not fetch a mismatched summary or another fallback
+ok 164 - overseas empty batches do not fetch a mismatched summary or another fallback
+  ---
+  duration_ms: 9.2146
+  type: 'test'
+  ...
+# Subtest: 24-hour batch uses native local 07:00 with stale WebView: 2026-11-27T06:59:59-08:00
+ok 165 - 24-hour batch uses native local 07:00 with stale WebView: 2026-11-27T06:59:59-08:00
+  ---
+  duration_ms: 5.5711
+  type: 'test'
+  ...
+# Subtest: 24-hour batch uses native local 07:00 with stale WebView: 2026-11-27T07:00:00-08:00
+ok 166 - 24-hour batch uses native local 07:00 with stale WebView: 2026-11-27T07:00:00-08:00
+  ---
+  duration_ms: 8.1209
+  type: 'test'
+  ...
+# Subtest: 24-hour batch uses native local 07:00 with stale WebView: 2026-11-27T19:00:00-08:00
+ok 167 - 24-hour batch uses native local 07:00 with stale WebView: 2026-11-27T19:00:00-08:00
+  ---
+  duration_ms: 7.5953
+  type: 'test'
+  ...
+# Subtest: 24-hour batch uses native local 07:00 with stale WebView: 2026-11-28T06:59:59+05:45
+ok 168 - 24-hour batch uses native local 07:00 with stale WebView: 2026-11-28T06:59:59+05:45
+  ---
+  duration_ms: 3.2262
+  type: 'test'
+  ...
+# Subtest: 24-hour batch uses native local 07:00 with stale WebView: 2026-11-28T07:00:00+05:45
+ok 169 - 24-hour batch uses native local 07:00 with stale WebView: 2026-11-28T07:00:00+05:45
+  ---
+  duration_ms: 7.1883
+  type: 'test'
+  ...
+# Subtest: home card dates recalculate both ways offline without altering values or upload time keys
+ok 170 - home card dates recalculate both ways offline without altering values or upload time keys
+  ---
+  duration_ms: 15.5951
+  type: 'test'
+  ...
+# Subtest: a changed value or different account never borrows an unrelated cached card timestamp
+ok 171 - a changed value or different account never borrows an unrelated cached card timestamp
+  ---
+  duration_ms: 3.2897
+  type: 'test'
+  ...
+# Subtest: server heart and oxygen values retain their own times instead of an unrelated device upload timestamp
+ok 172 - server heart and oxygen values retain their own times instead of an unrelated device upload timestamp
+  ---
+  duration_ms: 20.1813
+  type: 'test'
+  ...
+# Subtest: summary panel re-renders existing API and local dates in the current zone without changing values
+ok 173 - summary panel re-renders existing API and local dates in the current zone without changing values
+  ---
+  duration_ms: 4.4772
+  type: 'test'
+  ...
+# Subtest: 1d: supplied Beijing time converts to Los Angeles, including DST and native fallback (Intl=true)
+ok 174 - 1d: supplied Beijing time converts to Los Angeles, including DST and native fallback (Intl=true)
+  ---
+  duration_ms: 35.2502
+  type: 'test'
+  ...
+# Subtest: 1d: supplied Beijing time converts to Los Angeles, including DST and native fallback (Intl=false)
+ok 175 - 1d: supplied Beijing time converts to Los Angeles, including DST and native fallback (Intl=false)
+  ---
+  duration_ms: 12.5133
+  type: 'test'
+  ...
+# Subtest: 7d: supplied Beijing time converts to Los Angeles, including DST and native fallback (Intl=true)
+ok 176 - 7d: supplied Beijing time converts to Los Angeles, including DST and native fallback (Intl=true)
+  ---
+  duration_ms: 12.9213
+  type: 'test'
+  ...
+# Subtest: 7d: supplied Beijing time converts to Los Angeles, including DST and native fallback (Intl=false)
+ok 177 - 7d: supplied Beijing time converts to Los Angeles, including DST and native fallback (Intl=false)
+  ---
+  duration_ms: 18.5201
+  type: 'test'
+  ...
+# Subtest: 24-hour screenshot: exclude 30th afternoon and classify 29th 22:33 as night in Asia/Shanghai
+ok 178 - 24-hour screenshot: exclude 30th afternoon and classify 29th 22:33 as night in Asia/Shanghai
+  ---
+  duration_ms: 25.6719
+  type: 'test'
+  ...
+# Subtest: 24-hour screenshot: exclude 30th afternoon and classify 29th 22:33 as night in America/Los_Angeles
+ok 179 - 24-hour screenshot: exclude 30th afternoon and classify 29th 22:33 as night in America/Los_Angeles
+  ---
+  duration_ms: 11.256
+  type: 'test'
+  ...
+# Subtest: 24-hour screenshot: exclude 30th afternoon and classify 29th 22:33 as night in Asia/Kathmandu
+ok 180 - 24-hour screenshot: exclude 30th afternoon and classify 29th 22:33 as night in Asia/Kathmandu
+  ---
+  duration_ms: 10.586
+  type: 'test'
+  ...
+# Subtest: 1d uses API clocks at the 06:00 and 21:30 classification boundaries
+ok 181 - 1d uses API clocks at the 06:00 and 21:30 classification boundaries
+  ---
+  duration_ms: 4.3888
+  type: 'test'
+  ...
+# Subtest: 7d uses API clocks at the 06:00 and 21:30 classification boundaries
+ok 182 - 7d uses API clocks at the 06:00 and 21:30 classification boundaries
+  ---
+  duration_ms: 10.2853
+  type: 'test'
+  ...
+# Subtest: report batch lookup keeps both 06:00 boundaries covered by the one matching batch
+ok 183 - report batch lookup keeps both 06:00 boundaries covered by the one matching batch
+  ---
+  duration_ms: 5.0369
+  type: 'test'
+  ...
+# Subtest: report clocks normalize calendar fields without phone conversion and reject invalid times
+ok 184 - report clocks normalize calendar fields without phone conversion and reject invalid times
+  ---
+  duration_ms: 5.9337
+  type: 'test'
+  ...
+# Subtest: 1d: detail dates, groups and seconds follow the current phone timezone
+ok 185 - 1d: detail dates, groups and seconds follow the current phone timezone
+  ---
+  duration_ms: 5.9939
+  type: 'test'
+  ...
+# Subtest: 7d: detail dates, groups and seconds follow the current phone timezone
+ok 186 - 7d: detail dates, groups and seconds follow the current phone timezone
+  ---
+  duration_ms: 5.7768
+  type: 'test'
+  ...
+# Subtest: 7-day ratios refresh across Los Angeles, Shanghai and back (Intl=true)
+ok 187 - 7-day ratios refresh across Los Angeles, Shanghai and back (Intl=true)
+  ---
+  duration_ms: 18.6529
+  type: 'test'
+  ...
+# Subtest: 7-day ratios refresh across Los Angeles, Shanghai and back (Intl=false)
+ok 188 - 7-day ratios refresh across Los Angeles, Shanghai and back (Intl=false)
+  ---
+  duration_ms: 21.4096
+  type: 'test'
+  ...
+# Subtest: 7-day ratios calculate on a fresh China page and clear when its details become empty
+ok 189 - 7-day ratios calculate on a fresh China page and clear when its details become empty
+  ---
+  duration_ms: 7.3464
+  type: 'test'
+  ...
+# Subtest: 1d uses returned calendar clocks for details and averages (Intl=true)
+ok 190 - 1d uses returned calendar clocks for details and averages (Intl=true)
+  ---
+  duration_ms: 13.5309
+  type: 'test'
+  ...
+# Subtest: 1d uses returned calendar clocks for details and averages (Intl=false)
+ok 191 - 1d uses returned calendar clocks for details and averages (Intl=false)
+  ---
+  duration_ms: 10.4777
+  type: 'test'
+  ...
+# Subtest: 1d overlapping batches deduplicate identical readings but retain different values/seconds
+ok 192 - 1d overlapping batches deduplicate identical readings but retain different values/seconds
+  ---
+  duration_ms: 16.416
+  type: 'test'
+  ...
+# Subtest: 1d uses absolute instants for ISO and Unix times and does not convert twice
+ok 193 - 1d uses absolute instants for ISO and Unix times and does not convert twice
+  ---
+  duration_ms: 9.3279
+  type: 'test'
+  ...
+# Subtest: 1d preserves API clocks across DST without inventing a phone-local time
+ok 194 - 1d preserves API clocks across DST without inventing a phone-local time
+  ---
+  duration_ms: 8.9333
+  type: 'test'
+  ...
+# Subtest: 1d excludes records one second outside each full local boundary
+ok 195 - 1d excludes records one second outside each full local boundary
+  ---
+  duration_ms: 6.3163
+  type: 'test'
+  ...
+# Subtest: 1d does not publish a failed batch as a complete report: network
+ok 196 - 1d does not publish a failed batch as a complete report: network
+  ---
+  duration_ms: 15.5673
+  type: 'test'
+  ...
+# Subtest: 1d does not publish a failed batch as a complete report: server
+ok 197 - 1d does not publish a failed batch as a complete report: server
+  ---
+  duration_ms: 6.2041
+  type: 'test'
+  ...
+# Subtest: 1d discards all pending batches after account changes
+ok 198 - 1d discards all pending batches after account changes
+  ---
+  duration_ms: 7.1565
+  type: 'test'
+  ...
+# Subtest: 1d discards all pending batches after environment changes
+ok 199 - 1d discards all pending batches after environment changes
+  ---
+  duration_ms: 4.396
+  type: 'test'
+  ...
+# Subtest: 1d discards all pending batches after timezone changes
+ok 200 - 1d discards all pending batches after timezone changes
+  ---
+  duration_ms: 6.3571
+  type: 'test'
+  ...
+# Subtest: 1d discards all pending batches after hide changes
+ok 201 - 1d discards all pending batches after hide changes
+  ---
+  duration_ms: 9.5388
+  type: 'test'
+  ...
+# Subtest: 7d uses returned calendar clocks for details and averages (Intl=true)
+ok 202 - 7d uses returned calendar clocks for details and averages (Intl=true)
+  ---
+  duration_ms: 10.2294
+  type: 'test'
+  ...
+# Subtest: 7d uses returned calendar clocks for details and averages (Intl=false)
+ok 203 - 7d uses returned calendar clocks for details and averages (Intl=false)
+  ---
+  duration_ms: 10.9399
+  type: 'test'
+  ...
+# Subtest: 7d overlapping batches deduplicate identical readings but retain different values/seconds
+ok 204 - 7d overlapping batches deduplicate identical readings but retain different values/seconds
+  ---
+  duration_ms: 10.2699
+  type: 'test'
+  ...
+# Subtest: 7d uses absolute instants for ISO and Unix times and does not convert twice
+ok 205 - 7d uses absolute instants for ISO and Unix times and does not convert twice
+  ---
+  duration_ms: 4.2471
+  type: 'test'
+  ...
+# Subtest: 7d preserves API clocks across DST without inventing a phone-local time
+ok 206 - 7d preserves API clocks across DST without inventing a phone-local time
+  ---
+  duration_ms: 8.6697
+  type: 'test'
+  ...
+# Subtest: 7d excludes records one second outside each full local boundary
+ok 207 - 7d excludes records one second outside each full local boundary
+  ---
+  duration_ms: 5.1319
+  type: 'test'
+  ...
+# Subtest: 7d does not publish a failed batch as a complete report: network
+ok 208 - 7d does not publish a failed batch as a complete report: network
+  ---
+  duration_ms: 8.1793
+  type: 'test'
+  ...
+# Subtest: 7d does not publish a failed batch as a complete report: server
+ok 209 - 7d does not publish a failed batch as a complete report: server
+  ---
+  duration_ms: 6.57
+  type: 'test'
+  ...
+# Subtest: 7d discards all pending batches after account changes
+ok 210 - 7d discards all pending batches after account changes
+  ---
+  duration_ms: 4.7038
+  type: 'test'
+  ...
+# Subtest: 7d discards all pending batches after environment changes
+ok 211 - 7d discards all pending batches after environment changes
+  ---
+  duration_ms: 5.7857
+  type: 'test'
+  ...
+# Subtest: 7d discards all pending batches after timezone changes
+ok 212 - 7d discards all pending batches after timezone changes
+  ---
+  duration_ms: 4.3142
+  type: 'test'
+  ...
+# Subtest: 7d discards all pending batches after hide changes
+ok 213 - 7d discards all pending batches after hide changes
+  ---
+  duration_ms: 3.3861
+  type: 'test'
+  ...
+# Subtest: Beijing batch lookup covers the shared 06:00 endpoint and the following minute
+ok 214 - Beijing batch lookup covers the shared 06:00 endpoint and the following minute
+  ---
+  duration_ms: 3.4655
+  type: 'test'
+  ...
+# Subtest: report batch accepts numeric/string success code 200
+ok 215 - report batch accepts numeric/string success code 200
+  ---
+  duration_ms: 4.5341
+  type: 'test'
+  ...
+# Subtest: report batch accepts numeric/string success code "200"
+ok 216 - report batch accepts numeric/string success code "200"
+  ---
+  duration_ms: 5.9523
+  type: 'test'
+  ...
+# Subtest: an explicitly empty week does not query another date: 暂无数据
+ok 217 - an explicitly empty week does not query another date: 暂无数据
+  ---
+  duration_ms: 4.4888
+  type: 'test'
+  ...
+# Subtest: an explicitly empty week does not query another date: 未查询到相关数据
+ok 218 - an explicitly empty week does not query another date: 未查询到相关数据
+  ---
+  duration_ms: 3.7794
+  type: 'test'
+  ...
+# Subtest: an explicitly empty week does not query another date: No data found
+ok 219 - an explicitly empty week does not query another date: No data found
+  ---
+  duration_ms: 3.9173
+  type: 'test'
+  ...
+# Subtest: an explicitly empty week does not query another date: 数据不存在
+ok 220 - an explicitly empty week does not query another date: 数据不存在
+  ---
+  duration_ms: 4.1371
+  type: 'test'
+  ...
+# Subtest: authentication failure 401 is not treated as an empty batch
+ok 221 - authentication failure 401 is not treated as an empty batch
+  ---
+  duration_ms: 4.5001
+  type: 'test'
+  ...
+# Subtest: authentication failure 403 is not treated as an empty batch
+ok 222 - authentication failure 403 is not treated as an empty batch
+  ---
+  duration_ms: 5.0229
+  type: 'test'
+  ...
+# Subtest: a strict batch failure preserves the date, business code and backend message in diagnostics
+ok 223 - a strict batch failure preserves the date, business code and backend message in diagnostics
+  ---
+  duration_ms: 3.0297
+  type: 'test'
+  ...
+# Subtest: an incomplete 7-day report cannot be shared or printed
+ok 224 - an incomplete 7-day report cannot be shared or printed
+  ---
+  duration_ms: 5.4134
+  type: 'test'
+  ...
+# Subtest: 7-day raw-clock window does not request an unnecessary December 1 batch
+ok 225 - 7-day raw-clock window does not request an unnecessary December 1 batch
+  ---
+  duration_ms: 5.814
+  type: 'test'
+  ...
+# Subtest: 24-hour report accepts explicit string 500 no-data without querying another batch
+ok 226 - 24-hour report accepts explicit string 500 no-data without querying another batch
+  ---
+  duration_ms: 4.1371
+  type: 'test'
+  ...
+# Subtest: a complete weekly report uses the local ready batch in a fractional-hour timezone
+ok 227 - a complete weekly report uses the local ready batch in a fractional-hour timezone
+  ---
+  duration_ms: 4.7456
+  type: 'test'
+  ...
+# Subtest: legacy multi-batch helper retains its explicit coverage contract: all generated
+ok 228 - legacy multi-batch helper retains its explicit coverage contract: all generated
+  ---
+  duration_ms: 9.4123
+  type: 'test'
+  ...
+# Subtest: legacy multi-batch helper retains its explicit coverage contract: missing dates from the device log
+ok 229 - legacy multi-batch helper retains its explicit coverage contract: missing dates from the device log
+  ---
+  duration_ms: 9.0185
+  type: 'test'
+  ...
+# Subtest: legacy multi-batch helper retains its explicit coverage contract: missing left-edge batch
+ok 230 - legacy multi-batch helper retains its explicit coverage contract: missing left-edge batch
+  ---
+  duration_ms: 9.8068
+  type: 'test'
+  ...
+# Subtest: legacy multi-batch helper retains its explicit coverage contract: both latest missing
+ok 231 - legacy multi-batch helper retains its explicit coverage contract: both latest missing
+  ---
+  duration_ms: 6.1593
+  type: 'test'
+  ...
+# Subtest: legacy multi-batch helper retains its explicit coverage contract: only the earliest generated
+ok 232 - legacy multi-batch helper retains its explicit coverage contract: only the earliest generated
+  ---
+  duration_ms: 7.1746
+  type: 'test'
+  ...
+# Subtest: legacy multi-batch helper retains its explicit coverage contract: no generated batch
+ok 233 - legacy multi-batch helper retains its explicit coverage contract: no generated batch
+  ---
+  duration_ms: 5.6841
+  type: 'test'
+  ...
+# Subtest: generated but empty weekly batches finish without guessing coverage from measurement timestamps
+ok 234 - generated but empty weekly batches finish without guessing coverage from measurement timestamps
+  ---
+  duration_ms: 5.028
+  type: 'test'
+  ...
+# Subtest: an explicitly empty weekly result matches iOS for strict callers too
+ok 235 - an explicitly empty weekly result matches iOS for strict callers too
+  ---
+  duration_ms: 3.1333
+  type: 'test'
+  ...
+# Subtest: a malformed weekly success still rejects for strict callers
+ok 236 - a malformed weekly success still rejects for strict callers
+  ---
+  duration_ms: 3.0792
+  type: 'test'
+  ...
+# Subtest: a successful response without generated report data does not prove weekly coverage
+ok 237 - a successful response without generated report data does not prove weekly coverage
+  ---
+  duration_ms: 6.52
+  type: 'test'
+  ...
+# Subtest: refreshing an explicitly empty weekly candidate picks up new rows without caching no-data
+ok 238 - refreshing an explicitly empty weekly candidate picks up new rows without caching no-data
+  ---
+  duration_ms: 8.4637
+  type: 'test'
+  ...
+# Subtest: repeated refresh shares pending batches and logs each actual network response once
+not ok 239 - repeated refresh shares pending batches and logs each actual network response once
+  ---
+  duration_ms: 9.4431
+  type: 'test'
+  location: 'D:\\workdemo\\jianbo3\\jakoblifeandroidn\\tests\\monitor-report-ios.test.cjs:449:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\monitor-report-ios.test.cjs:454:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: completed results are not cached so a fresh load sees newly uploaded measurements
+ok 240 - completed results are not cached so a fresh load sees newly uploaded measurements
+  ---
+  duration_ms: 10.2017
+  type: 'test'
+  ...
+# Subtest: missing-batch fallback stops when its page has left the current request context
+ok 241 - missing-batch fallback stops when its page has left the current request context
+  ---
+  duration_ms: 4.673
+  type: 'test'
+  ...
+# Subtest: pending request sharing is isolated by account
+ok 242 - pending request sharing is isolated by account
+  ---
+  duration_ms: 3.3811
+  type: 'test'
+  ...
+# Subtest: pending request sharing is isolated by token
+ok 243 - pending request sharing is isolated by token
+  ---
+  duration_ms: 2.9177
+  type: 'test'
+  ...
+# Subtest: pending request sharing is isolated by environment
+ok 244 - pending request sharing is isolated by environment
+  ---
+  duration_ms: 2.62
+  type: 'test'
+  ...
+# Subtest: pending request sharing is isolated by timezone
+ok 245 - pending request sharing is isolated by timezone
+  ---
+  duration_ms: 2.1874
+  type: 'test'
+  ...
+# Subtest: pending request sharing is isolated by filter
+ok 246 - pending request sharing is isolated by filter
+  ---
+  duration_ms: 2.1061
+  type: 'test'
+  ...
+# Subtest: date-only and midnight batch values normalize to one request
+ok 247 - date-only and midnight batch values normalize to one request
+  ---
+  duration_ms: 2.8659
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+ok 248 - hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 52.1115
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+ok 249 - day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 17.5742
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+ok 250 - Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 11.8366
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+ok 251 - Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 17.5889
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+ok 252 - dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 13.3062
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+ok 253 - hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 6.552
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+ok 254 - day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 9.7974
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+ok 255 - Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 4.4405
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+ok 256 - Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 11.336
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+ok 257 - dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 10.6932
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+ok 258 - hour_monitoring_report_24.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 5.9969
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+ok 259 - day_monitoring_report_7.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 6.8685
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+ok 260 - Smooth_BP_Data.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 7.9539
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+ok 261 - Report.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 4.8952
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+ok 262 - dtyulanya.vue: outgoing profDate uses Asia/Shanghai 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 8.4329
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+ok 263 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 7.0122
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+ok 264 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 16.5507
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+ok 265 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 16.6384
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+ok 266 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 13.8064
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+ok 267 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 06:59:59 despite stale WebView
+  ---
+  duration_ms: 6.1416
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+ok 268 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 8.1394
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+ok 269 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 5.5595
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+ok 270 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 6.3602
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+ok 271 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 8.2724
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+ok 272 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:00 despite stale WebView
+  ---
+  duration_ms: 10.5986
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+ok 273 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 10.259
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+ok 274 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 7.9196
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+ok 275 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 7.232
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+ok 276 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 12.5767
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+ok 277 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-12-01 07:00:01 despite stale WebView
+  ---
+  duration_ms: 9.6771
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+ok 278 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+  ---
+  duration_ms: 9.7856
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+ok 279 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+  ---
+  duration_ms: 5.6497
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+ok 280 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+  ---
+  duration_ms: 3.3558
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+ok 281 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+  ---
+  duration_ms: 5.8195
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+ok 282 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 06:59:59 despite stale WebView
+  ---
+  duration_ms: 6.4278
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+ok 283 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+  ---
+  duration_ms: 5.4542
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+ok 284 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+  ---
+  duration_ms: 7.0866
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+ok 285 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+  ---
+  duration_ms: 3.8839
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+ok 286 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+  ---
+  duration_ms: 4.9697
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+ok 287 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:00 despite stale WebView
+  ---
+  duration_ms: 4.8229
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+ok 288 - hour_monitoring_report_24.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+  ---
+  duration_ms: 3.5696
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+ok 289 - day_monitoring_report_7.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+  ---
+  duration_ms: 4.5092
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+ok 290 - Smooth_BP_Data.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+  ---
+  duration_ms: 4.0259
+  type: 'test'
+  ...
+# Subtest: Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+ok 291 - Report.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+  ---
+  duration_ms: 5.476
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+ok 292 - dtyulanya.vue: outgoing profDate uses America/Los_Angeles 2026-11-30 07:00:01 despite stale WebView
+  ---
+  duration_ms: 4.9825
+  type: 'test'
+  ...
+# Subtest: hour_monitoring_report_24.vue: timezone event updates the outgoing batch without restarting the app
+ok 293 - hour_monitoring_report_24.vue: timezone event updates the outgoing batch without restarting the app
+  ---
+  duration_ms: 3.6332
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: timezone event updates the outgoing batch without restarting the app
+ok 294 - day_monitoring_report_7.vue: timezone event updates the outgoing batch without restarting the app
+  ---
+  duration_ms: 3.5395
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: timezone event updates the outgoing batch without restarting the app
+ok 295 - Smooth_BP_Data.vue: timezone event updates the outgoing batch without restarting the app
+  ---
+  duration_ms: 2.9354
+  type: 'test'
+  ...
+# Subtest: Report.vue: timezone event updates the outgoing batch without restarting the app
+ok 296 - Report.vue: timezone event updates the outgoing batch without restarting the app
+  ---
+  duration_ms: 4.8852
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: timezone event updates the outgoing batch without restarting the app
+ok 297 - dtyulanya.vue: timezone event updates the outgoing batch without restarting the app
+  ---
+  duration_ms: 5.7625
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: native report clock in Asia/Shanghai, WebView Asia/Shanghai
+ok 298 - Smooth_BP_Data.vue: native report clock in Asia/Shanghai, WebView Asia/Shanghai
+  ---
+  duration_ms: 3.3947
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: native report clock in Asia/Shanghai, WebView Asia/Shanghai
+ok 299 - day_monitoring_report_7.vue: native report clock in Asia/Shanghai, WebView Asia/Shanghai
+  ---
+  duration_ms: 3.818
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: native report clock in America/Los_Angeles, WebView America/Los_Angeles
+ok 300 - Smooth_BP_Data.vue: native report clock in America/Los_Angeles, WebView America/Los_Angeles
+  ---
+  duration_ms: 6.063
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: native report clock in America/Los_Angeles, WebView America/Los_Angeles
+ok 301 - day_monitoring_report_7.vue: native report clock in America/Los_Angeles, WebView America/Los_Angeles
+  ---
+  duration_ms: 6.1313
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: native report clock in America/Los_Angeles, WebView Asia/Shanghai
+ok 302 - Smooth_BP_Data.vue: native report clock in America/Los_Angeles, WebView Asia/Shanghai
+  ---
+  duration_ms: 3.9728
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: native report clock in America/Los_Angeles, WebView Asia/Shanghai
+ok 303 - day_monitoring_report_7.vue: native report clock in America/Los_Angeles, WebView Asia/Shanghai
+  ---
+  duration_ms: 5.0312
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: native report clock in Asia/Shanghai, WebView America/Los_Angeles
+ok 304 - Smooth_BP_Data.vue: native report clock in Asia/Shanghai, WebView America/Los_Angeles
+  ---
+  duration_ms: 5.7097
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: native report clock in Asia/Shanghai, WebView America/Los_Angeles
+ok 305 - day_monitoring_report_7.vue: native report clock in Asia/Shanghai, WebView America/Los_Angeles
+  ---
+  duration_ms: 3.9538
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: native report clock in Asia/Kathmandu, WebView Asia/Shanghai
+ok 306 - Smooth_BP_Data.vue: native report clock in Asia/Kathmandu, WebView Asia/Shanghai
+  ---
+  duration_ms: 4.0883
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: native report clock in Asia/Kathmandu, WebView Asia/Shanghai
+ok 307 - day_monitoring_report_7.vue: native report clock in Asia/Kathmandu, WebView Asia/Shanghai
+  ---
+  duration_ms: 5.7417
+  type: 'test'
+  ...
+# Subtest: smooth report freezes dates across midnight and refreshes on a timezone event
+ok 308 - smooth report freezes dates across midnight and refreshes on a timezone event
+  ---
+  duration_ms: 8.8543
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: old detail/failed requests cannot replace refreshed data
+ok 309 - Smooth_BP_Data.vue: old detail/failed requests cannot replace refreshed data
+  ---
+  duration_ms: 6.578
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: old detail/failed requests cannot replace refreshed data
+ok 310 - day_monitoring_report_7.vue: old detail/failed requests cannot replace refreshed data
+  ---
+  duration_ms: 10
+  type: 'test'
+  ...
+# Subtest: 7-day trend keeps API dates and query clocks after a timezone switch and ignores old responses
+ok 311 - 7-day trend keeps API dates and query clocks after a timezone switch and ignores old responses
+  ---
+  duration_ms: 10.0621
+  type: 'test'
+  ...
+# Subtest: Report.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work
+ok 312 - Report.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work
+  ---
+  duration_ms: 13.0493
+  type: 'test'
+  ...
+# Subtest: Report.vue: report weight queries preserve API clocks in every phone zone
+ok 313 - Report.vue: report weight queries preserve API clocks in every phone zone
+  ---
+  duration_ms: 16.9549
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work
+ok 314 - dtyulanya.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work
+  ---
+  duration_ms: 4.0887
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: report weight queries preserve API clocks in every phone zone
+ok 315 - dtyulanya.vue: report weight queries preserve API clocks in every phone zone
+  ---
+  duration_ms: 12.4498
+  type: 'test'
+  ...
+# Subtest: Smooth_BP_Data.vue: account change or leaving a page rejects pending report data
+ok 316 - Smooth_BP_Data.vue: account change or leaving a page rejects pending report data
+  ---
+  duration_ms: 4.247
+  type: 'test'
+  ...
+# Subtest: day_monitoring_report_7.vue: account change or leaving a page rejects pending report data
+ok 317 - day_monitoring_report_7.vue: account change or leaving a page rejects pending report data
+  ---
+  duration_ms: 8.4009
+  type: 'test'
+  ...
+# Subtest: Report.vue: account change or leaving a page rejects pending report data
+ok 318 - Report.vue: account change or leaving a page rejects pending report data
+  ---
+  duration_ms: 4.9196
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: account change or leaving a page rejects pending report data
+ok 319 - dtyulanya.vue: account change or leaving a page rejects pending report data
+  ---
+  duration_ms: 4.3055
+  type: 'test'
+  ...
+# Subtest: report date follows native timezone changes with a WebView cached in Asia/Shanghai
+ok 320 - report date follows native timezone changes with a WebView cached in Asia/Shanghai
+  ---
+  duration_ms: 2.9698
+  type: 'test'
+  ...
+# Subtest: report date follows native timezone changes with a WebView cached in America/Los_Angeles
+ok 321 - report date follows native timezone changes with a WebView cached in America/Los_Angeles
+  ---
+  duration_ms: 2.2927
+  type: 'test'
+  ...
+# Subtest: report date refreshes after a timezone event was missed in the background and cleans up listeners
+ok 322 - report date refreshes after a timezone event was missed in the background and cleans up listeners
+  ---
+  duration_ms: 2.1353
+  type: 'test'
+  ...
+# Subtest: report date refresh preserves a manually selected calendar day and the other form fields
+ok 323 - report date refresh preserves a manually selected calendar day and the other form fields
+  ---
+  duration_ms: 2.2199
+  type: 'test'
+  ...
+# Subtest: the default report date advances on returning after local midnight while keeping the 07:00 batch rule
+ok 324 - the default report date advances on returning after local midnight while keeping the 07:00 batch rule
+  ---
+  duration_ms: 1.9953
+  type: 'test'
+  ...
+# Subtest: confirming before the timezone event arrives updates the displayed date and navigation together
+ok 325 - confirming before the timezone event arrives updates the displayed date and navigation together
+  ---
+  duration_ms: 1.8289
+  type: 'test'
+  ...
+# Subtest: the iOS date picker limit follows the native timezone and clamps a formerly valid manual date
+ok 326 - the iOS date picker limit follows the native timezone and clamps a formerly valid manual date
+  ---
+  duration_ms: 1.649
+  type: 'test'
+  ...
+# Subtest: Report.vue: original selected date recomputes its batch after a timezone change
+ok 327 - Report.vue: original selected date recomputes its batch after a timezone change
+  ---
+  duration_ms: 3.3059
+  type: 'test'
+  ...
+# Subtest: Report.vue: the selected day stays displayed across 07:00 while its batch updates exactly once
+ok 328 - Report.vue: the selected day stays displayed across 07:00 while its batch updates exactly once
+  ---
+  duration_ms: 3.8104
+  type: 'test'
+  ...
+# Subtest: Report.vue: legacy batch-only links are not converted for a second time
+ok 329 - Report.vue: legacy batch-only links are not converted for a second time
+  ---
+  duration_ms: 2.8046
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: original selected date recomputes its batch after a timezone change
+ok 330 - dtyulanya.vue: original selected date recomputes its batch after a timezone change
+  ---
+  duration_ms: 4.2654
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: the selected day stays displayed across 07:00 while its batch updates exactly once
+ok 331 - dtyulanya.vue: the selected day stays displayed across 07:00 while its batch updates exactly once
+  ---
+  duration_ms: 3.7009
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: legacy batch-only links are not converted for a second time
+ok 332 - dtyulanya.vue: legacy batch-only links are not converted for a second time
+  ---
+  duration_ms: 2.222
+  type: 'test'
+  ...
+# Subtest: Report.vue: only native local today at/after 07:00 is blue in Asia/Shanghai
+ok 333 - Report.vue: only native local today at/after 07:00 is blue in Asia/Shanghai
+  ---
+  duration_ms: 2.8976
+  type: 'test'
+  ...
+# Subtest: Report.vue: only native local today at/after 07:00 is blue in America/Los_Angeles
+ok 334 - Report.vue: only native local today at/after 07:00 is blue in America/Los_Angeles
+  ---
+  duration_ms: 3.0602
+  type: 'test'
+  ...
+# Subtest: Report.vue: highlight compares API clocks with the phone current date
+ok 335 - Report.vue: highlight compares API clocks with the phone current date
+  ---
+  duration_ms: 2.7168
+  type: 'test'
+  ...
+# Subtest: Report.vue: rebuilding after local midnight removes yesterday blue marks
+ok 336 - Report.vue: rebuilding after local midnight removes yesterday blue marks
+  ---
+  duration_ms: 2.5184
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: only native local today at/after 07:00 is blue in Asia/Shanghai
+ok 337 - dtyulanya.vue: only native local today at/after 07:00 is blue in Asia/Shanghai
+  ---
+  duration_ms: 2.5029
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: only native local today at/after 07:00 is blue in America/Los_Angeles
+ok 338 - dtyulanya.vue: only native local today at/after 07:00 is blue in America/Los_Angeles
+  ---
+  duration_ms: 3.1058
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: highlight compares API clocks with the phone current date
+ok 339 - dtyulanya.vue: highlight compares API clocks with the phone current date
+  ---
+  duration_ms: 2.4956
+  type: 'test'
+  ...
+# Subtest: dtyulanya.vue: rebuilding after local midnight removes yesterday blue marks
+ok 340 - dtyulanya.vue: rebuilding after local midnight removes yesterday blue marks
+  ---
+  duration_ms: 2.4873
+  type: 'test'
+  ...
+1..340
+# tests 340
+# suites 0
+# pass 328
+# fail 12
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 854.1548

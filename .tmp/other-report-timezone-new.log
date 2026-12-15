@@ -1,0 +1,49 @@
+✔ Smooth_BP_Data.vue: server clock retained in Asia/Shanghai, WebView Asia/Shanghai (23.0749ms)
+✔ day_monitoring_report_7.vue: server clock retained in Asia/Shanghai, WebView Asia/Shanghai (5.866ms)
+✔ Smooth_BP_Data.vue: server clock retained in America/Los_Angeles, WebView America/Los_Angeles (2.4492ms)
+✔ day_monitoring_report_7.vue: server clock retained in America/Los_Angeles, WebView America/Los_Angeles (7.6546ms)
+✔ Smooth_BP_Data.vue: server clock retained in America/Los_Angeles, WebView Asia/Shanghai (2.3729ms)
+✔ day_monitoring_report_7.vue: server clock retained in America/Los_Angeles, WebView Asia/Shanghai (3.8361ms)
+✔ Smooth_BP_Data.vue: server clock retained in Asia/Shanghai, WebView America/Los_Angeles (2.0191ms)
+✔ day_monitoring_report_7.vue: server clock retained in Asia/Shanghai, WebView America/Los_Angeles (5.0343ms)
+✔ Smooth_BP_Data.vue: server clock retained in Asia/Kathmandu, WebView Asia/Shanghai (3.7082ms)
+✔ day_monitoring_report_7.vue: server clock retained in Asia/Kathmandu, WebView Asia/Shanghai (4.0114ms)
+✔ smooth report freezes dates across midnight and refreshes on a timezone event (11.1038ms)
+✔ Smooth_BP_Data.vue: old detail/failed requests cannot replace refreshed data (9.5879ms)
+✔ day_monitoring_report_7.vue: old detail/failed requests cannot replace refreshed data (9.6268ms)
+✖ 7-day trend groups absolute timestamps by the native local date and ignores old trend/average responses (4.8074ms)
+✔ Report.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work (10.528ms)
+✔ Report.vue: weight query calendar periods remain identical in China, LA and stale WebViews (13.0743ms)
+✔ dtyulanya.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work (6.8876ms)
+✔ dtyulanya.vue: weight query calendar periods remain identical in China, LA and stale WebViews (18.3769ms)
+✔ Smooth_BP_Data.vue: account change or leaving a page rejects pending report data (9.3285ms)
+✔ day_monitoring_report_7.vue: account change or leaving a page rejects pending report data (6.0587ms)
+✔ Report.vue: account change or leaving a page rejects pending report data (4.2116ms)
+✔ dtyulanya.vue: account change or leaving a page rejects pending report data (7.2447ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 251.4562
+
+✖ failing tests:
+
+test at tests\other-report-timezone.test.cjs:102:1
+✖ 7-day trend groups absolute timestamps by the native local date and ignores old trend/average responses (4.8074ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 123
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\other-report-timezone.test.cjs:109:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 123,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

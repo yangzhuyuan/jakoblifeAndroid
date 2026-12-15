@@ -9,6 +9,8 @@
 </template>
 
 <script>
+	import { getLocalizedArticleId } from '@/pages/api/articleLocale.js'
+	import { formatLocalizedArticleContent } from '@/pages/api/articleContent.js'
 	export default {
 		data() {
 			return {
@@ -40,7 +42,7 @@
 					url: that.$url_APP_IP + that.$url_article,
 					method: 'GET',
 					data: {
-						articleId: id
+						articleId: getLocalizedArticleId(id, that.$url_APP_IP)
 					},
 					header: {
 						'content-type': 'application/json' //自定义请求头信息
@@ -48,7 +50,7 @@
 					success(res) {
 						console.log("根据文章id获取内容详细信息", res)
 						that.title = res.data.data.title
-						that.content = res.data.data.content
+						that.content = formatLocalizedArticleContent(res.data.data.content)
 					}
 				})
 			},

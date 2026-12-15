@@ -26,6 +26,8 @@
 </template>
 
 <script>
+	import { formatMeasurementTime } from '../../api/unitls/measurementTime.js';
+	import { getLocalTimeAllJSON, shiftCalendarDay, getTimezoneSignature } from '@/pages/api/unitls/timezone.js';
 	const Language = uni.getLocale();
 	export default {
 		data() {
@@ -282,9 +284,11 @@
 			this.initChartOptions();
 		},
 		onShow() {
-
+			this.refreshShareTimezone();
 		},
 		onLoad(options) {
+			this._shareTimezone = getTimezoneSignature();
+			uni.$on('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshShareTimezone);
 			this.shareid = options.shareid;
 			// 根据传入的 register 设置初始索引
 			const registerMap = {
@@ -331,7 +335,18 @@
 			}
 			this.loadChartData(initialIndex, options.shareid);
 		},
+		onUnload() {
+			this._shareClosed = true;
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshShareTimezone);
+		},
 		methods: {
+			refreshShareTimezone() {
+				const zone = getTimezoneSignature();
+				if (this._shareClosed || !this._shareTimezone || zone === this._shareTimezone) return;
+				this._shareTimezone = zone;
+				this.share_query_log1(this.types_index, this.shareid);
+				this.share_query_log2(this.types_index, this.shareid);
+			},
 			// 初始化图表配置
 			initChartOptions() {
 				this.optsPPG = JSON.parse(JSON.stringify(this.baseOpts));
@@ -398,11 +413,7 @@
 			},
 
 			getCurrentTimePPG() {
-				const now = new Date();
-				const year = now.getFullYear();
-				const month = String(now.getMonth() + 1).padStart(2, '0');
-				const day = String(now.getDate()).padStart(2, '0');
-				return `${year}-${month}-${day}`;
+				return getLocalTimeAllJSON().YMD;
 			},
 
 			// 计算平均值 (简化版)
@@ -414,6 +425,7 @@
 
 			// 处理当天数据 (share_query_log1)
 			share_query_log1(recordId, shareId) {
+				const zone = getTimezoneSignature();
 				const data = {
 					deviceSn: shareId,
 					dataType: "1",
@@ -446,6 +458,7 @@
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				}).then((res) => {
+					if (this._shareClosed || zone !== getTimezoneSignature()) return;
 					// 清空当前系列数据
 					this.chartDataPPG.series.forEach(s => s.data = []);
 					this.chartDataPPG.categories = [];
@@ -528,11 +541,10 @@
 
 			// 处理两周平均数据 (share_query_log2)
 			share_query_log2(recordId, shareId) {
-				const endTimeStr = this.getCurrentTimePPG() + " 23:59:59";
-				const endDate = new Date(endTimeStr);
-				const startDate = new Date(endDate);
-				startDate.setDate(startDate.getDate() - 13);
-				const startTimeStr = startDate.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00";
+				const zone = getTimezoneSignature();
+				const today = this.getCurrentTimePPG();
+				const endTimeStr = today + " 23:59:59";
+				const startTimeStr = shiftCalendarDay(today, -13) + " 00:00:00";
 				const data = {
 					deviceSn: shareId,
 					dataType: "1",
@@ -565,6 +577,7 @@
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8'
 				}).then((res) => {
+					if (this._shareClosed || zone !== getTimezoneSignature()) return;
 					// console.log("share_query_log2", share_query_log2)
 					// 清空数据
 					this.chartDataPPG2.series.forEach(s => s.data = []);
@@ -621,9 +634,7 @@
 						const recoveryDataByDate = new Map();
 
 						Array.from(timePointsMap.values()).forEach(item => {
-							const date = new Date(item.timestamp * 1000);
-							const dateKey =
-								`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+							const dateKey = formatMeasurementTime(item.timestamp).slice(0, 10);
 
 							// 情绪指标
 							if (item.moodIndex > 0) {

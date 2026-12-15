@@ -1,9 +1,12 @@
 <template>
 	<view class="page">
 		<view class="group-title">
-			<view>{{$t("说明书")}}</view>
-			<view style="margin-top: 20px;" @click="openUrl(shuomingurl)" hover-class="hover">
+			<view style="margin-bottom: 20px;">{{$t("说明书")}}</view>
+			<!-- <view style="margin-top: 20px;" @click="openUrl(shuomingurl)" hover-class="hover">
 				<text class="link-text-1">{{shuomingurl}}</text>
+			</view> -->
+			<view v-for="item in manualLinks" :key="item.url" @click="openUrl(item.url)" hover-class="hover">
+				<text class="link-text-1 manual-link">{{item.title}}</text>
 			</view>
 		</view>
 		<view v-for="(group, idx) in videoGroups" :key="idx" class="group">
@@ -18,10 +21,29 @@
 </template>
 
 <script>
+	import { resolveAppLocale } from '@/pages/api/appLocale.js'
 	export default {
 		data() {
+			const isChinese = resolveAppLocale((this.$i18n && this.$i18n.locale) || uni.getLocale()) === 'zh-CN'
 			return {
 				shuomingurl: "https://jakob-techs.com/download/1279/?tmstv=1763798576",
+				manualLinks: [{
+						title: this.$t('BPW1快速指南'),
+						url: isChinese ? 'https://cdn.shopify.com/s/files/1/0983/0511/4404/files/BPW1_-_App___v2.pdf?v=1794898391' : 'https://cdn.shopify.com/s/files/1/0983/0511/4404/files/BPW1_guick_guide_en.pdf?v=1794392469'
+					},
+					{
+						title: this.$t('BPW1手册'),
+						url: isChinese ? 'https://cdn.shopify.com/s/files/1/0983/0511/4404/files/BPW1_manual_cn.pdf?v=1794980879' : 'https://cdn.shopify.com/s/files/1/0983/0511/4404/files/BPW1_manual_en.pdf?v=1794983044'
+					},
+					{
+						title: this.$t('U19M手册'),
+						url: isChinese ? 'https://cdn.shopify.com/s/files/1/0983/0511/4404/files/U19M_manual_cn.pdf?v=1794906107' : 'https://cdn.shopify.com/s/files/1/0983/0511/4404/files/U19M_manual_en.pdf?v=1792127895'
+					},
+					{
+						title: this.$t('U19M快速指南'),
+						url: isChinese ? 'https://cdn.shopify.com/s/files/1/0983/0511/4404/files/UM19_-_app_v2.pdf?v=1794904195' : 'https://cdn.shopify.com/s/files/1/0983/0511/4404/files/UM19quick_guide_en.pdf?v=1794392521'
+					}
+				],
 				// shuomingurl: "https://jakob-techs.com/documentations/",
 				/* 所有标题 & 链接集中维护，后续只改这里 */
 				videoGroups: [{
@@ -252,6 +274,12 @@
 
 		methods: {
 			openUrl(id) {
+				// #ifdef APP-PLUS
+				if (/\.pdf(?:[?#]|$)/i.test(id)) {
+					plus.runtime.openURL(id);
+					return;
+				}
+				// #endif
 				uni.navigateTo({
 					url: "../../my/vidohelp/Webview2?id=" + id + "&name=" + this.$t('血压手表使用指南')
 				})
@@ -317,5 +345,9 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	.manual-link {
+		white-space: normal;
 	}
 </style>

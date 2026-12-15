@@ -1,9 +1,12 @@
 <template>
 	<view class="page">
-		<view class="group-title">
-			<view>{{$t("说明书")}}</view>
-			<view style="margin-top: 20px;" @click="openUrl(shuomingurl)" hover-class="hover">
+		<view v-if="showManualSection" class="group-title">
+			<view style="margin-bottom: 20px;">{{$t("说明书")}}</view>
+			<!-- <view style="margin-top: 20px;" @click="openUrl(shuomingurl)" hover-class="hover">
 				<text class="link-text-1">{{shuomingurl}}</text>
+			</view> -->
+			<view v-for="item in manualLinks" :key="item.url" @click="openUrl(item.url)" hover-class="hover">
+				<text class="link-text-1 manual-link">{{item.title}}</text>
 			</view>
 		</view>
 		<view v-for="(group, idx) in videoGroups" :key="idx" class="group">
@@ -18,10 +21,21 @@
 </template>
 
 <script>
+	import { isInChinaByIP } from '@/pages/api/isInChinaByIP.js'
 	export default {
 		data() {
 			return {
+				showManualSection: false,
 				shuomingurl: "https://jakob-techs.com/download/1369/?tmstv=1763798608",
+				manualLinks: [{
+						title: this.$t('血压计手册'),
+						url: 'https://cdn.shopify.com/s/files/1/0983/0511/4404/files/B872_manual_small.pdf?v=1792367687'
+					},
+					{
+						title: this.$t('血压计快速指南'),
+						url: 'https://cdn.shopify.com/s/files/1/0983/0511/4404/files/WiFi_BP_Quick_Start_Guide.pdf?v=1792467681'
+					}
+				],
 				// shuomingurl: "https://jakob-techs.com/documentations/",
 				/* 维护这一份数组即可 */
 				videoGroups: [{
@@ -64,7 +78,7 @@
 						title: this.$t('臂式血压计如何和手机APP配对'),
 						list: [{
 								platform: 'youtube',
-								url: 'https://youtube.com/shorts/4tsayKqQT7E?si=EwzL2_5ALEZggSXp'
+								url: 'https://youtube.com/shorts/4tsayKqQT7E?si=7yvya8OZ7CCgxXh7'
 							},
 							{
 								platform: 'douyin',
@@ -104,10 +118,21 @@
 			uni.setNavigationBarTitle({
 				title: this.$t('臂式电子血压计使用指南')
 			})
+			isInChinaByIP().then(isInChina => {
+				this.showManualSection = isInChina === false
+			}).catch(() => {
+				this.showManualSection = false
+			})
 		},
 
 		methods: {
 			openUrl(url) {
+				// #ifdef APP-PLUS
+				if (/\.pdf(?:[?#]|$)/i.test(url)) {
+					plus.runtime.openURL(url);
+					return;
+				}
+				// #endif
 				uni.navigateTo({
 					url: "../../my/vidohelp/Webview2?id=" + url + "&name=" + this.$t('臂式电子血压计使用指南')
 				})
@@ -175,5 +200,9 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	.manual-link {
+		white-space: normal;
 	}
 </style>

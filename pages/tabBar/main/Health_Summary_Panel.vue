@@ -5,8 +5,8 @@
 				<text class="hs-title">{{ $t('健康摘要') }}</text>
 				<text class="hs-subtitle">{{ $t('基于您近期的心脏健康测量数据和趋势') }}</text>
 			</view>
-			<image class="hero-img" src="/static/page_icon/app_icon_all.jpg" mode="aspectFit" />
-			<!-- <image @click="newasd()" class="hero-img" src="/static/page_icon/app_icon_all.jpg" mode="aspectFit" /> -->
+			<!-- <image class="hero-img" src="/static/page_icon/app_icon_all.jpg" mode="aspectFit" /> -->
+			<image @click="newasd()" class="hero-img" src="/static/page_icon/app_icon_all.jpg" mode="aspectFit" />
 		</view>
 		<!-- <view class="emotion-tip-card">
 			<uni-icons type="info" size="18" color="#3298F7"></uni-icons>
@@ -89,6 +89,26 @@
 </template>
 
 <script>
+	import {
+		scheduleTabRefresh,
+		cancelTabRefresh
+	} from '@/pages/api/unitls/tabRefresh.js';
+	import {
+		measurementCardDate,
+		homeCardDate,
+		homeCardTimestamp,
+		formatMeasurementTime,
+		parseServerMeasurementTime,
+		measurementTimestamp
+	} from '../../api/unitls/measurementTime.js';
+	import {
+		getLocalTimeAllJSON,
+		shiftCalendarDay,
+		getTimezoneSignature
+	} from '../../api/unitls/timezone.js';
+	import {
+		localizedBanner
+	} from '@/pages/api/appLocale.js';
 	import HealthReminderCard from './Reminders/HealthReminderCard.vue'
 	import WeightConverter from '@/pages/api/unitls/weightConverter.js'
 	import {
@@ -97,7 +117,9 @@
 
 	export default {
 		name: 'HealthSummaryPanel',
-		components: { HealthReminderCard },
+		components: {
+			HealthReminderCard
+		},
 		props: {
 			syncWatchBp: {
 				type: Object,
@@ -278,9 +300,7 @@
 				return locale.toLowerCase().indexOf('zh') === 0;
 			},
 			shopBannerImage() {
-				return this.isShopBannerChinese ?
-					'/static/image/jakoblife-shop-banner-zh.jpg' :
-					'/static/image/jakoblife-shop-banner-en.jpg';
+				return localizedBanner('shop', (this.$i18n && this.$i18n.locale) || uni.getLocale());
 			},
 			rangeLabel() {
 				return this.rangeIndex === 0 ? this.$t('最近7天') : this.$t('最近30天');
@@ -533,6 +553,7 @@
 			uni.$on('UNIT_SETTINGS_CHANGED', this.syncUnitSettings);
 			uni.$on('USER_ID_READY', this.onUserIdReady);
 			uni.$on('APP_LOGOUT', this.onAppLogout);
+			uni.$on('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshTimezoneData);
 			this.$nextTick(() => {
 				if (this._hsDestroyed) return;
 				if (this.autoLoad) this.refreshData();
@@ -571,44 +592,30 @@
 			},
 			tabActive(val) {
 				if (val) {
-					this.syncUnitSettings();
-					this.nudgeSparkCharts();
 					this.refreshData();
-				}
+				} else this.stopSummaryWork();
 			}
 		},
 		beforeDestroy() {
 			this._hsDestroyed = true;
-			this._sparkQuerySeq = (this._sparkQuerySeq || 0) + 1;
+			this.stopSummaryWork();
 			uni.$off('UNIT_SETTINGS_CHANGED', this.syncUnitSettings);
 			uni.$off('USER_ID_READY', this.onUserIdReady);
 			uni.$off('APP_LOGOUT', this.onAppLogout);
-			if (this._syncTimer) {
-				clearTimeout(this._syncTimer);
-				this._syncTimer = null;
-			}
-			if (this._sparkNudge) {
-				clearTimeout(this._sparkNudge);
-				this._sparkNudge = null;
-			}
-			if (this._sparkShowTimer) {
-				clearTimeout(this._sparkShowTimer);
-				this._sparkShowTimer = null;
-			}
-			if (this._sparkSafetyTimer) {
-				clearTimeout(this._sparkSafetyTimer);
-				this._sparkSafetyTimer = null;
-			}
-			if (this._sparkRetryTimer) {
-				clearTimeout(this._sparkRetryTimer);
-				this._sparkRetryTimer = null;
-			}
-			if (this._useridRetry) {
-				clearTimeout(this._useridRetry);
-				this._useridRetry = null;
-			}
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshTimezoneData);
 		},
 		methods: {
+			stopSummaryWork() {
+				cancelTabRefresh(this);
+				this._summaryVisit = (this._summaryVisit || 0) + 1;
+				this._sparkQuerySeq = (this._sparkQuerySeq || 0) + 1;
+				for (const key of ['_syncTimer', '_sparkNudge', '_sparkShowTimer', '_sparkSafetyTimer', '_sparkRetryTimer',
+						'_useridRetry'
+					]) {
+					if (this[key]) clearTimeout(this[key]);
+					this[key] = null;
+				}
+			},
 			openBPMeasurement() {
 				uni.navigateTo({
 					url: '/pages/tabBar/main/BPMeasurement',
@@ -629,7 +636,7 @@
 				this.heightUnitIndex = this.normalizeUnitIndex(uni.getStorageSync('danwei1'));
 			},
 			scheduleHomeSync() {
-				if (this._hsDestroyed) return;
+				if (this._hsDestroyed || this.tabActive === false) return;
 				if (this._syncTimer) {
 					clearTimeout(this._syncTimer);
 					this._syncTimer = null;
@@ -637,7 +644,7 @@
 				// 测量结果同步尽量即时，对齐血压刷卡速度
 				this._syncTimer = setTimeout(() => {
 					this._syncTimer = null;
-					if (this._hsDestroyed) return;
+					if (this._hsDestroyed || this.tabActive === false) return;
 					this.applyHomeSync();
 				}, 0);
 			},
@@ -656,6 +663,12 @@
 				}
 			},
 			refreshData() {
+				if (this._hsDestroyed || this.tabActive === false) return;
+				// mounted、onShow、账号就绪常连续触发，合并到页面切换完成后刷新。
+				scheduleTabRefresh(this, () => this.refreshSummaryNow());
+			},
+			refreshSummaryNow() {
+				if (this._hsDestroyed || this.tabActive === false) return;
 				if (!this.embedded) {
 					uni.setNavigationBarTitle({
 						title: this.$t('健康摘要')
@@ -682,6 +695,7 @@
 				this.loadHomeMetrics();
 				this.loadTrendStability();
 				this.loadWeekTrendChart();
+				this.nudgeSparkCharts();
 			},
 			onUserIdReady() {
 				this._useridTries = 0;
@@ -694,44 +708,23 @@
 				this.refreshData();
 			},
 			onAppLogout() {
+				this.stopSummaryWork();
+				this._homeHrTime = this._homeO2Time = this._homeHeightTime = null;
 				this._hsDestroyed = true;
 				this._useridTries = 99;
-				if (this._useridRetry) {
-					clearTimeout(this._useridRetry);
-					this._useridRetry = null;
-				}
-				if (this._sparkNudge) {
-					clearTimeout(this._sparkNudge);
-					this._sparkNudge = null;
-				}
-				if (this._sparkShowTimer) {
-					clearTimeout(this._sparkShowTimer);
-					this._sparkShowTimer = null;
-				}
-				if (this._sparkSafetyTimer) {
-					clearTimeout(this._sparkSafetyTimer);
-					this._sparkSafetyTimer = null;
-				}
-				if (this._sparkRetryTimer) {
-					clearTimeout(this._sparkRetryTimer);
-					this._sparkRetryTimer = null;
-				}
 				this.sparkShow = false;
 			},
 			localYmd() {
-				const now = new Date();
-				const y = now.getFullYear();
-				const m = now.getMonth() + 1;
-				const d = now.getDate();
-				return y + '-' + (m >= 10 ? m : '0' + m) + '-' + (d >= 10 ? d : '0' + d);
+				return getLocalTimeAllJSON().YMD;
 			},
 			shiftYmd(daysBack) {
-				const d = new Date();
-				d.setDate(d.getDate() - daysBack);
-				const y = d.getFullYear();
-				const m = d.getMonth() + 1;
-				const day = d.getDate();
-				return y + '-' + (m >= 10 ? m : '0' + m) + '-' + (day >= 10 ? day : '0' + day);
+				return shiftCalendarDay(this.localYmd(), -daysBack);
+			},
+			refreshTimezoneData() {
+				if (this._hsDestroyed) return;
+				this._weekLogs = [];
+				this.scheduleHomeSync();
+				this.refreshData();
 			},
 			buildWeekDates() {
 				const list = [];
@@ -749,6 +742,8 @@
 			timestampToDateStr(timestamp) {
 				if (timestamp == null || timestamp === '') return '';
 				const str = String(timestamp).trim();
+				if (/^\d{4}-.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(str)) return formatMeasurementTime(measurementTimestamp(str))
+					.slice(0, 10);
 				if (/^\d{4}-\d{1,2}-\d{1,2}/.test(str)) {
 					const parts = str.slice(0, 10).split('-');
 					const y = parts[0];
@@ -761,15 +756,10 @@
 				if (!Number.isFinite(ts)) return '';
 				if (ts < 10000000000) ts = ts * 1000;
 				if (ts < 1000000000000) return '';
-				const date = new Date(ts);
-				if (isNaN(date.getTime()) || date.getFullYear() < 2000) return '';
-				const y = date.getFullYear();
-				const m = date.getMonth() + 1;
-				const d = date.getDate();
-				return y + '-' + (m >= 10 ? m : '0' + m) + '-' + (d >= 10 ? d : '0' + d);
+				return formatMeasurementTime(ts).slice(0, 10);
 			},
 			nudgeSparkCharts() {
-				if (this._hsDestroyed) return;
+				if (this._hsDestroyed || this.tabActive === false) return;
 				const hasBp = this.hasSparkValues(this.sparkChartBp.series[0].data) ||
 					this.hasSparkValues(this.sparkChartBp.series[1].data);
 				const hasHr = this.hasSparkValues(this.sparkChartHr.series[0].data);
@@ -786,18 +776,18 @@
 				// 合并 BP/HR 多次回调；先等容器有宽高再挂载 qiun，避免首屏量到 0 导致空白
 				this._sparkNudge = setTimeout(() => {
 					this._sparkNudge = null;
-					if (this._hsDestroyed) return;
+					if (this._hsDestroyed || this.tabActive === false) return;
 					this.mountSparkWhenReady(0);
 				}, 180);
 				if (this._sparkSafetyTimer) clearTimeout(this._sparkSafetyTimer);
 				this._sparkSafetyTimer = setTimeout(() => {
 					this._sparkSafetyTimer = null;
-					if (this._hsDestroyed) return;
+					if (this._hsDestroyed || this.tabActive === false) return;
 					this.mountSparkWhenReady(0, true);
 				}, 800);
 			},
 			mountSparkWhenReady(retry, force) {
-				if (this._hsDestroyed) return;
+				if (this._hsDestroyed || this.tabActive === false) return;
 				const hasBp = this.hasSparkValues(this.sparkChartBp.series[0].data) ||
 					this.hasSparkValues(this.sparkChartBp.series[1].data);
 				const hasHr = this.hasSparkValues(this.sparkChartHr.series[0].data);
@@ -808,7 +798,8 @@
 				try {
 					uni.createSelectorQuery().in(this).select(boxId).boundingClientRect(rect => {
 						// 过期查询 / 已销毁：忽略，避免 App 视图层 vm not found 后续逻辑
-						if (this._hsDestroyed || querySeq !== this._sparkQuerySeq) return;
+						if (this._hsDestroyed || this.tabActive === false || querySeq !== this._sparkQuerySeq)
+							return;
 						if (!rect || !rect.width || rect.width < 8) {
 							// rect 为空多伴随 Not Found，少重试；仅宽高不足时可多试几次
 							const noNode = !rect;
@@ -817,7 +808,8 @@
 								if (this._sparkRetryTimer) clearTimeout(this._sparkRetryTimer);
 								this._sparkRetryTimer = setTimeout(() => {
 									this._sparkRetryTimer = null;
-									if (!this._hsDestroyed) this.mountSparkWhenReady(retry + 1, force);
+									if (!this._hsDestroyed && this.tabActive !== false) this
+										.mountSparkWhenReady(retry + 1, force);
 								}, noNode ? 300 : (160 + retry * 80));
 							}
 							return;
@@ -826,7 +818,8 @@
 						if (this.sparkShow && !force) {
 							this.sparkReshow = false;
 							this.$nextTick(() => {
-								if (!this._hsDestroyed) this.sparkReshow = true;
+								if (!this._hsDestroyed && this.tabActive !== false) this.sparkReshow =
+									true;
 							});
 							return;
 						}
@@ -834,13 +827,14 @@
 						this.sparkReshow = false;
 						this.sparkEpoch += 1;
 						this.$nextTick(() => {
-							if (this._hsDestroyed) return;
+							if (this._hsDestroyed || this.tabActive === false) return;
 							this._sparkShowTimer = setTimeout(() => {
 								this._sparkShowTimer = null;
-								if (this._hsDestroyed) return;
+								if (this._hsDestroyed || this.tabActive === false) return;
 								this.sparkShow = true;
 								this.$nextTick(() => {
-									if (!this._hsDestroyed) this.sparkReshow = true;
+									if (!this._hsDestroyed && this.tabActive !== false)
+										this.sparkReshow = true;
 								});
 							}, force ? 120 : 60);
 						});
@@ -962,6 +956,16 @@
 				};
 			},
 			loadWeekTrendChart() {
+				if (this._hsDestroyed || this.tabActive === false) return;
+				const zone = getTimezoneSignature();
+				const requestUser = uni.getStorageSync('userid');
+				const visit = this._summaryVisit || 0,
+					base = this.$url_APP_IP,
+					token = uni.getStorageSync('token');
+				const current = () => !this._hsDestroyed && this.tabActive !== false && visit === (this._summaryVisit ||
+						0) &&
+					base === this.$url_APP_IP && token === uni.getStorageSync('token') && requestUser === uni
+					.getStorageSync('userid') && zone === getTimezoneSignature();
 				const ymd = this.localYmd();
 				const todayEnd = ymd + ' 23:59:59';
 				const weekStart = this.shiftYmd(6) + ' 00:00:00';
@@ -1027,14 +1031,17 @@
 						.sparkChartBp.series[1].data);
 				};
 				postTrend(slaveSn).then(res => {
+					if (!current()) return;
 					this.applyBpWeekChart(dateList, parseBpMap(res));
 					if (hasBpSpark()) return;
 					const otherSn = slaveSn === '2' ? '3' : '2';
 					return postTrend(otherSn).then(res2 => {
+						if (!current()) return;
 						this.applyBpWeekChart(dateList, parseBpMap(res2));
 						if (!hasBpSpark()) this.fillBpSparkFromLogs(this._weekLogs);
 					});
 				}).catch(() => {
+					if (!current()) return;
 					this.fillBpSparkFromLogs(this._weekLogs);
 				});
 			},
@@ -1149,6 +1156,16 @@
 				};
 			},
 			fetchWeekMinmax(userid, slaveSn, weekStart, todayEnd, header) {
+				if (this._hsDestroyed || this.tabActive === false) return;
+				const zone = getTimezoneSignature();
+				const requestUser = uni.getStorageSync('userid');
+				const visit = this._summaryVisit || 0,
+					base = this.$url_APP_IP,
+					token = uni.getStorageSync('token');
+				const current = () => !this._hsDestroyed && this.tabActive !== false && visit === (this._summaryVisit ||
+						0) &&
+					base === this.$url_APP_IP && token === uni.getStorageSync('token') && requestUser === uni
+					.getStorageSync('userid') && zone === getTimezoneSignature();
 				this.$post(this.$url_APP_IP + this.$url_query_minmax, {
 					deviceSn: userid,
 					dataType: 'min',
@@ -1168,6 +1185,7 @@
 					startTime: weekStart,
 					endTime: todayEnd
 				}, header).then(res => {
+					if (!current()) return;
 					if (res && (res.code == 200) && res.data && res.data.avg && this.applyWeekAvg(res.data.avg)) {
 						return;
 					}
@@ -1183,6 +1201,7 @@
 						startTime: weekStart,
 						endTime: todayEnd
 					}, header).then(res2 => {
+						if (!current()) return;
 						if (res2 && res2.code == 200 && res2.data && res2.data.avg) {
 							this.applyWeekAvg(res2.data.avg);
 						}
@@ -1190,6 +1209,16 @@
 				}).catch(() => {});
 			},
 			loadTrendStability() {
+				if (this._hsDestroyed || this.tabActive === false) return;
+				const zone = getTimezoneSignature();
+				const requestUser = uni.getStorageSync('userid');
+				const visit = this._summaryVisit || 0,
+					base = this.$url_APP_IP,
+					token = uni.getStorageSync('token');
+				const current = () => !this._hsDestroyed && this.tabActive !== false && visit === (this._summaryVisit ||
+						0) &&
+					base === this.$url_APP_IP && token === uni.getStorageSync('token') && requestUser === uni
+					.getStorageSync('userid') && zone === getTimezoneSignature();
 				this.dayAvgHigh = null;
 				this.dayAvgLow = null;
 				this.dayAvgHr = null;
@@ -1223,6 +1252,7 @@
 					startTime: weekStart,
 					endTime: todayEnd
 				}, header).then(res => {
+					if (!current()) return;
 					const list = res && (Array.isArray(res.data) ? res.data : (Array.isArray(res.rows) ? res.rows :
 						[]));
 					this._weekLogs = list || [];
@@ -1243,6 +1273,7 @@
 					this.applyDayFromHome();
 					this.fetchWeekMinmax(userid, slaveSn, weekStart, todayEnd, header);
 				}).catch(() => {
+					if (!current()) return;
 					this.applyDayFromHome();
 					this.fetchWeekMinmax(userid, slaveSn, weekStart, todayEnd, header);
 				});
@@ -1260,20 +1291,8 @@
 			},
 			/** 与首页一致：数字时间原样比较，日期字符串按东八区换成秒 */
 			registerUpdateTimeSec(updateTime) {
-				const num = Number(updateTime);
-				if (!Number.isNaN(num) && num > 0) {
-					return num;
-				}
-				if (typeof updateTime !== 'string') {
-					return 0;
-				}
-				const m = updateTime.trim().match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/);
-				if (!m) {
-					return 0;
-				}
-				const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]) - 8, Number(m[5]),
-					Number(m[6]));
-				return Number.isNaN(ms) ? 0 : Math.floor(ms / 1000);
+				const seconds = parseServerMeasurementTime(updateTime);
+				return Number.isFinite(seconds) && seconds > 0 ? seconds : 0;
 			},
 			normalizeHomeVitalTs(ts) {
 				if (ts === '' || ts == null || ts === undefined) {
@@ -1321,7 +1340,7 @@
 				}
 				return {
 					value: this.isValidRegisterVal(best.registerVal) ? best.registerVal : '-/-',
-					time: Number(best.updateTime) || 0
+					time: this.registerUpdateTimeSec(best.updateTime)
 				};
 			},
 			getLatestBloodPressurePair(data1, data2) {
@@ -1436,57 +1455,47 @@
 				if (!this.isValidMetric(this.syncSpo2) && o2Card && this.isValidMetric(o2Card.Step_number)) {
 					this.spo2 = o2Card.Step_number;
 				}
-				const hrDate = this.asCardDate((hrCard && hrCard.Step_count) || this.syncPulseTime ||
-					uni.getStorageSync('pulsetimes'));
+				const hrDate = this.currentMetricDate(this.pulse, 'pulse', 'heartRateDatatime', this._homeHrTime,
+					homeCardDate(hrCard) || (hrCard && hrCard.Step_count) || this.syncPulseTime || uni.getStorageSync(
+						'pulsetimes'), hrCard && String(hrCard.Step_number) === String(this.pulse) ? homeCardTimestamp(
+						hrCard) : 0);
 				if (hrDate !== '--/--') this.hrDate = hrDate;
-				const spo2Date = this.asCardDate((o2Card && o2Card.Step_count) || this.syncSpo2Time ||
-					uni.getStorageSync('xueyangtimes'));
+				const spo2Date = this.currentMetricDate(this.spo2, 'xueyang', 'oxygenDatatime', this._homeO2Time,
+					homeCardDate(o2Card) || (o2Card && o2Card.Step_count) || this.syncSpo2Time || uni.getStorageSync(
+						'xueyangtimes'), o2Card && String(o2Card.Step_number) === String(this.spo2) ?
+					homeCardTimestamp(o2Card) : 0);
 				if (spo2Date !== '--/--') this.spo2Date = spo2Date;
-				if (!preferApiBp) {
-					const bpDate = this.asCardDate(uni.getStorageSync('parseBloodDatatime'));
-					if (bpDate !== '--/--') this.bpDate = bpDate;
-				}
+				const bpDate = this.asCardDate(preferApiBp ? this.apiBpTs : uni.getStorageSync('parseBloodDatatime'));
+				if (bpDate !== '--/--') this.bpDate = bpDate;
+				if (this._homeHeightTime && this._homeHeightTime.user === uni.getStorageSync('userid')) this.heightDate =
+					this.formatCardDate(this._homeHeightTime.at);
+			},
+			currentMetricDate(value, valueKey, timeKey, api, fallback, cardTime = 0) {
+				const same = other => value != null && value !== '' && String(value).trim() === String(other).trim();
+				const local = same(uni.getStorageSync(valueKey)) ? this.normalizeHomeVitalTs(uni.getStorageSync(timeKey)) :
+					0;
+				const remote = api && api.user === uni.getStorageSync('userid') && same(api.value) ? this
+					.normalizeHomeVitalTs(api.time) : 0;
+				return this.asCardDate(Math.max(remote, cardTime) || local || fallback);
 			},
 			formatCardDate(value) {
-				if (value === '' || value == null || value === undefined) {
-					return '--/--';
-				}
-				if (typeof value === 'string') {
-					const trimmed = value.trim();
-					if (!trimmed || trimmed === '-' || trimmed === '-/-' || trimmed === '--/--') {
-						return '--/--';
-					}
-					const md = trimmed.match(/^(\d{1,2})[\/\-.](\d{1,2})$/);
-					if (md) {
-						return String(md[1]).padStart(2, '0') + '/' + String(md[2]).padStart(2, '0');
-					}
-					const ymd = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})/);
-					if (ymd) {
-						return ymd[2] + '/' + ymd[3];
-					}
-				}
-				let tsMs = Number(value);
-				if (Number.isNaN(tsMs) || tsMs <= 0) {
-					const parsed = new Date(value).getTime();
-					if (Number.isNaN(parsed) || parsed <= 0) {
-						return '--/--';
-					}
-					tsMs = parsed;
-				} else if (tsMs < 9999999999) {
-					tsMs = tsMs * 1000;
-				}
-				const beijingDate = new Date(tsMs + 8 * 3600000);
-				const month = String(beijingDate.getUTCMonth() + 1).padStart(2, '0');
-				const day = String(beijingDate.getUTCDate()).padStart(2, '0');
-				return month + '/' + day;
+				return measurementCardDate(value, '--/--');
 			},
 			loadHomeMetrics() {
+				if (this._hsDestroyed || this.tabActive === false) return;
+				const visit = this._summaryVisit || 0,
+					base = this.$url_APP_IP;
+				const user = uni.getStorageSync('userid'),
+					token = uni.getStorageSync('token');
 				this.$post(this.$url_APP_IP + this.$url_list_recipe, {
 					userId: uni.getStorageSync('userid')
 				}, {
 					'Authorization': 'Bearer ' + uni.getStorageSync('token'),
 					'content-type': 'application/x-www-form-urlencoded;'
 				}).then(res => {
+					if (this._hsDestroyed || this.tabActive === false || visit !== (this._summaryVisit || 0) ||
+						base !== this.$url_APP_IP ||
+						user !== uni.getStorageSync('userid') || token !== uni.getStorageSync('token')) return;
 					if (res.code != 200 || !Array.isArray(res.data)) return;
 					const data = res.data;
 					const sn2 = data.filter(item => item.slaveSn === '2' || item.slaveSn === 2);
@@ -1515,11 +1524,19 @@
 						if (bpDate !== '--/--') this.bpDate = bpDate;
 					}
 					if (this.isValidRegisterVal(latestHr.value)) {
+						this._homeHrTime = {
+							...latestHr,
+							user
+						};
 						this.pulse = latestHr.value;
 						const hrDate = this.asCardDate(latestHr.time);
 						if (hrDate !== '--/--') this.hrDate = hrDate;
 					}
 					if (this.isValidRegisterVal(latestO2.value)) {
+						this._homeO2Time = {
+							...latestO2,
+							user
+						};
 						this.spo2 = latestO2.value;
 						const spo2Date = this.asCardDate(latestO2.time);
 						if (spo2Date !== '--/--') this.spo2Date = spo2Date;
@@ -1530,6 +1547,10 @@
 					}
 					const heightRow = this.getLatestRegisterFromList(data, 'height');
 					if (heightRow && this.isValidRegisterVal(heightRow.registerVal)) {
+						this._homeHeightTime = {
+							at: heightRow.updateTime,
+							user
+						};
 						this.heightVal = heightRow.registerVal;
 						const heightDate = this.formatCardDate(heightRow.updateTime);
 						if (heightDate !== '--/--') this.heightDate = heightDate;
@@ -1559,6 +1580,7 @@
 				uni.navigateTo({
 					url: '/pages/tabBar/newatch/newwatchindex'
 				});
+				// getCurrentPages().slice(-1)[0].$vm.getcurrent()//调试的
 			}
 		}
 	};

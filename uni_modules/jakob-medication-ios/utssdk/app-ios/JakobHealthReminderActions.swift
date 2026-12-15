@@ -170,8 +170,27 @@ final class JakobHealthReminderActions {
         let at=Calendar.current.date(bySettingHour:parts?.hour ?? Calendar.current.component(.hour,from:delivered),minute:parts?.minute ?? Calendar.current.component(.minute,from:delivered),second:0,of:delivered) ?? delivered
         return ["kind":"medication","itemIds":items.compactMap{$0["id"] as? String},"date":stamp(at,"yyyy-MM-dd"),"time":stamp(at,"HH:mm"),"scheduledAt":at.timeIntervalSince1970*1000,"label":items.compactMap{$0["name"] as? String}.joined(separator:"、"),"body":notification.request.content.body,"title":notification.request.content.title,"sound":info["jakobMedicationSound"] as? String ?? "system","notificationToken":notificationToken]
     }
-    private func append(_ value: [String:Any], action: String, at: Date=Date()) {
-        var item=value;item["id"]=UUID().uuidString;item["action"]=action;item["at"]=at.timeIntervalSince1970*1000
+    private func captureTime(_ value: [String:Any], at: Date) -> [String:Any] {
+        var item=value
+        item["at"]=at.timeIntervalSince1970*1000;item["recordedAt"]=item["at"]
+        item["recordedTimeZone"]=TimeZone.current.identifier
+        item["recordedOffsetMinutes"]=TimeZone.current.secondsFromGMT(for:at)/60
+        return item
+    }
+    private func actionTime(_ value: [String:Any]) -> [String:Any] {
+        let now=Date()
+        var item=value
+        if value["actionTimestampCaptured"] as? Bool == true,let at=value["recordedAt"] as? Double,
+           at>0,at<=now.timeIntervalSince1970*1000,value["recordedOffsetMinutes"] != nil {item["at"]=at}
+        else {item=captureTime(value,at:now)}
+        item.removeValue(forKey:"actionTimestampCaptured")
+        if item["kind"] as? String == "medication",item["action"] as? String == "completed" {item["confirmedAt"]=item["at"]}
+        else {item.removeValue(forKey:"confirmedAt")}
+        return item
+    }
+    private func append(_ value: [String:Any], action: String, at: Date=Date(), preserveActionTime: Bool=false) {
+        var item=preserveActionTime ? value : captureTime(value,at:at)
+        item["id"]=UUID().uuidString;item["action"]=action
         var pending=events;pending.append(item);events=pending
     }
     private func collectDelivered(_ done: @escaping()->Void) {
@@ -194,7 +213,11 @@ final class JakobHealthReminderActions {
             if value["kind"] as? String == "bp",valid(value),canPresent(response.notification),value["date"] as? String == stamp(Date(),"yyyy-MM-dd") {
                 append(value,action:"openBP")
             }
-            if (value["followupIndex"] as? Int ?? 0)>0,followupActive(value) {append(value,action:"openMedication")}
+            if (value["followupIndex"] as? Int ?? 0)>0 {
+                if followupActive(value) {append(value,action:"openMedication")}
+            } else if value["kind"] as? String == "medication",valid(value),canPresent(response.notification),value["date"] as? String == stamp(Date(),"yyyy-MM-dd") {
+                append(value,action:"openMedication")
+            }
             refill{_ in done()};return true
         }
         guard response.actionIdentifier.hasPrefix("health.") else{return false}
@@ -262,9 +285,10 @@ final class JakobHealthReminderActions {
         }}
     }
 
-    private func act(_ input: [String:Any], done: @escaping(Bool)->Void) {
+    private func act(_ original: [String:Any], done: @escaping(Bool)->Void) {
+        let input=actionTime(original)
         guard let kind=input["kind"] as? String,["bp","medication"].contains(kind),let action=input["action"] as? String,["completed","undone","snoozed","measured"].contains(action),let day=input["date"] as? String else{done(false);return}
-        if action=="measured" {append(input,action:action);done(true);return}
+        if action=="measured" {append(input,action:action,preserveActionTime:true);done(true);return}
         let ids=input["itemIds"] as? [String] ?? [],time=input["time"] as? String ?? ""
         if action != "measured",!valid(input){done(false);return}
         if action=="snoozed" {
@@ -289,10 +313,10 @@ final class JakobHealthReminderActions {
                 }
             }
             persist("snoozes",snoozes)
-            append(value,action:action)
+            append(value,action:action,preserveActionTime:true)
         } else {
             var checks=state["checks"] as? [String:[String:[String:Any]]] ?? [:],records=checks[kind] ?? [:]
-            for id in ids{records[day+"|"+time+"|"+id]=["completed":action != "undone","updatedAt":Date().timeIntervalSince1970*1000]};checks[kind]=records;persist("checks",checks)
+            for id in ids{records[day+"|"+time+"|"+id]=["completed":action != "undone","updatedAt":input["at"] ?? Date().timeIntervalSince1970*1000]};checks[kind]=records;persist("checks",checks)
             if kind=="medication" && action=="completed" {
                 var followups=state["followups"] as? [String:[String:Any]] ?? [:]
                 for (id,stored) in followups where !validFollowup(stored) {
@@ -300,7 +324,7 @@ final class JakobHealthReminderActions {
                 }
                 persist("followups",followups)
             }
-            append(input,action:action)
+            append(input,action:action,preserveActionTime:true)
         }
         let owner=scope
         center.getDeliveredNotifications{values in DispatchQueue.main.async{

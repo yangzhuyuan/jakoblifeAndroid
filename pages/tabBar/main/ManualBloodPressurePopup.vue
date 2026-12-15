@@ -38,6 +38,7 @@
 </template>
 
 <script>
+	import { measurementUploadFields, manualMeasurementTimestamp } from '@/pages/api/unitls/measurementTime.js';
 	import {
 		getLocalTimeAllJSON
 	} from '@/pages/api/unitls/timezone.js'
@@ -100,20 +101,13 @@
 					});
 					return;
 				}
-				let now = new Date();
-				// 本地日期 yyyy-mm-dd
-				const localDate =
-					`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-				// 本地时间 hh:mm
-				const localTime =
-					`${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}`;
-				let formattedTime = this
-					.birthday1111 === this.$t('今天') ?
-					`${localDate} ${localTime}` :
-					`${this.birthday1111} ${localTime}`;
-				let timestamp = Math.floor(new Date(
-						formattedTime).getTime() /
-					1000);
+				const timestamp = manualMeasurementTimestamp(
+					this.birthday1111 === this.$t('今天') ? '' : this.birthday1111);
+				if (!Number.isFinite(timestamp)) {
+					console.warn('[BPReader] manual measurement time is invalid or ambiguous');
+					uni.showToast({ title: this.$t('失败'), icon: 'none' });
+					return;
+				}
 				let data = {
 					slaveSn: "0",
 					deviceModel: "ZK-B872",
@@ -123,12 +117,7 @@
 						highPressure: String(result.upload.systolic),
 						heartrate: String(result.upload.pulse)
 					},
-					time: timestamp,
-					measurementTs: this
-						.UTCdatatime()
-						.timestampSec,
-					measurementTimezone: this
-						.getTimeAllJSON().YMDHMS,
+					...measurementUploadFields(timestamp),
 				}
 				this.submitting = true;
 				try {

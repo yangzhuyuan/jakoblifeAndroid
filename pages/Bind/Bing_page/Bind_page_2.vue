@@ -31,10 +31,11 @@
 					:src="(language === 'zh-Hans' || language == 'zh-Hant')?'/static/image/U19M_zh_2.jpg':'/static/image/U19M_en_2.jpg'" />
 				<view class="bpw6-swipe-hint">
 					<text
-						class="bpw6-swipe-hint-text">{{ (language === 'zh-Hans' || language == 'zh-Hant') ? '左滑' : 'Swipe left' }}</text>
+						class="bpw6-swipe-hint-text">{{ $localeText('左滑', (language === 'zh-Hans' || language == 'zh-Hant') ? '左滑' : 'Swipe left') }}</text>
 					<text class="bpw6-swipe-hint-arrow">-></text>
 				</view>
 				<image class="imgss_sc" mode="aspectFit" src="/static/image/U19M_en_3.jpg" />
+				<view v-if="$isAddedLocale" class="localized-guide-caption">{{ $t('绑定手表示例说明') }}</view>
 			</template>
 			<image v-else-if="isScaleDevice" class="imgss_sc" mode="aspectFit" src="/static/image/sc_tz.jpg" />
 			<image v-else class="imgss_sc" mode="aspectFit" src="/static/image/sc_xy.jpg" />

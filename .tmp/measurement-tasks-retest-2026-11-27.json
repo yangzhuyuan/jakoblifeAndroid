@@ -1,0 +1,156 @@
+{
+  "gateway": "https://jakoblife-qa.jakob-techs.com",
+  "method": "GET",
+  "path": "/prod-api/app/v1/bp-medication/measurement-tasks?startDate=2026-11-27&endDate=2026-11-27",
+  "requestCount": 2,
+  "firstQuery": {
+    "requestedAt": "2026-11-26T16:02:33.989+08:00",
+    "receivedAt": "2026-11-26T16:02:34.486+08:00",
+    "response": {
+      "msg": "success",
+      "code": 200,
+      "data": [
+        {
+          "taskId": "1",
+          "measurementPlanId": "2",
+          "taskDate": [
+            2026,
+            11,
+            27
+          ],
+          "sessionCode": "MORNING",
+          "scheduledAtUtc": [
+            2026,
+            11,
+            26,
+            23,
+            0
+          ],
+          "expiresAtUtc": [
+            2026,
+            11,
+            27,
+            1,
+            0
+          ],
+          "status": "PENDING"
+        },
+        {
+          "taskId": "2",
+          "measurementPlanId": "2",
+          "taskDate": [
+            2026,
+            11,
+            27
+          ],
+          "sessionCode": "EVENING",
+          "scheduledAtUtc": [
+            2026,
+            11,
+            27,
+            11,
+            0
+          ],
+          "expiresAtUtc": [
+            2026,
+            11,
+            27,
+            13,
+            0
+          ],
+          "status": "PENDING"
+        }
+      ]
+    }
+  },
+  "secondQuery": {
+    "requestedAt": "2026-11-26T16:02:34.495+08:00",
+    "receivedAt": "2026-11-26T16:02:35.018+08:00",
+    "response": {
+      "msg": "success",
+      "code": 200,
+      "data": [
+        {
+          "taskId": "1",
+          "measurementPlanId": "2",
+          "taskDate": [
+            2026,
+            11,
+            27
+          ],
+          "sessionCode": "MORNING",
+          "scheduledAtUtc": [
+            2026,
+            11,
+            26,
+            23,
+            0
+          ],
+          "expiresAtUtc": [
+            2026,
+            11,
+            27,
+            1,
+            0
+          ],
+          "status": "PENDING"
+        },
+        {
+          "taskId": "2",
+          "measurementPlanId": "2",
+          "taskDate": [
+            2026,
+            11,
+            27
+          ],
+          "sessionCode": "EVENING",
+          "scheduledAtUtc": [
+            2026,
+            11,
+            27,
+            11,
+            0
+          ],
+          "expiresAtUtc": [
+            2026,
+            11,
+            27,
+            13,
+            0
+          ],
+          "status": "PENDING"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "bothCode200": true,
+    "firstCount": 2,
+    "secondCount": 2,
+    "sameTaskIds": true,
+    "identicalResponses": true,
+    "noDuplicateTaskIds": true,
+    "oneMorningAndOneEvening": true,
+    "taskDateMatches": true,
+    "windowsMatchExpected": true
+  },
+  "beijingTaskWindows": [
+    {
+      "taskId": "1",
+      "measurementPlanId": "2",
+      "sessionCode": "MORNING",
+      "startsAt": "2026-11-27T07:00:00+08:00",
+      "endsAt": "2026-11-27T09:00:00+08:00",
+      "status": "PENDING"
+    },
+    {
+      "taskId": "2",
+      "measurementPlanId": "2",
+      "sessionCode": "EVENING",
+      "startsAt": "2026-11-27T19:00:00+08:00",
+      "endsAt": "2026-11-27T21:00:00+08:00",
+      "status": "PENDING"
+    }
+  ],
+  "scope": "同一 APP 登录态连续查询两次；未调用计划保存接口；临时触发器已撤除。"
+}

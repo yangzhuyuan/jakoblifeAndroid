@@ -1,4 +1,5 @@
 <script>
+	import { getAppLocale } from '@/pages/api/appLocale.js';
 	import { startMedicationNotifications, refreshMedicationNotifications } from '@/pages/tabBar/main/Reminders/api/medicationNotifications.js';
 	// 暂停开启提醒时主动启动保活；提醒排程仍独立运行。
 	// import { MEDICATION_KEEPALIVE_CHANGED } from '@/pages/tabBar/main/Reminders/api/reminderKeepAliveState.js';
@@ -36,6 +37,7 @@
 	} from '@/pages/api/qxBleAlignedSchedule.js';
 	import {
 		startTimezoneWatch,
+		refreshTimezoneWatch,
 		syncTimezoneSignature
 	} from '@/pages/api/unitls/timezone.js';
 	const systemInfo = uni.getSystemInfoSync()
@@ -62,22 +64,7 @@
 			let that = this
 			uni.removeStorageSync('deviceBindingInProgress')
 			// 根据手机系统设置app语言
-			const lan = uni.getLocale();
-			let locale = "zh-CN"; // 默认语言设置为中文
-			switch (lan) {
-				case 'en':
-				case 'en-US':
-					locale = "en-US";
-					break;
-				case 'zh-Hans':
-				case 'zh-Hant':
-					locale = "zh-CN";
-					break;
-				default:
-					locale = "en-US";
-					break
-			}
-			that._i18n.locale = locale;
+			that._i18n.locale = getAppLocale();
 			//关闭启动图
 			// #ifdef APP-PLUS
 			setTimeout(() => {
@@ -88,6 +75,7 @@
 			startMedicationNotifications(this)
 			startHealthReminderRuntime(this)
 			uni.$on(DEVICE_BINDING_STATE_CHANGED, this.syncDeviceKeepAlive)
+			uni.$on('APP_LOGOUT', this.cancelReceiverRequest)
 			// uni.$on(MEDICATION_KEEPALIVE_CHANGED, () => this.syncDeviceKeepAlive(hasAnyBoundDevice()))
 			this.syncDeviceKeepAlive(hasAnyBoundDevice())
 			syncTimezoneSignature()
@@ -97,6 +85,7 @@
 		},
 
 		onHide() {
+			this.stopNotificationPermissionWatch()
 			setQxBleAppForegroundState(false)
 			uni.$emit('APP_SCREEN_AWAKE', false)
 			this.stopInterval();
@@ -165,6 +154,7 @@
 		onShow() {
 			let that = this
 			setQxBleAppForegroundState(true)
+			refreshTimezoneWatch()
 			uni.$emit('APP_SCREEN_AWAKE', true)
 			// 配置域名
 			that.getBaseUrl();
@@ -217,14 +207,7 @@
 				} catch (eB1) {}
 			}, 550)
 			// #endif
-			let timesder = setInterval(() => {
-				if (uni.getStorageSync("token")) {
-					clearInterval(timesder)
-					if (isDingweiEnabled()) {
-						checkNotificationPermissions();
-					}
-				}
-			}, 2000)
+			this.startNotificationPermissionWatch()
 			// #ifdef APP-PLUS
 			plus.runtime.setBadgeNumber(0);
 			// #endif
@@ -826,8 +809,29 @@
 
 
 
+			startNotificationPermissionWatch() {
+				this.stopNotificationPermissionWatch()
+				const timer = setInterval(() => {
+					if (this._notificationPermissionTimer !== timer) return
+					if (!uni.getStorageSync('token')) return
+					this.stopNotificationPermissionWatch()
+					if (isDingweiEnabled()) checkNotificationPermissions()
+				}, 2000)
+				this._notificationPermissionTimer = timer
+			},
+			stopNotificationPermissionWatch() {
+				if (this._notificationPermissionTimer) clearInterval(this._notificationPermissionTimer)
+				this._notificationPermissionTimer = null
+			},
+			cancelReceiverRequest() {
+				this._receiverGeneration = (this._receiverGeneration || 0) + 1
+				const pending = this._receiverRequest
+				this._receiverRequest = null
+				try { if (pending && pending.task && typeof pending.task.abort === 'function') pending.task.abort() } catch (error) {}
+			},
 			startInterval() {
-				// 启动定时器
+				if (this.intervalId) return
+				// 分享告警保留原轮询频率；同一时间只允许一个请求。
 				this.intervalId = setInterval(this.receiver_list, 5000);
 			},
 			stopInterval() {
@@ -840,17 +844,33 @@
 			//查看别人分享给我的数据点列表
 			receiver_list() {
 				let that = this
-				uni.request({
+				const token = uni.getStorageSync('token'), userId = uni.getStorageSync('userid'), baseUrl = that.$url_APP_IP
+				if (!token || !userId) {
+					if (that._receiverRequest) that.cancelReceiverRequest()
+					return
+				}
+				const scope = JSON.stringify([baseUrl, userId, token])
+				if (that._receiverRequest && that._receiverRequest.scope === scope) return
+				if (that._receiverRequest) that.cancelReceiverRequest()
+				const revision = that._receiverGeneration = (that._receiverGeneration || 0) + 1
+				const current = () => revision === (that._receiverGeneration || 0) && baseUrl === that.$url_APP_IP &&
+					token === uni.getStorageSync('token') && userId === uni.getStorageSync('userid')
+				const pendingRequest = { scope }
+				that._receiverRequest = pendingRequest
+				const release = () => { if (that._receiverRequest === pendingRequest) that._receiverRequest = null }
+				try { pendingRequest.task = uni.request({
 					url: that.$url_APP_IP + that.$url_receiver_list,
 					method: 'POST',
+					timeout: 15000,
 					data: {
-						receiverId: uni.getStorageSync("userid")
+						receiverId: userId
 					},
 					header: {
-						'Authorization': 'Bearer ' + uni.getStorageSync("token"),
+						'Authorization': 'Bearer ' + token,
 						'content-type': 'application/x-www-form-urlencoded;' //自定义请求头信息
 					},
 					success(pending) {
+						if (!current()) return
 						// console.log("receiver_list", pending.data)
 						if (pending.data.code === 200 && pending.data.data && pending.data.data
 							.length > 0) {
@@ -858,6 +878,7 @@
 							that.notifyTriggered = false
 							uni.getStorageInfo({
 								success(res) {
+									if (!current()) return
 									if (res.keys.includes("switchList")) {
 										if (uni.getStorageSync("switchList").length ===
 											pendingDevices
@@ -1236,8 +1257,9 @@
 							})
 						}
 					},
-					fail(erro) {}
-				})
+					fail(erro) {},
+					complete: release
+				}) } catch (error) { release() }
 			},
 			// 定义报警逻辑的通用函数
 			checkAlarm(item, register, value, min, max, showKey, alarmKey, unit) {
@@ -1375,6 +1397,31 @@
 </script>
 
 <style lang="scss">
+	.localized-guide-caption {
+		font-size: 26rpx;
+		line-height: 1.6;
+		padding: 16rpx;
+		box-sizing: border-box;
+		width: 100%;
+		color: #555;
+	}
+	.app-locale-ar {
+		direction: rtl;
+	}
+	.app-locale-ar canvas,
+	.app-locale-ar .device-images,
+	.app-locale-ar .bpw6-swipe-hint-arrow,
+	.app-locale-ar .qiun-charts,
+	.app-locale-ar .qiun-charts-box,
+	.app-locale-ar input[type="number"],
+	.app-locale-ar input[type="digit"],
+	.app-locale-ar input[type="tel"] {
+		direction: ltr;
+		unicode-bidi: isolate;
+	}
+	.app-locale-ar .localized-guide-caption {
+		direction: rtl;
+	}
 	//设置圆角
 	checkbox.round .wx-checkbox-input,
 	checkbox.round .uni-checkbox-input {

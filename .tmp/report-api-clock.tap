@@ -1,0 +1,501 @@
+✔ 1d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period (49.6393ms)
+✔ 1d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period (13.5207ms)
+✔ 1d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period (12.7095ms)
+✔ 1d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period (10.2189ms)
+✔ 1d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period (14.7391ms)
+✔ 1d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period (11.4704ms)
+✔ 1d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period (9.5855ms)
+✔ 1d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period (6.6859ms)
+✔ 1d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period (11.4366ms)
+✔ 1d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period (8.1215ms)
+✔ 1d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period (11.5986ms)
+✔ 1d China: crossing 07:00 cannot split one request batch; returning refreshes it (9.8511ms)
+✔ 1d America/Los_Angeles: 06:59:59 uses the local completed batch (8.7641ms)
+✔ 1d America/Los_Angeles: 07:00:00 uses the local completed batch (12.4633ms)
+✔ 1d America/Los_Angeles: 07:00:01 uses the local completed batch (10.1661ms)
+✔ 1d Europe/Berlin: 06:59:59 uses the local completed batch (9.5055ms)
+✔ 1d Europe/Berlin: 07:00:00 uses the local completed batch (9.008ms)
+✔ 1d Europe/Berlin: 07:00:01 uses the local completed batch (12.0579ms)
+✔ 1d Asia/Kolkata: 06:59:59 uses the local completed batch (12.4002ms)
+✔ 1d Asia/Kolkata: 07:00:00 uses the local completed batch (10.7821ms)
+✔ 1d Asia/Kolkata: 07:00:01 uses the local completed batch (11.862ms)
+✔ 1d Asia/Kathmandu: 06:59:59 uses the local completed batch (16.6801ms)
+✔ 1d Asia/Kathmandu: 07:00:00 uses the local completed batch (9.8069ms)
+✔ 1d Asia/Kathmandu: 07:00:01 uses the local completed batch (10.9314ms)
+✔ 1d Asia/Singapore: 06:59:59 uses the local completed batch (11.9678ms)
+✔ 1d Asia/Singapore: 07:00:00 uses the local completed batch (11.0961ms)
+✔ 1d Asia/Singapore: 07:00:01 uses the local completed batch (10.1081ms)
+✔ 1d Australia/Perth: 06:59:59 uses the local completed batch (10.4139ms)
+✔ 1d Australia/Perth: 07:00:00 uses the local completed batch (12.899ms)
+✔ 1d Australia/Perth: 07:00:01 uses the local completed batch (12.581ms)
+✔ 1d Pacific/Kiritimati: 06:59:59 uses the local completed batch (14.8229ms)
+✔ 1d Pacific/Kiritimati: 07:00:00 uses the local completed batch (10.3503ms)
+✔ 1d Pacific/Kiritimati: 07:00:01 uses the local completed batch (10.6177ms)
+✔ 1d Pacific/Pago_Pago: 06:59:59 uses the local completed batch (11.3934ms)
+✔ 1d Pacific/Pago_Pago: 07:00:00 uses the local completed batch (11.276ms)
+✔ 1d Pacific/Pago_Pago: 07:00:01 uses the local completed batch (9.8145ms)
+✔ 1d overseas: empty data does not fall back again during Beijing midnight (30.3021ms)
+✔ 1d overseas: 2026-03-08 changes batch only at local 07:00 (15.7712ms)
+✔ 1d overseas: 2026-11-01 changes batch only at local 07:00 (28.7479ms)
+✔ 1d overseas: 2027-01-01 changes batch only at local 07:00 (14.189ms)
+✔ 1d overseas: 2028-03-01 changes batch only at local 07:00 (14.355ms)
+✔ 1d overseas: a request started before 07:00 keeps its range until refresh (16.4248ms)
+✔ 7d China: 2026-10-23T00:00:00+08:00 keeps display and requests on the same report period (28.8304ms)
+✔ 7d China: 2026-10-23T06:59:59+08:00 keeps display and requests on the same report period (21.07ms)
+✔ 7d China: 2026-10-23T07:00:00+08:00 keeps display and requests on the same report period (19.9977ms)
+✔ 7d China: 2026-10-23T07:01:00+08:00 keeps display and requests on the same report period (20.562ms)
+✔ 7d China: 2026-10-23T23:59:59+08:00 keeps display and requests on the same report period (14.5315ms)
+✔ 7d China: 2026-11-05T06:59:59+08:00 keeps display and requests on the same report period (10.845ms)
+✔ 7d China: 2026-11-05T07:00:00+08:00 keeps display and requests on the same report period (16.6475ms)
+✔ 7d China: 2026-11-05T07:01:00+08:00 keeps display and requests on the same report period (16.6986ms)
+✔ 7d China: 2027-01-01T06:59:59+08:00 keeps display and requests on the same report period (12.1105ms)
+✔ 7d China: 2027-01-01T07:00:00+08:00 keeps display and requests on the same report period (9.9996ms)
+✔ 7d China: 2028-03-01T07:00:00+08:00 keeps display and requests on the same report period (14.1434ms)
+✔ 7d China: crossing 07:00 cannot split one request batch; returning refreshes it (15.9454ms)
+✔ 7d America/Los_Angeles: 06:59:59 uses the local completed batch (10.2562ms)
+✔ 7d America/Los_Angeles: 07:00:00 uses the local completed batch (13.6529ms)
+✔ 7d America/Los_Angeles: 07:00:01 uses the local completed batch (9.6712ms)
+✔ 7d Europe/Berlin: 06:59:59 uses the local completed batch (15.2855ms)
+✔ 7d Europe/Berlin: 07:00:00 uses the local completed batch (13.0576ms)
+✔ 7d Europe/Berlin: 07:00:01 uses the local completed batch (8.9996ms)
+✔ 7d Asia/Kolkata: 06:59:59 uses the local completed batch (15.6873ms)
+✔ 7d Asia/Kolkata: 07:00:00 uses the local completed batch (9.0353ms)
+✔ 7d Asia/Kolkata: 07:00:01 uses the local completed batch (7.4504ms)
+✔ 7d Asia/Kathmandu: 06:59:59 uses the local completed batch (10.5316ms)
+✔ 7d Asia/Kathmandu: 07:00:00 uses the local completed batch (10.0261ms)
+✔ 7d Asia/Kathmandu: 07:00:01 uses the local completed batch (10.3348ms)
+✔ 7d Asia/Singapore: 06:59:59 uses the local completed batch (7.9811ms)
+✔ 7d Asia/Singapore: 07:00:00 uses the local completed batch (6.573ms)
+✔ 7d Asia/Singapore: 07:00:01 uses the local completed batch (7.6051ms)
+✔ 7d Australia/Perth: 06:59:59 uses the local completed batch (8.6821ms)
+✔ 7d Australia/Perth: 07:00:00 uses the local completed batch (8.2924ms)
+✔ 7d Australia/Perth: 07:00:01 uses the local completed batch (12.1649ms)
+✔ 7d Pacific/Kiritimati: 06:59:59 uses the local completed batch (12.8957ms)
+✔ 7d Pacific/Kiritimati: 07:00:00 uses the local completed batch (6.8567ms)
+✔ 7d Pacific/Kiritimati: 07:00:01 uses the local completed batch (6.5522ms)
+✔ 7d Pacific/Pago_Pago: 06:59:59 uses the local completed batch (6.0364ms)
+✔ 7d Pacific/Pago_Pago: 07:00:00 uses the local completed batch (4.5286ms)
+✔ 7d Pacific/Pago_Pago: 07:00:01 uses the local completed batch (7.9268ms)
+✔ 7d overseas: empty data does not fall back again during Beijing midnight (15.4981ms)
+✔ 7d overseas: 2026-03-08 changes batch only at local 07:00 (7.0722ms)
+✔ 7d overseas: 2026-11-01 changes batch only at local 07:00 (5.6005ms)
+✔ 7d overseas: 2027-01-01 changes batch only at local 07:00 (7.2926ms)
+✔ 7d overseas: 2028-03-01 changes batch only at local 07:00 (18.1129ms)
+✔ 7d overseas: a request started before 07:00 keeps its range until refresh (8.8884ms)
+✔ the shared ready-date rule for other reports still switches at 01:00 (3.9092ms)
+✔ domestic smooth report: 2026-10-23T00:00:00+08:00 keeps details, request and tip together (54.2123ms)
+✔ domestic continuous report: 2026-10-23T00:00:00+08:00 defaults to the phone date and keeps 07:00 readiness (7.3856ms)
+✔ domestic smooth report: 2026-10-23T01:01:00+08:00 keeps details, request and tip together (6.9532ms)
+✔ domestic continuous report: 2026-10-23T01:01:00+08:00 defaults to the phone date and keeps 07:00 readiness (7.6661ms)
+✔ domestic smooth report: 2026-10-23T06:59:59+08:00 keeps details, request and tip together (11.1553ms)
+✔ domestic continuous report: 2026-10-23T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness (5.0386ms)
+✔ domestic smooth report: 2026-10-23T07:00:00+08:00 keeps details, request and tip together (6.7874ms)
+✔ domestic continuous report: 2026-10-23T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness (3.966ms)
+✔ domestic smooth report: 2026-10-23T07:01:00+08:00 keeps details, request and tip together (12.3822ms)
+✔ domestic continuous report: 2026-10-23T07:01:00+08:00 defaults to the phone date and keeps 07:00 readiness (4.8533ms)
+✔ domestic smooth report: 2027-01-01T06:59:59+08:00 keeps details, request and tip together (9.2057ms)
+✔ domestic continuous report: 2027-01-01T06:59:59+08:00 defaults to the phone date and keeps 07:00 readiness (3.2972ms)
+✔ domestic smooth report: 2027-01-01T07:00:00+08:00 keeps details, request and tip together (14.7559ms)
+✔ domestic continuous report: 2027-01-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness (2.8955ms)
+✔ domestic smooth report: 2028-03-01T07:00:00+08:00 keeps details, request and tip together (12.0504ms)
+✔ domestic continuous report: 2028-03-01T07:00:00+08:00 defaults to the phone date and keeps 07:00 readiness (4.7857ms)
+✔ domestic smooth report freezes one request window across 07:00 and refreshes on re-entry (13.3909ms)
+✔ domestic continuous report preserves historical dates, clamps future dates and keeps the 07:00 threshold (4.264ms)
+✔ continuous report and PDF retain selected periods and use one report date: Asia/Shanghai 2026-10-23T06:59:59 (85.2294ms)
+✔ continuous report and PDF retain selected periods and use one report date: Asia/Shanghai 2026-10-23T07:00:00 (85.2356ms)
+✔ continuous report and PDF retain selected periods and use one report date: America/Los_Angeles 2026-10-23T06:59:59 (97.4853ms)
+✔ continuous report and PDF retain selected periods and use one report date: America/Los_Angeles 2026-10-23T07:00:00 (108.1308ms)
+✔ America/Los_Angeles: smooth and continuous reports use local 07:00 batch dates (103.4789ms)
+✔ Europe/Berlin: smooth and continuous reports use local 07:00 batch dates (65.9292ms)
+✔ Asia/Kolkata: smooth and continuous reports use local 07:00 batch dates (80.5058ms)
+✔ Asia/Singapore: smooth and continuous reports use local 07:00 batch dates (59.7496ms)
+✔ Australia/Perth: smooth and continuous reports use local 07:00 batch dates (44.9076ms)
+✔ Asia/Kathmandu: smooth and continuous reports use local 07:00 batch dates (56.132ms)
+✔ smooth report merges all Beijing batches for its two local calendar days, preserving seconds (56.1895ms)
+✔ smooth report preserves different raw values even when kPa rounding makes them look identical (5.1589ms)
+✔ smooth detail shows the API day and full seconds without changing its local selection window (12.0994ms)
+✔ Report.vue: details, filtering and PDF use the same API clock (13.5194ms)
+✔ dtyulanya.vue: details, filtering and PDF use the same API clock (12.6586ms)
+✔ Smooth_BP_Data.vue: a missing-data batch does not discard valid readings (11.9926ms)
+✔ Report.vue: a missing-data batch does not discard valid readings (14.1273ms)
+✔ dtyulanya.vue: a missing-data batch does not discard valid readings (9.7725ms)
+✔ Report.vue: selected historical calendar day survives batch mapping and includes the entire day (13.4908ms)
+✔ Report.vue: a selected-calendar change invalidates responses even when both dates resolve to the same batch (9.953ms)
+✔ Report.vue: chart, detail, base statistics and PDF use the same API-clock window (17.3745ms)
+✔ Report.vue: repeated autumn clocks retain separate instants and match chart/table order (12.3485ms)
+✔ Report.vue: months fetch with bounded concurrency and one failure never becomes a partial report (93.1162ms)
+✔ Report.vue: account change discards pending batches and stops queued work (20.3841ms)
+✔ Report.vue: timezone change discards pending batches and stops queued work (20.3773ms)
+✔ Report.vue: period change discards pending batches and stops queued work (26.4678ms)
+✔ Report.vue: date change discards pending batches and stops queued work (25.2701ms)
+✔ Report.vue: hide change discards pending batches and stops queued work (17.0968ms)
+✔ Report.vue: empty refresh clears prior overseas values and advice (14.9126ms)
+✔ dtyulanya.vue: selected historical calendar day survives batch mapping and includes the entire day (17.17ms)
+✔ dtyulanya.vue: a selected-calendar change invalidates responses even when both dates resolve to the same batch (22.2157ms)
+✔ dtyulanya.vue: chart, detail, base statistics and PDF use the same API-clock window (25.9674ms)
+✔ dtyulanya.vue: repeated autumn clocks retain separate instants and match chart/table order (24.3454ms)
+✔ dtyulanya.vue: months fetch with bounded concurrency and one failure never becomes a partial report (93.35ms)
+✔ dtyulanya.vue: account change discards pending batches and stops queued work (18.6348ms)
+✔ dtyulanya.vue: timezone change discards pending batches and stops queued work (24.7431ms)
+✔ dtyulanya.vue: period change discards pending batches and stops queued work (16.5237ms)
+✔ dtyulanya.vue: date change discards pending batches and stops queued work (18.8431ms)
+✔ dtyulanya.vue: hide change discards pending batches and stops queued work (16.7866ms)
+✔ dtyulanya.vue: empty refresh clears prior overseas values and advice (12.5861ms)
+✔ continuous periods keep domestic batch boundaries and iOS overseas calendar boundaries including DST (8.1987ms)
+[monitor] get_retVarList {
+  profDate: '2026-11-28 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  code: 200,
+  message: undefined,
+  rowCount: 1,
+  firstMeasurementRaw: '2026-11-27 08:30:00',
+  lastMeasurementRaw: '2026-11-27 08:30:00',
+  sampleMeasurementTimesRaw: [ '2026-11-27 08:30:00' ]
+}
+[hour24] detail selection {
+  startTime: '2026-11-27 06:00:00',
+  endTime: '2026-11-28 06:00:00',
+  parsedCount: 1,
+  retainedCount: 1,
+  outsideRangeCount: 0,
+  sampleExcludedTimesRaw: []
+}
+[monitor] get_retVarList {
+  profDate: '2026-11-27 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  code: 200,
+  message: undefined,
+  rowCount: 1,
+  firstMeasurementRaw: '2026-11-26 08:30:00',
+  lastMeasurementRaw: '2026-11-26 08:30:00',
+  sampleMeasurementTimesRaw: [ '2026-11-26 08:30:00' ]
+}
+[hour24] detail selection {
+  startTime: '2026-11-26 06:00:00',
+  endTime: '2026-11-27 06:00:00',
+  parsedCount: 1,
+  retainedCount: 1,
+  outsideRangeCount: 0,
+  sampleExcludedTimesRaw: []
+}
+✔ 24-hour report keeps API calendar clocks in every phone timezone: Asia/Shanghai with WebView Asia/Shanghai (64.8656ms)
+[monitor] get_retVarList {
+  profDate: '2026-11-27 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  code: 200,
+  message: undefined,
+  rowCount: 1,
+  firstMeasurementRaw: '2026-11-26 08:30:00',
+  lastMeasurementRaw: '2026-11-26 08:30:00',
+  sampleMeasurementTimesRaw: [ '2026-11-26 08:30:00' ]
+}
+[hour24] detail selection {
+  startTime: '2026-11-26 06:00:00',
+  endTime: '2026-11-27 06:00:00',
+  parsedCount: 1,
+  retainedCount: 1,
+  outsideRangeCount: 0,
+  sampleExcludedTimesRaw: []
+}
+✔ 24-hour report keeps API calendar clocks in every phone timezone: America/Los_Angeles with WebView America/Los_Angeles (10.8251ms)
+[monitor] get_retVarList {
+  profDate: '2026-11-28 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  code: 200,
+  message: undefined,
+  rowCount: 1,
+  firstMeasurementRaw: '2026-11-27 08:30:00',
+  lastMeasurementRaw: '2026-11-27 08:30:00',
+  sampleMeasurementTimesRaw: [ '2026-11-27 08:30:00' ]
+}
+[hour24] detail selection {
+  startTime: '2026-11-27 06:00:00',
+  endTime: '2026-11-28 06:00:00',
+  parsedCount: 1,
+  retainedCount: 1,
+  outsideRangeCount: 0,
+  sampleExcludedTimesRaw: []
+}
+✔ 24-hour report keeps API calendar clocks in every phone timezone: America/Los_Angeles with WebView Asia/Shanghai (13.1807ms)
+[monitor] get_retVarList {
+  profDate: '2026-11-28 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  code: 200,
+  message: undefined,
+  rowCount: 1,
+  firstMeasurementRaw: '2026-11-27 08:30:00',
+  lastMeasurementRaw: '2026-11-27 08:30:00',
+  sampleMeasurementTimesRaw: [ '2026-11-27 08:30:00' ]
+}
+[hour24] detail selection {
+  startTime: '2026-11-27 06:00:00',
+  endTime: '2026-11-28 06:00:00',
+  parsedCount: 1,
+  retainedCount: 1,
+  outsideRangeCount: 0,
+  sampleExcludedTimesRaw: []
+}
+✔ 24-hour report keeps API calendar clocks in every phone timezone: Asia/Shanghai with WebView America/Los_Angeles (12.7809ms)
+[monitor] get_retVarList {
+  profDate: '2026-11-28 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  code: 200,
+  message: undefined,
+  rowCount: 1,
+  firstMeasurementRaw: '2026-11-27 08:00:00',
+  lastMeasurementRaw: '2026-11-27 08:00:00',
+  sampleMeasurementTimesRaw: [ '2026-11-27 08:00:00' ]
+}
+[hour24] detail selection {
+  startTime: '2026-11-27 06:00:00',
+  endTime: '2026-11-28 06:00:00',
+  parsedCount: 1,
+  retainedCount: 1,
+  outsideRangeCount: 0,
+  sampleExcludedTimesRaw: []
+}
+✔ 24-hour report keeps API calendar clocks in every phone timezone: Asia/Kathmandu with WebView Asia/Shanghai (15.0384ms)
+✔ 24-hour raw-clock window excludes points just beyond its boundaries, including DST dates (13.0594ms)
+[monitor] get_retVarList {
+  profDate: '2026-11-27 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  code: 200,
+  message: undefined,
+  rowCount: 1,
+  firstMeasurementRaw: '2026-11-27 00:00:00',
+  lastMeasurementRaw: '2026-11-27 00:00:00',
+  sampleMeasurementTimesRaw: [ '2026-11-27 00:00:00' ]
+}
+[hour24] detail selection {
+  startTime: '2026-11-26 06:00:00',
+  endTime: '2026-11-27 06:00:00',
+  parsedCount: 1,
+  retainedCount: 1,
+  outsideRangeCount: 0,
+  sampleExcludedTimesRaw: []
+}
+[monitor] get_retVarList {
+  profDate: '2026-11-27 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  code: 200,
+  message: undefined,
+  rowCount: 1,
+  firstMeasurementRaw: '2026-11-27 00:00:00',
+  lastMeasurementRaw: '2026-11-27 00:00:00',
+  sampleMeasurementTimesRaw: [ '2026-11-27 00:00:00' ]
+}
+[monitor] get_retVarList {
+  profDate: '2026-11-28 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  code: 200,
+  message: undefined,
+  rowCount: 1,
+  firstMeasurementRaw: '2026-11-27 08:00:00',
+  lastMeasurementRaw: '2026-11-27 08:00:00',
+  sampleMeasurementTimesRaw: [ '2026-11-27 08:00:00' ]
+}
+✔ late detail and summary responses cannot replace a report after changing zones (23.4517ms)
+[monitor] get_retVarList {
+  profDate: '2026-11-28 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  code: 200,
+  message: undefined,
+  rowCount: 1,
+  firstMeasurementRaw: '2026-11-27 08:00:00',
+  lastMeasurementRaw: '2026-11-27 08:00:00',
+  sampleMeasurementTimesRaw: [ '2026-11-27 08:00:00' ]
+}
+[monitor] get_retVarList {
+  profDate: '2026-11-27 00:00:00',
+  filterVarList: 'JLvFLGvJL01v2D',
+  code: 200,
+  message: undefined,
+  rowCount: 0,
+  firstMeasurementRaw: '',
+  lastMeasurementRaw: '',
+  sampleMeasurementTimesRaw: []
+}
+[hour24] detail selection {
+  startTime: '2026-11-26 06:00:00',
+  endTime: '2026-11-27 06:00:00',
+  parsedCount: 0,
+  retainedCount: 0,
+  outsideRangeCount: 0,
+  sampleExcludedTimesRaw: []
+}
+✔ a pending old-zone detail response and another account response are ignored (30.7115ms)
+✔ overseas empty batches do not fetch a mismatched summary or another fallback (16.3883ms)
+✔ 24-hour batch uses native local 07:00 with stale WebView: 2026-11-27T06:59:59-08:00 (11.1157ms)
+✔ 24-hour batch uses native local 07:00 with stale WebView: 2026-11-27T07:00:00-08:00 (10.754ms)
+✔ 24-hour batch uses native local 07:00 with stale WebView: 2026-11-27T19:00:00-08:00 (14.641ms)
+✔ 24-hour batch uses native local 07:00 with stale WebView: 2026-11-28T06:59:59+05:45 (9.3241ms)
+✔ 24-hour batch uses native local 07:00 with stale WebView: 2026-11-28T07:00:00+05:45 (10.8032ms)
+✔ home card dates recalculate both ways offline without altering values or upload time keys (28.4539ms)
+✔ a changed value or different account never borrows an unrelated cached card timestamp (3.0378ms)
+✔ server heart and oxygen values retain their own times instead of an unrelated device upload timestamp (38.3659ms)
+✔ summary panel re-renders existing API and local dates in the current zone without changing values (7.5655ms)
+✔ device local clock to absolute time: Asia/Shanghai 2026-11-27 17:05:02 (55.9122ms)
+✔ device local clock to absolute time: America/Los_Angeles 2026-11-27 17:05:02 (23.7389ms)
+✔ device local clock to absolute time: America/Los_Angeles 2026-07-27 17:05:02 (24.1982ms)
+✔ device local clock to absolute time: America/New_York 2026-11-27 17:05:02 (24.8126ms)
+✔ device local clock to absolute time: Asia/Kathmandu 2026-11-27 17:05:02 (34.0637ms)
+✔ device local clock to absolute time: Pacific/Kiritimati 2026-11-27 17:05:02 (28.4367ms)
+✔ device local clock to absolute time: America/Los_Angeles 2026-11-01 01:30:00 (32.6582ms)
+✔ device local clock to absolute time: America/Los_Angeles 2026-03-08 02:30:00 (32.1633ms)
+✔ device local clock to absolute time: America/Los_Angeles 2026-11-01 03:00:00 (34.9833ms)
+✔ device local clock to absolute time: America/Los_Angeles 2026-03-08 03:00:00 (24.8431ms)
+✔ native zone is honored even when WebView Date retains its old timezone (30.1178ms)
+✔ invalid dates do not silently overflow; missing measurement time uses current absolute clock (25.4616ms)
+✔ card dates use local day for seconds, milliseconds, ISO, and server Beijing strings (37.0827ms)
+✔ Chinese card dates are unchanged (35.7324ms)
+✔ query range is translated to server zone; midnight split and same-device day merge follow phone time (36.0994ms)
+✔ report POST preserves API range and response while ordinary history still follows phone time (39.4266ms)
+✔ different devices stay separate, and one Beijing day can become two local days (31.6814ms)
+✔ same range covers 23-hour and 25-hour DST days, including fractional-hour zones (29.307ms)
+✔ domestic history and unrelated endpoints keep original options and responses (49.6284ms)
+✔ query errors are forwarded unchanged (22.2652ms)
+✔ converted history preserves time for upload deduplication and does not match unrelated Beijing clock (32.4065ms)
+✔ medication report consumes converted day and absolute instant together (35.6668ms)
+✔ Watch_Historical_data preserves the measured instant when replayed in America/Los_Angeles (33.7351ms)
+✔ Watch_Historical_data preserves the measured instant when replayed in Asia/Shanghai (25.7109ms)
+✔ jakoblife_fat_scale22 preserves the measured instant when replayed in America/Los_Angeles (27.2506ms)
+✔ jakoblife_fat_scale22 preserves the measured instant when replayed in Asia/Shanghai (22.5633ms)
+✔ history export callback wrappers are connected and normal requests use the same adapter (1.5746ms)
+✔ BPW6 Bp history pipeline keeps original measurement instant and dedup: true (49.339ms)
+✔ BPW6 Bp history pipeline keeps original measurement instant and dedup: false (70.1118ms)
+✔ BPW6 Hr history pipeline keeps original measurement instant and dedup: true (48.9297ms)
+✔ BPW6 Hr history pipeline keeps original measurement instant and dedup: false (45.9732ms)
+✔ the shared request module converts history without changing headers, failure behavior or other request data (17.2906ms)
+✔ a request retains its timezone if the phone changes zones before the response arrives (12.5411ms)
+✔ date-only history export includes the whole local day: America/Los_Angeles 2026-11-27 (13.6331ms)
+✔ date-only history export includes the whole local day: America/Los_Angeles 2026-03-08 (12.4633ms)
+✔ date-only history export includes the whole local day: America/Los_Angeles 2026-11-01 (12.537ms)
+✔ date-only history export includes the whole local day: Asia/Kathmandu 2026-11-27 (13.0567ms)
+✔ date-only history export includes the whole local day: Pacific/Kiritimati 2026-11-27 (12.5858ms)
+✔ domestic date-only exports keep their original date parameters (11.7998ms)
+✔ an explicit ISO offset is retained even when the phone is in another zone (13.924ms)
+✔ BPW6 timeout option reaches uni.request; the default and payload/headers stay unchanged (3.0398ms)
+✔ opt-in HTTP failures preserve status and message; ordinary callers still receive the original body (1.3091ms)
+✔ uni.request timeout rejection retains its original message (1.4074ms)
+✔ only small device endpoints get bounded defaults; explicit timeouts and waveform uploads are preserved (6.6339ms)
+✔ 24-hour screenshot: exclude 30th afternoon and classify 29th 22:33 as night in Asia/Shanghai (64.0894ms)
+✔ 24-hour screenshot: exclude 30th afternoon and classify 29th 22:33 as night in America/Los_Angeles (16.4224ms)
+✔ 24-hour screenshot: exclude 30th afternoon and classify 29th 22:33 as night in Asia/Kathmandu (16.1034ms)
+✔ 1d uses API clocks at the 06:00 and 21:30 classification boundaries (8.8451ms)
+✔ 7d uses API clocks at the 06:00 and 21:30 classification boundaries (10.6ms)
+✔ report batch lookup keeps both 06:00 boundaries covered by the one matching batch (13.2328ms)
+✔ report clocks normalize calendar fields without phone conversion and reject invalid times (6.5857ms)
+✔ 1d: detail dates and seconds stay as returned across timezone changes (9.4634ms)
+✔ 7d: detail dates and seconds stay as returned across timezone changes (8.7344ms)
+✔ 7-day ratios refresh across Los Angeles, Shanghai and back (Intl=true) (42.4454ms)
+✔ 7-day ratios refresh across Los Angeles, Shanghai and back (Intl=false) (37.7389ms)
+✔ 7-day ratios calculate on a fresh China page and clear when its details become empty (10.2312ms)
+✔ 1d uses returned calendar clocks for details and averages (Intl=true) (15.3953ms)
+✔ 1d uses returned calendar clocks for details and averages (Intl=false) (15.393ms)
+✔ 1d overlapping batches deduplicate identical readings but retain different values/seconds (14.5422ms)
+✔ 1d uses absolute instants for ISO and Unix times and does not convert twice (10.3189ms)
+✔ 1d preserves API clocks across DST without inventing a phone-local time (10.6309ms)
+✔ 1d excludes records one second outside each full local boundary (10.834ms)
+✔ 1d does not publish partial data as a complete report: network (34.6781ms)
+✔ 1d does not publish partial data as a complete report: server (19.3366ms)
+✔ 1d discards all pending batches after account changes (14.964ms)
+✔ 1d discards all pending batches after environment changes (13.2418ms)
+✔ 1d discards all pending batches after timezone changes (14.0447ms)
+✔ 1d discards all pending batches after hide changes (12.8199ms)
+✔ 7d uses returned calendar clocks for details and averages (Intl=true) (27.4161ms)
+✔ 7d uses returned calendar clocks for details and averages (Intl=false) (19.0667ms)
+✔ 7d overlapping batches deduplicate identical readings but retain different values/seconds (23.6276ms)
+✔ 7d uses absolute instants for ISO and Unix times and does not convert twice (8.4138ms)
+✔ 7d preserves API clocks across DST without inventing a phone-local time (10.7807ms)
+✔ 7d excludes records one second outside each full local boundary (6.0733ms)
+✔ 7d does not publish partial data as a complete report: network (23.8946ms)
+✔ 7d does not publish partial data as a complete report: server (25.4172ms)
+✔ 7d discards all pending batches after account changes (14.0843ms)
+✔ 7d discards all pending batches after environment changes (12.5936ms)
+✔ 7d discards all pending batches after timezone changes (10.5172ms)
+✔ 7d discards all pending batches after hide changes (11.7004ms)
+✔ Beijing batch lookup covers the shared 06:00 endpoint and the following minute (10.8608ms)
+✔ report batch accepts numeric/string success code 200 (20.3647ms)
+✔ report batch accepts numeric/string success code "200" (18.9998ms)
+✔ an explicitly empty batch does not erase other dates: 暂无数据 (22.7402ms)
+✔ an explicitly empty batch does not erase other dates: 未查询到相关数据 (16.8428ms)
+✔ an explicitly empty batch does not erase other dates: No data found (18.1027ms)
+✔ an explicitly empty batch does not erase other dates: 数据不存在 (13.4853ms)
+✔ authentication failure 401 is not treated as an empty batch (10.1053ms)
+✔ authentication failure 403 is not treated as an empty batch (9.0079ms)
+✔ a strict batch failure preserves the date, business code and backend message in diagnostics (5.5216ms)
+✔ an incomplete 7-day report cannot be shared or printed (10.6262ms)
+✔ 7-day raw-clock window does not request an unnecessary December 1 batch (15.3237ms)
+✔ 24-hour report keeps valid readings when another batch returns string 500 and no data (13.0379ms)
+✔ one complete week suffices when the local window fits in seven Beijing day-batches (8.9829ms)
+✔ weekly coverage matches querying all calendar batches individually: all generated (14.2082ms)
+✔ weekly coverage matches querying all calendar batches individually: missing dates from the device log (12.0933ms)
+✔ weekly coverage matches querying all calendar batches individually: missing left-edge batch (10.3412ms)
+✔ weekly coverage matches querying all calendar batches individually: both latest missing (13.9834ms)
+✔ weekly coverage matches querying all calendar batches individually: only the earliest generated (9.6885ms)
+✔ weekly coverage matches querying all calendar batches individually: no generated batch (20.841ms)
+✔ generated but empty weekly batches finish without guessing coverage from measurement timestamps (7.912ms)
+✔ an explicitly empty weekly result matches iOS for strict callers too (4.2385ms)
+✔ a malformed weekly success still rejects for strict callers (4.8732ms)
+✔ a successful response without generated report data does not prove weekly coverage (5.1539ms)
+✔ refreshing an explicitly empty weekly candidate picks up new rows without caching no-data (14.5264ms)
+✔ repeated refresh shares pending batches and logs each actual network response once (9.1407ms)
+✔ completed results are not cached so a fresh load sees newly uploaded measurements (6.1384ms)
+✔ missing-batch fallback stops when its page has left the current request context (5.656ms)
+✔ pending request sharing is isolated by account (3.873ms)
+✔ pending request sharing is isolated by token (2.6047ms)
+✔ pending request sharing is isolated by environment (2.1358ms)
+✔ pending request sharing is isolated by timezone (2.2175ms)
+✔ pending request sharing is isolated by filter (2.439ms)
+✔ duplicate dates in one batch request are fetched and merged once (4.5952ms)
+✔ Smooth_BP_Data.vue: native report clock in Asia/Shanghai, WebView Asia/Shanghai (36.6629ms)
+✔ day_monitoring_report_7.vue: native report clock in Asia/Shanghai, WebView Asia/Shanghai (14.4309ms)
+✔ Smooth_BP_Data.vue: native report clock in America/Los_Angeles, WebView America/Los_Angeles (16.2717ms)
+✔ day_monitoring_report_7.vue: native report clock in America/Los_Angeles, WebView America/Los_Angeles (20.4412ms)
+✔ Smooth_BP_Data.vue: native report clock in America/Los_Angeles, WebView Asia/Shanghai (14.9559ms)
+✔ day_monitoring_report_7.vue: native report clock in America/Los_Angeles, WebView Asia/Shanghai (16.9301ms)
+✔ Smooth_BP_Data.vue: native report clock in Asia/Shanghai, WebView America/Los_Angeles (11.4316ms)
+✔ day_monitoring_report_7.vue: native report clock in Asia/Shanghai, WebView America/Los_Angeles (13.8905ms)
+✔ Smooth_BP_Data.vue: native report clock in Asia/Kathmandu, WebView Asia/Shanghai (12.7158ms)
+✔ day_monitoring_report_7.vue: native report clock in Asia/Kathmandu, WebView Asia/Shanghai (20.8081ms)
+✔ smooth report freezes dates across midnight and refreshes on a timezone event (44.4685ms)
+✔ Smooth_BP_Data.vue: old detail/failed requests cannot replace refreshed data (22.9891ms)
+✔ day_monitoring_report_7.vue: old detail/failed requests cannot replace refreshed data (29.6247ms)
+✔ 7-day trend keeps API dates and query clocks after a timezone switch and ignores old responses (25.419ms)
+✔ Report.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work (57.7894ms)
+✔ Report.vue: report weight queries preserve API clocks in every phone zone (56.286ms)
+✔ dtyulanya.vue: refresh preserves the selected date/period and drops old device callbacks and delayed work (35.2767ms)
+✔ dtyulanya.vue: report weight queries preserve API clocks in every phone zone (51.2657ms)
+✔ Smooth_BP_Data.vue: account change or leaving a page rejects pending report data (20.9141ms)
+✔ day_monitoring_report_7.vue: account change or leaving a page rejects pending report data (34.6579ms)
+✔ Report.vue: account change or leaving a page rejects pending report data (19.0333ms)
+✔ dtyulanya.vue: account change or leaving a page rejects pending report data (21.0147ms)
+✔ report date follows native timezone changes with a WebView cached in Asia/Shanghai (11.0127ms)
+✔ report date follows native timezone changes with a WebView cached in America/Los_Angeles (7.7056ms)
+✔ report date refreshes after a timezone event was missed in the background and cleans up listeners (9.9286ms)
+✔ report date refresh preserves a manually selected calendar day and the other form fields (12.006ms)
+✔ the default report date advances on returning after local midnight while keeping the 07:00 batch rule (9.3023ms)
+✔ confirming before the timezone event arrives updates the displayed date and navigation together (12.2948ms)
+✔ the iOS date picker limit follows the native timezone and clamps a formerly valid manual date (7.2169ms)
+✔ Report.vue: original selected date recomputes its batch after a timezone change (9.8956ms)
+✔ Report.vue: the selected day stays displayed across 07:00 while its batch updates exactly once (10.7022ms)
+✔ Report.vue: legacy batch-only links are not converted for a second time (8.0519ms)
+✔ dtyulanya.vue: original selected date recomputes its batch after a timezone change (8.5663ms)
+✔ dtyulanya.vue: the selected day stays displayed across 07:00 while its batch updates exactly once (15.1018ms)
+✔ dtyulanya.vue: legacy batch-only links are not converted for a second time (6.0104ms)
+✔ Report.vue: only native local today at/after 07:00 is blue in Asia/Shanghai (9.552ms)
+✔ Report.vue: only native local today at/after 07:00 is blue in America/Los_Angeles (8.3464ms)
+✔ Report.vue: highlight compares API clocks with the phone current date (8.646ms)
+✔ Report.vue: rebuilding after local midnight removes yesterday blue marks (5.7267ms)
+✔ dtyulanya.vue: only native local today at/after 07:00 is blue in Asia/Shanghai (8.2545ms)
+✔ dtyulanya.vue: only native local today at/after 07:00 is blue in America/Los_Angeles (14.5791ms)
+✔ dtyulanya.vue: highlight compares API clocks with the phone current date (8.2946ms)
+✔ dtyulanya.vue: rebuilding after local midnight removes yesterday blue marks (3.6627ms)
+ℹ tests 319
+ℹ suites 0
+ℹ pass 319
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1361.3375

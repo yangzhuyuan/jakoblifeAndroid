@@ -1,0 +1,219 @@
+TAP version 13
+# Subtest: BPW1: history wait expires after 20s + 12s and queues one watch PPG command
+ok 1 - BPW1: history wait expires after 20s + 12s and queues one watch PPG command
+  ---
+  duration_ms: 23.7119
+  type: 'test'
+  ...
+# Subtest: BPW1: normal delay and early history completion retain their original timing
+ok 2 - BPW1: normal delay and early history completion retain their original timing
+  ---
+  duration_ms: 28.8141
+  type: 'test'
+  ...
+# Subtest: BPW1: pressure switched off during the delay restores buttons without a false start
+ok 3 - BPW1: pressure switched off during the delay restores buttons without a false start
+  ---
+  duration_ms: 28.4057
+  type: 'test'
+  ...
+# Subtest: BPW1: timed-out history does not bypass an active immediate/transfer/scheduled measurement
+ok 4 - BPW1: timed-out history does not bypass an active immediate/transfer/scheduled measurement
+  ---
+  duration_ms: 53.0692
+  type: 'test'
+  ...
+# Subtest: BPW1: direct after-BP requests still wait for history; immediate and scheduled starts still work
+ok 5 - BPW1: direct after-BP requests still wait for history; immediate and scheduled starts still work
+  ---
+  duration_ms: 40.6073
+  type: 'test'
+  ...
+# Subtest: BPW1: foreground recovery and its delayed retry preserve the original after-BP deadline
+ok 6 - BPW1: foreground recovery and its delayed retry preserve the original after-BP deadline
+  ---
+  duration_ms: 15.1859
+  type: 'test'
+  ...
+# Subtest: BPW1: direct foreground reconnect does not close while waiting, collecting, or transferring
+ok 7 - BPW1: direct foreground reconnect does not close while waiting, collecting, or transferring
+  ---
+  duration_ms: 45.0428
+  type: 'test'
+  ...
+# Subtest: BPW1: cloud-only, expired, and disconnected sessions still allow pending recovery
+ok 8 - BPW1: cloud-only, expired, and disconnected sessions still allow pending recovery
+  ---
+  duration_ms: 84.9096
+  type: 'test'
+  ...
+# Subtest: BPW1: completing or timing out the protected measurement releases the queued recovery
+ok 9 - BPW1: completing or timing out the protected measurement releases the queued recovery
+  ---
+  duration_ms: 28.1623
+  type: 'test'
+  ...
+# Subtest: BPW1: stalled transfer retains its existing recovery timeout
+ok 10 - BPW1: stalled transfer retains its existing recovery timeout
+  ---
+  duration_ms: 15.3292
+  type: 'test'
+  ...
+# Subtest: BPW1: failed after-BP upload retries the same payload and polls once on success
+ok 11 - BPW1: failed after-BP upload retries the same payload and polls once on success
+  ---
+  duration_ms: 26.2647
+  type: 'test'
+  ...
+# Subtest: BPW1: three failed after-BP requests stop retrying and restore buttons
+ok 12 - BPW1: three failed after-BP requests stop retrying and restore buttons
+  ---
+  duration_ms: 12.6264
+  type: 'test'
+  ...
+# Subtest: BPW1: normal upload and business/aborted failures do not retry
+ok 13 - BPW1: normal upload and business/aborted failures do not retry
+  ---
+  duration_ms: 63.6779
+  type: 'test'
+  ...
+# Subtest: BPW1: retries stop if account changes or page is destroyed
+ok 14 - BPW1: retries stop if account changes or page is destroyed
+  ---
+  duration_ms: 39.0067
+  type: 'test'
+  ...
+# Subtest: BPW1: immediate and scheduled uploads retain single-request behavior
+ok 15 - BPW1: immediate and scheduled uploads retain single-request behavior
+  ---
+  duration_ms: 51.084
+  type: 'test'
+  ...
+# Subtest: BPW6: failed after-BP upload retries the same payload and polls once on success
+ok 16 - BPW6: failed after-BP upload retries the same payload and polls once on success
+  ---
+  duration_ms: 14.4447
+  type: 'test'
+  ...
+# Subtest: BPW6: three failed after-BP requests stop retrying and restore buttons
+ok 17 - BPW6: three failed after-BP requests stop retrying and restore buttons
+  ---
+  duration_ms: 14.7848
+  type: 'test'
+  ...
+# Subtest: BPW6: normal upload and business/aborted failures do not retry
+ok 18 - BPW6: normal upload and business/aborted failures do not retry
+  ---
+  duration_ms: 67.856
+  type: 'test'
+  ...
+# Subtest: BPW6: retries stop if account changes or page is destroyed
+ok 19 - BPW6: retries stop if account changes or page is destroyed
+  ---
+  duration_ms: 37.8187
+  type: 'test'
+  ...
+# Subtest: BPW6: immediate and scheduled uploads retain single-request behavior
+ok 20 - BPW6: immediate and scheduled uploads retain single-request behavior
+  ---
+  duration_ms: 49.6239
+  type: 'test'
+  ...
+# Subtest: BPW6: muted after-BP UI still retries based on the measurement marker
+ok 21 - BPW6: muted after-BP UI still retries based on the measurement marker
+  ---
+  duration_ms: 14.4049
+  type: 'test'
+  ...
+# Historical measurement timezone unresolved; upload deferred { deviceSn: 'sn', rawTime: '2026-11-27 17:05:02', retained: true }
+# 【Watch_Historical_data】 {
+#   deviceSn: 'sn',
+#   mac: 'mac',
+#   deviceTypeId: '2',
+#   slaveData: { heartrate: 70, lowPressure: 80, highPressure: 120 },
+#   time: 1795827902,
+#   measurementTs: 1795827902,
+#   measurementTimezone: 'America/Los_Angeles'
+# }
+# 【Watch_Historical_data】上报数据手表 { code: 400 }
+# Subtest: the real history upload uses original wall time and defers records with no provenance
+ok 22 - the real history upload uses original wall time and defers records with no provenance
+  ---
+  duration_ms: 23.9684
+  type: 'test'
+  ...
+# Subtest: PPG polling accepts its acquisition time before upload and rejects another measurement
+ok 23 - PPG polling accepts its acquisition time before upload and rejects another measurement
+  ---
+  duration_ms: 12.9869
+  type: 'test'
+  ...
+# Subtest: home calendar and instant labels use the phone zone without shifting daily labels
+ok 24 - home calendar and instant labels use the phone zone without shifting daily labels
+  ---
+  duration_ms: 2.415
+  type: 'test'
+  ...
+# Subtest: a trend response from the old timezone cannot overwrite the refreshed view
+ok 25 - a trend response from the old timezone cannot overwrite the refreshed view
+  ---
+  duration_ms: 2.2167
+  type: 'test'
+  ...
+# Subtest: a reading keeps its original zone across travel and an app restart
+ok 26 - a reading keeps its original zone across travel and an app restart
+  ---
+  duration_ms: 2.1692
+  type: 'test'
+  ...
+# Subtest: offline wall clocks use the device calibration interval before travel, including DST
+ok 27 - offline wall clocks use the device calibration interval before travel, including DST
+  ---
+  duration_ms: 1.8984
+  type: 'test'
+  ...
+# Subtest: unknown old wall clocks are retained by account without inventing upload time
+ok 28 - unknown old wall clocks are retained by account without inventing upload time
+  ---
+  duration_ms: 1.5061
+  type: 'test'
+  ...
+# Subtest: waveform upload retains acquisition time and timezone through delayed transfer
+ok 29 - waveform upload retains acquisition time and timezone through delayed transfer
+  ---
+  duration_ms: 1.887
+  type: 'test'
+  ...
+# Subtest: already-localized report strings are preserved while absolute values are converted
+ok 30 - already-localized report strings are preserved while absolute values are converted
+  ---
+  duration_ms: 1.5342
+  type: 'test'
+  ...
+# Subtest: share history calendar range stays 14 local days: Asia/Shanghai
+ok 31 - share history calendar range stays 14 local days: Asia/Shanghai
+  ---
+  duration_ms: 1.8891
+  type: 'test'
+  ...
+# Subtest: share history calendar range stays 14 local days: America/Los_Angeles
+ok 32 - share history calendar range stays 14 local days: America/Los_Angeles
+  ---
+  duration_ms: 1.4252
+  type: 'test'
+  ...
+# Subtest: share history calendar range stays 14 local days: Pacific/Kiritimati
+ok 33 - share history calendar range stays 14 local days: Pacific/Kiritimati
+  ---
+  duration_ms: 1.4421
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 837.4736

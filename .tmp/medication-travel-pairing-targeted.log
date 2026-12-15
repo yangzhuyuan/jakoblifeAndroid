@@ -1,0 +1,57 @@
+✔ 1 day report preserves a pair from Asia/Shanghai 2026-11-27 in America/Los_Angeles (32.4343ms)
+✔ 3 day report preserves a pair from Asia/Shanghai 2026-11-27 in America/Los_Angeles (16.3263ms)
+✔ 7 day report preserves a pair from Asia/Shanghai 2026-11-27 in America/Los_Angeles (14.4271ms)
+✔ 1 day report preserves a pair from America/Los_Angeles 2026-11-27 in Asia/Shanghai (15.3264ms)
+✔ 3 day report preserves a pair from America/Los_Angeles 2026-11-27 in Asia/Shanghai (11.8446ms)
+✔ 7 day report preserves a pair from America/Los_Angeles 2026-11-27 in Asia/Shanghai (18.7007ms)
+✔ 1 day report preserves a pair from America/Los_Angeles 2026-07-27 in Asia/Shanghai (10.8069ms)
+✔ 3 day report preserves a pair from America/Los_Angeles 2026-07-27 in Asia/Shanghai (15.659ms)
+✔ 7 day report preserves a pair from America/Los_Angeles 2026-07-27 in Asia/Shanghai (18.1246ms)
+✔ 1 day report preserves a pair from Asia/Shanghai 2026-11-23 in America/Los_Angeles (9.5345ms)
+✔ 3 day report preserves a pair from Asia/Shanghai 2026-11-23 in America/Los_Angeles (15.4384ms)
+✔ 7 day report preserves a pair from Asia/Shanghai 2026-11-23 in America/Los_Angeles (16.6931ms)
+✔ 1 day report preserves a pair from Asia/Kathmandu 2026-11-27 in Asia/Shanghai (12.5254ms)
+✔ 3 day report preserves a pair from Asia/Kathmandu 2026-11-27 in Asia/Shanghai (15.1207ms)
+✔ 7 day report preserves a pair from Asia/Kathmandu 2026-11-27 in Asia/Shanghai (22.4163ms)
+✔ saved plan timezone keeps an unconfirmed pair stable in both directions (14.9092ms)
+✔ saved measurement timezone wins over a plan saved in a different country (10.2523ms)
+✔ new overseas reminder timezone wins over an older China plan without moving the dose to confirmation time (11.8079ms)
+✔ offset-only and legacy scheduled occurrence evidence still support cross-border matching (10.9973ms)
+✔ unknown historical timezone does not invent a pair in the viewing timezone (5.0148ms)
+✔ current time edits, missing phases and out-of-window measurements remain unpaired after travel (45.5265ms)
+✔ a dose near midnight retains its pre-dose reading across the report date boundary (12.1967ms)
+✔ DST transition matching uses elapsed minutes and the saved zone on both sides of the clock change (21.3751ms)
+✖ each historical day keeps its own timezone after travelling and saving a later plan (17.9059ms)
+✔ target and risk colors are unchanged after a cross-border switch (61.1791ms)
+✔ the report component opts into the display clock for initial, BP-confirmation and exported input (0.5294ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 25
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 549.3701
+
+✖ failing tests:
+
+test at tests\medication-travel-pairing.test.cjs:130:1
+✖ each historical day keeps its own timezone after travelling and saving a later plan (17.9059ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4 !== 2
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-travel-pairing.test.cjs:140:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

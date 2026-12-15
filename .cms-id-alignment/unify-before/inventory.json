@@ -1,0 +1,898 @@
+[
+  {
+    "environment": "production",
+    "id": 1,
+    "exists": true,
+    "title": "User Agreement",
+    "bodyLength": 16197,
+    "bodySha256": "933c15193a5b24f56d3596601567a0b7f77459d9e8b8fca5cd2c7d7826665bc2"
+  },
+  {
+    "environment": "production",
+    "id": 1111,
+    "exists": true,
+    "title": "《向第三方提供个人信息情况的说明》",
+    "bodyLength": 29,
+    "bodySha256": "5a03a32d228a0c081174df3b82a09ed2cf1762a556f266643685c1970d21df5d"
+  },
+  {
+    "environment": "production",
+    "id": 1130,
+    "exists": true,
+    "title": "Privacy Policy",
+    "bodyLength": 6784,
+    "bodySha256": "36bc14958f8c7a4d3346ee982281b240d3468acfc49a268a6bc7d69e839b79e2"
+  },
+  {
+    "environment": "production",
+    "id": 1131,
+    "exists": true,
+    "title": "《JakobLife软件移动客户端用户使用规范》",
+    "bodyLength": 171,
+    "bodySha256": "7167d1ab51d86dc2016197dd89ee9934cfae6fccd6422dfbc6da4bf7e98f6eee"
+  },
+  {
+    "environment": "production",
+    "id": 1134,
+    "exists": true,
+    "title": "给JakobLife好评",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1135,
+    "exists": true,
+    "title": "《敏感个人信息处理情况的说明》",
+    "bodyLength": 14,
+    "bodySha256": "5edb10e6fdd9ae40976e4b4d59aa6f8f7402cdfe5c420b3abf00dde4cb2205e0"
+  },
+  {
+    "environment": "production",
+    "id": 1136,
+    "exists": true,
+    "title": "已收集个人信息清单",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1137,
+    "exists": true,
+    "title": "第三方共享个人清单",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1138,
+    "exists": true,
+    "title": "医疗器械使用安全提示",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1149,
+    "exists": true,
+    "title": "JakobLife软件服务使用协议",
+    "bodyLength": 5126,
+    "bodySha256": "b755becc684089c9e874ae937212266938393e22245d35a87818ce9643af2c3c"
+  },
+  {
+    "environment": "production",
+    "id": 1150,
+    "exists": true,
+    "title": "JakobLife隐私政策",
+    "bodyLength": 10310,
+    "bodySha256": "70e42385ab13f75fccce2f0b9ca01c4d138873dbe28163bac2901842198c2861"
+  },
+  {
+    "environment": "production",
+    "id": 1151,
+    "exists": true,
+    "title": "血压手表使用指南",
+    "bodyLength": 204,
+    "bodySha256": "8d29c3e4cfac48fde23a528a2bc030fd3719908617a565a4b8ca59d4fddbd7f5"
+  },
+  {
+    "environment": "production",
+    "id": 1152,
+    "exists": true,
+    "title": "Watch",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1153,
+    "exists": true,
+    "title": "帮助",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1154,
+    "exists": true,
+    "title": "Help",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1155,
+    "exists": true,
+    "title": "Blood Pressure Watch Instructions",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1156,
+    "exists": true,
+    "title": "血压手表问题解答",
+    "bodyLength": 1745,
+    "bodySha256": "7173d0618d450a59bd5585e0911716a7061ae84426682f7e312f9dbbc01fd4c8"
+  },
+  {
+    "environment": "production",
+    "id": 1157,
+    "exists": true,
+    "title": "Blood Pressure Watch Q&A",
+    "bodyLength": 3668,
+    "bodySha256": "bc47aa7b35c9c5d269f36a8d7dd7998a4d4abe21ed3239a0278af622812c75f5"
+  },
+  {
+    "environment": "production",
+    "id": 1158,
+    "exists": true,
+    "title": "传统血压计问题解答",
+    "bodyLength": 1874,
+    "bodySha256": "fc2f2201bfb0ffb19231a875836720663a0561c6d1bdc805c2a6a0b605d2d86b"
+  },
+  {
+    "environment": "production",
+    "id": 1159,
+    "exists": true,
+    "title": "Upper Arm Blood Pressure Q&A",
+    "bodyLength": 4150,
+    "bodySha256": "462bde73ee8fe87a604dd77de705594a00d1108572e5cee8b56a230b29984b3a"
+  },
+  {
+    "environment": "production",
+    "id": 1160,
+    "exists": true,
+    "title": "体脂秤问题解答",
+    "bodyLength": 1164,
+    "bodySha256": "905929b5bca2b5323e7cc4937a2ec941f6c496b53a0128a7db0fce65f65c399d"
+  },
+  {
+    "environment": "production",
+    "id": 1161,
+    "exists": true,
+    "title": "Body Scale Q&A",
+    "bodyLength": 2189,
+    "bodySha256": "9c609a5c4e66c894ce4b48572996cfc8ceaea3c3d15faa4e41463b5c72f6dfc4"
+  },
+  {
+    "environment": "production",
+    "id": 1166,
+    "exists": true,
+    "title": "APP版本历史记录",
+    "bodyLength": 7654,
+    "bodySha256": "eed36b5cfc9071480129d3aa55aea06a33eb702276d73484995d049a1d0ce4f7"
+  },
+  {
+    "environment": "production",
+    "id": 1167,
+    "exists": true,
+    "title": "APP version",
+    "bodyLength": 9595,
+    "bodySha256": "ccb1055a59521e8ed57d07ed7d7c2f632bbffb6dd3f609ce5c181d609805c0f9"
+  },
+  {
+    "environment": "production",
+    "id": 1168,
+    "exists": true,
+    "title": "Política de privacidad de JakobLife",
+    "bodyLength": 4557,
+    "bodySha256": "79e06da6759d1b2354cffd1f7e1344233b81d0e03d0be919b5a67b60e7e69bad"
+  },
+  {
+    "environment": "production",
+    "id": 1169,
+    "exists": true,
+    "title": "سياسة خصوصية JakobLife",
+    "bodyLength": 6368,
+    "bodySha256": "dbc023f7c83c3da8fdeafd2b3abcf0f4a083dc9e25cf7dad96fbb20f480979f8"
+  },
+  {
+    "environment": "production",
+    "id": 1170,
+    "exists": true,
+    "title": "Acuerdo de usuario de JakobLife",
+    "bodyLength": 12833,
+    "bodySha256": "4679b1887cd7b1e248d32d7f58ede19d574e92a3d7fd20ddf74e26a639c09c00"
+  },
+  {
+    "environment": "production",
+    "id": 1171,
+    "exists": true,
+    "title": "اتفاقية مستخدم JakobLife",
+    "bodyLength": 14120,
+    "bodySha256": "4c4e1c8a47f084983a6ef1bdd2af5bcc473ed78ce1f5fc7fa495ec27e662484d"
+  },
+  {
+    "environment": "production",
+    "id": 1172,
+    "exists": true,
+    "title": "Preguntas frecuentes sobre el reloj de presión arterial",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1173,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1174,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1175,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1176,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1177,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1178,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1179,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1180,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1181,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1182,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1183,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1184,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1185,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1186,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1187,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1188,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1189,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1190,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1191,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1192,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1193,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1194,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1195,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1196,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1197,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1198,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1199,
+    "exists": false,
+    "title": null,
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1,
+    "exists": true,
+    "title": "User Agreement",
+    "bodyLength": 14323,
+    "bodySha256": "1d6fe71f3e334521405fffa728e8e6afe86a83fa1de62b590fe2cf52ef8ee2ed"
+  },
+  {
+    "environment": "qa",
+    "id": 1111,
+    "exists": true,
+    "title": "《向第三方提供个人信息情况的说明》",
+    "bodyLength": 29,
+    "bodySha256": "5a03a32d228a0c081174df3b82a09ed2cf1762a556f266643685c1970d21df5d"
+  },
+  {
+    "environment": "qa",
+    "id": 1130,
+    "exists": true,
+    "title": "Privacy Policy",
+    "bodyLength": 6784,
+    "bodySha256": "36bc14958f8c7a4d3346ee982281b240d3468acfc49a268a6bc7d69e839b79e2"
+  },
+  {
+    "environment": "qa",
+    "id": 1131,
+    "exists": true,
+    "title": "《JakobLife软件移动客户端用户使用规范》",
+    "bodyLength": 171,
+    "bodySha256": "7167d1ab51d86dc2016197dd89ee9934cfae6fccd6422dfbc6da4bf7e98f6eee"
+  },
+  {
+    "environment": "qa",
+    "id": 1134,
+    "exists": true,
+    "title": "给JakobLife好评",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1135,
+    "exists": true,
+    "title": "《敏感个人信息处理情况的说明》",
+    "bodyLength": 14,
+    "bodySha256": "5edb10e6fdd9ae40976e4b4d59aa6f8f7402cdfe5c420b3abf00dde4cb2205e0"
+  },
+  {
+    "environment": "qa",
+    "id": 1136,
+    "exists": true,
+    "title": "已收集个人信息清单",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1137,
+    "exists": true,
+    "title": "第三方共享个人清单",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1138,
+    "exists": true,
+    "title": "医疗器械使用安全提示",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1149,
+    "exists": true,
+    "title": "JakobLife软件服务使用协议",
+    "bodyLength": 5126,
+    "bodySha256": "b755becc684089c9e874ae937212266938393e22245d35a87818ce9643af2c3c"
+  },
+  {
+    "environment": "qa",
+    "id": 1150,
+    "exists": true,
+    "title": "JakobLife隐私政策",
+    "bodyLength": 9620,
+    "bodySha256": "f8a74f6995380e1788b73f12dcf1f96b258d975382627fb3ddb8610fb995b501"
+  },
+  {
+    "environment": "qa",
+    "id": 1151,
+    "exists": true,
+    "title": "血压手表使用指南",
+    "bodyLength": 204,
+    "bodySha256": "8d29c3e4cfac48fde23a528a2bc030fd3719908617a565a4b8ca59d4fddbd7f5"
+  },
+  {
+    "environment": "qa",
+    "id": 1152,
+    "exists": true,
+    "title": "Watch",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1153,
+    "exists": true,
+    "title": "帮助",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1154,
+    "exists": true,
+    "title": "Help",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1155,
+    "exists": true,
+    "title": "Blood Pressure Watch Instructions",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1156,
+    "exists": true,
+    "title": "血压手表问题解答",
+    "bodyLength": 1745,
+    "bodySha256": "14f937cbc1993e0b26e6bf130c594f4d07a38c79f90774649855f0e6f6b076d4"
+  },
+  {
+    "environment": "qa",
+    "id": 1157,
+    "exists": true,
+    "title": "Blood Pressure Watch Q&A",
+    "bodyLength": 3668,
+    "bodySha256": "6636f02a2831cbe5f73ba63607804a606c048c8028b28447fbb4450b30f18084"
+  },
+  {
+    "environment": "qa",
+    "id": 1158,
+    "exists": true,
+    "title": "传统血压计问题解答",
+    "bodyLength": 1874,
+    "bodySha256": "fc2f2201bfb0ffb19231a875836720663a0561c6d1bdc805c2a6a0b605d2d86b"
+  },
+  {
+    "environment": "qa",
+    "id": 1159,
+    "exists": true,
+    "title": "Upper Arm Blood Pressure Q&A",
+    "bodyLength": 4150,
+    "bodySha256": "462bde73ee8fe87a604dd77de705594a00d1108572e5cee8b56a230b29984b3a"
+  },
+  {
+    "environment": "qa",
+    "id": 1160,
+    "exists": true,
+    "title": "体脂秤问题解答",
+    "bodyLength": 1164,
+    "bodySha256": "905929b5bca2b5323e7cc4937a2ec941f6c496b53a0128a7db0fce65f65c399d"
+  },
+  {
+    "environment": "qa",
+    "id": 1161,
+    "exists": true,
+    "title": "Body Scale Q&A",
+    "bodyLength": 2189,
+    "bodySha256": "9c609a5c4e66c894ce4b48572996cfc8ceaea3c3d15faa4e41463b5c72f6dfc4"
+  },
+  {
+    "environment": "qa",
+    "id": 1166,
+    "exists": true,
+    "title": "APP版本历史记录",
+    "bodyLength": 7113,
+    "bodySha256": "499c6b45ad8940ce9ffe1ede1bd7ffb3018fe6097c9841c9a1290787dd03e9d2"
+  },
+  {
+    "environment": "qa",
+    "id": 1167,
+    "exists": true,
+    "title": "APP version",
+    "bodyLength": 6807,
+    "bodySha256": "72ec11365dbbac53737e8e21937c64e0e02cbacfaa87a163a9f4802c55ce475a"
+  },
+  {
+    "environment": "qa",
+    "id": 1168,
+    "exists": true,
+    "title": "Preguntas frecuentes sobre la báscula de composición corporal",
+    "bodyLength": 1670,
+    "bodySha256": "96a7823dbadf12b27109c38358dad362ac0413c7a28b061bf876ad7eefb9c6d0"
+  },
+  {
+    "environment": "qa",
+    "id": 1169,
+    "exists": true,
+    "title": "أسئلة وأجوبة حول ميزان تركيب الجسم",
+    "bodyLength": 1236,
+    "bodySha256": "4c27e6463f385e98ed2848f8adee0888ed54871ab0b11263c0220a1108850a54"
+  },
+  {
+    "environment": "qa",
+    "id": 1170,
+    "exists": true,
+    "title": "Preguntas frecuentes sobre el tensiómetro de brazo",
+    "bodyLength": 3588,
+    "bodySha256": "e4a41f4ef76d2ab78850aadbdc2171d69e0d733cdf1ecc0a0170ec0feecd2fdb"
+  },
+  {
+    "environment": "qa",
+    "id": 1171,
+    "exists": true,
+    "title": "أسئلة وأجوبة حول جهاز قياس ضغط الدم للذراع",
+    "bodyLength": 2600,
+    "bodySha256": "2bc94a1087f7aa3c5fc458c35704b3721ce9ac2f9ff770d6f7c394d38dff9a51"
+  },
+  {
+    "environment": "qa",
+    "id": 1172,
+    "exists": true,
+    "title": "Preguntas frecuentes sobre el reloj de presión arterial",
+    "bodyLength": 3321,
+    "bodySha256": "a602654fde752d480cdc804e8177e9e80465266a1b723a30931c337ca58269e8"
+  },
+  {
+    "environment": "qa",
+    "id": 1173,
+    "exists": true,
+    "title": "أسئلة وأجوبة حول ساعة قياس ضغط الدم",
+    "bodyLength": 2575,
+    "bodySha256": "8af0b1073c425563bf09b99751402d782426c7b62028790ab40be997e15f9e56"
+  },
+  {
+    "environment": "qa",
+    "id": 1174,
+    "exists": true,
+    "title": "Política de privacidad de JakobLife",
+    "bodyLength": 4447,
+    "bodySha256": "af312b9f5278f22265eb4f20c799d76e45769d947ba4029f26482cf38cf5a54d"
+  },
+  {
+    "environment": "qa",
+    "id": 1175,
+    "exists": true,
+    "title": "سياسة خصوصية JakobLife",
+    "bodyLength": 3327,
+    "bodySha256": "c93f6950c132159704c25f1c7539a4679bb7c9275d74f1f7787d57b0b62dab96"
+  },
+  {
+    "environment": "qa",
+    "id": 1176,
+    "exists": true,
+    "title": "Acuerdo de usuario de JakobLife",
+    "bodyLength": 10730,
+    "bodySha256": "6734461c3354c169ed04f1aeab67268bbde599246692d077ef85aa6ca34ba3aa"
+  },
+  {
+    "environment": "qa",
+    "id": 1177,
+    "exists": true,
+    "title": "اتفاقية مستخدم JakobLife",
+    "bodyLength": 8106,
+    "bodySha256": "127b6a09d491ee4a4ddb28f6694dc4b918110fae924bf2431a84c0d19340fbb0"
+  },
+  {
+    "environment": "qa",
+    "id": 1178,
+    "exists": true,
+    "title": "Historial de versiones de la aplicación",
+    "bodyLength": 3171,
+    "bodySha256": "f6e7f7d149fdc42ac73e708bbeb393a829ec02f2c66590b57d7632f3112c81eb"
+  },
+  {
+    "environment": "qa",
+    "id": 1179,
+    "exists": true,
+    "title": "سجل إصدارات التطبيق",
+    "bodyLength": 2431,
+    "bodySha256": "3003a92032f9795fb9c1c4edd42b0007771ee87822ce55b7aabd5379d4eae2c5"
+  },
+  {
+    "environment": "qa",
+    "id": 1180,
+    "exists": true,
+    "title": "Información sobre la comunicación de datos personales a terceros",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1181,
+    "exists": true,
+    "title": "بيان تقديم المعلومات الشخصية إلى جهات خارجية",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1182,
+    "exists": true,
+    "title": "Normas de uso del cliente móvil de JakobLife",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1183,
+    "exists": true,
+    "title": "قواعد استخدام تطبيق JakobLife للهاتف المحمول",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1184,
+    "exists": true,
+    "title": "Valorar JakobLife",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1185,
+    "exists": true,
+    "title": "تقييم JakobLife",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1186,
+    "exists": true,
+    "title": "Información sobre el tratamiento de datos personales sensibles",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1187,
+    "exists": true,
+    "title": "بيان معالجة المعلومات الشخصية الحساسة",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1188,
+    "exists": true,
+    "title": "Lista de datos personales recopilados",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1189,
+    "exists": true,
+    "title": "قائمة المعلومات الشخصية التي جُمعت",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1190,
+    "exists": true,
+    "title": "Lista de datos personales compartidos con terceros",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1191,
+    "exists": true,
+    "title": "قائمة المعلومات الشخصية المشتركة مع جهات خارجية",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1192,
+    "exists": true,
+    "title": "Avisos de seguridad para el uso de dispositivos médicos",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1193,
+    "exists": true,
+    "title": "تنبيهات الاستخدام الآمن للأجهزة الطبية",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1194,
+    "exists": true,
+    "title": "Ayuda para vincular el reloj de presión arterial",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1195,
+    "exists": true,
+    "title": "المساعدة في اقتران ساعة قياس ضغط الدم",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1196,
+    "exists": true,
+    "title": "Ayuda",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1197,
+    "exists": true,
+    "title": "المساعدة",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1198,
+    "exists": true,
+    "title": "Guía de uso del reloj de presión arterial",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1199,
+    "exists": true,
+    "title": "دليل استخدام ساعة قياس ضغط الدم",
+    "bodyLength": 0,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

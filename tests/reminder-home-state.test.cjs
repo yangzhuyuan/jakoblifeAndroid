@@ -49,6 +49,14 @@ for(const kind of ['bp'])test(kind+': a click immediately advances home to the n
   assert.equal((await h.store.dashboard()).checks[kind][first.id].completed,true);
 });
 
+test('timezone refresh updates a visible dashboard without server requests and detaches when hidden',async()=>{
+  const h=setup(),home=h.page();await home.startHealthDashboard();const requests=h.requests.length;
+  h.clock(now+1000);h.uni.$emit('HEALTH_REMINDER_TIMEZONE_CHANGED');assert.equal(home.healthNow,now+1000);
+  assert.equal(h.requests.length,requests);home.stopHealthDashboard();
+  h.clock(now+2000);h.uni.$emit('HEALTH_REMINDER_TIMEZONE_CHANGED');assert.equal(home.healthNow,now+1000);
+  assert.equal(h.requests.length,requests);
+});
+
 test('reaching 09:00 advances an unchecked 08:00 reminder without fabricating a list completion',async()=>{
   const h=setup(),home=h.page();await home.startHealthDashboard();const first=home.healthHomeSlots.find(x=>x.kind==='bp');
   h.clock(new Date(2026,10,11,9).getTime());home.tickHealthClock();assert.equal(home.healthHomeSlots.find(x=>x.kind==='bp').time,'09:00');

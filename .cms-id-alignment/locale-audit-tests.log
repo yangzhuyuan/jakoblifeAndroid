@@ -1,0 +1,131 @@
+✔ Android Arabic overrides framework English, even when legacy system APIs also report English (2.1ms)
+✔ Spanish and pre-Android-7 system locales use the same fallback (3.0325ms)
+✔ system info supports regional tags before the native bridge is ready (3.6705ms)
+✔ early English is not cached while waiting for the native bridge (0.6356ms)
+✔ a missing native bridge falls back without throwing (1.6234ms)
+✔ Chinese, existing non-English app locales, and other system languages stay unchanged (7.6956ms)
+✔ iOS and non-Android platforms keep their original locale (1.2204ms)
+✔ Android fallback reaches images and translated articles on the configured host (1.7501ms)
+✔ literal translation keys used by app pages/components exist in both added languages (40.6517ms)
+✔ system language variants map to all four supported dictionaries (0.2778ms)
+✔ ar covers every existing key and preserves interpolation arguments (2.1171ms)
+✔ ar has both packaged banners and framework registration (2.1629ms)
+✔ es covers every existing key and preserves interpolation arguments (1.8015ms)
+✔ es has both packaged banners and framework registration (1.9278ms)
+✔ Chinese and English keep the original banner paths (0.1365ms)
+✔ Arabic direction preserves root handlers/styles and restores cached roots for other languages (0.2122ms)
+✔ standalone charts/components keep their existing renderer (0.1104ms)
+✔ legacy bilingual branches keep their exact supplied text (0.1878ms)
+根据文章id获取内容详细信息 {
+  data: {
+    data: {
+      title: 'Title',
+      content: '<h2 class="ql-align-right ql-direction-rtl">أولاً: التعريفات</h2><p>1.1. البرنامج المرخص: JakobLife</p><p>3–5 أيام <a href="https://example.com/policy">https://example.com/policy</a></p><img src="https://example.com/device.png">'
+    }
+  }
+}
+根据文章id获取内容详细信息 {
+  data: {
+    data: {
+      title: 'Title',
+      content: '<h2 class="ql-align-right ql-direction-rtl">أولاً: التعريفات</h2><p>1.1. البرنامج المرخص: JakobLife</p><p>3–5 أيام <a href="https://example.com/policy">https://example.com/policy</a></p><img src="https://example.com/device.png">'
+    }
+  }
+}
+根据文章id获取内容详细信息 {
+  data: {
+    data: {
+      title: 'Title',
+      content: '<h2 class="ql-align-right ql-direction-rtl">أولاً: التعريفات</h2><p>1.1. البرنامج المرخص: JakobLife</p><p>3–5 أيام <a href="https://example.com/policy">https://example.com/policy</a></p><img src="https://example.com/device.png">'
+    }
+  }
+}
+根据文章id获取内容详细信息 {
+  data: {
+    data: {
+      title: 'Title',
+      content: '<h2 class="ql-align-right ql-direction-rtl">أولاً: التعريفات</h2><p>1.1. البرنامج المرخص: JakobLife</p><p>3–5 أيام <a href="https://example.com/policy">https://example.com/policy</a></p><img src="https://example.com/device.png">'
+    }
+  }
+}
+根据文章id获取内容详细信息 {
+  data: {
+    data: {
+      title: 'Title',
+      content: '<h2 class="ql-align-right ql-direction-rtl">أولاً: التعريفات</h2><p>1.1. البرنامج المرخص: JakobLife</p><p>3–5 أيام <a href="https://example.com/policy">https://example.com/policy</a></p><img src="https://example.com/device.png">'
+    }
+  }
+}
+根据文章id获取内容详细信息 {
+  data: {
+    data: {
+      title: 'Title',
+      content: '<h2 class="ql-align-right ql-direction-rtl">أولاً: التعريفات</h2><p>1.1. البرنامج المرخص: JakobLife</p><p>3–5 أيام <a href="https://example.com/policy">https://example.com/policy</a></p><img src="https://example.com/device.png">'
+    }
+  }
+}
+根据文章id获取内容详细信息 {
+  data: {
+    data: {
+      title: 'Title',
+      content: '<h2 class="ql-align-right ql-direction-rtl">أولاً: التعريفات</h2><p>1.1. البرنامج المرخص: JakobLife</p><p>3–5 أيام <a href="https://example.com/policy">https://example.com/policy</a></p><img src="https://example.com/device.png">'
+    }
+  }
+}
+根据文章id获取内容详细信息 {
+  data: {
+    data: {
+      title: 'Title',
+      content: '<h2 class="ql-align-right ql-direction-rtl">أولاً: التعريفات</h2><p>1.1. البرنامج المرخص: JakobLife</p><p>3–5 أيام <a href="https://example.com/policy">https://example.com/policy</a></p><img src="https://example.com/device.png">'
+    }
+  }
+}
+根据文章id获取内容详细信息 {
+  data: {
+    data: {
+      title: 'Title',
+      content: '<h2 class="ql-align-right ql-direction-rtl">أولاً: التعريفات</h2><p>1.1. البرنامج المرخص: JakobLife</p><p>3–5 أيام <a href="https://example.com/policy">https://example.com/policy</a></p><img src="https://example.com/device.png">'
+    }
+  }
+}
+根据文章id获取内容详细信息 {
+  data: {
+    data: {
+      title: 'Title',
+      content: '<h2 class="ql-align-right ql-direction-rtl">أولاً: التعريفات</h2><p>1.1. البرنامج المرخص: JakobLife</p><p>3–5 أيام <a href="https://example.com/policy">https://example.com/policy</a></p><img src="https://example.com/device.png">'
+    }
+  }
+}
+✔ Arabic rich-text has inline direction without relying on page or CMS classes (0.9323ms)
+✔ Chinese, English, Spanish, other languages and empty content keep their exact input (0.2757ms)
+✔ pages/service/Usage_agreement.vue renders Arabic response content even when the global RTL mixin is absent (4.3852ms)
+✔ pages/service/Service_Agreement.vue renders Arabic response content even when the global RTL mixin is absent (2.7176ms)
+✔ pages/tabBar/my/Text_content.vue renders Arabic response content even when the global RTL mixin is absent (3.8833ms)
+✔ pages/tabBar/my/Watch_Guide.vue renders Arabic response content even when the global RTL mixin is absent (4.1464ms)
+✔ pages/tabBar/my/APP_update_his.vue renders Arabic response content even when the global RTL mixin is absent (3.134ms)
+✔ pages/Bind/Bing_page/helpcenterss.vue renders Arabic response content even when the global RTL mixin is absent (3.0326ms)
+✔ QA articles use the actual Spanish and Arabic CMS IDs, including locale variants (1.6587ms)
+✔ Chinese, English and unsupported languages preserve every existing selection and ID type (0.8977ms)
+✔ production and QA use the same translated article IDs, including regional locale tags (1.3551ms)
+✔ article mapping follows the configured CN/US hosts when switching environments (2.189ms)
+✔ independently configured regional hosts share the same IDs without accepting other hosts (1.2912ms)
+✔ current appBaseHosts exports are used by the article resolver without storage side effects (1.0846ms)
+✔ other servers and unknown articles preserve their existing IDs (0.3093ms)
+✔ pages/service/Usage_agreement.vue changes only the article ID for the selected environment and language (5.2039ms)
+✔ pages/service/Service_Agreement.vue changes only the article ID for the selected environment and language (4.3491ms)
+✔ pages/tabBar/my/Text_content.vue changes only the article ID for the selected environment and language (4.3925ms)
+✔ pages/tabBar/my/Watch_Guide.vue changes only the article ID for the selected environment and language (6.0279ms)
+✔ pages/tabBar/my/APP_update_his.vue changes only the article ID for the selected environment and language (5.6029ms)
+✔ pages/Bind/Bing_page/helpcenterss.vue changes only the article ID for the selected environment and language (4.284ms)
+✔ native privacy strings match the full Arabic tag used by the Honor device (0.5197ms)
+✔ Android first-launch policy links request and render the matching production translations (4.841ms)
+✔ all three history exports localize only their headers, preserving columns and units (23.6246ms)
+✔ translated labels cannot create extra cells or HTML (0.1255ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 140.0256

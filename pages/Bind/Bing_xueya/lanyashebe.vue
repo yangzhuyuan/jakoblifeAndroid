@@ -1,5 +1,6 @@
 <template>
 	<view class="tablebody">
+		<MeasurementTimezoneConfirm ref="measurementTimezoneConfirm" :active="measurementZoneActive" :base-url="$url_APP_IP" />
 		<view class="tablebody_1">
 			<view class="pagestylkes_1">{{$t("如果出现超时")}}</view>
 			<view class="pagestylkes_3">{{$t("已连接过的设备")}}</view>
@@ -81,6 +82,10 @@
 	</view>
 </template>
 <script>
+	import MeasurementTimezoneConfirm from '../../tabBar/main/MeasurementTimezoneConfirm.vue';
+	import { uploadPeripheralMeasurement } from '@/pages/api/unitls/measurementTimezoneConfirmation.js';
+	import { parsePhoneMeasurementTime, measurementUploadFields } from '@/pages/api/unitls/measurementTime.js'
+	import { deferUncertainMeasurementTime, resolveHistoricalMeasurement } from '@/pages/api/unitls/measurementProvenance.js'
 	import {
 		mapMutations
 	} from 'vuex'
@@ -92,6 +97,8 @@
 	} from '../../api/protocol/u16pro-protocol.js'
 	const platform = uni.getSystemInfoSync().platform;
 	export default {
+		components: { MeasurementTimezoneConfirm },
+		onHide() { this.measurementZoneActive = false; },
 
 		onLoad(opt) {
 			this.sn = opt.sn
@@ -100,6 +107,7 @@
 		},
 
 		onShow() {
+			this.measurementZoneActive = true;
 			uni.getStorageInfo({
 				success: (res) => {
 					if (res.keys.includes("listdadsa")) {
@@ -117,6 +125,7 @@
 
 		data() {
 			return {
+				measurementZoneActive: false,
 				checked: false,
 				show: false,
 				msg: '',
@@ -1350,11 +1359,8 @@
 						weight: parsedData.weight,
 						adc: parsedData.adc
 					},
-					time: parsedData.createTime
 				}
-				this.$post(this.$url_APP_IP + this.$url_jakoblife_fat_scale, data, {
-					'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
-				}).then(res => {})
+				return uploadPeripheralMeasurement(this, data, parsedData.createTime);
 			},
 		},
 	}

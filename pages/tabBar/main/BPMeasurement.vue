@@ -29,6 +29,7 @@
 </template>
 
 <script>
+	import { localizedBanner } from '@/pages/api/appLocale.js';
 	import {
 		getBPReaderExpiryState,
 		createBPReaderExpiry
@@ -51,9 +52,7 @@
 				return locale.toLowerCase().indexOf('zh') === 0;
 			},
 			bpMonitorCompatibilityImage() {
-				return this.isBPMonitorChinese ?
-					'/static/image/bp-monitor-compatibility-zh-hd.png' :
-					'/static/image/bp-monitor-compatibility-en-hd.png';
+				return localizedBanner('bp', (this.$i18n && this.$i18n.locale) || uni.getLocale());
 			},
 			bpReaderExpiryMessage() {
 				if (this.bpReaderExpiryStatus === 'expired') return this.$t('已到期，该功能无法使用，请及时续费');

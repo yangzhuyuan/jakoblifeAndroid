@@ -9,7 +9,7 @@
 				<view class="bt_BG">
 					<view class="text">{{$t('报告日期')}}</view>
 					<view class="uni-list-cell-db row-right">
-						<picker fields="day" mode="date" :value="profDate" @change="bindDateChange">
+						<picker fields="day" mode="date" :value="profDate" :end="localToday" @change="bindDateChange">
 							<view class="picker-inner">
 								<view class="date_bg" :style="getStatusColor(profDate)">{{profDate}}</view>
 								<uni-icons class="picker-icon" type="bottom" size="14" color="#C5CDD8"></uni-icons>
@@ -131,7 +131,7 @@
 <script>
 	import {
 		getLocalTimeAllJSON,
-		resolveChinaReportDateFromLocal
+		resolveContinuousReportProfYmd
 	} from '@/pages/api/unitls/timezone.js'
 
 	export default {
@@ -139,6 +139,8 @@
 			return {
 				// 界面展示：手机本地日期
 				profDate: this.getCurrentTime(),
+				localToday: this.getCurrentTime(),
+				reportDateManuallySelected: false,
 				time: uni.getStorageSync("bindTimeChange") !== '' ? uni.getStorageSync("bindTimeChange") : this.$t(
 					'请选择'),
 				time1: uni.getStorageSync("bindTimeChange_1") !== '' ? uni.getStorageSync("bindTimeChange_1") : this.$t(
@@ -161,12 +163,26 @@
 		},
 
 		onShow() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportDate);
+			uni.$on('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportDate);
+			this.refreshReportDate();
 			uni.setNavigationBarTitle({
 				title: this.$t('信息补充')
 			})
 		},
+		onHide() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportDate);
+		},
+		onUnload() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportDate);
+		},
 
 		methods: {
+			refreshReportDate() {
+				// 跟随 iOS：保留历史选择；切换时区后超出当地今天的日期收回到今天。
+				this.localToday = this.getCurrentTime();
+				if (!this.reportDateManuallySelected || this.profDate > this.localToday) this.profDate = this.localToday;
+			},
 
 			getSelectValue(key, defaultText = '请选择') {
 				const value = uni.getStorageSync(key);
@@ -183,9 +199,9 @@
 				// 报告日期展示用手机本地日历日
 				return getLocalTimeAllJSON().YMD
 			},
-			/** 跳转下一页时的报告日：国内 07:00 就绪，国外保持中国 01:00 换算。 */
+			/** 与 iOS 一致，按所选日及当地 07:00 计算查询批次。 */
 			getProfDateForNextPage() {
-				return resolveChinaReportDateFromLocal(this.profDate)
+				return resolveContinuousReportProfYmd(this.profDate)
 			},
 
 			back() {
@@ -204,8 +220,9 @@
 				};
 			},
 			bindDateChange(e) {
-				// picker 仍按本地日期写入，展示不变
+				// 保留明确选择的日期，返回页面或切换时区时不覆盖。
 				this.profDate = e.detail.value
+				this.reportDateManuallySelected = true
 			},
 			bindTimeChange(e) {
 				console.log(e)
@@ -271,6 +288,8 @@
 				uni.navigateBack()
 			},
 			btn_tuesss() {
+				// 时区通知尚未到达时，也保证默认展示日期与本次跳转一致。
+				this.refreshReportDate();
 				if (this.profDate === this.$t('请选择')) {
 					uni.showToast({
 						title: this.$t('请选择报告日期'),
@@ -328,7 +347,7 @@
 				} else {
 					const profDateForNext = this.getProfDateForNextPage()
 					uni.navigateTo({
-						url: '../../tabBar/tendency/Report?profDate=' + profDateForNext + "&time=" + this.time +
+						url: '../../tabBar/tendency/Report?profDate=' + profDateForNext + '&selectedYmd=' + this.profDate + "&time=" + this.time +
 							"&time1=" +
 							this.time1 + "&select=" + this.select + "&index=" + this.index + "&select2=" + this
 							.select2 + "&select4=" + this.select4 + "&index1=" + this.index1

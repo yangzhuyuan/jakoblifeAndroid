@@ -1,0 +1,591 @@
+TAP version 13
+# Subtest: literal translation keys used by app pages/components exist in both added languages
+ok 1 - literal translation keys used by app pages/components exist in both added languages
+  ---
+  duration_ms: 50.3029
+  type: 'test'
+  ...
+# Subtest: system language variants map to all four supported dictionaries
+ok 2 - system language variants map to all four supported dictionaries
+  ---
+  duration_ms: 0.3763
+  type: 'test'
+  ...
+# Subtest: ar covers every existing key and preserves interpolation arguments
+ok 3 - ar covers every existing key and preserves interpolation arguments
+  ---
+  duration_ms: 4.4043
+  type: 'test'
+  ...
+# Subtest: ar has both packaged banners and framework registration
+ok 4 - ar has both packaged banners and framework registration
+  ---
+  duration_ms: 4.9981
+  type: 'test'
+  ...
+# Subtest: es covers every existing key and preserves interpolation arguments
+ok 5 - es covers every existing key and preserves interpolation arguments
+  ---
+  duration_ms: 4.5244
+  type: 'test'
+  ...
+# Subtest: es has both packaged banners and framework registration
+ok 6 - es has both packaged banners and framework registration
+  ---
+  duration_ms: 2.8995
+  type: 'test'
+  ...
+# Subtest: Chinese and English keep the original banner paths
+ok 7 - Chinese and English keep the original banner paths
+  ---
+  duration_ms: 0.2368
+  type: 'test'
+  ...
+# Subtest: Arabic direction preserves root handlers/styles and restores cached roots for other languages
+ok 8 - Arabic direction preserves root handlers/styles and restores cached roots for other languages
+  ---
+  duration_ms: 0.3173
+  type: 'test'
+  ...
+# Subtest: standalone charts/components keep their existing renderer
+ok 9 - standalone charts/components keep their existing renderer
+  ---
+  duration_ms: 0.2
+  type: 'test'
+  ...
+# Subtest: legacy bilingual branches keep their exact supplied text
+ok 10 - legacy bilingual branches keep their exact supplied text
+  ---
+  duration_ms: 0.2874
+  type: 'test'
+  ...
+# Subtest: replace/cuff-first: cuff and both watches retain their own data and SN after re-registration
+ok 11 - replace/cuff-first: cuff and both watches retain their own data and SN after re-registration
+  ---
+  duration_ms: 16.9902
+  type: 'test'
+  ...
+# Subtest: replace/watch-first: cuff and both watches retain their own data and SN after re-registration
+ok 12 - replace/watch-first: cuff and both watches retain their own data and SN after re-registration
+  ---
+  duration_ms: 11.945
+  type: 'test'
+  ...
+# Subtest: additive/cuff-first: cuff and both watches retain their own data and SN after re-registration
+ok 13 - additive/cuff-first: cuff and both watches retain their own data and SN after re-registration
+  ---
+  duration_ms: 14.6226
+  type: 'test'
+  ...
+# Subtest: additive/watch-first: cuff and both watches retain their own data and SN after re-registration
+ok 14 - additive/watch-first: cuff and both watches retain their own data and SN after re-registration
+  ---
+  duration_ms: 13.4248
+  type: 'test'
+  ...
+# Subtest: unrelated device packets and wrong services never enter another device parser
+ok 15 - unrelated device packets and wrong services never enter another device parser
+  ---
+  duration_ms: 13.15
+  type: 'test'
+  ...
+# Subtest: unbinding BPW6 retains BPW1 and cuff handlers
+ok 16 - unbinding BPW6 retains BPW1 and cuff handlers
+  ---
+  duration_ms: 11.6222
+  type: 'test'
+  ...
+# Subtest: legacy two-service device keeps its original parser and does not consume BPW1 data
+ok 17 - legacy two-service device keeps its original parser and does not consume BPW1 data
+  ---
+  duration_ms: 11.616
+  type: 'test'
+  ...
+# Subtest: BPW1 completion uploads watch samples with watch identity after an interleaved cuff result
+ok 18 - BPW1 completion uploads watch samples with watch identity after an interleaved cuff result
+  ---
+  duration_ms: 10.8975
+  type: 'test'
+  ...
+# Subtest: cuff error fallback closes only the cuff connection
+ok 19 - cuff error fallback closes only the cuff connection
+  ---
+  duration_ms: 10.005
+  type: 'test'
+  ...
+# Subtest: BPW1 command still writes to watch; missing ACK has a bounded failure path
+ok 20 - BPW1 command still writes to watch; missing ACK has a bounded failure path
+  ---
+  duration_ms: 13.6753
+  type: 'test'
+  ...
+# Subtest: BPW1 ACK cancels only the missing-ACK guard and preserves normal collection timeout
+ok 21 - BPW1 ACK cancels only the missing-ACK guard and preserves normal collection timeout
+  ---
+  duration_ms: 26.6213
+  type: 'test'
+  ...
+# Subtest: cleared/late BPW1 timeout cannot terminate a subsequent measurement
+ok 22 - cleared/late BPW1 timeout cannot terminate a subsequent measurement
+  ---
+  duration_ms: 9.5395
+  type: 'test'
+  ...
+# Subtest: BPW6 after-BP completion timeout restores UI and clears measuring state
+ok 23 - BPW6 after-BP completion timeout restores UI and clears measuring state
+  ---
+  duration_ms: 13.9623
+  type: 'test'
+  ...
+# Subtest: BPW6 timeout ends after-BP training instead of keeping cloud analysis pending
+ok 24 - BPW6 timeout ends after-BP training instead of keeping cloud analysis pending
+  ---
+  duration_ms: 10.9714
+  type: 'test'
+  ...
+# Subtest: old BPW6 watch rejection cannot clear a newer measurement
+ok 25 - old BPW6 watch rejection cannot clear a newer measurement
+  ---
+  duration_ms: 10.0373
+  type: 'test'
+  ...
+# Subtest: BPW1 cold restart resumes Status01 and uploads through the original completion path {}
+ok 26 - BPW1 cold restart resumes Status01 and uploads through the original completion path {}
+  ---
+  duration_ms: 20.6758
+  type: 'test'
+  ...
+# Subtest: BPW1 cold restart resumes Status01 and uploads through the original completion path {"flag":"1"}
+ok 27 - BPW1 cold restart resumes Status01 and uploads through the original completion path {"flag":"1"}
+  ---
+  duration_ms: 15.4332
+  type: 'test'
+  ...
+# Subtest: BPW1 cold restart resumes Status01 and uploads through the original completion path {"owner":""}
+ok 28 - BPW1 cold restart resumes Status01 and uploads through the original completion path {"owner":""}
+  ---
+  duration_ms: 16.6671
+  type: 'test'
+  ...
+# Subtest: BPW1 cold restart resumes Status01 and uploads through the original completion path {"dual":true}
+ok 29 - BPW1 cold restart resumes Status01 and uploads through the original completion path {"dual":true}
+  ---
+  duration_ms: 13.7546
+  type: 'test'
+  ...
+# Subtest: BPW1 recovered transfer without data or Status02 still restores the button at the original timeout
+ok 30 - BPW1 recovered transfer without data or Status02 still restores the button at the original timeout
+  ---
+  duration_ms: 13.2359
+  type: 'test'
+  ...
+# Subtest: BPW1 pending receipt does not disable the button and expires after five minutes without packets
+ok 31 - BPW1 pending receipt does not disable the button and expires after five minutes without packets
+  ---
+  duration_ms: 11.5507
+  type: 'test'
+  ...
+# Subtest: BPW1 completion or failure before a start packet consumes the pending cold receipt
+ok 32 - BPW1 completion or failure before a start packet consumes the pending cold receipt
+  ---
+  duration_ms: 31.0891
+  type: 'test'
+  ...
+# Subtest: BPW1 recovery does not accept a foreign or unbound watch
+ok 33 - BPW1 recovery does not accept a foreign or unbound watch
+  ---
+  duration_ms: 34.453
+  type: 'test'
+  ...
+# Subtest: BPW6 and ambiguous dual-bound remnants and non-scheduled sendwatch cannot create BPW1 recovery
+ok 34 - BPW6 and ambiguous dual-bound remnants and non-scheduled sendwatch cannot create BPW1 recovery
+  ---
+  duration_ms: 37.3783
+  type: 'test'
+  ...
+# Subtest: BPW1 cold receipt cannot reclassify a new immediate or after-BP session as scheduled
+ok 35 - BPW1 cold receipt cannot reclassify a new immediate or after-BP session as scheduled
+  ---
+  duration_ms: 24.2454
+  type: 'test'
+  ...
+# Subtest: BPW1 pending receipt cannot interfere with another measurement or cloud wait
+ok 36 - BPW1 pending receipt cannot interfere with another measurement or cloud wait
+  ---
+  duration_ms: 86.4245
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: Asia/Shanghai 2026-11-27 17:05:02
+ok 37 - device local clock to absolute time: Asia/Shanghai 2026-11-27 17:05:02
+  ---
+  duration_ms: 41.0386
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-27 17:05:02
+ok 38 - device local clock to absolute time: America/Los_Angeles 2026-11-27 17:05:02
+  ---
+  duration_ms: 12.9758
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-07-27 17:05:02
+ok 39 - device local clock to absolute time: America/Los_Angeles 2026-07-27 17:05:02
+  ---
+  duration_ms: 13.9192
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/New_York 2026-11-27 17:05:02
+ok 40 - device local clock to absolute time: America/New_York 2026-11-27 17:05:02
+  ---
+  duration_ms: 11.4595
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: Asia/Kathmandu 2026-11-27 17:05:02
+ok 41 - device local clock to absolute time: Asia/Kathmandu 2026-11-27 17:05:02
+  ---
+  duration_ms: 12.0521
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: Pacific/Kiritimati 2026-11-27 17:05:02
+ok 42 - device local clock to absolute time: Pacific/Kiritimati 2026-11-27 17:05:02
+  ---
+  duration_ms: 15.1808
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-01 01:30:00
+ok 43 - device local clock to absolute time: America/Los_Angeles 2026-11-01 01:30:00
+  ---
+  duration_ms: 13.5473
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-03-08 02:30:00
+ok 44 - device local clock to absolute time: America/Los_Angeles 2026-03-08 02:30:00
+  ---
+  duration_ms: 11.5822
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-01 03:00:00
+ok 45 - device local clock to absolute time: America/Los_Angeles 2026-11-01 03:00:00
+  ---
+  duration_ms: 11.0741
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-03-08 03:00:00
+ok 46 - device local clock to absolute time: America/Los_Angeles 2026-03-08 03:00:00
+  ---
+  duration_ms: 10.962
+  type: 'test'
+  ...
+# Subtest: native zone is honored even when WebView Date retains its old timezone
+ok 47 - native zone is honored even when WebView Date retains its old timezone
+  ---
+  duration_ms: 11.681
+  type: 'test'
+  ...
+# Subtest: invalid dates do not silently overflow; missing measurement time uses current absolute clock
+ok 48 - invalid dates do not silently overflow; missing measurement time uses current absolute clock
+  ---
+  duration_ms: 10.819
+  type: 'test'
+  ...
+# Subtest: card dates use local day for seconds, milliseconds, ISO, and server Beijing strings
+ok 49 - card dates use local day for seconds, milliseconds, ISO, and server Beijing strings
+  ---
+  duration_ms: 16.766
+  type: 'test'
+  ...
+# Subtest: Chinese card dates are unchanged
+ok 50 - Chinese card dates are unchanged
+  ---
+  duration_ms: 13.6475
+  type: 'test'
+  ...
+# Subtest: query range is translated to server zone; midnight split and same-device day merge follow phone time
+ok 51 - query range is translated to server zone; midnight split and same-device day merge follow phone time
+  ---
+  duration_ms: 12.833
+  type: 'test'
+  ...
+# Subtest: different devices stay separate, and one Beijing day can become two local days
+ok 52 - different devices stay separate, and one Beijing day can become two local days
+  ---
+  duration_ms: 12.4234
+  type: 'test'
+  ...
+# Subtest: same range covers 23-hour and 25-hour DST days, including fractional-hour zones
+ok 53 - same range covers 23-hour and 25-hour DST days, including fractional-hour zones
+  ---
+  duration_ms: 14.5633
+  type: 'test'
+  ...
+# Subtest: domestic history and unrelated endpoints keep original options and responses
+ok 54 - domestic history and unrelated endpoints keep original options and responses
+  ---
+  duration_ms: 23.1877
+  type: 'test'
+  ...
+# Subtest: query errors are forwarded unchanged
+ok 55 - query errors are forwarded unchanged
+  ---
+  duration_ms: 11.0274
+  type: 'test'
+  ...
+# Subtest: converted history preserves time for upload deduplication and does not match unrelated Beijing clock
+ok 56 - converted history preserves time for upload deduplication and does not match unrelated Beijing clock
+  ---
+  duration_ms: 15.3485
+  type: 'test'
+  ...
+# Subtest: medication report consumes converted day and absolute instant together
+ok 57 - medication report consumes converted day and absolute instant together
+  ---
+  duration_ms: 18.128
+  type: 'test'
+  ...
+# Subtest: Watch_Historical_data preserves the measured instant when replayed in America/Los_Angeles
+ok 58 - Watch_Historical_data preserves the measured instant when replayed in America/Los_Angeles
+  ---
+  duration_ms: 15.6467
+  type: 'test'
+  ...
+# Subtest: Watch_Historical_data preserves the measured instant when replayed in Asia/Shanghai
+ok 59 - Watch_Historical_data preserves the measured instant when replayed in Asia/Shanghai
+  ---
+  duration_ms: 12.8716
+  type: 'test'
+  ...
+# Subtest: jakoblife_fat_scale22 preserves the measured instant when replayed in America/Los_Angeles
+ok 60 - jakoblife_fat_scale22 preserves the measured instant when replayed in America/Los_Angeles
+  ---
+  duration_ms: 11.6044
+  type: 'test'
+  ...
+# Subtest: jakoblife_fat_scale22 preserves the measured instant when replayed in Asia/Shanghai
+ok 61 - jakoblife_fat_scale22 preserves the measured instant when replayed in Asia/Shanghai
+  ---
+  duration_ms: 11.6073
+  type: 'test'
+  ...
+# Subtest: history export callback wrappers are connected and normal requests use the same adapter
+ok 62 - history export callback wrappers are connected and normal requests use the same adapter
+  ---
+  duration_ms: 0.6386
+  type: 'test'
+  ...
+# Subtest: BPW6 Bp history pipeline keeps original measurement instant and dedup: true
+ok 63 - BPW6 Bp history pipeline keeps original measurement instant and dedup: true
+  ---
+  duration_ms: 25.1524
+  type: 'test'
+  ...
+# Subtest: BPW6 Bp history pipeline keeps original measurement instant and dedup: false
+ok 64 - BPW6 Bp history pipeline keeps original measurement instant and dedup: false
+  ---
+  duration_ms: 31.341
+  type: 'test'
+  ...
+# Subtest: BPW6 Hr history pipeline keeps original measurement instant and dedup: true
+ok 65 - BPW6 Hr history pipeline keeps original measurement instant and dedup: true
+  ---
+  duration_ms: 34.7919
+  type: 'test'
+  ...
+# Subtest: BPW6 Hr history pipeline keeps original measurement instant and dedup: false
+ok 66 - BPW6 Hr history pipeline keeps original measurement instant and dedup: false
+  ---
+  duration_ms: 32.906
+  type: 'test'
+  ...
+# Subtest: the shared request module converts history without changing headers, failure behavior or other request data
+ok 67 - the shared request module converts history without changing headers, failure behavior or other request data
+  ---
+  duration_ms: 11.7854
+  type: 'test'
+  ...
+# Subtest: a request retains its timezone if the phone changes zones before the response arrives
+ok 68 - a request retains its timezone if the phone changes zones before the response arrives
+  ---
+  duration_ms: 12.3071
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-11-27
+ok 69 - date-only history export includes the whole local day: America/Los_Angeles 2026-11-27
+  ---
+  duration_ms: 12.1693
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-03-08
+ok 70 - date-only history export includes the whole local day: America/Los_Angeles 2026-03-08
+  ---
+  duration_ms: 10.9678
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-11-01
+ok 71 - date-only history export includes the whole local day: America/Los_Angeles 2026-11-01
+  ---
+  duration_ms: 11.0855
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: Asia/Kathmandu 2026-11-27
+ok 72 - date-only history export includes the whole local day: Asia/Kathmandu 2026-11-27
+  ---
+  duration_ms: 11.0852
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: Pacific/Kiritimati 2026-11-27
+ok 73 - date-only history export includes the whole local day: Pacific/Kiritimati 2026-11-27
+  ---
+  duration_ms: 10.8089
+  type: 'test'
+  ...
+# Subtest: domestic date-only exports keep their original date parameters
+ok 74 - domestic date-only exports keep their original date parameters
+  ---
+  duration_ms: 14.2966
+  type: 'test'
+  ...
+# Subtest: an explicit ISO offset is retained even when the phone is in another zone
+ok 75 - an explicit ISO offset is retained even when the phone is in another zone
+  ---
+  duration_ms: 10.7003
+  type: 'test'
+  ...
+# Subtest: BPW1: after-BP query retries network failure and restores buttons after analysis
+ok 76 - BPW1: after-BP query retries network failure and restores buttons after analysis
+  ---
+  duration_ms: 6.5544
+  type: 'test'
+  ...
+# Subtest: BPW1: repeated network failures restore after the existing 45-query limit
+ok 77 - BPW1: repeated network failures restore after the existing 45-query limit
+  ---
+  duration_ms: 2.4272
+  type: 'test'
+  ...
+# Subtest: BPW1: a failed query past the existing 90-second limit restores without retrying
+ok 78 - BPW1: a failed query past the existing 90-second limit restores without retrying
+  ---
+  duration_ms: 4.6559
+  type: 'test'
+  ...
+# Subtest: BPW1: normal pending, successful and quality-result paths retain their behavior
+ok 79 - BPW1: normal pending, successful and quality-result paths retain their behavior
+  ---
+  duration_ms: 11.5498
+  type: 'test'
+  ...
+# Subtest: BPW1: immediate measurement retains its existing 1.5-second network retry
+ok 80 - BPW1: immediate measurement retains its existing 1.5-second network retry
+  ---
+  duration_ms: 2.5073
+  type: 'test'
+  ...
+# Subtest: BPW6: after-BP query retries network failure and restores buttons after analysis
+ok 81 - BPW6: after-BP query retries network failure and restores buttons after analysis
+  ---
+  duration_ms: 1.6124
+  type: 'test'
+  ...
+# Subtest: BPW6: repeated network failures restore after the existing 45-query limit
+ok 82 - BPW6: repeated network failures restore after the existing 45-query limit
+  ---
+  duration_ms: 1.9062
+  type: 'test'
+  ...
+# Subtest: BPW6: a failed query past the existing 90-second limit restores without retrying
+ok 83 - BPW6: a failed query past the existing 90-second limit restores without retrying
+  ---
+  duration_ms: 1.154
+  type: 'test'
+  ...
+# Subtest: BPW6: normal pending, successful and quality-result paths retain their behavior
+ok 84 - BPW6: normal pending, successful and quality-result paths retain their behavior
+  ---
+  duration_ms: 6.0743
+  type: 'test'
+  ...
+# Subtest: BPW6: immediate measurement retains its existing 1.5-second network retry
+ok 85 - BPW6: immediate measurement retains its existing 1.5-second network retry
+  ---
+  duration_ms: 1.1252
+  type: 'test'
+  ...
+# Historical measurement timezone unresolved; upload deferred { deviceSn: 'sn', rawTime: '2026-11-27 17:05:02', retained: true }
+# 【Watch_Historical_data】 {
+#   deviceSn: 'sn',
+#   mac: 'mac',
+#   deviceTypeId: '2',
+#   slaveData: { heartrate: 70, lowPressure: 80, highPressure: 120 },
+#   time: 1795827902,
+#   measurementTs: 1795827902,
+#   measurementTimezone: 'America/Los_Angeles'
+# }
+# 【Watch_Historical_data】上报数据手表 { code: 400 }
+# Subtest: the real history upload uses original wall time and defers records with no provenance
+ok 86 - the real history upload uses original wall time and defers records with no provenance
+  ---
+  duration_ms: 30.117
+  type: 'test'
+  ...
+# Subtest: PPG polling accepts its acquisition time before upload and rejects another measurement
+ok 87 - PPG polling accepts its acquisition time before upload and rejects another measurement
+  ---
+  duration_ms: 14.6303
+  type: 'test'
+  ...
+# Subtest: a reading keeps its original zone across travel and an app restart
+ok 88 - a reading keeps its original zone across travel and an app restart
+  ---
+  duration_ms: 2.337
+  type: 'test'
+  ...
+# Subtest: offline wall clocks use the device calibration interval before travel, including DST
+ok 89 - offline wall clocks use the device calibration interval before travel, including DST
+  ---
+  duration_ms: 2.1682
+  type: 'test'
+  ...
+# Subtest: unknown old wall clocks are retained by account without inventing upload time
+ok 90 - unknown old wall clocks are retained by account without inventing upload time
+  ---
+  duration_ms: 1.1595
+  type: 'test'
+  ...
+# Subtest: waveform upload retains acquisition time and timezone through delayed transfer
+ok 91 - waveform upload retains acquisition time and timezone through delayed transfer
+  ---
+  duration_ms: 1.7721
+  type: 'test'
+  ...
+# Subtest: already-localized report strings are preserved while absolute values are converted
+ok 92 - already-localized report strings are preserved while absolute values are converted
+  ---
+  duration_ms: 1.537
+  type: 'test'
+  ...
+# Subtest: share history calendar range stays 14 local days: Asia/Shanghai
+ok 93 - share history calendar range stays 14 local days: Asia/Shanghai
+  ---
+  duration_ms: 2.135
+  type: 'test'
+  ...
+# Subtest: share history calendar range stays 14 local days: America/Los_Angeles
+ok 94 - share history calendar range stays 14 local days: America/Los_Angeles
+  ---
+  duration_ms: 1.4318
+  type: 'test'
+  ...
+# Subtest: share history calendar range stays 14 local days: Pacific/Kiritimati
+ok 95 - share history calendar range stays 14 local days: Pacific/Kiritimati
+  ---
+  duration_ms: 1.6645
+  type: 'test'
+  ...
+1..95
+# tests 95
+# suites 0
+# pass 95
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 720.0692

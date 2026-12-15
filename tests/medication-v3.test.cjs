@@ -13,8 +13,9 @@ function api(file, extra = {}) {
   return vm.runInNewContext(timezoneSource+'\n'+source.replace(/import[\s\S]*?from ['"][^'"]+['"]/g, '').replace(/export \{[^}]*\}/g, '').replace(/export /g, '') + '\n;({' + names.join(',') + '})', {console, Date, ...extra});
 }
 const localReminderDate = date => [date.getFullYear(), String(date.getMonth()+1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-');
+const {reminderPhoneDate,reminderPhoneInstant}=api('healthReminders');
 const {measurementTime} = api('medicationEffectTrend', {localReminderDate});
-const {buildMedicationReport: report, normalizeAnalysisReadings: normalize} = api('medicationAnalysisV3', {localReminderDate, measurementTime});
+const {buildMedicationReport: report, normalizeAnalysisReadings: normalize} = api('medicationAnalysisV3', {localReminderDate, reminderPhoneDate, reminderPhoneInstant, measurementTime});
 const now = new Date(2026,10,16,23,59,59,999).getTime();
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 function reading(day, period = 'morning', second = 0, overrides = {}) {
@@ -119,7 +120,7 @@ test('different devices and missing original timezones block before/after compar
   }
 });
 test('an APP runtime without Intl can render the saved report without inventing timezone comparability',()=>{
-  const compatible=api('medicationAnalysisV3',{localReminderDate,measurementTime,Intl:undefined});
+  const compatible=api('medicationAnalysisV3',{localReminderDate,reminderPhoneDate,reminderPhoneInstant,measurementTime,Intl:undefined});
   const result=compatible.buildMedicationReport({rows:week(3,16),days:30,now,plan:plan([version(1,10),version(10)]),history:history(3,16,true),rules:{approved:true,minDoseConfirmCoverage:1}});
   assert.equal(result.readings.length,56);assert.equal(result.comparison,null);assert.ok(result.reason_codes.includes('TIMEZONE_UNKNOWN'));
 });
@@ -156,7 +157,9 @@ test('extended plans use existing MedicationReminder dataType and preserve immut
   await h.store.savePlan([changed],{medicationStatus:'taking',confirmedAllDrugs:true});
   assert.equal(h.state.value.versions.length,2);assert.deepEqual(h.state.value.versions[0].items,old.items);assert.equal(h.state.value.versions[0].startedAt,old.startedAt);
   await h.store.savePlan([{...changed,enabled:false,sound:'silent',note:'only notification changed'}],{medicationStatus:'taking',confirmedAllDrugs:true});
-  assert.equal(h.state.value.versions.length,2);assert.ok(h.state.requests.every(type=>type==='MedicationReminder'));
+  assert.equal(h.state.value.versions.length,3);assert.ok(h.state.requests.every(type=>type==='MedicationReminder'));
+  assert.equal(h.state.value.versions[1].items[0].enabled,true);
+  assert.equal(h.state.value.versions[2].items[0].enabled,false);
 });
 test('legacy unknown-drug plans migrate without guessing status or overwriting the prior snapshot',async()=>{
   const h=storeHarness(),old=item();delete old.clinical;h.state.value={version:1,reminders:[old]};

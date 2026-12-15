@@ -4,17 +4,18 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const now = new Date(2026, 9, 28, 8, 45, 30);
+const now = new Date('2026-10-28T08:45:30+08:00');
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
 function setup(bloodUnit = 0) {
   const state = { requests: [], deviceRequests: [], deviceRows: [], navigations: [], toasts: [], opens: 0, closes: 0, refreshes: 0, reports: 0, code: 200 };
   const storage = new Map([['deviceSn', 'original-manual-device'], ['userid', 'account-id'], ['token', 'token'], ['Blood', bloodUnit]]);
-  const runtime = vm.createContext({ module: { exports: {} }, ManualBloodPressurePopup: {},
+  const runtime = vm.createContext({ module: { exports: {} }, ManualBloodPressurePopup: {}, HealthReminderCard: {},
     Date: class extends Date {
       constructor(...args) { super(...(args.length ? args : [now.getTime()])); }
       static now() { return now.getTime(); }
     },
+    getDeviceTimeZone: () => 'Asia/Shanghai',
     getLocalTimeAllJSON: () => ({ YMDHMS: '2026-10-28 08:45:30' }),
     uni: {
       getStorageSync: key => storage.get(key),
@@ -24,6 +25,7 @@ function setup(bloodUnit = 0) {
     }
   });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../pages/api/bpReaderDevice.js'), 'utf8').replace(/export /g, ''), runtime);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../pages/api/unitls/measurementTime.js'), 'utf8').replace(/^import .*$/gm, '').replace(/export /g, ''), runtime);
   function instance(name, extra = {}) {
     const source = fs.readFileSync(path.join(__dirname, '../pages/tabBar/main/', name + '.vue'), 'utf8')
       .split('<script>')[1].split('</script>')[0]
@@ -100,10 +102,11 @@ for (const date of ['今天', '2026-10-20']) {
     assert.equal(request.headers.Authorization, 'Bearer token');
     assert.deepEqual(JSON.parse(JSON.stringify(request.data)), {
       deviceSn: h.storage.get('bp_reader_device:https://example.invalid:account-id').deviceSn, slaveSn: '0',
+      deviceModel: 'ZK-B872', deviceTypeId: '1',
       slaveData: { lowPressure: '82', highPressure: '128', heartrate: '71' },
-      time: new Date(2026, 9, date === '今天' ? 28 : 20, 8, 45).getTime() / 1000,
-      measurementTs: now.getTime() / 1000,
-      measurementTimezone: '2026-10-28 08:45:30'
+      time: Date.parse(`2026-10-${date === '今天' ? 28 : 20}T08:45:30+08:00`) / 1000,
+      measurementTs: Date.parse(`2026-10-${date === '今天' ? 28 : 20}T08:45:30+08:00`) / 1000,
+      measurementTimezone: 'Asia/Shanghai'
     });
     assert.equal(h.state.closes, 1);
     assert.equal(h.popup.birthday1111, '今天');

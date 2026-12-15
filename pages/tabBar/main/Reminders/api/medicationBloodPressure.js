@@ -30,12 +30,22 @@ function reusableInactiveBP(rows, target) {
 }
 
 export function medicationBPNeedsAdjustment(reminders, settings, offsetMinutes = -30) {
-	const bp = settings.enabled ? medicationSlots(settings.reminders) : []
+	const automatic = settings.reminders.filter(isMedicationBloodPressureReminder)
+	const bp = settings.enabled ? medicationSlots(automatic) : []
 	const manual = settings.reminders.filter(item => !isMedicationBloodPressureReminder(item))
 	const manualSlots = medicationSlots(manual)
-	return medicationSlots(reminders).some(slot => matchingBPSlot(bp, slot, offsetMinutes) === undefined ||
+	// A moved medication may already be covered by another one; still remove its old automatic slots/links.
+	const stale = automatic.filter(item => item.enabled).some(item =>
+		(item.medicationLinks || [{ weekdays: item.weekdays }]).some(link => {
+			const slots = medicationSlots(reminders.filter(row => !link.id || row.id === link.id))
+			const targets = new Set(slots.flatMap(slot => [-30, 120].map(offset => wrapWeek(slot + offset))))
+			return link.weekdays.some(day => !targets.has((day - 1) * DAY_MINUTES + minutes(item.times[0])))
+		}))
+	return stale || medicationSlots(reminders).some(slot =>
+		(!settings.enabled || matchingBPSlot(manualSlots, slot, offsetMinutes) === undefined) &&
+		(!bp.includes(wrapWeek(slot + offsetMinutes)) ||
 		// Existing automatic coverage must not bypass reuse of an original unchecked time.
-		(matchingBPSlot(manualSlots, slot, offsetMinutes) === undefined && !!reusableInactiveBP(manual, wrapWeek(slot + offsetMinutes))))
+		!!reusableInactiveBP(manual, wrapWeek(slot + offsetMinutes))))
 }
 
 export function createMedicationBPSettings(reminders, settings) {
@@ -59,12 +69,11 @@ export function createMedicationBPSettings(reminders, settings) {
 		if (existing) { remember(existing); existing.enabled = true }
 	}
 	const manualSlots = medicationSlots(rows)
-	const automaticSlots = settings.enabled ? medicationSlots(automatic) : []
 	const groups = new Map()
 	for (const item of reminders.filter(row => row.enabled)) for (const slot of medicationSlots([item])) for (const offset of [-30, 120]) {
 		if (matchingBPSlot(manualSlots, slot, offset) !== undefined) continue
-		const existing = matchingBPSlot(automaticSlots, slot, offset)
-		const shifted = existing === undefined ? wrapWeek(slot + offset) : existing
+		// Only manual reminders use a window; generated reminders follow the medication's exact offsets.
+		const shifted = wrapWeek(slot + offset)
 		const day = Math.floor(shifted / DAY_MINUTES) + 1
 		const minute = shifted % DAY_MINUTES
 		const time = String(Math.floor(minute / 60)).padStart(2, '0') + ':' + String(minute % 60).padStart(2, '0')

@@ -73,6 +73,8 @@ function setup({ query = {}, versionDeferred = false } = {}) {
   });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../pages/tabBar/main/bp-reader.js'), 'utf8').replace(/export /g, ''), context);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../pages/tabBar/main/bp-live-controller.js'), 'utf8').replace(/export /g, ''), context);
+  context.getDeviceTimeZone = () => 'Asia/Shanghai';
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../pages/api/unitls/measurementTime.js'), 'utf8').replace(/^import .*$/gm, '').replace(/export /g, ''), context);
   vm.runInContext(script, context);
   const component = context.module.exports;
   const page = {

@@ -1,0 +1,506 @@
+<template>
+	<view class="v3-report">
+		<view class="matrix-tabs">
+			<view v-for="range in ranges" :key="range" class="matrix-tab" :class="{active:selectedDays===range}"
+				@click="$emit('days-change',range)">{{ $t('矩阵周期'+range) }}</view>
+		</view>
+		<view v-if="!enabled||loading||failed" class="v3-empty" @click="failed && loadReport()">
+			{{ $t(!enabled?'健康提醒分析已关闭':loading?'健康提醒加载中':'健康提醒加载失败') }}
+		</view>
+		<MedicationObservationAssessment v-else-if="report && report.observation_assessment"
+			:assessment="report.observation_assessment" @retry-confirmations="loadReport" />
+	</view>
+</template>
+<script>
+	import {
+		normalizeAnalysisReadings
+	} from '../api/medicationAnalysisV3.js'
+	import MedicationObservationAssessment from './MedicationObservationAssessment.vue'
+	import {
+		buildMedicationReportV5
+	} from '../api/medicationReportV5.js'
+	import {
+		buildReminderObservation
+	} from '../api/medicationReminderObservation.js'
+	import {
+		createMedicationReminderStore
+	} from '../api/medicationReminder.js'
+	import {
+		createHealthReminderStore,
+		HEALTH_REMINDERS_CHANGED,
+		localReminderDate
+	} from '../api/healthReminders.js'
+	export default {
+		components: {
+			MedicationObservationAssessment
+		},
+		props: {
+			enabled: Boolean,
+			days: {
+				type: Number,
+				default: 1
+			},
+			refreshKey: {
+				type: Number,
+				default: 0
+			}
+		},
+		data() {
+			return {
+				ranges: [1, 3, 7],
+				loading: false,
+				failed: false,
+				report: null,
+				latestReading: null,
+				visibleCount: 20,
+				observationLoading: false,
+				observationFailed: false
+			}
+		},
+		computed: {
+			selectedDays() {
+				return this.ranges.includes(this.days) ? this.days : 1
+			},
+			recordedSymptoms() {
+				return this.report && this.report.regimen ? this.report.readings.filter(reading => reading.symptoms) : []
+			},
+			reminderObservation() {
+				return this.report && this.report.reminder_observation
+			},
+			observationChartData() {
+				const points = this.reminderObservation ? this.reminderObservation.points : [];
+				return {
+					categories: points.map(r => (this.days === 1 ? '' : r.date.slice(5) + ' ') + r.time),
+					series: [{
+						name: this.$t('健康提醒收缩压') + ' (mmHg)',
+						data: points.map(r => r.sbp)
+					}, {
+						name: this.$t('健康提醒舒张压') + ' (mmHg)',
+						data: points.map(r => r.dbp)
+					}]
+				}
+			},
+			historyRange() {
+				if (!this.report || this.report.readings.length || !this.latestReading) return 0
+				return this.ranges.find(days => {
+					const start = new Date(this.report.window.end + 'T12:00:00');
+					start.setDate(start.getDate() - days + 1);
+					return this.latestReading.date >= localReminderDate(start) && this.latestReading.date <= this
+						.report.window.end
+				}) || 0
+			},
+			reportReasons() {
+				if (!this.report) return []
+				const messages = this.report.reason_codes.filter(reason => reason !== 'NO_BP' && !(reason ===
+					'CLINICAL_REPORT_PENDING' && this.report.observation_assessment)).map(reason => this.$t('报告原因' +
+					reason))
+				if (this.report.readings.length && !this.report.metrics.morning && !this.report.metrics.evening) messages
+					.unshift(this.$t('报告暂无分析数据'))
+				return messages
+			},
+			chartData() {
+				const rows = this.report ? this.report.readings : [];
+				return {
+					categories: rows.map(r => (this.days === 1 ? '' : r.date.slice(5) + ' ') + r.time.slice(0, 5)),
+					series: [{
+						name: this.$t('健康提醒收缩压') + ' (mmHg)',
+						data: rows.map(r => r.sbp)
+					}, {
+						name: this.$t('健康提醒舒张压') + ' (mmHg)',
+						data: rows.map(r => r.dbp)
+					}]
+				}
+			},
+			chartOptions() {
+				return {
+					color: ['#008cff', '#24b436'],
+					padding: [15, 8, 0, 0],
+					dataLabel: false,
+					legend: {
+						fontSize: 10
+					},
+					xAxis: {
+						disableGrid: true,
+						labelCount: 4
+					},
+					yAxis: {
+						data: [{
+							title: 'mmHg'
+						}]
+					},
+					extra: {
+						line: {
+							type: 'straight',
+							width: 2
+						}
+					}
+				}
+			},
+			sources() {
+				const values = new Map();
+				for (const r of this.report ? this.report.readings : []) {
+					const id = r.device + '|' + r.source;
+					if (!values.has(id)) values.set(id, {
+						id,
+						label: (r.device || this.$t('报告设备未知')) + ' / ' + (r.source === 'unknown' ? this.$t(
+							'报告来源未知') : r.source),
+						count: 0
+					});
+					values.get(id).count++
+				}
+				return [...values.values()]
+			}
+		},
+		mounted() {
+			this._confirmationsChanged = () => this.loadReport()
+			uni.$on(HEALTH_REMINDERS_CHANGED, this._confirmationsChanged)
+			this.loadReport()
+		},
+		beforeDestroy() {
+			this._disposed = true
+			if (this._confirmationsChanged) uni.$off(HEALTH_REMINDERS_CHANGED, this._confirmationsChanged)
+		},
+		watch: {
+			enabled() {
+				this.loadReport()
+			},
+			days() {
+				this.loadReport()
+			},
+			refreshKey() {
+				this.loadReport()
+			}
+		},
+		methods: {
+			formatMean(value) {
+				return value ? Number(value.sbp).toFixed(1) + '/' + Number(value.dbp).toFixed(1) + ' mmHg' : '—'
+			},
+			formatFraction(value) {
+				return value === null || value === undefined ? '—' : (value * 100).toFixed(1) + '%'
+			},
+			doseTiming(reading) {
+				return reading.timing_relation === 'unknown' ? this.$t('报告实际服药关系未知') : this.$t(reading.timing_relation ===
+					'before_dose' ? '报告实际服药前分钟' : '报告实际服药后分钟', {
+						minutes: Math.abs(reading.minutes_from_confirmed_dose)
+					})
+			},
+			versionLabel(version) {
+				return (version.items || []).map(item => {
+					const c = item.clinical || {};
+					return [c.drugName || this.$t('药单暂不提供药名'), c.formulation, c.doseValue ? c.doseValue + ' ' + c
+						.doseUnit : item.dose, (item.times || []).join(' / ')
+					].filter(Boolean).join(' · ')
+				}).join('; ')
+			},
+			async loadReport() {
+				const generation = this._generation = (this._generation || 0) + 1
+				this.report = null;
+				this.latestReading = null;
+				this.failed = false;
+				this.loading = false;
+				this.visibleCount = 20
+				this.observationLoading = false;
+				this.observationFailed = false
+				if (!this.enabled) return
+				const base = this.$url_APP_IP,
+					token = uni.getStorageSync('token'),
+					user = uni.getStorageSync('userid')
+				if (!token || !user) return
+				const current = () => !this._disposed && generation === this._generation && base === this
+					.$url_APP_IP && token === uni.getStorageSync('token') && user === uni.getStorageSync('userid')
+				const options = {
+					baseUrl: base,
+					get: (...args) => this.$get(...args),
+					post: (...args) => this.$post(...args),
+					storage: uni
+				}
+				this.loading = true
+				try {
+					const [plan, history] = await Promise.all([createMedicationReminderStore(options).loadPlan(),
+						createHealthReminderStore(options).loadMedicationReportHistory()
+					])
+					if (!current()) return
+					const now = Date.now(),
+						start = new Date(now);
+					start.setDate(start.getDate() - Math.max(14, this.days) + 1)
+					// Recorded local dates can be ahead after travel across the date line.
+					// Read those dates as well; the report still rejects future instants.
+					const queryEnd = new Date(now)
+					queryEnd.setDate(queryEnd.getDate() + 2)
+					const latest = (plan.versions || []).slice(-1)[0]
+					if (latest && latest.startedAt) {
+						const baseline = new Date(latest.startedAt);
+						baseline.setDate(baseline.getDate() - 7);
+						if (baseline < start && now - baseline.getTime() <= 90 * 86400000) start.setTime(baseline
+							.getTime())
+					}
+					const result = await this.$post(base + this.$url_query_log_v2, {
+						deviceSn: [user],
+						dataType: 'pressure',
+						slaveList: [{
+							slaveSn: '0',
+							register: 'highPressure'
+						}, {
+							slaveSn: '0',
+							register: 'lowPressure'
+						}],
+						startTime: localReminderDate(start) + ' 00:00:00',
+						endTime: localReminderDate(queryEnd) + ' 23:59:59'
+					}, {
+						Authorization: 'Bearer ' + token,
+						'content-type': 'application/json;charset=UTF-8'
+					})
+					if (!current()) return
+					if (!result || result.code !== 200) throw new Error('BP read failed')
+					const rows = Array.isArray(result.data) ? result.data : Array.isArray(result.rows) ? result.rows :
+						[]
+					const reportInput = { rows, days: this.selectedDays, now, plan, history, calendarWeek: true }
+					this.report = {
+						...buildMedicationReportV5({ ...reportInput, bpHistoryStatus: 'loading' }),
+						reminder_observation: null
+					}
+					const readings = normalizeAnalysisReadings(rows, now).readings
+					this.latestReading = readings[readings.length - 1] || null
+					this._exportData = {
+						report: this.report,
+						input: {
+							rows,
+							plan,
+							history
+						}
+					}
+					// 提醒关联独立加载，慢请求或失败不阻塞原有血压报告。
+					this.loading = false;
+					this.observationLoading = true
+					const confirmationsTask = (async () => {
+						try {
+							const bpHistory = await createHealthReminderStore(options).loadBloodPressureReportHistory()
+							if (!current()) return
+							this.report.observation_assessment = bpHistory.length ?
+								buildMedicationReportV5({ ...reportInput, bpHistory }).observation_assessment :
+								{ ...this.report.observation_assessment, bpHistoryStatus: 'ready' }
+							this._exportData.input.bpHistory = bpHistory
+						} catch (error) {
+							if (current()) this.report.observation_assessment = { ...this.report.observation_assessment, bpHistoryStatus: 'failed' }
+						}
+					})()
+					try {
+						const bpSettings = await createHealthReminderStore(options).loadBloodPressure()
+						if (!current()) return
+						this.report.reminder_observation = buildReminderObservation({
+							readings,
+							settings: bpSettings,
+							medication: plan.reminders || [],
+							days: this.selectedDays,
+							now
+						})
+						this._exportData.input.bpSettings = bpSettings
+					} catch (error) {
+						if (current()) this.observationFailed = true
+					} finally {
+						if (current()) this.observationLoading = false
+					}
+					await confirmationsTask
+				} catch (error) {
+					if (current()) this.failed = true
+				} finally {
+					if (current()) this.loading = false
+				}
+			},
+			exportReport() {
+				if (this.report) uni.setClipboardData({
+					data: JSON.stringify(this._exportData, null, 2),
+					success: () => uni.showToast({
+						title: this.$t('报告已复制'),
+						icon: 'none'
+					})
+				})
+			}
+		}
+	}
+</script>
+<style scoped>
+	.matrix-tabs {
+		display: flex;
+		padding: 4px;
+		border-radius: 12px;
+		background: #e5edf7;
+		margin: 0 3px 4px
+	}
+
+	.matrix-tab {
+		flex: 1;
+		text-align: center;
+		font-size: 16px;
+		line-height: 1.5;
+		padding: 8px 4px;
+		border-radius: 9px;
+		color: #34485e
+	}
+
+	.matrix-tab.active {
+		background: linear-gradient(120deg, #168cf3, #086ee6);
+		color: #fff;
+		box-shadow: 0 2px 6px rgba(0, 110, 230, .18)
+	}
+
+	.v5-status {
+		margin-top: 16px;
+		padding: 12px;
+		background: #fff8e9;
+		border-radius: 9px;
+		color: #78602e
+	}
+
+	.v3-report {
+		background: #fff;
+		border-radius: 16px;
+		padding: 16px;
+		margin-top: 18px;
+		color: #19324e
+	}
+
+	.v3-heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		font-weight: bold;
+		font-size: 17px
+	}
+
+	.v3-range {
+		font-size: 13px;
+		font-weight: normal;
+		color: #1783ce;
+		padding: 8px;
+		background: #edf7ff;
+		border-radius: 8px
+	}
+
+	.v3-tier {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 8px;
+		color: #167cbe;
+		margin: 20px 0 10px;
+		font-size: 13px
+	}
+
+	.v3-description {
+		display: block;
+		line-height: 1.7;
+		font-size: 14px
+	}
+
+	.v3-quality,
+	.v3-means {
+		display: flex;
+		gap: 8px;
+		margin-top: 15px
+	}
+
+	.v3-quality>view,
+	.v3-means>view {
+		flex: 1;
+		background: #f1f7fc;
+		border-radius: 9px;
+		padding: 10px;
+		text-align: center;
+		font-size: 12px
+	}
+
+	.v3-quality text,
+	.v3-means text {
+		display: block;
+		font-size: 17px;
+		font-weight: bold;
+		margin-top: 7px
+	}
+
+	.v3-note {
+		display: block;
+		color: #687b90;
+		font-size: 12px;
+		line-height: 1.6;
+		margin: 6px 0;
+		word-break: break-all
+	}
+
+	.v3-chart {
+		height: 230px;
+		margin-top: 15px
+	}
+
+	.v3-section {
+		border-top: 1px solid #e5edf5;
+		padding-top: 15px;
+		margin-top: 18px
+	}
+
+	.v3-section-title {
+		display: block;
+		font-weight: bold;
+		font-size: 15px;
+		margin-bottom: 8px
+	}
+
+	.v3-reason {
+		display: block;
+		font-size: 13px;
+		line-height: 1.7;
+		color: #78602e;
+		margin: 6px 0
+	}
+
+	.v3-counts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		font-size: 13px
+	}
+
+	.v3-drug,
+	.v3-version {
+		padding: 8px 0;
+		font-size: 14px
+	}
+
+	.v3-reading {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 5px;
+		font-size: 12px;
+		padding: 10px 0;
+		border-bottom: 1px solid #edf2f7
+	}
+
+	.v3-reading .v3-note {
+		width: 100%;
+		margin: 0
+	}
+
+	.v3-empty {
+		text-align: center;
+		color: #647e96;
+		padding: 30px 10px;
+		font-size: 14px
+	}
+
+	.v3-export,
+	.v3-more {
+		background: #eef8ff;
+		font-size: 13px;
+		color: #167cbe;
+		margin-top: 14px
+	}
+
+	.v3-report {
+		background: transparent;
+		border-radius: 0;
+		padding: 0;
+		margin-top: 20px
+	}
+</style>

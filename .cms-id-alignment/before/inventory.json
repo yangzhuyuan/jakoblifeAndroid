@@ -1,0 +1,170 @@
+[
+  {
+    "environment": "production",
+    "id": 1,
+    "exists": true,
+    "title": "User Agreement",
+    "bodySha256": "933c15193a5b24f56d3596601567a0b7f77459d9e8b8fca5cd2c7d7826665bc2"
+  },
+  {
+    "environment": "production",
+    "id": 1130,
+    "exists": true,
+    "title": "Privacy Policy",
+    "bodySha256": "36bc14958f8c7a4d3346ee982281b240d3468acfc49a268a6bc7d69e839b79e2"
+  },
+  {
+    "environment": "production",
+    "id": 1149,
+    "exists": true,
+    "title": "JakobLife软件服务使用协议",
+    "bodySha256": "b755becc684089c9e874ae937212266938393e22245d35a87818ce9643af2c3c"
+  },
+  {
+    "environment": "production",
+    "id": 1150,
+    "exists": true,
+    "title": "JakobLife隐私政策",
+    "bodySha256": "70e42385ab13f75fccce2f0b9ca01c4d138873dbe28163bac2901842198c2861"
+  },
+  {
+    "environment": "production",
+    "id": 1157,
+    "exists": true,
+    "title": "Blood Pressure Watch Q&A",
+    "bodySha256": "bc47aa7b35c9c5d269f36a8d7dd7998a4d4abe21ed3239a0278af622812c75f5"
+  },
+  {
+    "environment": "production",
+    "id": 1168,
+    "exists": true,
+    "title": "Política de privacidad de JakobLife",
+    "bodySha256": "79e06da6759d1b2354cffd1f7e1344233b81d0e03d0be919b5a67b60e7e69bad"
+  },
+  {
+    "environment": "production",
+    "id": 1169,
+    "exists": true,
+    "title": "سياسة خصوصية JakobLife",
+    "bodySha256": "dbc023f7c83c3da8fdeafd2b3abcf0f4a083dc9e25cf7dad96fbb20f480979f8"
+  },
+  {
+    "environment": "production",
+    "id": 1170,
+    "exists": true,
+    "title": "Acuerdo de usuario de JakobLife",
+    "bodySha256": "4679b1887cd7b1e248d32d7f58ede19d574e92a3d7fd20ddf74e26a639c09c00"
+  },
+  {
+    "environment": "production",
+    "id": 1171,
+    "exists": true,
+    "title": "اتفاقية مستخدم JakobLife",
+    "bodySha256": "4c4e1c8a47f084983a6ef1bdd2af5bcc473ed78ce1f5fc7fa495ec27e662484d"
+  },
+  {
+    "environment": "production",
+    "id": 1172,
+    "exists": false,
+    "title": null,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1173,
+    "exists": false,
+    "title": null,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1174,
+    "exists": false,
+    "title": null,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1175,
+    "exists": false,
+    "title": null,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1176,
+    "exists": false,
+    "title": null,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "production",
+    "id": 1177,
+    "exists": false,
+    "title": null,
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "environment": "qa",
+    "id": 1,
+    "exists": true,
+    "title": "User Agreement",
+    "bodySha256": "1d6fe71f3e334521405fffa728e8e6afe86a83fa1de62b590fe2cf52ef8ee2ed"
+  },
+  {
+    "environment": "qa",
+    "id": 1130,
+    "exists": true,
+    "title": "Privacy Policy",
+    "bodySha256": "36bc14958f8c7a4d3346ee982281b240d3468acfc49a268a6bc7d69e839b79e2"
+  },
+  {
+    "environment": "qa",
+    "id": 1157,
+    "exists": true,
+    "title": "Blood Pressure Watch Q&A",
+    "bodySha256": "6636f02a2831cbe5f73ba63607804a606c048c8028b28447fbb4450b30f18084"
+  },
+  {
+    "environment": "qa",
+    "id": 1172,
+    "exists": true,
+    "title": "Preguntas frecuentes sobre el reloj de presión arterial",
+    "bodySha256": "a602654fde752d480cdc804e8177e9e80465266a1b723a30931c337ca58269e8"
+  },
+  {
+    "environment": "qa",
+    "id": 1173,
+    "exists": true,
+    "title": "أسئلة وأجوبة حول ساعة قياس ضغط الدم",
+    "bodySha256": "8af0b1073c425563bf09b99751402d782426c7b62028790ab40be997e15f9e56"
+  },
+  {
+    "environment": "qa",
+    "id": 1174,
+    "exists": true,
+    "title": "Política de privacidad de JakobLife",
+    "bodySha256": "af312b9f5278f22265eb4f20c799d76e45769d947ba4029f26482cf38cf5a54d"
+  },
+  {
+    "environment": "qa",
+    "id": 1175,
+    "exists": true,
+    "title": "سياسة خصوصية JakobLife",
+    "bodySha256": "c93f6950c132159704c25f1c7539a4679bb7c9275d74f1f7787d57b0b62dab96"
+  },
+  {
+    "environment": "qa",
+    "id": 1176,
+    "exists": true,
+    "title": "Acuerdo de usuario de JakobLife",
+    "bodySha256": "6734461c3354c169ed04f1aeab67268bbde599246692d077ef85aa6ca34ba3aa"
+  },
+  {
+    "environment": "qa",
+    "id": 1177,
+    "exists": true,
+    "title": "اتفاقية مستخدم JakobLife",
+    "bodySha256": "127b6a09d491ee4a4ddb28f6694dc4b918110fae924bf2431a84c0d19340fbb0"
+  }
+]

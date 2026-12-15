@@ -12,10 +12,15 @@ if (typeof global.TextDecoder === 'undefined') {
 	global.TextDecoder = TextDecoder
 }
 // 导入文件
+// 在 App 和页面读取语言前，修正 Android 对新增语言的英文回退。
+import './pages/api/androidLocale.js'
 import App from './App'
 import store from './store'
 import VueI18n from 'vue-i18n';
 import Messages from './pages/api/language.js'
+import { getAppLocale } from './pages/api/appLocale.js'
+import { APP_IP_CN, APP_IP_US } from './pages/api/appBaseHosts.js'
+import localePresentation from './pages/api/localePresentation.js'
 import Vue from 'vue'
 import GlobalPopup from '@/components/GlobalPopup.vue'
 import {
@@ -58,12 +63,7 @@ Vue.prototype.$popupProgress = function(p) {
 	const comp = cur.$vm.$refs.globalPopup
 	if (comp && comp.mode === 'download') comp.onProgress(p)
 }
-//测试域名
-// const APP_IP_CN = "https://jakoblife-qa.jakob-techs.com"; //中国测试服务器
-//正式域名
-const APP_IP_CN = 'https://jakoblife.jakob-techs.com' //中国正式服务器
-const APP_IP_US = APP_IP_CN //美区服务器（与中国正式同域）
-// const APP_IP_US = 'https://jakoblife.us.jakob-techs.com' //美国正式服务器
+// 域名统一在 pages/api/appBaseHosts.js 配置。
 Vue.prototype.$APP_IP1 = APP_IP_CN
 Vue.prototype.$APP_IP2 = APP_IP_US
 //获取用户信息
@@ -166,9 +166,10 @@ Vue.prototype.$backgroundAudioData = {
 	formatedPlayTime: '00:00:00'
 }
 Vue.use(VueI18n);
+Vue.mixin(localePresentation);
 Vue.config.productionTip = false;
 const i18n = new VueI18n({
-	locale: 'zh-CN', //zh-CN en-US
+	locale: getAppLocale(),
 	messages: Messages //language中的语言包
 })
 Vue.prototype._i18n = i18n;

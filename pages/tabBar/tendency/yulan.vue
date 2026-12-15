@@ -102,6 +102,7 @@
 </template>
 
 <script>
+	import { requestMeasurementHistory } from '@/pages/api/unitls/measurementTime.js'
 	import {
 		base64ToPath
 	} from '../../../common/imageTool.js';
@@ -186,7 +187,7 @@
 			//历史记录V2 - 血压
 			query_log_v2ss(deviceSn, startTime, endTime) {
 				let that = this
-				uni.request({
+				requestMeasurementHistory({
 					url: that.$url_APP_IP + that.$url_query_log_v2,
 					method: 'POST',
 					data: {
@@ -228,7 +229,7 @@
 			//历史记录V2 - 体脂
 			query_log_v22ss(deviceSn, startTime, endTime) {
 				let that = this
-				uni.request({
+				requestMeasurementHistory({
 					url: that.$url_APP_IP + that.$url_query_log_v2,
 					method: 'POST',
 					data: {

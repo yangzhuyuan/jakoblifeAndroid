@@ -1,0 +1,1228 @@
+TAP version 13
+# Subtest: app-wide sharing poll is idle while logged out and bounds unfinished requests after login
+ok 1 - app-wide sharing poll is idle while logged out and bounds unfinished requests after login
+  ---
+  duration_ms: 5.5458
+  type: 'test'
+  ...
+# Subtest: logout aborts the previous request and same-account relogin ignores its late result
+ok 2 - logout aborts the previous request and same-account relogin ignores its late result
+  ---
+  duration_ms: 3.2276
+  type: 'test'
+  ...
+# Subtest: sharing responses and storage callbacks are isolated after changing user
+ok 3 - sharing responses and storage callbacks are isolated after changing user
+  ---
+  duration_ms: 2.3877
+  type: 'test'
+  ...
+# Subtest: sharing responses and storage callbacks are isolated after changing token
+ok 4 - sharing responses and storage callbacks are isolated after changing token
+  ---
+  duration_ms: 1.2017
+  type: 'test'
+  ...
+# Subtest: sharing responses and storage callbacks are isolated after changing server
+ok 5 - sharing responses and storage callbacks are isolated after changing server
+  ---
+  duration_ms: 1.4057
+  type: 'test'
+  ...
+# Subtest: native request startup failure releases the sharing poll lock
+ok 6 - native request startup failure releases the sharing poll lock
+  ---
+  duration_ms: 1.9779
+  type: 'test'
+  ...
+# Subtest: native cancellation failure cannot prevent logout or retain the poll lock
+ok 7 - native cancellation failure cannot prevent logout or retain the poll lock
+  ---
+  duration_ms: 2.0864
+  type: 'test'
+  ...
+# Subtest: repeated foreground entries keep one permission wait and old callbacks cannot cancel it
+ok 8 - repeated foreground entries keep one permission wait and old callbacks cannot cancel it
+  ---
+  duration_ms: 2.6864
+  type: 'test'
+  ...
+# Subtest: hidden summary does no card syncing, layout retries or data querying
+ok 9 - hidden summary does no card syncing, layout retries or data querying
+  ---
+  duration_ms: 5.1265
+  type: 'test'
+  ...
+# Subtest: summary refresh triggers coalesce after navigation and resume with current values
+ok 10 - summary refresh triggers coalesce after navigation and resume with current values
+  ---
+  duration_ms: 2.003
+  type: 'test'
+  ...
+# Subtest: hiding the summary cancels pending syncing, chart retries and account waits
+ok 11 - hiding the summary cancels pending syncing, chart retries and account waits
+  ---
+  duration_ms: 1.7626
+  type: 'test'
+  ...
+# Subtest: summary metrics discard a stale response after hidden
+ok 12 - summary metrics discard a stale response after hidden
+  ---
+  duration_ms: 11.8183
+  type: 'test'
+  ...
+# Subtest: summary metrics discard a stale response after revisited
+ok 13 - summary metrics discard a stale response after revisited
+  ---
+  duration_ms: 3.968
+  type: 'test'
+  ...
+# Subtest: summary metrics discard a stale response after logout
+ok 14 - summary metrics discard a stale response after logout
+  ---
+  duration_ms: 3.0649
+  type: 'test'
+  ...
+# Subtest: summary metrics discard a stale response after token
+ok 15 - summary metrics discard a stale response after token
+  ---
+  duration_ms: 3.7208
+  type: 'test'
+  ...
+# Subtest: summary metrics discard a stale response after server
+ok 16 - summary metrics discard a stale response after server
+  ---
+  duration_ms: 5.2769
+  type: 'test'
+  ...
+# Subtest: destroyed summary cannot restart work from a pending visible callback
+ok 17 - destroyed summary cannot restart work from a pending visible callback
+  ---
+  duration_ms: 2.3345
+  type: 'test'
+  ...
+# Subtest: leaving the home tab keeps device reconnects, but logout stops the old heartbeat
+ok 18 - leaving the home tab keeps device reconnects, but logout stops the old heartbeat
+  ---
+  duration_ms: 8.7315
+  type: 'test'
+  ...
+# Subtest: late callbacks from a disposed home cannot stop or replace the new login heartbeat
+ok 19 - late callbacks from a disposed home cannot stop or replace the new login heartbeat
+  ---
+  duration_ms: 10.0454
+  type: 'test'
+  ...
+# Subtest: an account change invalidates reconnects even before the old page unloads
+ok 20 - an account change invalidates reconnects even before the old page unloads
+  ---
+  duration_ms: 7.1353
+  type: 'test'
+  ...
+# Subtest: real home unload releases its heartbeat
+ok 21 - real home unload releases its heartbeat
+  ---
+  duration_ms: 13.5644
+  type: 'test'
+  ...
+# Subtest: home camera opens the selection page and manual input opens the existing popup without a photo access check
+ok 22 - home camera opens the selection page and manual input opens the existing popup without a photo access check
+  ---
+  duration_ms: 10.8921
+  type: 'test'
+  ...
+# Subtest: manual entry retains its request values and date, resets the popup and refreshes home (今天)
+ok 23 - manual entry retains its request values and date, resets the popup and refreshes home (今天)
+  ---
+  duration_ms: 22.6193
+  type: 'test'
+  ...
+# Subtest: manual entry retains its request values and date, resets the popup and refreshes home (2026-10-20)
+ok 24 - manual entry retains its request values and date, resets the popup and refreshes home (2026-10-20)
+  ---
+  duration_ms: 6.5779
+  type: 'test'
+  ...
+# Subtest: missing manual readings do not submit and a rejected report keeps the popup values for correction
+ok 25 - missing manual readings do not submit and a rejected report keeps the popup values for correction
+  ---
+  duration_ms: 5.9875
+  type: 'test'
+  ...
+# Subtest: manual kPa entry follows number/string settings and submits converted mmHg values
+ok 26 - manual kPa entry follows number/string settings and submits converted mmHg values
+  ---
+  duration_ms: 10.7815
+  type: 'test'
+  ...
+# Subtest: unit setting changes retain original readings and edits after conversion use the edited values
+ok 27 - unit setting changes retain original readings and edits after conversion use the edited values
+  ---
+  duration_ms: 5.9741
+  type: 'test'
+  ...
+# Subtest: unit setting changes convert partially entered readings and do not fill empty fields
+ok 28 - unit setting changes convert partially entered readings and do not fill empty fields
+  ---
+  duration_ms: 12.8834
+  type: 'test'
+  ...
+# Subtest: each opening follows current settings and converts any saved draft
+ok 29 - each opening follows current settings and converts any saved draft
+  ---
+  duration_ms: 4.064
+  type: 'test'
+  ...
+# Subtest: invalid manual readings cannot be submitted or reinterpreted after settings change
+ok 30 - invalid manual readings cannot be submitted or reinterpreted after settings change
+  ---
+  duration_ms: 28.5732
+  type: 'test'
+  ...
+# Subtest: manual input submits equal or reversed pressures without swapping values, including kPa conversion
+ok 31 - manual input submits equal or reversed pressures without swapping values, including kPa conversion
+  ---
+  duration_ms: 23.9208
+  type: 'test'
+  ...
+# Subtest: manual settings and photo units retain their conversions while photo-only pressure ordering stays enforced
+ok 32 - manual settings and photo units retain their conversions while photo-only pressure ordering stays enforced
+  ---
+  duration_ms: 16.2571
+  type: 'test'
+  ...
+# Subtest: no devices means false even with stale MACs and enabled timer settings
+ok 33 - no devices means false even with stale MACs and enabled timer settings
+  ---
+  duration_ms: 6.6213
+  type: 'test'
+  ...
+# Subtest: any bound model qualifies, including offline/no-MAC device: 10005
+ok 34 - any bound model qualifies, including offline/no-MAC device: 10005
+  ---
+  duration_ms: 5.5029
+  type: 'test'
+  ...
+# Subtest: any bound model qualifies, including offline/no-MAC device: 10000
+ok 35 - any bound model qualifies, including offline/no-MAC device: 10000
+  ---
+  duration_ms: 1.9716
+  type: 'test'
+  ...
+# Subtest: any bound model qualifies, including offline/no-MAC device: 10001
+ok 36 - any bound model qualifies, including offline/no-MAC device: 10001
+  ---
+  duration_ms: 2.1833
+  type: 'test'
+  ...
+# Subtest: any bound model qualifies, including offline/no-MAC device: 20000
+ok 37 - any bound model qualifies, including offline/no-MAC device: 20000
+  ---
+  duration_ms: 2.7726
+  type: 'test'
+  ...
+# Subtest: any bound model qualifies, including offline/no-MAC device: 20001
+ok 38 - any bound model qualifies, including offline/no-MAC device: 20001
+  ---
+  duration_ms: 4.2939
+  type: 'test'
+  ...
+# Subtest: any bound model qualifies, including offline/no-MAC device: 30000
+ok 39 - any bound model qualifies, including offline/no-MAC device: 30000
+  ---
+  duration_ms: 4.0385
+  type: 'test'
+  ...
+# Subtest: any bound model qualifies, including offline/no-MAC device: 30001
+ok 40 - any bound model qualifies, including offline/no-MAC device: 30001
+  ---
+  duration_ms: 3.0046
+  type: 'test'
+  ...
+# Subtest: any bound model qualifies, including offline/no-MAC device: unknown-model
+ok 41 - any bound model qualifies, including offline/no-MAC device: unknown-model
+  ---
+  duration_ms: 3.178
+  type: 'test'
+  ...
+# Subtest: last-device unbind disables; one of several devices unbound remains eligible
+ok 42 - last-device unbind disables; one of several devices unbound remains eligible
+  ---
+  duration_ms: 1.9637
+  type: 'test'
+  ...
+# Subtest: responses issued before bind/unbind cannot overwrite the new binding state
+ok 43 - responses issued before bind/unbind cannot overwrite the new binding state
+  ---
+  duration_ms: 1.5797
+  type: 'test'
+  ...
+# Subtest: failed/malformed responses keep confirmed state; empty success overrides stale caches
+ok 44 - failed/malformed responses keep confirmed state; empty success overrides stale caches
+  ---
+  duration_ms: 2.861
+  type: 'test'
+  ...
+# Subtest: persisted state survives restart but cannot cross account or server
+ok 45 - persisted state survives restart but cannot cross account or server
+  ---
+  duration_ms: 4.8042
+  type: 'test'
+  ...
+# Subtest: logout clears eligibility and announces cleanup before storage is cleared
+ok 46 - logout clears eligibility and announces cleanup before storage is cleared
+  ---
+  duration_ms: 1.558
+  type: 'test'
+  ...
+# Subtest: in-flight native init cannot restart a service after last device is unbound
+ok 47 - in-flight native init cannot restart a service after last device is unbound
+  ---
+  duration_ms: 3.8422
+  type: 'test'
+  ...
+# Subtest: rebinding restores the alarm listener and ignores the previous init callback
+ok 48 - rebinding restores the alarm listener and ignores the previous init callback
+  ---
+  duration_ms: 5.3451
+  type: 'test'
+  ...
+# Subtest: synchronous native callbacks still start foreground service during initialization
+ok 49 - synchronous native callbacks still start foreground service during initialization
+  ---
+  duration_ms: 6.1842
+  type: 'test'
+  ...
+# Subtest: night initialization retains the original notification/start sequence
+ok 50 - night initialization retains the original notification/start sequence
+  ---
+  duration_ms: 3.9378
+  type: 'test'
+  ...
+# Subtest: last-device cleanup never starts a service through the native location-stop command
+ok 51 - last-device cleanup never starts a service through the native location-stop command
+  ---
+  duration_ms: 3.8778
+  type: 'test'
+  ...
+# Subtest: delayed init cleanup cannot start a service after stop or replace a newer initialization
+ok 52 - delayed init cleanup cannot start a service after stop or replace a newer initialization
+  ---
+  duration_ms: 3.5492
+  type: 'test'
+  ...
+# Subtest: foreground failure clears runtime state, preserves preferences and permits later recovery
+ok 53 - foreground failure clears runtime state, preserves preferences and permits later recovery
+  ---
+  duration_ms: 18.3637
+  type: 'test'
+  ...
+# Subtest: late location callback cannot report running after foreground failure: startLocationKeepAlive
+ok 54 - late location callback cannot report running after foreground failure: startLocationKeepAlive
+  ---
+  duration_ms: 4.2948
+  type: 'test'
+  ...
+# Subtest: late location callback cannot report running after foreground failure: ensureLocationRunning
+ok 55 - late location callback cannot report running after foreground failure: ensureLocationRunning
+  ---
+  duration_ms: 2.8641
+  type: 'test'
+  ...
+# Subtest: duplicate native failure events do not invalidate a newer recovery attempt
+ok 56 - duplicate native failure events do not invalidate a newer recovery attempt
+  ---
+  duration_ms: 2.6086
+  type: 'test'
+  ...
+# Subtest: standalone location stop retains its native command and normal notification updates
+ok 57 - standalone location stop retains its native command and normal notification updates
+  ---
+  duration_ms: 3.8271
+  type: 'test'
+  ...
+# Subtest: unbound location entry skips permissions and pending permission completion cannot start it
+ok 58 - unbound location entry skips permissions and pending permission completion cannot start it
+  ---
+  duration_ms: 4.2581
+  type: 'test'
+  ...
+# Subtest: unbind preserves location preference and rebind actually restarts suspended location service
+ok 59 - unbind preserves location preference and rebind actually restarts suspended location service
+  ---
+  duration_ms: 7.5423
+  type: 'test'
+  ...
+# Subtest: late native location-start callback cannot enable location keepalive after unbinding
+ok 60 - late native location-start callback cannot enable location keepalive after unbinding
+  ---
+  duration_ms: 2.7345
+  type: 'test'
+  ...
+# Subtest: last watch unbind stops native/location services, clears location config, and blocks lifecycle restarts
+ok 61 - last watch unbind stops native/location services, clears location config, and blocks lifecycle restarts
+  ---
+  duration_ms: 6.0216
+  type: 'test'
+  ...
+# Subtest: enabled reminders alone no longer start keepalive on startup, foreground, background or wake
+ok 62 - enabled reminders alone no longer start keepalive on startup, foreground, background or wake
+  ---
+  duration_ms: 3.4926
+  type: 'test'
+  ...
+# Subtest: bound devices still start keepalive; after last-watch unbind reminders cannot retain the service
+ok 63 - bound devices still start keepalive; after last-watch unbind reminders cannot retain the service
+  ---
+  duration_ms: 3.9412
+  type: 'test'
+  ...
+# Subtest: both Main system-alarm chains are blocked without devices and retain bound-device delays
+ok 64 - both Main system-alarm chains are blocked without devices and retain bound-device delays
+  ---
+  duration_ms: 15.2759
+  type: 'test'
+  ...
+# Subtest: module-level BPW6 Doze scheduling and CPU wake locks are also blocked without devices
+ok 65 - module-level BPW6 Doze scheduling and CPU wake locks are also blocked without devices
+  ---
+  duration_ms: 6.1685
+  type: 'test'
+  ...
+# Subtest: module-level BPW6 Doze alarm retains its existing interval when bound and ignores late handlers after unbind
+ok 66 - module-level BPW6 Doze alarm retains its existing interval when bound and ignores late handlers after unbind
+  ---
+  duration_ms: 12.4625
+  type: 'test'
+  ...
+# Subtest: Main records no-MAC bindings even when appQX is off, before filtering its BLE device list
+ok 67 - Main records no-MAC bindings even when appQX is off, before filtering its BLE device list
+  ---
+  duration_ms: 12.0631
+  type: 'test'
+  ...
+# Subtest: first binding enables keepalive at the success page without waiting for Main refresh
+ok 68 - first binding enables keepalive at the success page without waiting for Main refresh
+  ---
+  duration_ms: 1.6203
+  type: 'test'
+  ...
+# Subtest: App background starts common keepalive for Wi-Fi-only devices but no stale-watch work when unbound
+ok 69 - App background starts common keepalive for Wi-Fi-only devices but no stale-watch work when unbound
+  ---
+  duration_ms: 1.7103
+  type: 'test'
+  ...
+# Subtest: pages/tabBar/device/Equipment_management.vue records the full server list and does not clear binding state on failed requests
+ok 70 - pages/tabBar/device/Equipment_management.vue records the full server list and does not clear binding state on failed requests
+  ---
+  duration_ms: 1.8647
+  type: 'test'
+  ...
+# Subtest: pages/tabBar/my/Equipment_management1.vue records the full server list and does not clear binding state on failed requests
+ok 71 - pages/tabBar/my/Equipment_management1.vue records the full server list and does not clear binding state on failed requests
+  ---
+  duration_ms: 1.6643
+  type: 'test'
+  ...
+# Subtest: continuous successful uploads refresh within one second and stop at account changes
+ok 72 - continuous successful uploads refresh within one second and stop at account changes
+  ---
+  duration_ms: 7.1428
+  type: 'test'
+  ...
+# Subtest: BP and HR share an in-flight dedup query; completed results and other accounts are not reused
+ok 73 - BP and HR share an in-flight dedup query; completed results and other accounts are not reused
+  ---
+  duration_ms: 2.8696
+  type: 'test'
+  ...
+# Subtest: live HR takes the next serial request and replaces a queued older value in the same slot
+ok 74 - live HR takes the next serial request and replaces a queued older value in the same slot
+  ---
+  duration_ms: 5.7244
+  type: 'test'
+  ...
+# Subtest: home loads layout and device info concurrently, then reuses layout on later uploads
+ok 75 - home loads layout and device info concurrently, then reuses layout on later uploads
+  ---
+  duration_ms: 3.3705
+  type: 'test'
+  ...
+# Subtest: slow home refreshes coalesce pending uploads without overlapping requests
+ok 76 - slow home refreshes coalesce pending uploads without overlapping requests
+  ---
+  duration_ms: 2.5685
+  type: 'test'
+  ...
+# Subtest: emotion pull refresh waits for all three existing requests and updates the latest summary
+ok 77 - emotion pull refresh waits for all three existing requests and updates the latest summary
+  ---
+  duration_ms: 24.0291
+  type: 'test'
+  ...
+# Subtest: weight refresh loads profile, card layout, overview and trend without initializing devices
+ok 78 - weight refresh loads profile, card layout, overview and trend without initializing devices
+  ---
+  duration_ms: 11.9224
+  type: 'test'
+  ...
+# Subtest: tab 1: network failure stops animation immediately and ignores remaining late responses
+ok 79 - tab 1: network failure stops animation immediately and ignores remaining late responses
+  ---
+  duration_ms: 10.2415
+  type: 'test'
+  ...
+# Subtest: tab 1: a hanging request stops after 10 seconds and old completion cannot stop the next refresh
+ok 80 - tab 1: a hanging request stops after 10 seconds and old completion cannot stop the next refresh
+  ---
+  duration_ms: 14.7926
+  type: 'test'
+  ...
+# Subtest: tab 1: duplicate gestures share one task, leaving cancels the indicator
+ok 81 - tab 1: duplicate gestures share one task, leaving cancels the indicator
+  ---
+  duration_ms: 10.2251
+  type: 'test'
+  ...
+# Subtest: tab 2: network failure stops animation immediately and ignores remaining late responses
+ok 82 - tab 2: network failure stops animation immediately and ignores remaining late responses
+  ---
+  duration_ms: 10.962
+  type: 'test'
+  ...
+# Subtest: tab 2: a hanging request stops after 10 seconds and old completion cannot stop the next refresh
+ok 83 - tab 2: a hanging request stops after 10 seconds and old completion cannot stop the next refresh
+  ---
+  duration_ms: 12.9398
+  type: 'test'
+  ...
+# Subtest: tab 2: duplicate gestures share one task, leaving cancels the indicator
+ok 84 - tab 2: duplicate gestures share one task, leaving cancels the indicator
+  ---
+  duration_ms: 11.7432
+  type: 'test'
+  ...
+# Subtest: other tabs and missing accounts issue no refresh requests
+ok 85 - other tabs and missing accounts issue no refresh requests
+  ---
+  duration_ms: 11.4349
+  type: 'test'
+  ...
+# Subtest: account switching rejects old profile, trend and card responses
+ok 86 - account switching rejects old profile, trend and card responses
+  ---
+  duration_ms: 12.1934
+  type: 'test'
+  ...
+# Subtest: trend failure during pull refresh preserves the displayed chart
+ok 87 - trend failure during pull refresh preserves the displayed chart
+  ---
+  duration_ms: 12.4072
+  type: 'test'
+  ...
+# Subtest: emotion business errors stop refreshing without replacing the current chart with empty data
+ok 88 - emotion business errors stop refreshing without replacing the current chart with empty data
+  ---
+  duration_ms: 22.2196
+  type: 'test'
+  ...
+# Subtest: tab 1: a late native refresh event after switching tabs is acknowledged and reset
+ok 89 - tab 1: a late native refresh event after switching tabs is acknowledged and reset
+  ---
+  duration_ms: 7.3543
+  type: 'test'
+  ...
+# Subtest: tab 1: an immediate cancellation still renders the native reset
+ok 90 - tab 1: an immediate cancellation still renders the native reset
+  ---
+  duration_ms: 7.9376
+  type: 'test'
+  ...
+# Subtest: tab 1: tapping another tab cancels refresh before the swiper change callback
+ok 91 - tab 1: tapping another tab cancels refresh before the swiper change callback
+  ---
+  duration_ms: 8.3324
+  type: 'test'
+  ...
+# Subtest: tab 2: a late native refresh event after switching tabs is acknowledged and reset
+ok 92 - tab 2: a late native refresh event after switching tabs is acknowledged and reset
+  ---
+  duration_ms: 7.0185
+  type: 'test'
+  ...
+# Subtest: tab 2: an immediate cancellation still renders the native reset
+ok 93 - tab 2: an immediate cancellation still renders the native reset
+  ---
+  duration_ms: 7.4621
+  type: 'test'
+  ...
+# Subtest: tab 2: tapping another tab cancels refresh before the swiper change callback
+ok 94 - tab 2: tapping another tab cancels refresh before the swiper change callback
+  ---
+  duration_ms: 7.3303
+  type: 'test'
+  ...
+# Subtest: tab 1: scrolling back to the top cannot turn the same gesture into refresh
+ok 95 - tab 1: scrolling back to the top cannot turn the same gesture into refresh
+  ---
+  duration_ms: 7.7058
+  type: 'test'
+  ...
+# Subtest: tab 1: upward or horizontal swipes stay scrolling when the finger reverses
+ok 96 - tab 1: upward or horizontal swipes stay scrolling when the finger reverses
+  ---
+  duration_ms: 13.9022
+  type: 'test'
+  ...
+# Subtest: tab 1: native scroll events block refresh even if touchmove did not bubble
+ok 97 - tab 1: native scroll events block refresh even if touchmove did not bubble
+  ---
+  duration_ms: 7.2548
+  type: 'test'
+  ...
+# Subtest: tab 1: multi-touch cancels eligibility and a new single-finger pull still works
+ok 98 - tab 1: multi-touch cancels eligibility and a new single-finger pull still works
+  ---
+  duration_ms: 7.4121
+  type: 'test'
+  ...
+# Subtest: tab 1: scrolling during a refresh does not interrupt its data requests
+ok 99 - tab 1: scrolling during a refresh does not interrupt its data requests
+  ---
+  duration_ms: 7.8567
+  type: 'test'
+  ...
+# Subtest: tab 2: scrolling back to the top cannot turn the same gesture into refresh
+ok 100 - tab 2: scrolling back to the top cannot turn the same gesture into refresh
+  ---
+  duration_ms: 7.1913
+  type: 'test'
+  ...
+# Subtest: tab 2: upward or horizontal swipes stay scrolling when the finger reverses
+ok 101 - tab 2: upward or horizontal swipes stay scrolling when the finger reverses
+  ---
+  duration_ms: 14.609
+  type: 'test'
+  ...
+# Subtest: tab 2: native scroll events block refresh even if touchmove did not bubble
+ok 102 - tab 2: native scroll events block refresh even if touchmove did not bubble
+  ---
+  duration_ms: 6.5862
+  type: 'test'
+  ...
+# Subtest: tab 2: multi-touch cancels eligibility and a new single-finger pull still works
+ok 103 - tab 2: multi-touch cancels eligibility and a new single-finger pull still works
+  ---
+  duration_ms: 7.2557
+  type: 'test'
+  ...
+# Subtest: tab 2: scrolling during a refresh does not interrupt its data requests
+ok 104 - tab 2: scrolling during a refresh does not interrupt its data requests
+  ---
+  duration_ms: 7.3623
+  type: 'test'
+  ...
+# Subtest: weight card dragging cannot trigger pull refresh
+ok 105 - weight card dragging cannot trigger pull refresh
+  ---
+  duration_ms: 6.7455
+  type: 'test'
+  ...
+# Subtest: BPW6 immediate measurement: refresh success, failure and timeout never restore measurement buttons or clear the session
+ok 106 - BPW6 immediate measurement: refresh success, failure and timeout never restore measurement buttons or clear the session
+  ---
+  duration_ms: 20.8797
+  type: 'test'
+  ...
+# Subtest: BPW1 immediate measurement: refresh success, failure and timeout never restore measurement buttons or clear the session
+ok 107 - BPW1 immediate measurement: refresh success, failure and timeout never restore measurement buttons or clear the session
+  ---
+  duration_ms: 19.1739
+  type: 'test'
+  ...
+# Subtest: scheduled PPG: refresh success, failure and timeout never restore measurement buttons or clear the session
+ok 108 - scheduled PPG: refresh success, failure and timeout never restore measurement buttons or clear the session
+  ---
+  duration_ms: 19.294
+  type: 'test'
+  ...
+# Subtest: PPG after blood pressure: refresh success, failure and timeout never restore measurement buttons or clear the session
+ok 109 - PPG after blood pressure: refresh success, failure and timeout never restore measurement buttons or clear the session
+  ---
+  duration_ms: 21.8885
+  type: 'test'
+  ...
+# Subtest: PPG transfer and cloud calculation: refresh success, failure and timeout never restore measurement buttons or clear the session
+ok 110 - PPG transfer and cloud calculation: refresh success, failure and timeout never restore measurement buttons or clear the session
+  ---
+  duration_ms: 20.2348
+  type: 'test'
+  ...
+# Subtest: granted notifications use a zero-argument native call and do not show the reported false alarm
+ok 111 - granted notifications use a zero-argument native call and do not show the reported false alarm
+  ---
+  duration_ms: 9.6652
+  type: 'test'
+  ...
+# Subtest: a real disabled notification switch still shows the existing settings guide
+ok 112 - a real disabled notification switch still shows the existing settings guide
+  ---
+  duration_ms: 3.0708
+  type: 'test'
+  ...
+# Subtest: native result undefined uses the direct-method fallback (true)
+ok 113 - native result undefined uses the direct-method fallback (true)
+  ---
+  duration_ms: 3.543
+  type: 'test'
+  ...
+# Subtest: native result undefined uses the direct-method fallback (false)
+ok 114 - native result undefined uses the direct-method fallback (false)
+  ---
+  duration_ms: 1.5803
+  type: 'test'
+  ...
+# Subtest: native result null uses the direct-method fallback (true)
+ok 115 - native result null uses the direct-method fallback (true)
+  ---
+  duration_ms: 2.0745
+  type: 'test'
+  ...
+# Subtest: native result null uses the direct-method fallback (false)
+ok 116 - native result null uses the direct-method fallback (false)
+  ---
+  duration_ms: 2.709
+  type: 'test'
+  ...
+# Subtest: undefined, null and throwing bridges retain the existing non-prompting error fallback
+ok 117 - undefined, null and throwing bridges retain the existing non-prompting error fallback
+  ---
+  duration_ms: 7.4894
+  type: 'test'
+  ...
+# Subtest: overlapping checks with a disabled switch produce one dialog
+ok 118 - overlapping checks with a disabled switch produce one dialog
+  ---
+  duration_ms: 2.9148
+  type: 'test'
+  ...
+# Subtest: both automatic dialog types share the same lock
+ok 119 - both automatic dialog types share the same lock
+  ---
+  duration_ms: 5.9506
+  type: 'test'
+  ...
+# Subtest: Later prevents both subsequent checks and already queued permission callbacks from reopening a guide
+ok 120 - Later prevents both subsequent checks and already queued permission callbacks from reopening a guide
+  ---
+  duration_ms: 6.5736
+  type: 'test'
+  ...
+# Subtest: Continue still requests system permission once and prevents prompts during the request
+ok 121 - Continue still requests system permission once and prevents prompts during the request
+  ---
+  duration_ms: 5.6549
+  type: 'test'
+  ...
+# Subtest: the existing Go enable action still reaches notification settings
+ok 122 - the existing Go enable action still reaches notification settings
+  ---
+  duration_ms: 6.2764
+  type: 'test'
+  ...
+# Subtest: a permission granted while the guide is open completes the guide without a second request
+ok 123 - a permission granted while the guide is open completes the guide without a second request
+  ---
+  duration_ms: 3.1513
+  type: 'test'
+  ...
+# Subtest: failed dialog presentation releases the lock without treating failure as user consent
+ok 124 - failed dialog presentation releases the lock without treating failure as user consent
+  ---
+  duration_ms: 6.6626
+  type: 'test'
+  ...
+# Subtest: repeated scheduling keeps one two-second check; canceled callbacks cannot replace the current timer
+ok 125 - repeated scheduling keeps one two-second check; canceled callbacks cannot replace the current timer
+  ---
+  duration_ms: 3.928
+  type: 'test'
+  ...
+# Subtest: stopping keepalive cancels the timer; old timer and permission callbacks cannot prompt after restart
+ok 126 - stopping keepalive cancels the timer; old timer and permission callbacks cannot prompt after restart
+  ---
+  duration_ms: 4.0602
+  type: 'test'
+  ...
+# Subtest: a delayed permission check cannot prompt when there are no bound devices
+ok 127 - a delayed permission check cannot prompt when there are no bound devices
+  ---
+  duration_ms: 2.3852
+  type: 'test'
+  ...
+# Subtest: logout preserves notification response while still clearing account data and existing logout flow
+ok 128 - logout preserves notification response while still clearing account data and existing logout flow
+  ---
+  duration_ms: 4.4493
+  type: 'test'
+  ...
+# Subtest: Android below API 33 keeps its existing no-runtime-request behavior
+ok 129 - Android below API 33 keeps its existing no-runtime-request behavior
+  ---
+  duration_ms: 3.9654
+  type: 'test'
+  ...
+# Subtest: rapid switching cancels unfinished tab entries and only refreshes the final page after its first frame
+ok 130 - rapid switching cancels unfinished tab entries and only refreshes the final page after its first frame
+  ---
+  duration_ms: 10.7119
+  type: 'test'
+  ...
+# Subtest: leaving a tab invalidates both a queued callback and an asynchronous refresh from the old visit
+ok 131 - leaving a tab invalidates both a queued callback and an asynchronous refresh from the old visit
+  ---
+  duration_ms: 3.8992
+  type: 'test'
+  ...
+# Subtest: home initialization preserves visible devices and ignores geolocation finishing after exit
+ok 132 - home initialization preserves visible devices and ignores geolocation finishing after exit
+  ---
+  duration_ms: 9.4518
+  type: 'test'
+  ...
+# Subtest: hidden home coalesces a burst of uploaded records and refreshes once when visible again
+ok 133 - hidden home coalesces a burst of uploaded records and refreshes once when visible again
+  ---
+  duration_ms: 12.5651
+  type: 'test'
+  ...
+# Subtest: a refresh finishing after home is hidden does not start another queued refresh
+ok 134 - a refresh finishing after home is hidden does not start another queued refresh
+  ---
+  duration_ms: 9.2394
+  type: 'test'
+  ...
+# Subtest: a hidden refresh cannot carry the previous device into a different account
+ok 135 - a hidden refresh cannot carry the previous device into a different account
+  ---
+  duration_ms: 11.6046
+  type: 'test'
+  ...
+# Subtest: a hidden refresh cannot carry the previous device into a different token
+ok 136 - a hidden refresh cannot carry the previous device into a different token
+  ---
+  duration_ms: 11.826
+  type: 'test'
+  ...
+# Subtest: a hidden refresh cannot carry the previous device into a different server
+ok 137 - a hidden refresh cannot carry the previous device into a different server
+  ---
+  duration_ms: 11.3169
+  type: 'test'
+  ...
+# Subtest: cached Android class still reads changed zones and the offset at each requested timestamp
+ok 138 - cached Android class still reads changed zones and the offset at each requested timestamp
+  ---
+  duration_ms: 3.7672
+  type: 'test'
+  ...
+# Subtest: rapid visits cannot leave hidden profile polling or UI writes behind
+ok 139 - rapid visits cannot leave hidden profile polling or UI writes behind
+  ---
+  duration_ms: 11.6257
+  type: 'test'
+  ...
+# Subtest: profile polling keeps one timer and one pending request on a slow network
+ok 140 - profile polling keeps one timer and one pending request on a slow network
+  ---
+  duration_ms: 5.8974
+  type: 'test'
+  ...
+# Subtest: profile responses cannot affect another tab or account after hide
+ok 141 - profile responses cannot affect another tab or account after hide
+  ---
+  duration_ms: 2.8823
+  type: 'test'
+  ...
+# Subtest: profile responses cannot affect another tab or account after account
+ok 142 - profile responses cannot affect another tab or account after account
+  ---
+  duration_ms: 3.0971
+  type: 'test'
+  ...
+# Subtest: profile responses cannot affect another tab or account after token
+ok 143 - profile responses cannot affect another tab or account after token
+  ---
+  duration_ms: 4.7553
+  type: 'test'
+  ...
+# Subtest: profile responses cannot affect another tab or account after server
+ok 144 - profile responses cannot affect another tab or account after server
+  ---
+  duration_ms: 2.4826
+  type: 'test'
+  ...
+# Subtest: an old pending response cannot unlock a new visit or overwrite its badge
+ok 145 - an old pending response cannot unlock a new visit or overwrite its badge
+  ---
+  duration_ms: 2.3568
+  type: 'test'
+  ...
+# Subtest: a queued timer from an old visit cannot stop the new visit polling
+ok 146 - a queued timer from an old visit cannot stop the new visit polling
+  ---
+  duration_ms: 3.1018
+  type: 'test'
+  ...
+# Subtest: device status requests coalesce and unchanged connections do not rerender the list
+ok 147 - device status requests coalesce and unchanged connections do not rerender the list
+  ---
+  duration_ms: 7.2686
+  type: 'test'
+  ...
+# Subtest: old adapter and device callbacks are ignored after leaving or revisiting the device tab
+ok 148 - old adapter and device callbacks are ignored after leaving or revisiting the device tab
+  ---
+  duration_ms: 3.6655
+  type: 'test'
+  ...
+# Subtest: lost native callbacks eventually retry while adapter errors retain the existing fallback query
+ok 149 - lost native callbacks eventually retry while adapter errors retain the existing fallback query
+  ---
+  duration_ms: 3.607
+  type: 'test'
+  ...
+# Subtest: home still maintains devices when hidden, but only the visible home refreshes its presentation data
+ok 150 - home still maintains devices when hidden, but only the visible home refreshes its presentation data
+  ---
+  duration_ms: 9.4968
+  type: 'test'
+  ...
+# Subtest: the real history upload uses original wall time and defers records with no provenance
+ok 151 - the real history upload uses original wall time and defers records with no provenance
+  ---
+  duration_ms: 43.6899
+  type: 'test'
+  ...
+# Subtest: PPG polling accepts the submitted timestamp and rejects another measurement
+ok 152 - PPG polling accepts the submitted timestamp and rejects another measurement
+  ---
+  duration_ms: 29.6961
+  type: 'test'
+  ...
+# Subtest: home calendar and instant labels use the phone zone without shifting daily labels
+ok 153 - home calendar and instant labels use the phone zone without shifting daily labels
+  ---
+  duration_ms: 4.321
+  type: 'test'
+  ...
+# Subtest: a trend response from the old timezone cannot overwrite the refreshed view
+ok 154 - a trend response from the old timezone cannot overwrite the refreshed view
+  ---
+  duration_ms: 3.1491
+  type: 'test'
+  ...
+# Subtest: a reading keeps its original zone across travel and an app restart
+ok 155 - a reading keeps its original zone across travel and an app restart
+  ---
+  duration_ms: 3.4637
+  type: 'test'
+  ...
+# Subtest: offline wall clocks use the device calibration interval before travel, including DST
+ok 156 - offline wall clocks use the device calibration interval before travel, including DST
+  ---
+  duration_ms: 2.3549
+  type: 'test'
+  ...
+# Subtest: unknown old wall clocks are retained by account without inventing upload time
+ok 157 - unknown old wall clocks are retained by account without inventing upload time
+  ---
+  duration_ms: 1.2937
+  type: 'test'
+  ...
+# Subtest: generic watch upload uses the measurement calibration zone after travel: America/Los_Angeles -> Asia/Shanghai
+ok 158 - generic watch upload uses the measurement calibration zone after travel: America/Los_Angeles -> Asia/Shanghai
+  ---
+  duration_ms: 24.4515
+  type: 'test'
+  ...
+# Subtest: generic watch upload uses the measurement calibration zone after travel: Asia/Shanghai -> America/Los_Angeles
+ok 159 - generic watch upload uses the measurement calibration zone after travel: Asia/Shanghai -> America/Los_Angeles
+  ---
+  duration_ms: 24.0003
+  type: 'test'
+  ...
+# Subtest: generic watch upload retains saved per-reading provenance without calibration history
+ok 160 - generic watch upload retains saved per-reading provenance without calibration history
+  ---
+  duration_ms: 12.2787
+  type: 'test'
+  ...
+# Subtest: generic watch upload retains a known instant pending confirmation of an unknown original zone
+ok 161 - generic watch upload retains a known instant pending confirmation of an unknown original zone
+  ---
+  duration_ms: 14.5129
+  type: 'test'
+  ...
+# Subtest: BPW1 uploads at send time in the current phone zone after travel: America/Los_Angeles -> Asia/Shanghai
+ok 162 - BPW1 uploads at send time in the current phone zone after travel: America/Los_Angeles -> Asia/Shanghai
+  ---
+  duration_ms: 5.474
+  type: 'test'
+  ...
+# Subtest: BPW1 uploads at send time in the current phone zone after travel: Asia/Shanghai -> America/Los_Angeles
+ok 163 - BPW1 uploads at send time in the current phone zone after travel: Asia/Shanghai -> America/Los_Angeles
+  ---
+  duration_ms: 8.8113
+  type: 'test'
+  ...
+# Subtest: BPW6 uploads at send time in the current phone zone after travel: America/Los_Angeles -> Asia/Shanghai
+ok 164 - BPW6 uploads at send time in the current phone zone after travel: America/Los_Angeles -> Asia/Shanghai
+  ---
+  duration_ms: 5.1106
+  type: 'test'
+  ...
+# Subtest: BPW6 uploads at send time in the current phone zone after travel: Asia/Shanghai -> America/Los_Angeles
+ok 165 - BPW6 uploads at send time in the current phone zone after travel: Asia/Shanghai -> America/Los_Angeles
+  ---
+  duration_ms: 5.678
+  type: 'test'
+  ...
+# Subtest: ECG uploads at send time in the current phone zone after travel: America/Los_Angeles -> Asia/Shanghai
+ok 166 - ECG uploads at send time in the current phone zone after travel: America/Los_Angeles -> Asia/Shanghai
+  ---
+  duration_ms: 6.2756
+  type: 'test'
+  ...
+# Subtest: ECG uploads at send time in the current phone zone after travel: Asia/Shanghai -> America/Los_Angeles
+ok 167 - ECG uploads at send time in the current phone zone after travel: Asia/Shanghai -> America/Los_Angeles
+  ---
+  duration_ms: 6.2368
+  type: 'test'
+  ...
+# Subtest: waveform upload keeps the absolute instant and local clock consistent: Asia/Shanghai 2026-11-28T01:05:02Z
+ok 168 - waveform upload keeps the absolute instant and local clock consistent: Asia/Shanghai 2026-11-28T01:05:02Z
+  ---
+  duration_ms: 1.6572
+  type: 'test'
+  ...
+# Subtest: waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-11-28T01:05:02Z
+ok 169 - waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-11-28T01:05:02Z
+  ---
+  duration_ms: 1.8836
+  type: 'test'
+  ...
+# Subtest: waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-07-28T01:05:02Z
+ok 170 - waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-07-28T01:05:02Z
+  ---
+  duration_ms: 1.8233
+  type: 'test'
+  ...
+# Subtest: waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-11-01T08:30:00Z
+ok 171 - waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-11-01T08:30:00Z
+  ---
+  duration_ms: 2.1754
+  type: 'test'
+  ...
+# Subtest: waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-11-01T09:30:00Z
+ok 172 - waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-11-01T09:30:00Z
+  ---
+  duration_ms: 1.4001
+  type: 'test'
+  ...
+# Subtest: waveform upload keeps the absolute instant and local clock consistent: Asia/Kathmandu 2026-11-28T01:05:02Z
+ok 173 - waveform upload keeps the absolute instant and local clock consistent: Asia/Kathmandu 2026-11-28T01:05:02Z
+  ---
+  duration_ms: 1.4958
+  type: 'test'
+  ...
+# Subtest: waveform upload reads the current native Android zone despite a stale WebView zone
+ok 174 - waveform upload reads the current native Android zone despite a stale WebView zone
+  ---
+  duration_ms: 1.4105
+  type: 'test'
+  ...
+# Subtest: waveform upload reads the current native iOS zone despite a stale WebView zone
+ok 175 - waveform upload reads the current native iOS zone despite a stale WebView zone
+  ---
+  duration_ms: 1.2703
+  type: 'test'
+  ...
+# Subtest: already-localized report strings are preserved while absolute values are converted
+ok 176 - already-localized report strings are preserved while absolute values are converted
+  ---
+  duration_ms: 2.1356
+  type: 'test'
+  ...
+# Subtest: share history calendar range stays 14 local days: Asia/Shanghai
+ok 177 - share history calendar range stays 14 local days: Asia/Shanghai
+  ---
+  duration_ms: 2.3144
+  type: 'test'
+  ...
+# Subtest: share history calendar range stays 14 local days: America/Los_Angeles
+ok 178 - share history calendar range stays 14 local days: America/Los_Angeles
+  ---
+  duration_ms: 1.592
+  type: 'test'
+  ...
+# Subtest: share history calendar range stays 14 local days: Pacific/Kiritimati
+ok 179 - share history calendar range stays 14 local days: Pacific/Kiritimati
+  ---
+  duration_ms: 1.612
+  type: 'test'
+  ...
+# Subtest: a newer ZK Wi-Fi record reaches the visible panel even when the pulse did not change
+ok 180 - a newer ZK Wi-Fi record reaches the visible panel even when the pulse did not change
+  ---
+  duration_ms: 41.8647
+  type: 'test'
+  ...
+# Subtest: an older overview within 90 seconds cannot roll a confirmed ZK record or its cache backwards
+ok 181 - an older overview within 90 seconds cannot roll a confirmed ZK record or its cache backwards
+  ---
+  duration_ms: 7.4869
+  type: 'test'
+  ...
+# Subtest: a delayed panel overview cannot overwrite a ZK record received while the request was in flight
+ok 182 - a delayed panel overview cannot overwrite a ZK record received while the request was in flight
+  ---
+  duration_ms: 4.842
+  type: 'test'
+  ...
+# Subtest: returning with an equal cached ZK record confirms its source and refreshes the panel
+ok 183 - returning with an equal cached ZK record confirms its source and refreshes the panel
+  ---
+  duration_ms: 4.4043
+  type: 'test'
+  ...
+# Subtest: a newer watch overview can replace the ZK value; late older panel responses cannot revert it while ZK is current
+ok 184 - a newer watch overview can replace the ZK value; late older panel responses cannot revert it while ZK is current
+  ---
+  duration_ms: 6.0456
+  type: 'test'
+  ...
+# Subtest: other sources retain their existing synchronization behavior even with an old ZK marker
+ok 185 - other sources retain their existing synchronization behavior even with an old ZK marker
+  ---
+  duration_ms: 9.2586
+  type: 'test'
+  ...
+# Subtest: standalone summary panels and accounts without ZK keep the original behavior
+ok 186 - standalone summary panels and accounts without ZK keep the original behavior
+  ---
+  duration_ms: 3.1237
+  type: 'test'
+  ...
+# Subtest: stale responses, older records, and same-time different values cannot claim a newer measurement
+ok 187 - stale responses, older records, and same-time different values cannot claim a newer measurement
+  ---
+  duration_ms: 6.0336
+  type: 'test'
+  ...
+# Subtest: ZK source matching uses raw values while the displayed kPa unit remains unchanged
+ok 188 - ZK source matching uses raw values while the displayed kPa unit remains unchanged
+  ---
+  duration_ms: 3.5608
+  type: 'test'
+  ...
+# Subtest: BPW1-01: live watch BP replaces cuff BP immediately even with the same pulse and no network
+ok 189 - BPW1-01: live watch BP replaces cuff BP immediately even with the same pulse and no network
+  ---
+  duration_ms: 3.5548
+  type: 'test'
+  ...
+# Subtest: BPW1-01: old/empty/equal-time overview cannot roll live BP back before or after upload
+ok 190 - BPW1-01: old/empty/equal-time overview cannot roll live BP back before or after upload
+  ---
+  duration_ms: 8.0826
+  type: 'test'
+  ...
+# Subtest: BPW1-01: newer server/cuff measurements take over and late panel responses cannot roll back
+ok 191 - BPW1-01: newer server/cuff measurements take over and late panel responses cannot roll back
+  ---
+  duration_ms: 4.5581
+  type: 'test'
+  ...
+# Subtest: BPW1-01: history packets retain the existing timestamp rules without a live marker
+ok 192 - BPW1-01: history packets retain the existing timestamp rules without a live marker
+  ---
+  duration_ms: 2.159
+  type: 'test'
+  ...
+# Subtest: BPW1-19: live watch BP replaces cuff BP immediately even with the same pulse and no network
+ok 193 - BPW1-19: live watch BP replaces cuff BP immediately even with the same pulse and no network
+  ---
+  duration_ms: 3.6847
+  type: 'test'
+  ...
+# Subtest: BPW1-19: old/empty/equal-time overview cannot roll live BP back before or after upload
+ok 194 - BPW1-19: old/empty/equal-time overview cannot roll live BP back before or after upload
+  ---
+  duration_ms: 7.7804
+  type: 'test'
+  ...
+# Subtest: BPW1-19: newer server/cuff measurements take over and late panel responses cannot roll back
+ok 195 - BPW1-19: newer server/cuff measurements take over and late panel responses cannot roll back
+  ---
+  duration_ms: 5.3514
+  type: 'test'
+  ...
+# Subtest: BPW1-19: history packets retain the existing timestamp rules without a live marker
+ok 196 - BPW1-19: history packets retain the existing timestamp rules without a live marker
+  ---
+  duration_ms: 2.103
+  type: 'test'
+  ...
+# Subtest: BPW6: live watch BP replaces cuff BP immediately even with the same pulse and no network
+ok 197 - BPW6: live watch BP replaces cuff BP immediately even with the same pulse and no network
+  ---
+  duration_ms: 3.8938
+  type: 'test'
+  ...
+# Subtest: BPW6: old/empty/equal-time overview cannot roll live BP back before or after upload
+ok 198 - BPW6: old/empty/equal-time overview cannot roll live BP back before or after upload
+  ---
+  duration_ms: 9.4867
+  type: 'test'
+  ...
+# Subtest: BPW6: newer server/cuff measurements take over and late panel responses cannot roll back
+ok 199 - BPW6: newer server/cuff measurements take over and late panel responses cannot roll back
+  ---
+  duration_ms: 4.1256
+  type: 'test'
+  ...
+# Subtest: BPW6: history packets retain the existing timestamp rules without a live marker
+ok 200 - BPW6: history packets retain the existing timestamp rules without a live marker
+  ---
+  duration_ms: 1.7645
+  type: 'test'
+  ...
+# Subtest: a late panel request started before live BP cannot cover the new watch reading
+ok 201 - a late panel request started before live BP cannot cover the new watch reading
+  ---
+  duration_ms: 3.5622
+  type: 'test'
+  ...
+# Subtest: live watch marker handles equal baseline, kPa display and repeated same-value measurements
+ok 202 - live watch marker handles equal baseline, kPa display and repeated same-value measurements
+  ---
+  duration_ms: 2.6055
+  type: 'test'
+  ...
+# Subtest: unmarked cuff/other vitals, standalone panels and another account do not use watch protection
+ok 203 - unmarked cuff/other vitals, standalone panels and another account do not use watch protection
+  ---
+  duration_ms: 2.0787
+  type: 'test'
+  ...
+1..203
+# tests 203
+# suites 0
+# pass 203
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 546.39

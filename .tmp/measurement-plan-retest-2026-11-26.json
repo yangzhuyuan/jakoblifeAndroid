@@ -1,0 +1,78 @@
+{
+  "environment": "https://jakoblife-qa.jakob-techs.com",
+  "postCount": 1,
+  "request": {
+    "timezone": "Asia/Shanghai",
+    "morningStart": "07:00:00",
+    "morningEnd": "09:00:00",
+    "eveningStart": "19:00:00",
+    "eveningEnd": "21:00:00",
+    "effectiveFrom": "2026-11-26T14:20:35+08:00"
+  },
+  "post": {
+    "requestedAt": "2026-11-26T14:20:35.274+08:00",
+    "code": 200,
+    "msg": "success",
+    "data": {
+      "measurementPlanId": "1",
+      "timezone": "Asia/Shanghai",
+      "morningStart": null,
+      "morningEnd": null,
+      "eveningStart": null,
+      "eveningEnd": null,
+      "effectiveFrom": 1795674035
+    }
+  },
+  "initialGet": {
+    "requestedAt": "2026-11-26T14:20:36.119+08:00",
+    "code": 200,
+    "msg": "success",
+    "data": {
+      "measurementPlanId": "1",
+      "timezone": "Asia/Shanghai",
+      "morningStart": null,
+      "morningEnd": null,
+      "eveningStart": null,
+      "eveningEnd": null,
+      "effectiveFrom": 1795674035
+    }
+  },
+  "readOnlySchemaCheck": {
+    "code": 200,
+    "timeFieldType": "number[]"
+  },
+  "supplementalGet": {
+    "receivedAt": "2026-11-26T14:23:47.498+08:00",
+    "code": 200,
+    "msg": "success",
+    "data": {
+      "measurementPlanId": "1",
+      "timezone": "Asia/Shanghai",
+      "morningStart": [
+        7,
+        0
+      ],
+      "morningEnd": [
+        9,
+        0
+      ],
+      "eveningStart": [
+        19,
+        0
+      ],
+      "eveningEnd": [
+        21,
+        0
+      ],
+      "effectiveFrom": 1795674035
+    }
+  },
+  "verified": {
+    "postAndInitialGetCode200": true,
+    "samePlanId": true,
+    "timezoneMatchesRequest": true,
+    "supplementalGetTimesMatchRequest": true
+  },
+  "limitation": "首次 POST 和 GET 的旧脱敏器把数组时段记录为 null，不能据此判断服务端返回了 null；首次 POST 的时段原值未保留。未重复 POST。补充只读 GET 返回了完整数组时段。",
+  "codeFix": "保留 msg、北京时间及合法时段数组；按 HH:mm:ss 规范化核对。临时触发器已撤除。"
+}

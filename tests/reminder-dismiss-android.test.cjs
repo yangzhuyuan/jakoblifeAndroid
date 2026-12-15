@@ -93,7 +93,7 @@ test('runtime directly dismisses on an old Android base, with no native timeout 
   const h = setup([delivery()]);
   const values = new Map([['userid', 'user'], ['token', 'signed-in']]);
   const storage = { getStorageSync: key => values.get(key) || '' };
-  const create = vm.runInNewContext(read('medicationNotifications').replace(/^import[^\n]+\n/gm, '').replace(/\bexport /g, '') + '\ncreateMedicationNotifications', { setTimeout, clearTimeout });
+  const create = vm.runInNewContext(read('medicationNotifications').replace(/^\s*import[\s\S]*?from\s+['"][^'"]+['"];?/gm, '').replace(/\bexport /g, '') + '\ncreateMedicationNotifications', { setTimeout, clearTimeout });
   const calls = [];
   const service = create({ storage, getBaseUrl: () => 'server',
     plugin: { setSession: (args, cb) => { calls.push('setSession'); cb({ ok: true }); } },

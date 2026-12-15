@@ -21,6 +21,11 @@ public final class MedicationScheduler {
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("jakob_medication_v1", Context.MODE_PRIVATE); }
     static NotificationManager notifications(Context c) { return (NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE); }
     static AlarmManager alarms(Context c) { return (AlarmManager)c.getSystemService(Context.ALARM_SERVICE); }
+    static ReminderText reminderText() {
+        android.content.res.Configuration config = android.content.res.Resources.getSystem().getConfiguration();
+        Locale system = Build.VERSION.SDK_INT >= 24 && !config.getLocales().isEmpty() ? config.getLocales().get(0) : config.locale;
+        return new ReminderText(Locale.getDefault().toLanguageTag(), system == null ? "" : system.toLanguageTag());
+    }
     static String channel(String sound) { return "jakob_medication_" + sound + "_v1"; }
     static String bpChannel(String sound) { return "system".equals(sound) ? "jakob_bp_v1" : "jakob_bp_" + sound + "_v1"; }
     static Uri soundUri(String sound) {
@@ -53,16 +58,17 @@ public final class MedicationScheduler {
     static void channels(Context c) {
         if (Build.VERSION.SDK_INT < 26) return;
         boolean zh = Locale.getDefault().getLanguage().startsWith("zh");
+        ReminderText text = reminderText();
         JSONObject bpLabels;
         try { bpLabels = new JSONObject(prefs(c).getString("health.bp.channelLabels", "{}")); }
         catch (JSONException ignored) { bpLabels = new JSONObject(); }
         for (String sound : SOUNDS) {
-            String bpLabel = bpLabels.optString(sound, prefs(c).getString("health.bp.title", zh ? "血压测量提醒" : "Blood pressure reminders"));
+            String bpLabel = text.bpChannel(sound, bpLabels.optString(sound, prefs(c).getString("health.bp.title", zh ? "血压测量提醒" : "Blood pressure reminders")));
             NotificationChannel bp = new NotificationChannel(bpChannel(sound), bpLabel, NotificationManager.IMPORTANCE_HIGH);
             bp.setSound(soundUri(sound), soundAttributes(sound));
             bp.enableVibration(!"silent".equals(sound)); bp.setLockscreenVisibility(Notification.VISIBILITY_PRIVATE);
             notifications(c).createNotificationChannel(bp);
-            String label = zh ? ("alarm".equals(sound) ? "吃药提醒 · 闹钟提示音" : "silent".equals(sound) ? "吃药提醒 · 静音" : "吃药提醒 · 系统提示音") : "Medication reminders · " + sound;
+            String label = text.medicationChannel(sound);
             NotificationChannel ch = new NotificationChannel(channel(sound), label, NotificationManager.IMPORTANCE_HIGH);
             ch.setSound(soundUri(sound), soundAttributes(sound));
             ch.enableVibration(!"silent".equals(sound));
@@ -184,7 +190,7 @@ public final class MedicationScheduler {
         if (bp) launch = new Intent(c, BPReminderOpenActivity.class)
             .putExtra("scope", prefs(c).getString("scope", ""))
             .putExtra("event", notificationEvent.toString());
-        if (followup != null) launch = new Intent(c, MedicationFollowupOpenActivity.class)
+        if (!bp) launch = new Intent(c, MedicationFollowupOpenActivity.class)
             .putExtra("scope", prefs(c).getString("scope", ""))
             .putExtra("event", notificationEvent.toString());
         if (launch != null) builder.setContentIntent(PendingIntent.getActivity(c, REQUEST + id + 1, launch, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));

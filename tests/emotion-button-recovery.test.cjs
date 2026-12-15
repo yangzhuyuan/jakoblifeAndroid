@@ -32,6 +32,7 @@ function setup() {
   const timers = new Map();
   const context = vm.createContext({
     console: { log: noop, warn: noop, error: noop }, Date,
+    getDeviceTimeZone: () => 'Asia/Shanghai',
     emotionDeadBusyColdStartResetDone: false,
     hasQxBleLiveMeasureRuntime: () => context.qxMeasureInFlight,
     u16proBLE: { state: { ppgMeasuring: false }, isPpgManagedRead: () => false,
@@ -57,6 +58,7 @@ function setup() {
     stopQxBleTimeSyncLoop: noop, requestBpw6SilentReconnect: noop,
     initQxBleConnectionMonitor: noop, maybeRefreshQxFromServer: async () => {}
   });
+  for (const f of ['timezone.js','measurementTime.js','measurementProvenance.js']) vm.runInContext(read('pages/api/unitls/'+f).replace(/^import .*$/gm,'').replace(/\bexport /g,''), context);
   const page = Object.assign(extractMethods([
     'hasLiveBpw6EmotionSession', 'hasSilentBpw6PpgWork', 'hasLiveBpw1EmotionSession',
     'clearOrphanBpw6EmotionBusyMarks', 'clearBpw6PpgSessionBusyMark',

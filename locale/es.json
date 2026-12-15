@@ -1,0 +1,6 @@
+{
+  "uni.showModal.confirm": "Aceptar",
+  "uni.picker.done": "Listo",
+  "uni.scanCode.title": "Escanear código",
+  "uni.scanCode.fail": "No se pudo reconocer el código"
+}

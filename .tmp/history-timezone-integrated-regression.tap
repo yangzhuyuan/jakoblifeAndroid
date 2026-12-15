@@ -1,0 +1,2716 @@
+TAP version 13
+# Subtest: device selection excludes virtual BP records, scales and unrelated devices; watches outrank cuffs
+ok 1 - device selection excludes virtual BP records, scales and unrelated devices; watches outrank cuffs
+  ---
+  duration_ms: 9.3709
+  type: 'test'
+  ...
+# Subtest: no-device and cuff prompts and native notification text use language.js: zh-CN
+ok 2 - no-device and cuff prompts and native notification text use language.js: zh-CN
+  ---
+  duration_ms: 13.0776
+  type: 'test'
+  ...
+# Subtest: no-device and cuff prompts and native notification text use language.js: en-US
+ok 3 - no-device and cuff prompts and native notification text use language.js: en-US
+  ---
+  duration_ms: 7.7071
+  type: 'test'
+  ...
+# Subtest: BPW1-SN confirms then sends its exact bound BP command, leaving selected cuff unchanged
+ok 4 - BPW1-SN confirms then sends its exact bound BP command, leaving selected cuff unchanged
+  ---
+  duration_ms: 9.0892
+  type: 'test'
+  ...
+# Subtest: BPW6-SN confirms then sends its exact bound BP command, leaving selected cuff unchanged
+ok 5 - BPW6-SN confirms then sends its exact bound BP command, leaving selected cuff unchanged
+  ---
+  duration_ms: 4.5199
+  type: 'test'
+  ...
+# Subtest: iOS bound peripheral UUID is used unchanged and stale UUID cannot receive the command
+ok 6 - iOS bound peripheral UUID is used unchanged and stale UUID cannot receive the command
+  ---
+  duration_ms: 13.1833
+  type: 'test'
+  ...
+# Subtest: BPW1-SN reminder accepts a working link despite empty
+ok 7 - BPW1-SN reminder accepts a working link despite empty
+  ---
+  duration_ms: 7.1755
+  type: 'test'
+  ...
+# Subtest: BPW1-SN reminder accepts a working link despite query failure
+ok 8 - BPW1-SN reminder accepts a working link despite query failure
+  ---
+  duration_ms: 6.8774
+  type: 'test'
+  ...
+# Subtest: BPW1-SN reminder accepts a working link despite pending page state
+ok 9 - BPW1-SN reminder accepts a working link despite pending page state
+  ---
+  duration_ms: 6.5767
+  type: 'test'
+  ...
+# Subtest: BPW6-SN reminder accepts a working link despite empty
+ok 10 - BPW6-SN reminder accepts a working link despite empty
+  ---
+  duration_ms: 6.6077
+  type: 'test'
+  ...
+# Subtest: BPW6-SN reminder accepts a working link despite query failure
+ok 11 - BPW6-SN reminder accepts a working link despite query failure
+  ---
+  duration_ms: 6.2178
+  type: 'test'
+  ...
+# Subtest: BPW6-SN reminder accepts a working link despite pending page state
+ok 12 - BPW6-SN reminder accepts a working link despite pending page state
+  ---
+  duration_ms: 14.3845
+  type: 'test'
+  ...
+# Subtest: missing OS connection entries still reject an unready link or changed identity
+ok 13 - missing OS connection entries still reject an unready link or changed identity
+  ---
+  duration_ms: 65.8635
+  type: 'test'
+  ...
+# Subtest: OS list fallback reports actual BLE write failure and restores BP pairing state
+ok 14 - OS list fallback reports actual BLE write failure and restores BP pairing state
+  ---
+  duration_ms: 17.5559
+  type: 'test'
+  ...
+# Subtest: cancel, disconnected watch, mismatched SN/MAC and busy measurement never send a command or alter pairing flags
+ok 15 - cancel, disconnected watch, mismatched SN/MAC and busy measurement never send a command or alter pairing flags
+  ---
+  duration_ms: 60.9886
+  type: 'test'
+  ...
+# Subtest: cancel stops only the displayed delivery, without completing or disabling the reminder
+ok 16 - cancel stops only the displayed delivery, without completing or disabling the reminder
+  ---
+  duration_ms: 11.0386
+  type: 'test'
+  ...
+# Subtest: confirm stops the alert before saving completion or sending a measurement
+ok 17 - confirm stops the alert before saving completion or sending a measurement
+  ---
+  duration_ms: 98.0477
+  type: 'test'
+  ...
+# Subtest: failed dialogs and dialogs from an old account cannot stop a current account notification
+ok 18 - failed dialogs and dialogs from an old account cannot stop a current account notification
+  ---
+  duration_ms: 28.5394
+  type: 'test'
+  ...
+# Subtest: stop failure never asks the user to close the notification panel or records a completion
+ok 19 - stop failure never asks the user to close the notification panel or records a completion
+  ---
+  duration_ms: 13.8995
+  type: 'test'
+  ...
+# Subtest: account changes, unbinding and server-side removal while confirmation is open cannot target an old watch
+ok 20 - account changes, unbinding and server-side removal while confirmation is open cannot target an old watch
+  ---
+  duration_ms: 19.2561
+  type: 'test'
+  ...
+# Subtest: binding change during the OS connection check aborts immediately before writing
+ok 21 - binding change during the OS connection check aborts immediately before writing
+  ---
+  duration_ms: 8.308
+  type: 'test'
+  ...
+# Subtest: failed BLE writes restore BPW1 pairing flags and report failure
+ok 22 - failed BLE writes restore BPW1 pairing flags and report failure
+  ---
+  duration_ms: 7.8314
+  type: 'test'
+  ...
+# Subtest: a completed occurrence, disabled plan, old day, old delivery and background suppress popups
+ok 23 - a completed occurrence, disabled plan, old day, old delivery and background suppress popups
+  ---
+  duration_ms: 57.2414
+  type: 'test'
+  ...
+# Subtest: notification taps open old same-day reminders; delivery retries and paired tap/delivery do not duplicate dialogs
+ok 24 - notification taps open old same-day reminders; delivery retries and paired tap/delivery do not duplicate dialogs
+  ---
+  duration_ms: 8.3012
+  type: 'test'
+  ...
+# Subtest: legacy day-completion and another completed BP time do not suppress the current reminder
+ok 25 - legacy day-completion and another completed BP time do not suppress the current reminder
+  ---
+  duration_ms: 7.1441
+  type: 'test'
+  ...
+# Subtest: native BP completion is per occurrence and stale day flags are cleared during reconciliation
+ok 26 - native BP completion is per occurrence and stale day flags are cleared during reconciliation
+  ---
+  duration_ms: 3.7943
+  type: 'test'
+  ...
+# Subtest: offline device lookup keeps a generic reminder; cached watch confirmation never sends without server verification
+ok 27 - offline device lookup keeps a generic reminder; cached watch confirmation never sends without server verification
+  ---
+  duration_ms: 21.943
+  type: 'test'
+  ...
+# Subtest: repeated notification taps cannot start duplicate BPW6 commands during its measurement window
+ok 28 - repeated notification taps cannot start duplicate BPW6 commands during its measurement window
+  ---
+  duration_ms: 6.866
+  type: 'test'
+  ...
+# Subtest: native Android/iOS notification taps enqueue only an open request and retain existing completion and snooze actions
+ok 29 - native Android/iOS notification taps enqueue only an open request and retain existing completion and snooze actions
+  ---
+  duration_ms: 8.301
+  type: 'test'
+  ...
+# Subtest: ordinary medication notification taps reopen an old same-day delivery once without completing it on open
+ok 30 - ordinary medication notification taps reopen an old same-day delivery once without completing it on open
+  ---
+  duration_ms: 21.7093
+  type: 'test'
+  ...
+# Subtest: ordinary medication notification taps keep completed, disabled, deleted and previous-day reminders closed
+ok 31 - ordinary medication notification taps keep completed, disabled, deleted and previous-day reminders closed
+  ---
+  duration_ms: 26.6426
+  type: 'test'
+  ...
+# Subtest: medication due prompt confirms this occurrence without querying devices: zh-CN
+ok 32 - medication due prompt confirms this occurrence without querying devices: zh-CN
+  ---
+  duration_ms: 8.72
+  type: 'test'
+  ...
+# Subtest: medication due prompt confirms this occurrence without querying devices: en-US
+ok 33 - medication due prompt confirms this occurrence without querying devices: en-US
+  ---
+  duration_ms: 12.7913
+  type: 'test'
+  ...
+# Subtest: popup title, body and buttons follow language switches even when native events contain old-language labels
+ok 34 - popup title, body and buttons follow language switches even when native events contain old-language labels
+  ---
+  duration_ms: 14.8564
+  type: 'test'
+  ...
+# Subtest: ignore dismisses no-device, cuff and medication alerts without checking them
+ok 35 - ignore dismisses no-device, cuff and medication alerts without checking them
+  ---
+  duration_ms: 18.1172
+  type: 'test'
+  ...
+# Subtest: watch confirmation checks the reminder even if the watch is disconnected or a BLE write fails
+ok 36 - watch confirmation checks the reminder even if the watch is disconnected or a BLE write fails
+  ---
+  duration_ms: 13.9239
+  type: 'test'
+  ...
+# Subtest: medication prompt guards completed, disabled, stale and inactive occurrences and account changes
+ok 37 - medication prompt guards completed, disabled, stale and inactive occurrences and account changes
+  ---
+  duration_ms: 65.5915
+  type: 'test'
+  ...
+# Subtest: same-time BP and multiple medication reminders show sequentially and do not suppress each other
+ok 38 - same-time BP and multiple medication reminders show sequentially and do not suppress each other
+  ---
+  duration_ms: 20.4209
+  type: 'test'
+  ...
+# Subtest: completion save failure reports an error without blocking the watch measurement
+ok 39 - completion save failure reports an error without blocking the watch measurement
+  ---
+  duration_ms: 10.0952
+  type: 'test'
+  ...
+# Subtest: a home or plan checkbox suppresses its medication popup while its save or dashboard refresh is pending
+ok 40 - a home or plan checkbox suppresses its medication popup while its save or dashboard refresh is pending
+  ---
+  duration_ms: 86.7218
+  type: 'test'
+  ...
+# Subtest: failed checkbox saves restore follow-up eligibility without suppressing a different time
+ok 41 - failed checkbox saves restore follow-up eligibility without suppressing a different time
+  ---
+  duration_ms: 7.6602
+  type: 'test'
+  ...
+# Subtest: normal waits without blocking BP, then replays a slow failed save once
+ok 42 - normal waits without blocking BP, then replays a slow failed save once
+  ---
+  duration_ms: 10.7241
+  type: 'test'
+  ...
+# Subtest: follow-up waits without blocking BP, then replays a slow failed save once
+ok 43 - follow-up waits without blocking BP, then replays a slow failed save once
+  ---
+  duration_ms: 7.6828
+  type: 'test'
+  ...
+# Subtest: a deferred medication reminder resumes on foreground after rollback and drops invalid occurrences
+ok 44 - a deferred medication reminder resumes on foreground after rollback and drops invalid occurrences
+  ---
+  duration_ms: 56.4099
+  type: 'test'
+  ...
+# Subtest: settling while eligibility is reading the dashboard cannot lose the deferred popup
+ok 45 - settling while eligibility is reading the dashboard cannot lose the deferred popup
+  ---
+  duration_ms: 27.9148
+  type: 'test'
+  ...
+# Subtest: only ignoring an original medication prompt schedules a follow-up, without completing it
+ok 46 - only ignoring an original medication prompt schedules a follow-up, without completing it
+  ---
+  duration_ms: 25.1372
+  type: 'test'
+  ...
+# Subtest: follow-up confirmation and both dismissal choices use the current language: zh-CN
+ok 47 - follow-up confirmation and both dismissal choices use the current language: zh-CN
+  ---
+  duration_ms: 24.9911
+  type: 'test'
+  ...
+# Subtest: follow-up confirmation and both dismissal choices use the current language: en-US
+ok 48 - follow-up confirmation and both dismissal choices use the current language: en-US
+  ---
+  duration_ms: 21.1358
+  type: 'test'
+  ...
+# Subtest: only this time permits each of three follow-ups; a fourth delivery is suppressed
+ok 49 - only this time permits each of three follow-ups; a fourth delivery is suppressed
+  ---
+  duration_ms: 9.5813
+  type: 'test'
+  ...
+# Subtest: stopped, expired, completed or unavailable native follow-ups never display a stale dialog
+ok 50 - stopped, expired, completed or unavailable native follow-ups never display a stale dialog
+  ---
+  duration_ms: 26.6361
+  type: 'test'
+  ...
+# Subtest: a cross-midnight follow-up retains its original occurrence and weekday
+ok 51 - a cross-midnight follow-up retains its original occurrence and weekday
+  ---
+  duration_ms: 9.524
+  type: 'test'
+  ...
+# Subtest: native-active follow-ups remain actionable offline and notification taps do not create duplicate dialogs
+ok 52 - native-active follow-ups remain actionable offline and notification taps do not create duplicate dialogs
+  ---
+  duration_ms: 8.4737
+  type: 'test'
+  ...
+# Subtest: switching accounts during the second dialog cannot stop another account follow-ups
+ok 53 - switching accounts during the second dialog cannot stop another account follow-ups
+  ---
+  duration_ms: 10.8658
+  type: 'test'
+  ...
+# Subtest: follow-up scheduling failures are visible and never turn ignore into a completed check
+ok 54 - follow-up scheduling failures are visible and never turn ignore into a completed check
+  ---
+  duration_ms: 8.2927
+  type: 'test'
+  ...
+# Subtest: BPdata BPW6 entry uses the correct time source exactly once
+ok 55 - BPdata BPW6 entry uses the correct time source exactly once
+  ---
+  duration_ms: 347.205
+  type: 'test'
+  ...
+# Subtest: heartRate BPW6 entry uses the correct time source exactly once
+ok 56 - heartRate BPW6 entry uses the correct time source exactly once
+  ---
+  duration_ms: 337.1729
+  type: 'test'
+  ...
+# Subtest: oxygen BPW6 entry uses the correct time source exactly once
+ok 57 - oxygen BPW6 entry uses the correct time source exactly once
+  ---
+  duration_ms: 335.1585
+  type: 'test'
+  ...
+# Subtest: BPW6 live wall time uses the measurement-date offset: Asia/Shanghai 2026-11-29 23:19:02
+ok 58 - BPW6 live wall time uses the measurement-date offset: Asia/Shanghai 2026-11-29 23:19:02
+  ---
+  duration_ms: 257.3065
+  type: 'test'
+  ...
+# Subtest: BPW6 live wall time uses the measurement-date offset: America/Los_Angeles 2026-11-29 23:19:02
+ok 59 - BPW6 live wall time uses the measurement-date offset: America/Los_Angeles 2026-11-29 23:19:02
+  ---
+  duration_ms: 149.5627
+  type: 'test'
+  ...
+# Subtest: BPW6 live wall time uses the measurement-date offset: America/Los_Angeles 2026-07-29 23:19:02
+ok 60 - BPW6 live wall time uses the measurement-date offset: America/Los_Angeles 2026-07-29 23:19:02
+  ---
+  duration_ms: 130.2635
+  type: 'test'
+  ...
+# Subtest: BPW6 live wall time uses the measurement-date offset: Asia/Kathmandu 2026-11-29 23:19:02
+ok 61 - BPW6 live wall time uses the measurement-date offset: Asia/Kathmandu 2026-11-29 23:19:02
+  ---
+  duration_ms: 127.7709
+  type: 'test'
+  ...
+# Subtest: BPdata unresolved historical wire time stays a wall clock for confirmation after travel
+ok 62 - BPdata unresolved historical wire time stays a wall clock for confirmation after travel
+  ---
+  duration_ms: 192.1645
+  type: 'test'
+  ...
+# Subtest: heartRate unresolved historical wire time stays a wall clock for confirmation after travel
+ok 63 - heartRate unresolved historical wire time stays a wall clock for confirmation after travel
+  ---
+  duration_ms: 164.0079
+  type: 'test'
+  ...
+# Subtest: oxygen unresolved historical wire time stays a wall clock for confirmation after travel
+ok 64 - oxygen unresolved historical wire time stays a wall clock for confirmation after travel
+  ---
+  duration_ms: 191.6178
+  type: 'test'
+  ...
+# Subtest: BPW6 known historical calibration keeps LA time when the phone has moved to China
+ok 65 - BPW6 known historical calibration keeps LA time when the phone has moved to China
+  ---
+  duration_ms: 167.9651
+  type: 'test'
+  ...
+# Subtest: BPW6 ambiguous/nonexistent device clock is retained: 2026-03-08 02:30:00
+ok 66 - BPW6 ambiguous/nonexistent device clock is retained: 2026-03-08 02:30:00
+  ---
+  duration_ms: 145.7966
+  type: 'test'
+  ...
+# Subtest: BPW6 ambiguous/nonexistent device clock is retained: 2026-11-01 01:30:00
+ok 67 - BPW6 ambiguous/nonexistent device clock is retained: 2026-11-01 01:30:00
+  ---
+  duration_ms: 125.5106
+  type: 'test'
+  ...
+# Subtest: BPW6 HR live fields are frozen before a delayed lookup and preserve deduplication
+ok 68 - BPW6 HR live fields are frozen before a delayed lookup and preserve deduplication
+  ---
+  duration_ms: 117.1376
+  type: 'test'
+  ...
+# Subtest: BPW6 uses the BLE-confirmed HR change instead of a later stale slot
+ok 69 - BPW6 uses the BLE-confirmed HR change instead of a later stale slot
+  ---
+  duration_ms: 100.5342
+  type: 'test'
+  ...
+# Subtest: BPW6 HR seed/retry packets do not replace the live reading or upload an old slot
+ok 70 - BPW6 HR seed/retry packets do not replace the live reading or upload an old slot
+  ---
+  duration_ms: 75.6617
+  type: 'test'
+  ...
+# Subtest: BPW6 same-slot server 52 cannot be suppressed by a stale local 85 receipt
+ok 71 - BPW6 same-slot server 52 cannot be suppressed by a stale local 85 receipt
+  ---
+  duration_ms: 65.4815
+  type: 'test'
+  ...
+# Subtest: BPW6 HR missing from a successful server query is not blocked by a legacy local flag
+ok 72 - BPW6 HR missing from a successful server query is not blocked by a legacy local flag
+  ---
+  duration_ms: 61.3836
+  type: 'test'
+  ...
+# Subtest: BPW6 HR can return to 85 after an intervening same-slot value of 52
+ok 73 - BPW6 HR can return to 85 after an intervening same-slot value of 52
+  ---
+  duration_ms: 65.9062
+  type: 'test'
+  ...
+# Subtest: a failed BPW6 receipt repair stays pending and retries without a second zone choice
+ok 74 - a failed BPW6 receipt repair stays pending and retries without a second zone choice
+  ---
+  duration_ms: 69.9274
+  type: 'test'
+  ...
+# Subtest: BPW6 old history outside the server query remains deduplicated
+ok 75 - BPW6 old history outside the server query remains deduplicated
+  ---
+  duration_ms: 65.0103
+  type: 'test'
+  ...
+# Subtest: BPW6 connection history still uploads even when the manager marks the packet non-live
+ok 76 - BPW6 connection history still uploads even when the manager marks the packet non-live
+  ---
+  duration_ms: 63.9295
+  type: 'test'
+  ...
+# Subtest: BPW6 confirmed same server slot/value and failed queries preserve deduplication
+ok 77 - BPW6 confirmed same server slot/value and failed queries preserve deduplication
+  ---
+  duration_ms: 97.6833
+  type: 'test'
+  ...
+# Subtest: BPW6 live HR survives a shared buffer being cleared while its query is pending
+ok 78 - BPW6 live HR survives a shared buffer being cleared while its query is pending
+  ---
+  duration_ms: 81.2953
+  type: 'test'
+  ...
+# Subtest: BPW6 uploader snapshots its batch before a delayed server query
+ok 79 - BPW6 uploader snapshots its batch before a delayed server query
+  ---
+  duration_ms: 87.6958
+  type: 'test'
+  ...
+# Subtest: BPdata captures the measurement zone before an asynchronous upload
+ok 80 - BPdata captures the measurement zone before an asynchronous upload
+  ---
+  duration_ms: 91.7013
+  type: 'test'
+  ...
+# Subtest: oxygen captures the measurement zone before an asynchronous upload
+ok 81 - oxygen captures the measurement zone before an asynchronous upload
+  ---
+  duration_ms: 108.7195
+  type: 'test'
+  ...
+# Subtest: BPdata failed and concurrent readings retry once without pre-marking or duplicate uploads
+ok 82 - BPdata failed and concurrent readings retry once without pre-marking or duplicate uploads
+  ---
+  duration_ms: 127.3576
+  type: 'test'
+  ...
+# Subtest: oxygen failed and concurrent readings retry once without pre-marking or duplicate uploads
+ok 83 - oxygen failed and concurrent readings retry once without pre-marking or duplicate uploads
+  ---
+  duration_ms: 103.6177
+  type: 'test'
+  ...
+# Subtest: BPW6 two BP measurements within the same minute retain distinct seconds
+ok 84 - BPW6 two BP measurements within the same minute retain distinct seconds
+  ---
+  duration_ms: 123.3432
+  type: 'test'
+  ...
+# Subtest: BPW6 oxygen history is ignored without prompting or changing live UI: false/false
+ok 85 - BPW6 oxygen history is ignored without prompting or changing live UI: false/false
+  ---
+  duration_ms: 88.9604
+  type: 'test'
+  ...
+# Subtest: BPW6 oxygen history is ignored without prompting or changing live UI: false/true
+ok 86 - BPW6 oxygen history is ignored without prompting or changing live UI: false/true
+  ---
+  duration_ms: 93.9151
+  type: 'test'
+  ...
+# Subtest: BPW6 oxygen history is ignored without prompting or changing live UI: undefined/false
+ok 87 - BPW6 oxygen history is ignored without prompting or changing live UI: undefined/false
+  ---
+  duration_ms: 77.6979
+  type: 'test'
+  ...
+# Subtest: BPW6 oxygen history is ignored without prompting or changing live UI: undefined/true
+ok 88 - BPW6 oxygen history is ignored without prompting or changing live UI: undefined/true
+  ---
+  duration_ms: 80.4856
+  type: 'test'
+  ...
+# Subtest: both legacy BPW6 oxygen history upload names and the generic history route are disabled
+ok 89 - both legacy BPW6 oxygen history upload names and the generic history route are disabled
+  ---
+  duration_ms: 72.28
+  type: 'test'
+  ...
+# Subtest: live oxygen keeps phone seconds instead of hourly slots: America/Los_Angeles
+ok 90 - live oxygen keeps phone seconds instead of hourly slots: America/Los_Angeles
+  ---
+  duration_ms: 69.0478
+  type: 'test'
+  ...
+# Subtest: live oxygen keeps phone seconds instead of hourly slots: Asia/Shanghai
+ok 91 - live oxygen keeps phone seconds instead of hourly slots: Asia/Shanghai
+  ---
+  duration_ms: 56.8884
+  type: 'test'
+  ...
+# Subtest: oxygen history never uploads, but failed live oxygen can still retry: 200
+ok 92 - oxygen history never uploads, but failed live oxygen can still retry: 200
+  ---
+  duration_ms: 64.4944
+  type: 'test'
+  ...
+# Subtest: oxygen history never uploads, but failed live oxygen can still retry: 500
+ok 93 - oxygen history never uploads, but failed live oxygen can still retry: 500
+  ---
+  duration_ms: 72.4046
+  type: 'test'
+  ...
+# Subtest: concurrent oxygen history does not add an upload beside the live result
+ok 94 - concurrent oxygen history does not add an upload beside the live result
+  ---
+  duration_ms: 67.4965
+  type: 'test'
+  ...
+# Subtest: BPdata offline failure is retained and backfilled in the original zone after travel
+ok 95 - BPdata offline failure is retained and backfilled in the original zone after travel
+  ---
+  duration_ms: 62.8901
+  type: 'test'
+  ...
+# Subtest: heartRate offline failure is retained and backfilled in the original zone after travel
+ok 96 - heartRate offline failure is retained and backfilled in the original zone after travel
+  ---
+  duration_ms: 62.6279
+  type: 'test'
+  ...
+# Subtest: oxygen offline failure is retained and backfilled in the original zone after travel
+ok 97 - oxygen offline failure is retained and backfilled in the original zone after travel
+  ---
+  duration_ms: 71.2717
+  type: 'test'
+  ...
+# Subtest: BPdata received history is retained even when the network reports offline
+ok 98 - BPdata received history is retained even when the network reports offline
+  ---
+  duration_ms: 70.7816
+  type: 'test'
+  ...
+# Subtest: heartRate received history is retained even when the network reports offline
+ok 99 - heartRate received history is retained even when the network reports offline
+  ---
+  duration_ms: 74.0294
+  type: 'test'
+  ...
+# Subtest: BPW6 sleep protocol retains the full device date including year
+ok 100 - BPW6 sleep protocol retains the full device date including year
+  ---
+  duration_ms: 76.3755
+  type: 'test'
+  ...
+# Subtest: sleep daily uploads use sync time and current zone without a historical zone prompt
+ok 101 - sleep daily uploads use sync time and current zone without a historical zone prompt
+  ---
+  duration_ms: 91.1442
+  type: 'test'
+  ...
+# Subtest: activity daily uploads use sync time and current zone without a historical zone prompt
+ok 102 - activity daily uploads use sync time and current zone without a historical zone prompt
+  ---
+  duration_ms: 70.8112
+  type: 'test'
+  ...
+# Subtest: daily totals are ordered, retryable, and distinguish same values on different dates
+ok 103 - daily totals are ordered, retryable, and distinguish same values on different dates
+  ---
+  duration_ms: 82.7972
+  type: 'test'
+  ...
+# Subtest: activity repeat totals deduplicate after time/zone changes and changed totals capture current seconds
+ok 104 - activity repeat totals deduplicate after time/zone changes and changed totals capture current seconds
+  ---
+  duration_ms: 80.7494
+  type: 'test'
+  ...
+# Subtest: sleep repeat totals deduplicate after time/zone changes and changed totals capture current seconds
+ok 105 - sleep repeat totals deduplicate after time/zone changes and changed totals capture current seconds
+  ---
+  duration_ms: 75.127
+  type: 'test'
+  ...
+# Subtest: failed current daily summary retains its captured time and zone: packet=false
+ok 106 - failed current daily summary retains its captured time and zone: packet=false
+  ---
+  duration_ms: 80.5307
+  type: 'test'
+  ...
+# Subtest: failed current daily summary retains its captured time and zone: packet=true
+ok 107 - failed current daily summary retains its captured time and zone: packet=true
+  ---
+  duration_ms: 88.8246
+  type: 'test'
+  ...
+# Subtest: legacy failed midnight daily summary moves to current sync time only once: packet=false
+ok 108 - legacy failed midnight daily summary moves to current sync time only once: packet=false
+  ---
+  duration_ms: 76.1141
+  type: 'test'
+  ...
+# Subtest: legacy failed midnight daily summary moves to current sync time only once: packet=true
+ok 109 - legacy failed midnight daily summary moves to current sync time only once: packet=true
+  ---
+  duration_ms: 73.0851
+  type: 'test'
+  ...
+# Subtest: a successful legacy midnight daily summary is not uploaded again after the time policy changes
+ok 110 - a successful legacy midnight daily summary is not uploaded again after the time policy changes
+  ---
+  duration_ms: 65.4625
+  type: 'test'
+  ...
+# Subtest: only the latest failed total for a device day is retained for later synchronization
+ok 111 - only the latest failed total for a device day is retained for later synchronization
+  ---
+  duration_ms: 73.7987
+  type: 'test'
+  ...
+# Subtest: daily updates wait for the previous response and keep only the latest receipt
+ok 112 - daily updates wait for the previous response and keep only the latest receipt
+  ---
+  duration_ms: 63.3813
+  type: 'test'
+  ...
+# Subtest: identical activity packets share a failed in-flight attempt and remain retryable later
+ok 113 - identical activity packets share a failed in-flight attempt and remain retryable later
+  ---
+  duration_ms: 59.5631
+  type: 'test'
+  ...
+# Subtest: identical sleep packets share a failed in-flight attempt and remain retryable later
+ok 114 - identical sleep packets share a failed in-flight attempt and remain retryable later
+  ---
+  duration_ms: 56.1821
+  type: 'test'
+  ...
+# Subtest: actual BPW6 live, historical and daily uploads use the same fat_scale headers as iOS
+ok 115 - actual BPW6 live, historical and daily uploads use the same fat_scale headers as iOS
+  ---
+  duration_ms: 65.6204
+  type: 'test'
+  ...
+# Subtest: a failed intermediate daily total cannot be replayed over the newest correction
+ok 116 - a failed intermediate daily total cannot be replayed over the newest correction
+  ---
+  duration_ms: 70.5981
+  type: 'test'
+  ...
+# Subtest: queued daily totals cannot cross an account change
+ok 117 - queued daily totals cannot cross an account change
+  ---
+  duration_ms: 57.315
+  type: 'test'
+  ...
+# Subtest: daily backfill retains its year and rejects an incomplete date instead of guessing
+ok 118 - daily backfill retains its year and rejects an incomplete date instead of guessing
+  ---
+  duration_ms: 62.13
+  type: 'test'
+  ...
+# Subtest: BPW6 measurement completion still reads oxygen as live and uploads only the latest value
+ok 119 - BPW6 measurement completion still reads oxygen as live and uploads only the latest value
+  ---
+  duration_ms: 58.6001
+  type: 'test'
+  ...
+# Subtest: BPW6 synchronization retries saved data and only uses the known daily read command
+ok 120 - BPW6 synchronization retries saved data and only uses the known daily read command
+  ---
+  duration_ms: 64.1802
+  type: 'test'
+  ...
+# Subtest: BPW6 malformed/empty history cannot stop upload before POST: steps false
+ok 121 - BPW6 malformed/empty history cannot stop upload before POST: steps false
+  ---
+  duration_ms: 67.7205
+  type: 'test'
+  ...
+# Subtest: BPW6 malformed/empty history cannot stop upload before POST: steps true
+ok 122 - BPW6 malformed/empty history cannot stop upload before POST: steps true
+  ---
+  duration_ms: 71.6461
+  type: 'test'
+  ...
+# Subtest: BPW6 malformed/empty history cannot stop upload before POST: sleep false
+ok 123 - BPW6 malformed/empty history cannot stop upload before POST: sleep false
+  ---
+  duration_ms: 71.6409
+  type: 'test'
+  ...
+# Subtest: BPW6 malformed/empty history cannot stop upload before POST: sleep true
+ok 124 - BPW6 malformed/empty history cannot stop upload before POST: sleep true
+  ---
+  duration_ms: 84.8131
+  type: 'test'
+  ...
+# Subtest: BPW6 malformed/empty history cannot stop upload before POST: heartrate,lowPressure,highPressure false
+ok 125 - BPW6 malformed/empty history cannot stop upload before POST: heartrate,lowPressure,highPressure false
+  ---
+  duration_ms: 78.3629
+  type: 'test'
+  ...
+# Subtest: BPW6 malformed/empty history cannot stop upload before POST: heartrate,lowPressure,highPressure true
+ok 126 - BPW6 malformed/empty history cannot stop upload before POST: heartrate,lowPressure,highPressure true
+  ---
+  duration_ms: 73.7439
+  type: 'test'
+  ...
+# Subtest: BPW6 saved retries cannot delay Bluetooth reads while the network is stalled
+ok 127 - BPW6 saved retries cannot delay Bluetooth reads while the network is stalled
+  ---
+  duration_ms: 81.6933
+  type: 'test'
+  ...
+# Subtest: BPW6 overlapping synchronization attempts share one saved retry queue
+ok 128 - BPW6 overlapping synchronization attempts share one saved retry queue
+  ---
+  duration_ms: 83.5535
+  type: 'test'
+  ...
+# Subtest: pending BPW6 oxygen history is skipped while known live failures and other metrics retry: realtimeOxygen
+ok 129 - pending BPW6 oxygen history is skipped while known live failures and other metrics retry: realtimeOxygen
+  ---
+  duration_ms: 71.7523
+  type: 'test'
+  ...
+# Subtest: pending BPW6 oxygen history is skipped while known live failures and other metrics retry: historyRawTime
+ok 130 - pending BPW6 oxygen history is skipped while known live failures and other metrics retry: historyRawTime
+  ---
+  duration_ms: 88.4858
+  type: 'test'
+  ...
+# Subtest: background retry cannot resurrect an old daily total after a fresh device total succeeds
+ok 131 - background retry cannot resurrect an old daily total after a fresh device total succeeds
+  ---
+  duration_ms: 77.1103
+  type: 'test'
+  ...
+# Subtest: a queued daily retry rechecks whether a newer total already superseded it
+ok 132 - a queued daily retry rechecks whether a newer total already superseded it
+  ---
+  duration_ms: 75.4718
+  type: 'test'
+  ...
+# Subtest: BPW6 successful saved HR retry shares the server-lag grace period with newly received history
+ok 133 - BPW6 successful saved HR retry shares the server-lag grace period with newly received history
+  ---
+  duration_ms: 69.4656
+  type: 'test'
+  ...
+# Subtest: BPW6 upload and query requests opt into bounded network waits without changing BPW1
+ok 134 - BPW6 upload and query requests opt into bounded network waits without changing BPW1
+  ---
+  duration_ms: 97.1402
+  type: 'test'
+  ...
+# Subtest: standalone HR live metadata does not reuse the previously selected historical zone
+ok 135 - standalone HR live metadata does not reuse the previously selected historical zone
+  ---
+  duration_ms: 86.2486
+  type: 'test'
+  ...
+# Subtest: standalone oxygen live fields retain seconds and failed uploads do not mark a successful slot
+ok 136 - standalone oxygen live fields retain seconds and failed uploads do not mark a successful slot
+  ---
+  duration_ms: 63.033
+  type: 'test'
+  ...
+# Subtest: server/other-device Unix timestamps never enter the BPW6 wire conversion
+ok 137 - server/other-device Unix timestamps never enter the BPW6 wire conversion
+  ---
+  duration_ms: 67.099
+  type: 'test'
+  ...
+# Subtest: BPW1 heartRate parser marks only the fresh individual measurement as live
+ok 138 - BPW1 heartRate parser marks only the fresh individual measurement as live
+  ---
+  duration_ms: 73.679
+  type: 'test'
+  ...
+# Subtest: BPW1 oxygen parser marks only the fresh individual measurement as live
+ok 139 - BPW1 oxygen parser marks only the fresh individual measurement as live
+  ---
+  duration_ms: 76.8774
+  type: 'test'
+  ...
+# Subtest: BPW6 HR manager tags only a usable live result: true,false,false
+ok 140 - BPW6 HR manager tags only a usable live result: true,false,false
+  ---
+  duration_ms: 67.9403
+  type: 'test'
+  ...
+# Subtest: BPW6 HR manager tags only a usable live result: false,false,false
+ok 141 - BPW6 HR manager tags only a usable live result: false,false,false
+  ---
+  duration_ms: 71.0734
+  type: 'test'
+  ...
+# Subtest: BPW6 HR manager tags only a usable live result: true,true,false
+ok 142 - BPW6 HR manager tags only a usable live result: true,true,false
+  ---
+  duration_ms: 64.4769
+  type: 'test'
+  ...
+# Subtest: BPW6 HR manager tags only a usable live result: true,false,true
+ok 143 - BPW6 HR manager tags only a usable live result: true,false,true
+  ---
+  duration_ms: 69.5712
+  type: 'test'
+  ...
+# Subtest: all absolute input formats produce matching second-precision time fields
+ok 144 - all absolute input formats produce matching second-precision time fields
+  ---
+  duration_ms: 52.8975
+  type: 'test'
+  ...
+# Subtest: BPW6 wire clock stays UTC+8 encoded; calendar requests and BCD clock sync follow the native local date
+ok 145 - BPW6 wire clock stays UTC+8 encoded; calendar requests and BCD clock sync follow the native local date
+  ---
+  duration_ms: 102.2938
+  type: 'test'
+  ...
+# Subtest: BPW6 wire day boundaries stay 24 hours even when the real local day has a DST change
+ok 146 - BPW6 wire day boundaries stay 24 hours even when the real local day has a DST change
+  ---
+  duration_ms: 54.4127
+  type: 'test'
+  ...
+# Subtest: BPW6 ideal HR slot uses native LA clock instead of stale Shanghai clock
+ok 147 - BPW6 ideal HR slot uses native LA clock instead of stale Shanghai clock
+  ---
+  duration_ms: 53.2799
+  type: 'test'
+  ...
+# Subtest: BPW6 HR packets preserve each wire slot while decoding device wall time
+ok 148 - BPW6 HR packets preserve each wire slot while decoding device wall time
+  ---
+  duration_ms: 98.2215
+  type: 'test'
+  ...
+# Subtest: BPW6 calibration retains the original region of old numeric BP and HR records after travel
+ok 149 - BPW6 calibration retains the original region of old numeric BP and HR records after travel
+  ---
+  duration_ms: 137.0794
+  type: 'test'
+  ...
+# Subtest: generic watch data retains original zone and does not stamp the travel destination
+ok 150 - generic watch data retains original zone and does not stamp the travel destination
+  ---
+  duration_ms: 65.7543
+  type: 'test'
+  ...
+# Subtest: unknown watch wall clocks are retained instead of being interpreted at the sync destination
+ok 151 - unknown watch wall clocks are retained instead of being interpreted at the sync destination
+  ---
+  duration_ms: 64.4267
+  type: 'test'
+  ...
+# Subtest: BPW6 historical oxygen does not query or upload and does not mark successful slots
+ok 152 - BPW6 historical oxygen does not query or upload and does not mark successful slots
+  ---
+  duration_ms: 126.4041
+  type: 'test'
+  ...
+# Subtest: historical oxygen confirmation is deduplicated and never changes the next live reading zone
+ok 153 - historical oxygen confirmation is deduplicated and never changes the next live reading zone
+  ---
+  duration_ms: 80.0416
+  type: 'test'
+  ...
+# Subtest: cuff includes all three fields using native time with a stale WebView
+ok 154 - cuff includes all three fields using native time with a stale WebView
+  ---
+  duration_ms: 78.8724
+  type: 'test'
+  ...
+# Subtest: cuff preserves old absolute time but waits instead of uploading an empty zone
+ok 155 - cuff preserves old absolute time but waits instead of uploading an empty zone
+  ---
+  duration_ms: 96.3576
+  type: 'test'
+  ...
+# Subtest: cuff unknown LA wall clock is confirmed before Shanghai backfill; retries do not duplicate
+ok 156 - cuff unknown LA wall clock is confirmed before Shanghai backfill; retries do not duplicate
+  ---
+  duration_ms: 110.68
+  type: 'test'
+  ...
+# Subtest: cuff same latest saved zone uploads history without prompting after restart: Asia/Shanghai
+ok 157 - cuff same latest saved zone uploads history without prompting after restart: Asia/Shanghai
+  ---
+  duration_ms: 70.0132
+  type: 'test'
+  ...
+# Subtest: cuff same latest saved zone uploads history without prompting after restart: America/Los_Angeles
+ok 158 - cuff same latest saved zone uploads history without prompting after restart: America/Los_Angeles
+  ---
+  duration_ms: 42.2242
+  type: 'test'
+  ...
+# Subtest: home scale includes all three fields using native time with a stale WebView
+ok 159 - home scale includes all three fields using native time with a stale WebView
+  ---
+  duration_ms: 45.1482
+  type: 'test'
+  ...
+# Subtest: home scale preserves old absolute time but waits instead of uploading an empty zone
+ok 160 - home scale preserves old absolute time but waits instead of uploading an empty zone
+  ---
+  duration_ms: 33.5902
+  type: 'test'
+  ...
+# Subtest: home scale unknown LA wall clock is confirmed before Shanghai backfill; retries do not duplicate
+ok 161 - home scale unknown LA wall clock is confirmed before Shanghai backfill; retries do not duplicate
+  ---
+  duration_ms: 48.61
+  type: 'test'
+  ...
+# Subtest: home scale same latest saved zone uploads history without prompting after restart: Asia/Shanghai
+ok 162 - home scale same latest saved zone uploads history without prompting after restart: Asia/Shanghai
+  ---
+  duration_ms: 40.1739
+  type: 'test'
+  ...
+# Subtest: home scale same latest saved zone uploads history without prompting after restart: America/Los_Angeles
+ok 163 - home scale same latest saved zone uploads history without prompting after restart: America/Los_Angeles
+  ---
+  duration_ms: 33.7489
+  type: 'test'
+  ...
+# Subtest: trend scale includes all three fields using native time with a stale WebView
+ok 164 - trend scale includes all three fields using native time with a stale WebView
+  ---
+  duration_ms: 38.1807
+  type: 'test'
+  ...
+# Subtest: trend scale preserves old absolute time but waits instead of uploading an empty zone
+ok 165 - trend scale preserves old absolute time but waits instead of uploading an empty zone
+  ---
+  duration_ms: 35.3814
+  type: 'test'
+  ...
+# Subtest: trend scale unknown LA wall clock is confirmed before Shanghai backfill; retries do not duplicate
+ok 166 - trend scale unknown LA wall clock is confirmed before Shanghai backfill; retries do not duplicate
+  ---
+  duration_ms: 24.5167
+  type: 'test'
+  ...
+# Subtest: trend scale same latest saved zone uploads history without prompting after restart: Asia/Shanghai
+ok 167 - trend scale same latest saved zone uploads history without prompting after restart: Asia/Shanghai
+  ---
+  duration_ms: 24.6208
+  type: 'test'
+  ...
+# Subtest: trend scale same latest saved zone uploads history without prompting after restart: America/Los_Angeles
+ok 168 - trend scale same latest saved zone uploads history without prompting after restart: America/Los_Angeles
+  ---
+  duration_ms: 27.6486
+  type: 'test'
+  ...
+# Subtest: binding scale includes all three fields using native time with a stale WebView
+ok 169 - binding scale includes all three fields using native time with a stale WebView
+  ---
+  duration_ms: 19.5547
+  type: 'test'
+  ...
+# Subtest: binding scale preserves old absolute time but waits instead of uploading an empty zone
+ok 170 - binding scale preserves old absolute time but waits instead of uploading an empty zone
+  ---
+  duration_ms: 28.8811
+  type: 'test'
+  ...
+# Subtest: binding scale unknown LA wall clock is confirmed before Shanghai backfill; retries do not duplicate
+ok 171 - binding scale unknown LA wall clock is confirmed before Shanghai backfill; retries do not duplicate
+  ---
+  duration_ms: 41.9047
+  type: 'test'
+  ...
+# Subtest: binding scale same latest saved zone uploads history without prompting after restart: Asia/Shanghai
+ok 172 - binding scale same latest saved zone uploads history without prompting after restart: Asia/Shanghai
+  ---
+  duration_ms: 40.0949
+  type: 'test'
+  ...
+# Subtest: binding scale same latest saved zone uploads history without prompting after restart: America/Los_Angeles
+ok 173 - binding scale same latest saved zone uploads history without prompting after restart: America/Los_Angeles
+  ---
+  duration_ms: 57.3696
+  type: 'test'
+  ...
+# Subtest: pages/tabBar/main/Main.vue fat_scale_tz includes native date metadata without changing values
+ok 174 - pages/tabBar/main/Main.vue fat_scale_tz includes native date metadata without changing values
+  ---
+  duration_ms: 44.2856
+  type: 'test'
+  ...
+# Subtest: pages/tabBar/main/Main.vue fat_scale includes native date metadata without changing values
+ok 175 - pages/tabBar/main/Main.vue fat_scale includes native date metadata without changing values
+  ---
+  duration_ms: 38.7906
+  type: 'test'
+  ...
+# Subtest: pages/tabBar/main/Main.vue fat_scale_1 includes native date metadata without changing values
+ok 176 - pages/tabBar/main/Main.vue fat_scale_1 includes native date metadata without changing values
+  ---
+  duration_ms: 36.4951
+  type: 'test'
+  ...
+# Subtest: pages/tabBar/tendency/Tendency.vue fat_scale_tz includes native date metadata without changing values
+ok 177 - pages/tabBar/tendency/Tendency.vue fat_scale_tz includes native date metadata without changing values
+  ---
+  duration_ms: 32.4298
+  type: 'test'
+  ...
+# Subtest: pages/tabBar/tendency/Tendency.vue fat_scale includes native date metadata without changing values
+ok 178 - pages/tabBar/tendency/Tendency.vue fat_scale includes native date metadata without changing values
+  ---
+  duration_ms: 39.5792
+  type: 'test'
+  ...
+# Subtest: pages/tabBar/tendency/Tendency.vue fat_scale_1 includes native date metadata without changing values
+ok 179 - pages/tabBar/tendency/Tendency.vue fat_scale_1 includes native date metadata without changing values
+  ---
+  duration_ms: 36.2679
+  type: 'test'
+  ...
+# Subtest: peripheral failed upload retains captured instant/zone and retries once after travel
+ok 180 - peripheral failed upload retains captured instant/zone and retries once after travel
+  ---
+  duration_ms: 34.9626
+  type: 'test'
+  ...
+# Subtest: foreground peripheral retries do not prompt for an unresolved historical clock
+ok 181 - foreground peripheral retries do not prompt for an unresolved historical clock
+  ---
+  duration_ms: 33.137
+  type: 'test'
+  ...
+# Subtest: a peripheral historical choice cannot leak into a different uncalibrated reading or a known live clock
+ok 182 - a peripheral historical choice cannot leak into a different uncalibrated reading or a known live clock
+  ---
+  duration_ms: 47.2656
+  type: 'test'
+  ...
+# Subtest: indexed history retains device, instant, timestamp priority and all-value matching without changing the response
+ok 183 - indexed history retains device, instant, timestamp priority and all-value matching without changing the response
+  ---
+  duration_ms: 11.4069
+  type: 'test'
+  ...
+# Subtest: 500 lookups over 5000 server measurements parse timestamps once per snapshot, including combined BP/oxygen arrays
+ok 184 - 500 lookups over 5000 server measurements parse timestamps once per snapshot, including combined BP/oxygen arrays
+  ---
+  duration_ms: 50.3182
+  type: 'test'
+  ...
+# Subtest: fresh responses and ordinary mutable callers never reuse stale dedup results
+ok 185 - fresh responses and ordinary mutable callers never reuse stale dedup results
+  ---
+  duration_ms: 6.8335
+  type: 'test'
+  ...
+# Subtest: home query stores a read-only dedup snapshot and still returns the original API response
+ok 186 - home query stores a read-only dedup snapshot and still returns the original API response
+  ---
+  duration_ms: 19.6692
+  type: 'test'
+  ...
+# Subtest: schedule restoration reads the reference offset once, retains next-slot boundaries and sees subsequent travel
+ok 187 - schedule restoration reads the reference offset once, retains next-slot boundaries and sees subsequent travel
+  ---
+  duration_ms: 17.7829
+  type: 'test'
+  ...
+# Subtest: BPW1 Asia/Shanghai: exactly three new successful BP uploads show one tip
+ok 188 - BPW1 Asia/Shanghai: exactly three new successful BP uploads show one tip
+  ---
+  duration_ms: 164.9149
+  type: 'test'
+  ...
+# Subtest: BPW1 America/Los_Angeles: exactly three new successful BP uploads show one tip
+ok 189 - BPW1 America/Los_Angeles: exactly three new successful BP uploads show one tip
+  ---
+  duration_ms: 112.8408
+  type: 'test'
+  ...
+# Subtest: BPW1: existing server BP does not count; fewer than three missing readings stay silent
+ok 190 - BPW1: existing server BP does not count; fewer than three missing readings stay silent
+  ---
+  duration_ms: 56.9815
+  type: 'test'
+  ...
+# Subtest: BPW1: reopening with successful receipts skips both upload and the offline tip
+ok 191 - BPW1: reopening with successful receipts skips both upload and the offline tip
+  ---
+  duration_ms: 189.2474
+  type: 'test'
+  ...
+# Subtest: BPW1: network dedup lookup suppresses only the tip
+ok 192 - BPW1: network dedup lookup suppresses only the tip
+  ---
+  duration_ms: 58.8459
+  type: 'test'
+  ...
+# Subtest: BPW1: server dedup lookup suppresses only the tip
+ok 193 - BPW1: server dedup lookup suppresses only the tip
+  ---
+  duration_ms: 94.8883
+  type: 'test'
+  ...
+# Subtest: BPW1: malformed dedup lookup suppresses only the tip
+ok 194 - BPW1: malformed dedup lookup suppresses only the tip
+  ---
+  duration_ms: 90.4737
+  type: 'test'
+  ...
+# Subtest: BPW1: network upload failure remains retryable without a false tip
+ok 195 - BPW1: network upload failure remains retryable without a false tip
+  ---
+  duration_ms: 94.0584
+  type: 'test'
+  ...
+# Subtest: BPW1: server upload failure remains retryable without a false tip
+ok 196 - BPW1: server upload failure remains retryable without a false tip
+  ---
+  duration_ms: 61.1314
+  type: 'test'
+  ...
+# Subtest: BPW1: same-time records count once and do not change upload values
+ok 197 - BPW1: same-time records count once and do not change upload values
+  ---
+  duration_ms: 61.4948
+  type: 'test'
+  ...
+# Subtest: BPW1: a deferred timezone decision does not count or lose pending records
+ok 198 - BPW1: a deferred timezone decision does not count or lose pending records
+  ---
+  duration_ms: 63.4587
+  type: 'test'
+  ...
+# Subtest: BPW1: a previous sync's late response cannot add to a new tip session
+ok 199 - BPW1: a previous sync's late response cannot add to a new tip session
+  ---
+  duration_ms: 112.0572
+  type: 'test'
+  ...
+# Subtest: BPW1: background sync defers one tip until foreground without blocking uploads
+ok 200 - BPW1: background sync defers one tip until foreground without blocking uploads
+  ---
+  duration_ms: 73.5192
+  type: 'test'
+  ...
+# Subtest: BPW1: account switch while posting cannot count toward the tip
+ok 201 - BPW1: account switch while posting cannot count toward the tip
+  ---
+  duration_ms: 30.6807
+  type: 'test'
+  ...
+# Subtest: BPW6 Asia/Shanghai: exactly three new successful BP uploads show one tip
+ok 202 - BPW6 Asia/Shanghai: exactly three new successful BP uploads show one tip
+  ---
+  duration_ms: 62.1142
+  type: 'test'
+  ...
+# Subtest: BPW6 America/Los_Angeles: exactly three new successful BP uploads show one tip
+ok 203 - BPW6 America/Los_Angeles: exactly three new successful BP uploads show one tip
+  ---
+  duration_ms: 63.3196
+  type: 'test'
+  ...
+# Subtest: BPW6: existing server BP does not count; fewer than three missing readings stay silent
+ok 204 - BPW6: existing server BP does not count; fewer than three missing readings stay silent
+  ---
+  duration_ms: 28.7197
+  type: 'test'
+  ...
+# Subtest: BPW6: reopening with successful receipts skips both upload and the offline tip
+ok 205 - BPW6: reopening with successful receipts skips both upload and the offline tip
+  ---
+  duration_ms: 122.4288
+  type: 'test'
+  ...
+# Subtest: BPW6: network dedup lookup suppresses only the tip
+ok 206 - BPW6: network dedup lookup suppresses only the tip
+  ---
+  duration_ms: 62.5698
+  type: 'test'
+  ...
+# Subtest: BPW6: server dedup lookup suppresses only the tip
+ok 207 - BPW6: server dedup lookup suppresses only the tip
+  ---
+  duration_ms: 46.8045
+  type: 'test'
+  ...
+# Subtest: BPW6: malformed dedup lookup suppresses only the tip
+ok 208 - BPW6: malformed dedup lookup suppresses only the tip
+  ---
+  duration_ms: 62.2351
+  type: 'test'
+  ...
+# Subtest: BPW6: network upload failure remains retryable without a false tip
+ok 209 - BPW6: network upload failure remains retryable without a false tip
+  ---
+  duration_ms: 47.2727
+  type: 'test'
+  ...
+# Subtest: BPW6: server upload failure remains retryable without a false tip
+ok 210 - BPW6: server upload failure remains retryable without a false tip
+  ---
+  duration_ms: 63.352
+  type: 'test'
+  ...
+# Subtest: BPW6: same-time records count once and do not change upload values
+ok 211 - BPW6: same-time records count once and do not change upload values
+  ---
+  duration_ms: 27.7875
+  type: 'test'
+  ...
+# Subtest: BPW6: a deferred timezone decision does not count or lose pending records
+ok 212 - BPW6: a deferred timezone decision does not count or lose pending records
+  ---
+  duration_ms: 25.8674
+  type: 'test'
+  ...
+# Subtest: BPW6: a previous sync's late response cannot add to a new tip session
+ok 213 - BPW6: a previous sync's late response cannot add to a new tip session
+  ---
+  duration_ms: 47.3905
+  type: 'test'
+  ...
+# Subtest: BPW6: background sync defers one tip until foreground without blocking uploads
+ok 214 - BPW6: background sync defers one tip until foreground without blocking uploads
+  ---
+  duration_ms: 56.7552
+  type: 'test'
+  ...
+# Subtest: BPW6: account switch while posting cannot count toward the tip
+ok 215 - BPW6: account switch while posting cannot count toward the tip
+  ---
+  duration_ms: 26.9072
+  type: 'test'
+  ...
+# Subtest: BPW1 unmatched BP is retained without being counted as a new upload
+ok 216 - BPW1 unmatched BP is retained without being counted as a new upload
+  ---
+  duration_ms: 26.719
+  type: 'test'
+  ...
+# Subtest: BPW1 failed refresh does not reuse a previously verified lookup for the tip
+ok 217 - BPW1 failed refresh does not reuse a previously verified lookup for the tip
+  ---
+  duration_ms: 51.473
+  type: 'test'
+  ...
+# Subtest: BPW6 window real-time BP remains outside the offline tip
+ok 218 - BPW6 window real-time BP remains outside the offline tip
+  ---
+  duration_ms: 46.7184
+  type: 'test'
+  ...
+# Subtest: BPW6 measurement real-time BP remains outside the offline tip
+ok 219 - BPW6 measurement real-time BP remains outside the offline tip
+  ---
+  duration_ms: 62.4683
+  type: 'test'
+  ...
+# Subtest: BPW6 one day of existing HR history yields to page clicks and uses one native zone snapshot
+ok 220 - BPW6 one day of existing HR history yields to page clicks and uses one native zone snapshot
+  ---
+  duration_ms: 459.1189
+  type: 'test'
+  ...
+# Subtest: BPW6 50 existing BP readings persist dedup slots once, and an identical batch does not write again
+ok 221 - BPW6 50 existing BP readings persist dedup slots once, and an identical batch does not write again
+  ---
+  duration_ms: 137.7881
+  type: 'test'
+  ...
+# Subtest: BPW6 changed HR values still upload serially while identical values stay deduplicated
+ok 222 - BPW6 changed HR values still upload serially while identical values stay deduplicated
+  ---
+  duration_ms: 151.9877
+  type: 'test'
+  ...
+# Subtest: BPW6 stops a yielding history batch if the signed-in account changes
+ok 223 - BPW6 stops a yielding history batch if the signed-in account changes
+  ---
+  duration_ms: 93.2259
+  type: 'test'
+  ...
+# Subtest: chunked month-long lookup retains all synchronous keys and values in both timezones
+ok 224 - chunked month-long lookup retains all synchronous keys and values in both timezones
+  ---
+  duration_ms: 5003.5575
+  type: 'test'
+  ...
+# Subtest: BPW1 sync completion reuses its query and keeps HR work inside the serial merge
+ok 225 - BPW1 sync completion reuses its query and keeps HR work inside the serial merge
+  ---
+  duration_ms: 39.2891
+  type: 'test'
+  ...
+# Subtest: foreground timezone change updates today, selection, range, details and average without restarting
+ok 226 - foreground timezone change updates today, selection, range, details and average without restarting
+  ---
+  duration_ms: 162.5609
+  type: 'test'
+  ...
+# Subtest: calendar helper re-reads native date in the same loaded module when WebView Intl is unavailable
+ok 227 - calendar helper re-reads native date in the same loaded module when WebView Intl is unavailable
+  ---
+  duration_ms: 58.4126
+  type: 'test'
+  ...
+# Subtest: returning from system settings refreshes through onShow
+ok 228 - returning from system settings refreshes through onShow
+  ---
+  duration_ms: 34.4491
+  type: 'test'
+  ...
+# Subtest: returning from system settings refreshes through APP_SCREEN_AWAKE
+ok 229 - returning from system settings refreshes through APP_SCREEN_AWAKE
+  ---
+  duration_ms: 54.1001
+  type: 'test'
+  ...
+# Subtest: explicit historical selection stays selected and Back to today uses the new timezone
+ok 230 - explicit historical selection stays selected and Back to today uses the new timezone
+  ---
+  duration_ms: 38.6698
+  type: 'test'
+  ...
+# Subtest: same calendar day still refetches when only the timezone changes
+ok 231 - same calendar day still refetches when only the timezone changes
+  ---
+  duration_ms: 39.8183
+  type: 'test'
+  ...
+# Subtest: month/year boundary follows native today: 2026-12-01T03:00:00Z
+ok 232 - month/year boundary follows native today: 2026-12-01T03:00:00Z
+  ---
+  duration_ms: 37.5158
+  type: 'test'
+  ...
+# Subtest: month/year boundary follows native today: 2027-01-01T03:00:00Z
+ok 233 - month/year boundary follows native today: 2027-01-01T03:00:00Z
+  ---
+  duration_ms: 36.9033
+  type: 'test'
+  ...
+# Subtest: browsed list month is preserved across timezone change and calendar remount preserves its date
+ok 234 - browsed list month is preserved across timezone change and calendar remount preserves its date
+  ---
+  duration_ms: 33.3451
+  type: 'test'
+  ...
+# Subtest: next local day is refreshed on resume, even without a timezone change
+ok 235 - next local day is refreshed on resume, even without a timezone change
+  ---
+  duration_ms: 30.991
+  type: 'test'
+  ...
+# Subtest: native calendar query handles DST day 2026-03-08
+ok 236 - native calendar query handles DST day 2026-03-08
+  ---
+  duration_ms: 27.3877
+  type: 'test'
+  ...
+# Subtest: native calendar query handles DST day 2026-11-01
+ok 237 - native calendar query handles DST day 2026-11-01
+  ---
+  duration_ms: 36.2615
+  type: 'test'
+  ...
+# Subtest: stale success cannot replace the new timezone's data
+ok 238 - stale success cannot replace the new timezone's data
+  ---
+  duration_ms: 59.2483
+  type: 'test'
+  ...
+# Subtest: stale error cannot replace the new timezone's data
+ok 239 - stale error cannot replace the new timezone's data
+  ---
+  duration_ms: 47.7898
+  type: 'test'
+  ...
+# Subtest: stale response does not hide the loading state of the new request
+ok 240 - stale response does not hide the loading state of the new request
+  ---
+  duration_ms: 67.2867
+  type: 'test'
+  ...
+# Subtest: stale network failure cannot clear new data or show an error for the new timezone
+ok 241 - stale network failure cannot clear new data or show an error for the new timezone
+  ---
+  duration_ms: 39.5394
+  type: 'test'
+  ...
+# Subtest: timezone change during device loading uses latest date with only one history query
+ok 242 - timezone change during device loading uses latest date with only one history query
+  ---
+  duration_ms: 33.538
+  type: 'test'
+  ...
+# Subtest: switching away from pressure invalidates its pending response: 血氧
+ok 243 - switching away from pressure invalidates its pending response: 血氧
+  ---
+  duration_ms: 36.7097
+  type: 'test'
+  ...
+# Subtest: switching away from pressure invalidates its pending response: 体重
+ok 244 - switching away from pressure invalidates its pending response: 体重
+  ---
+  duration_ms: 66.2413
+  type: 'test'
+  ...
+# Subtest: switching away from pressure invalidates its pending response: 心电
+ok 245 - switching away from pressure invalidates its pending response: 心电
+  ---
+  duration_ms: 25.6708
+  type: 'test'
+  ...
+# Subtest: account/environment changes discard pending data: userid
+ok 246 - account/environment changes discard pending data: userid
+  ---
+  duration_ms: 41.156
+  type: 'test'
+  ...
+# Subtest: account/environment changes discard pending data: token
+ok 247 - account/environment changes discard pending data: token
+  ---
+  duration_ms: 33.0997
+  type: 'test'
+  ...
+# Subtest: account/environment changes discard pending data: baseUrl
+ok 248 - account/environment changes discard pending data: baseUrl
+  ---
+  duration_ms: 16.3447
+  type: 'test'
+  ...
+# Subtest: hiding or unloading removes event listeners and rejects pending updates
+ok 249 - hiding or unloading removes event listeners and rejects pending updates
+  ---
+  duration_ms: 15.5968
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: Asia/Shanghai 2026-11-27 17:05:02
+ok 250 - device local clock to absolute time: Asia/Shanghai 2026-11-27 17:05:02
+  ---
+  duration_ms: 101.9528
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-27 17:05:02
+ok 251 - device local clock to absolute time: America/Los_Angeles 2026-11-27 17:05:02
+  ---
+  duration_ms: 53.4412
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-07-27 17:05:02
+ok 252 - device local clock to absolute time: America/Los_Angeles 2026-07-27 17:05:02
+  ---
+  duration_ms: 44.1839
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/New_York 2026-11-27 17:05:02
+ok 253 - device local clock to absolute time: America/New_York 2026-11-27 17:05:02
+  ---
+  duration_ms: 52.8296
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: Asia/Kathmandu 2026-11-27 17:05:02
+ok 254 - device local clock to absolute time: Asia/Kathmandu 2026-11-27 17:05:02
+  ---
+  duration_ms: 50.0163
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: Pacific/Kiritimati 2026-11-27 17:05:02
+ok 255 - device local clock to absolute time: Pacific/Kiritimati 2026-11-27 17:05:02
+  ---
+  duration_ms: 66.3501
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-01 01:30:00
+ok 256 - device local clock to absolute time: America/Los_Angeles 2026-11-01 01:30:00
+  ---
+  duration_ms: 45.5957
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-03-08 02:30:00
+ok 257 - device local clock to absolute time: America/Los_Angeles 2026-03-08 02:30:00
+  ---
+  duration_ms: 41.8502
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-11-01 03:00:00
+ok 258 - device local clock to absolute time: America/Los_Angeles 2026-11-01 03:00:00
+  ---
+  duration_ms: 51.9111
+  type: 'test'
+  ...
+# Subtest: device local clock to absolute time: America/Los_Angeles 2026-03-08 03:00:00
+ok 259 - device local clock to absolute time: America/Los_Angeles 2026-03-08 03:00:00
+  ---
+  duration_ms: 48.1243
+  type: 'test'
+  ...
+# Subtest: native zone is honored even when WebView Date retains its old timezone
+ok 260 - native zone is honored even when WebView Date retains its old timezone
+  ---
+  duration_ms: 42.7925
+  type: 'test'
+  ...
+# Subtest: invalid dates do not silently overflow; missing measurement time uses current absolute clock
+ok 261 - invalid dates do not silently overflow; missing measurement time uses current absolute clock
+  ---
+  duration_ms: 39.0115
+  type: 'test'
+  ...
+# Subtest: card dates use local day for seconds, milliseconds, ISO, and server Beijing strings
+ok 262 - card dates use local day for seconds, milliseconds, ISO, and server Beijing strings
+  ---
+  duration_ms: 84.6611
+  type: 'test'
+  ...
+# Subtest: Chinese card dates are unchanged
+ok 263 - Chinese card dates are unchanged
+  ---
+  duration_ms: 53.482
+  type: 'test'
+  ...
+# Subtest: query range is translated to server zone; midnight split and same-device day merge follow phone time
+ok 264 - query range is translated to server zone; midnight split and same-device day merge follow phone time
+  ---
+  duration_ms: 48.5275
+  type: 'test'
+  ...
+# Subtest: report POST preserves API range and response while ordinary history still follows phone time
+ok 265 - report POST preserves API range and response while ordinary history still follows phone time
+  ---
+  duration_ms: 61.7481
+  type: 'test'
+  ...
+# Subtest: different devices stay separate, and one Beijing day can become two local days
+ok 266 - different devices stay separate, and one Beijing day can become two local days
+  ---
+  duration_ms: 73.4213
+  type: 'test'
+  ...
+# Subtest: same range covers 23-hour and 25-hour DST days, including fractional-hour zones
+ok 267 - same range covers 23-hour and 25-hour DST days, including fractional-hour zones
+  ---
+  duration_ms: 39.1449
+  type: 'test'
+  ...
+# Subtest: domestic history and unrelated endpoints keep original options and responses
+ok 268 - domestic history and unrelated endpoints keep original options and responses
+  ---
+  duration_ms: 52.8633
+  type: 'test'
+  ...
+# Subtest: query errors are forwarded unchanged
+ok 269 - query errors are forwarded unchanged
+  ---
+  duration_ms: 25.0019
+  type: 'test'
+  ...
+# Subtest: converted history preserves time for upload deduplication and does not match unrelated Beijing clock
+ok 270 - converted history preserves time for upload deduplication and does not match unrelated Beijing clock
+  ---
+  duration_ms: 27.088
+  type: 'test'
+  ...
+# Subtest: medication report consumes converted day and absolute instant together
+ok 271 - medication report consumes converted day and absolute instant together
+  ---
+  duration_ms: 32.5426
+  type: 'test'
+  ...
+# Subtest: Watch_Historical_data preserves the measured instant when replayed in America/Los_Angeles
+ok 272 - Watch_Historical_data preserves the measured instant when replayed in America/Los_Angeles
+  ---
+  duration_ms: 32.9135
+  type: 'test'
+  ...
+# Subtest: Watch_Historical_data preserves the measured instant when replayed in Asia/Shanghai
+ok 273 - Watch_Historical_data preserves the measured instant when replayed in Asia/Shanghai
+  ---
+  duration_ms: 30.7701
+  type: 'test'
+  ...
+# Subtest: jakoblife_fat_scale22 preserves the measured instant when replayed in America/Los_Angeles
+ok 274 - jakoblife_fat_scale22 preserves the measured instant when replayed in America/Los_Angeles
+  ---
+  duration_ms: 23.3715
+  type: 'test'
+  ...
+# Subtest: jakoblife_fat_scale22 preserves the measured instant when replayed in Asia/Shanghai
+ok 275 - jakoblife_fat_scale22 preserves the measured instant when replayed in Asia/Shanghai
+  ---
+  duration_ms: 21.0252
+  type: 'test'
+  ...
+# Subtest: history export callback wrappers are connected and normal requests use the same adapter
+ok 276 - history export callback wrappers are connected and normal requests use the same adapter
+  ---
+  duration_ms: 1.8155
+  type: 'test'
+  ...
+# Subtest: BPW6 Bp history pipeline keeps original measurement instant and dedup: true
+ok 277 - BPW6 Bp history pipeline keeps original measurement instant and dedup: true
+  ---
+  duration_ms: 55.5152
+  type: 'test'
+  ...
+# Subtest: BPW6 Bp history pipeline keeps original measurement instant and dedup: false
+ok 278 - BPW6 Bp history pipeline keeps original measurement instant and dedup: false
+  ---
+  duration_ms: 63.094
+  type: 'test'
+  ...
+# Subtest: BPW6 Hr history pipeline keeps original measurement instant and dedup: true
+ok 279 - BPW6 Hr history pipeline keeps original measurement instant and dedup: true
+  ---
+  duration_ms: 48.886
+  type: 'test'
+  ...
+# Subtest: BPW6 Hr history pipeline keeps original measurement instant and dedup: false
+ok 280 - BPW6 Hr history pipeline keeps original measurement instant and dedup: false
+  ---
+  duration_ms: 49.269
+  type: 'test'
+  ...
+# Subtest: the shared request module converts history without changing headers, failure behavior or other request data
+ok 281 - the shared request module converts history without changing headers, failure behavior or other request data
+  ---
+  duration_ms: 29.109
+  type: 'test'
+  ...
+# Subtest: a request retains its timezone if the phone changes zones before the response arrives
+ok 282 - a request retains its timezone if the phone changes zones before the response arrives
+  ---
+  duration_ms: 25.0944
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-11-27
+ok 283 - date-only history export includes the whole local day: America/Los_Angeles 2026-11-27
+  ---
+  duration_ms: 40.1966
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-03-08
+ok 284 - date-only history export includes the whole local day: America/Los_Angeles 2026-03-08
+  ---
+  duration_ms: 31.9051
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: America/Los_Angeles 2026-11-01
+ok 285 - date-only history export includes the whole local day: America/Los_Angeles 2026-11-01
+  ---
+  duration_ms: 26.0697
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: Asia/Kathmandu 2026-11-27
+ok 286 - date-only history export includes the whole local day: Asia/Kathmandu 2026-11-27
+  ---
+  duration_ms: 28.7531
+  type: 'test'
+  ...
+# Subtest: date-only history export includes the whole local day: Pacific/Kiritimati 2026-11-27
+ok 287 - date-only history export includes the whole local day: Pacific/Kiritimati 2026-11-27
+  ---
+  duration_ms: 25.1569
+  type: 'test'
+  ...
+# Subtest: domestic date-only exports keep their original date parameters
+ok 288 - domestic date-only exports keep their original date parameters
+  ---
+  duration_ms: 18.8073
+  type: 'test'
+  ...
+# Subtest: an explicit ISO offset is retained even when the phone is in another zone
+ok 289 - an explicit ISO offset is retained even when the phone is in another zone
+  ---
+  duration_ms: 24.3089
+  type: 'test'
+  ...
+# Subtest: fat_scale keeps the existing device-ingestion headers while other endpoints keep bearer authentication
+ok 290 - fat_scale keeps the existing device-ingestion headers while other endpoints keep bearer authentication
+  ---
+  duration_ms: 75.7386
+  type: 'test'
+  ...
+# Subtest: fat_scale still guards account changes even though its original request contract omits bearer auth
+ok 291 - fat_scale still guards account changes even though its original request contract omits bearer auth
+  ---
+  duration_ms: 63.2646
+  type: 'test'
+  ...
+# Subtest: HTTP failure diagnostics remain readable when the console truncates objects
+ok 292 - HTTP failure diagnostics remain readable when the console truncates objects
+  ---
+  duration_ms: 15.1171
+  type: 'test'
+  ...
+# Subtest: upload failures keep the original network/HTTP cause and confirmed retry fields
+ok 293 - upload failures keep the original network/HTTP cause and confirmed retry fields
+  ---
+  duration_ms: 32.0951
+  type: 'test'
+  ...
+# Subtest: pre-request exceptions report the actual stage instead of looking like a network failure
+ok 294 - pre-request exceptions report the actual stage instead of looking like a network failure
+  ---
+  duration_ms: 9.02
+  type: 'test'
+  ...
+# Subtest: legacy cached watch payload waits for a zone and shares deduplication with backfill
+ok 295 - legacy cached watch payload waits for a zone and shares deduplication with backfill
+  ---
+  duration_ms: 72.3053
+  type: 'test'
+  ...
+# Subtest: cached watch payload with a known zone retains its exact fields after travel
+ok 296 - cached watch payload with a known zone retains its exact fields after travel
+  ---
+  duration_ms: 63.8525
+  type: 'test'
+  ...
+# Subtest: entering home, returning to home and timezone changes never open an old saved queue
+ok 297 - entering home, returning to home and timezone changes never open an old saved queue
+  ---
+  duration_ms: 11.5901
+  type: 'test'
+  ...
+# Subtest: same timezone does not prompt and known measurements use the original history uploader
+ok 298 - same timezone does not prompt and known measurements use the original history uploader
+  ---
+  duration_ms: 13.4695
+  type: 'test'
+  ...
+# Subtest: same saved/current zone skips selection and retains seconds/deduplication: Asia/Shanghai highPressure,lowPressure,heartrate
+ok 299 - same saved/current zone skips selection and retains seconds/deduplication: Asia/Shanghai highPressure,lowPressure,heartrate
+  ---
+  duration_ms: 13.0493
+  type: 'test'
+  ...
+# Subtest: same saved/current zone skips selection and retains seconds/deduplication: Asia/Shanghai heartrate
+ok 300 - same saved/current zone skips selection and retains seconds/deduplication: Asia/Shanghai heartrate
+  ---
+  duration_ms: 12.4698
+  type: 'test'
+  ...
+# Subtest: same saved/current zone skips selection and retains seconds/deduplication: Asia/Shanghai oxygen
+ok 301 - same saved/current zone skips selection and retains seconds/deduplication: Asia/Shanghai oxygen
+  ---
+  duration_ms: 14.5899
+  type: 'test'
+  ...
+# Subtest: same saved/current zone skips selection and retains seconds/deduplication: America/Los_Angeles highPressure,lowPressure,heartrate
+ok 302 - same saved/current zone skips selection and retains seconds/deduplication: America/Los_Angeles highPressure,lowPressure,heartrate
+  ---
+  duration_ms: 13.7262
+  type: 'test'
+  ...
+# Subtest: same saved/current zone skips selection and retains seconds/deduplication: America/Los_Angeles heartrate
+ok 303 - same saved/current zone skips selection and retains seconds/deduplication: America/Los_Angeles heartrate
+  ---
+  duration_ms: 11.4003
+  type: 'test'
+  ...
+# Subtest: same saved/current zone skips selection and retains seconds/deduplication: America/Los_Angeles oxygen
+ok 304 - same saved/current zone skips selection and retains seconds/deduplication: America/Los_Angeles oxygen
+  ---
+  duration_ms: 15.2153
+  type: 'test'
+  ...
+# Subtest: same saved/current zone preserves absolute instants and previously confirmed retries
+ok 305 - same saved/current zone preserves absolute instants and previously confirmed retries
+  ---
+  duration_ms: 21.7455
+  type: 'test'
+  ...
+# Subtest: same zone cannot auto-upload an ambiguous or nonexistent device clock
+ok 306 - same zone cannot auto-upload an ambiguous or nonexistent device clock
+  ---
+  duration_ms: 9.2791
+  type: 'test'
+  ...
+# Subtest: a timezone change observed before backfill still prompts even when the watcher saved the new current zone
+ok 307 - a timezone change observed before backfill still prompts even when the watcher saved the new current zone
+  ---
+  duration_ms: 16.5205
+  type: 'test'
+  ...
+# Subtest: latest saved zone matches after restart despite an older previous zone: Asia/Shanghai watcher=false
+ok 308 - latest saved zone matches after restart despite an older previous zone: Asia/Shanghai watcher=false
+  ---
+  duration_ms: 37.8039
+  type: 'test'
+  ...
+# Subtest: latest saved zone matches after restart despite an older previous zone: Asia/Shanghai watcher=true
+ok 309 - latest saved zone matches after restart despite an older previous zone: Asia/Shanghai watcher=true
+  ---
+  duration_ms: 39.747
+  type: 'test'
+  ...
+# Subtest: latest saved zone matches after restart despite an older previous zone: America/Los_Angeles watcher=false
+ok 310 - latest saved zone matches after restart despite an older previous zone: America/Los_Angeles watcher=false
+  ---
+  duration_ms: 24.7133
+  type: 'test'
+  ...
+# Subtest: latest saved zone matches after restart despite an older previous zone: America/Los_Angeles watcher=true
+ok 311 - latest saved zone matches after restart despite an older previous zone: America/Los_Angeles watcher=true
+  ---
+  duration_ms: 15.3791
+  type: 'test'
+  ...
+# Subtest: reopening keeps a deferred timezone review but new same-zone history remains automatic
+ok 312 - reopening keeps a deferred timezone review but new same-zone history remains automatic
+  ---
+  duration_ms: 34.8486
+  type: 'test'
+  ...
+# Subtest: same saved zone keeps an explicitly confirmed retry in its original zone
+ok 313 - same saved zone keeps an explicitly confirmed retry in its original zone
+  ---
+  duration_ms: 20.092
+  type: 'test'
+  ...
+# Subtest: same saved zone with old alternatives preserves absolute timestamps and retains ambiguous wall clocks
+ok 314 - same saved zone with old alternatives preserves absolute timestamps and retains ambiguous wall clocks
+  ---
+  duration_ms: 20.2755
+  type: 'test'
+  ...
+# Subtest: a real change to a different zone with the same offset still requires confirmation
+ok 315 - a real change to a different zone with the same offset still requires confirmation
+  ---
+  duration_ms: 18.8936
+  type: 'test'
+  ...
+# Subtest: first-install option lookup does not turn unknown history into an unchanged zone
+ok 316 - first-install option lookup does not turn unknown history into an unchanged zone
+  ---
+  duration_ms: 18.0245
+  type: 'test'
+  ...
+# Subtest: a real backfill waits for the chosen timezone and retains seconds: America/Los_Angeles
+ok 317 - a real backfill waits for the chosen timezone and retains seconds: America/Los_Angeles
+  ---
+  duration_ms: 13.3581
+  type: 'test'
+  ...
+# Subtest: a real backfill waits for the chosen timezone and retains seconds: Asia/Shanghai
+ok 318 - a real backfill waits for the chosen timezone and retains seconds: Asia/Shanghai
+  ---
+  duration_ms: 17.4934
+  type: 'test'
+  ...
+# Subtest: concurrent records share one visible dialog but later records need their own choice
+ok 319 - concurrent records share one visible dialog but later records need their own choice
+  ---
+  duration_ms: 46.5002
+  type: 'test'
+  ...
+# Subtest: historical timezone choice never becomes the timezone for subsequent normal measurements
+ok 320 - historical timezone choice never becomes the timezone for subsequent normal measurements
+  ---
+  duration_ms: 113.4003
+  type: 'test'
+  ...
+# Subtest: success survives restart and scalar representation changes without reposting
+ok 321 - success survives restart and scalar representation changes without reposting
+  ---
+  duration_ms: 13.5433
+  type: 'test'
+  ...
+# Subtest: absolute and wall-clock forms of the same selected instant share the upload lock
+ok 322 - absolute and wall-clock forms of the same selected instant share the upload lock
+  ---
+  duration_ms: 11.285
+  type: 'test'
+  ...
+# Subtest: BP backfill consumes its paired HR once, including after restart: 2026-11-27 17:05:02
+ok 323 - BP backfill consumes its paired HR once, including after restart: 2026-11-27 17:05:02
+  ---
+  duration_ms: 15.6524
+  type: 'test'
+  ...
+# Subtest: BP backfill consumes its paired HR once, including after restart: 2026-11-27 17:05:12
+ok 324 - BP backfill consumes its paired HR once, including after restart: 2026-11-27 17:05:12
+  ---
+  duration_ms: 15.5419
+  type: 'test'
+  ...
+# Subtest: failed BP does not consume paired HR or prevent later BP retry
+ok 325 - failed BP does not consume paired HR or prevent later BP retry
+  ---
+  duration_ms: 14.191
+  type: 'test'
+  ...
+# Subtest: HR with an absolute time waits for the paired BP wall-clock upload
+ok 326 - HR with an absolute time waits for the paired BP wall-clock upload
+  ---
+  duration_ms: 11.9916
+  type: 'test'
+  ...
+# Subtest: network and business failures retain exact fields for retry without another popup
+ok 327 - network and business failures retain exact fields for retry without another popup
+  ---
+  duration_ms: 11.0757
+  type: 'test'
+  ...
+# Subtest: cancelling or changing context during a prompt never uploads or records success
+ok 328 - cancelling or changing context during a prompt never uploads or records success
+  ---
+  duration_ms: 19.6503
+  type: 'test'
+  ...
+# Subtest: selection does not invent a DST or invalid instant: 2026-03-08 02:30:00
+ok 329 - selection does not invent a DST or invalid instant: 2026-03-08 02:30:00
+  ---
+  duration_ms: 5.7632
+  type: 'test'
+  ...
+# Subtest: selection does not invent a DST or invalid instant: 2026-11-01 01:30:00
+ok 330 - selection does not invent a DST or invalid instant: 2026-11-01 01:30:00
+  ---
+  duration_ms: 6.497
+  type: 'test'
+  ...
+# Subtest: selection does not invent a DST or invalid instant: bad clock
+ok 331 - selection does not invent a DST or invalid instant: bad clock
+  ---
+  duration_ms: 10.3335
+  type: 'test'
+  ...
+# Subtest: absolute time is never shifted by the chosen timezone
+ok 332 - absolute time is never shifted by the chosen timezone
+  ---
+  duration_ms: 7.472
+  type: 'test'
+  ...
+# Subtest: old Android can resolve the saved region natively; unknown zones do not become GMT
+ok 333 - old Android can resolve the saved region natively; unknown zones do not become GMT
+  ---
+  duration_ms: 11.704
+  type: 'test'
+  ...
+# Subtest: same device and exact server timestamp are rechecked after timezone selection
+ok 334 - same device and exact server timestamp are rechecked after timezone selection
+  ---
+  duration_ms: 12.6277
+  type: 'test'
+  ...
+# Subtest: known server absolute readings skip both prompt and upload
+ok 335 - known server absolute readings skip both prompt and upload
+  ---
+  duration_ms: 4.6497
+  type: 'test'
+  ...
+# Subtest: dialog returns only a timezone; showing it never posts independently
+ok 336 - dialog returns only a timezone; showing it never posts independently
+  ---
+  duration_ms: 4.9236
+  type: 'test'
+  ...
+# Subtest: Later defers the remaining backfill without repeated dialogs; only a new backfill can reopen
+ok 337 - Later defers the remaining backfill without repeated dialogs; only a new backfill can reopen
+  ---
+  duration_ms: 8.9872
+  type: 'test'
+  ...
+# Subtest: actual history entry waits for selection and never reposts a successful reading
+ok 338 - actual history entry waits for selection and never reposts a successful reading
+  ---
+  duration_ms: 24.1507
+  type: 'test'
+  ...
+# Subtest: empty and all-server-existing BPW6 batches do not invoke the dialog
+ok 339 - empty and all-server-existing BPW6 batches do not invoke the dialog
+  ---
+  duration_ms: 61.7676
+  type: 'test'
+  ...
+# Subtest: BPW6 does not mark deferred or failed backfills as uploaded
+ok 340 - BPW6 does not mark deferred or failed backfills as uploaded
+  ---
+  duration_ms: 58.6342
+  type: 'test'
+  ...
+# Subtest: BPW6 unknown old packet waits for confirmation before marking its live slots: later
+ok 341 - BPW6 unknown old packet waits for confirmation before marking its live slots: later
+  ---
+  duration_ms: 39.2962
+  type: 'test'
+  ...
+# Subtest: BPW6 unknown old packet waits for confirmation before marking its live slots: 500
+ok 342 - BPW6 unknown old packet waits for confirmation before marking its live slots: 500
+  ---
+  duration_ms: 28.7522
+  type: 'test'
+  ...
+# Subtest: BPW6 unknown old packet waits for confirmation before marking its live slots: 200
+ok 343 - BPW6 unknown old packet waits for confirmation before marking its live slots: 200
+  ---
+  duration_ms: 54.0424
+  type: 'test'
+  ...
+# Subtest: storage failures prevent sending; receipts are isolated by account and environment
+ok 344 - storage failures prevent sending; receipts are isolated by account and environment
+  ---
+  duration_ms: 5.4485
+  type: 'test'
+  ...
+# Subtest: unknown absolute history requires explicit confirmation even with only one available timezone
+ok 345 - unknown absolute history requires explicit confirmation even with only one available timezone
+  ---
+  duration_ms: 8.2272
+  type: 'test'
+  ...
+# Subtest: single-zone dialog needs a click; cancel retains the record without posting
+ok 346 - single-zone dialog needs a click; cancel retains the record without posting
+  ---
+  duration_ms: 11.0508
+  type: 'test'
+  ...
+# Subtest: legacy pending payload with an empty timezone is confirmed again before any POST
+ok 347 - legacy pending payload with an empty timezone is confirmed again before any POST
+  ---
+  duration_ms: 9.7692
+  type: 'test'
+  ...
+# Subtest: unavailable system timezone retains unknown history without sending an empty region
+ok 348 - unavailable system timezone retains unknown history without sending an empty region
+  ---
+  duration_ms: 4.8851
+  type: 'test'
+  ...
+# Subtest: a successful legacy receipt with no zone still suppresses re-upload
+ok 349 - a successful legacy receipt with no zone still suppresses re-upload
+  ---
+  duration_ms: 4.1569
+  type: 'test'
+  ...
+# Subtest: live BPW1/BPW6 without calibration history uses current phone zone without opening history confirmation
+ok 350 - live BPW1/BPW6 without calibration history uses current phone zone without opening history confirmation
+  ---
+  duration_ms: 78.35
+  type: 'test'
+  ...
+# Subtest: old numeric records through the shared watch entry wait for a zone instead of uploading empty metadata
+ok 351 - old numeric records through the shared watch entry wait for a zone instead of uploading empty metadata
+  ---
+  duration_ms: 71.2569
+  type: 'test'
+  ...
+# Subtest: batch choice text is present in all app languages
+ok 352 - batch choice text is present in all app languages
+  ---
+  duration_ms: 25.0143
+  type: 'test'
+  ...
+# Subtest: deferred batch survives restart, is reviewed once, and retries without prompting: submit
+ok 353 - deferred batch survives restart, is reviewed once, and retries without prompting: submit
+  ---
+  duration_ms: 25.0283
+  type: 'test'
+  ...
+# Subtest: deferred batch survives restart, is reviewed once, and retries without prompting: cancelToCurrent
+ok 354 - deferred batch survives restart, is reviewed once, and retries without prompting: cancelToCurrent
+  ---
+  duration_ms: 34.4193
+  type: 'test'
+  ...
+# Subtest: restored review only includes unresolved rows for the same account, server, device and candidate zones
+ok 355 - restored review only includes unresolved rows for the same account, server, device and candidate zones
+  ---
+  duration_ms: 22.895
+  type: 'test'
+  ...
+# Subtest: restored unresolved review skips a record already uploaded in its previous zone
+ok 356 - restored unresolved review skips a record already uploaded in its previous zone
+  ---
+  duration_ms: 16.7278
+  type: 'test'
+  ...
+# Subtest: another trip between the same regions is a new review rather than a permanently accepted timezone pair
+ok 357 - another trip between the same regions is a new review rather than a permanently accepted timezone pair
+  ---
+  duration_ms: 22.2552
+  type: 'test'
+  ...
+# Subtest: ten unuploaded rows split 5 + 5 by range; each timestamp and retry zone stay independent: America/Los_Angeles
+ok 358 - ten unuploaded rows split 5 + 5 by range; each timestamp and retry zone stay independent: America/Los_Angeles
+  ---
+  duration_ms: 32.7495
+  type: 'test'
+  ...
+# Subtest: ten unuploaded rows split 5 + 5 by range; each timestamp and retry zone stay independent: Asia/Shanghai
+ok 359 - ten unuploaded rows split 5 + 5 by range; each timestamp and retry zone stay independent: Asia/Shanghai
+  ---
+  duration_ms: 29.471
+  type: 'test'
+  ...
+# Subtest: batch choice persists all remaining rows across restart and never affects a later new reading
+ok 360 - batch choice persists all remaining rows across restart and never affects a later new reading
+  ---
+  duration_ms: 33.9711
+  type: 'test'
+  ...
+# Subtest: batch list excludes saved successes, server matches in either zone, duplicate rows, and captured live readings
+ok 361 - batch list excludes saved successes, server matches in either zone, duplicate rows, and captured live readings
+  ---
+  duration_ms: 15.6288
+  type: 'test'
+  ...
+# Subtest: batch later before confirmation retains rows and sends nothing
+ok 362 - batch later before confirmation retains rows and sends nothing
+  ---
+  duration_ms: 12.4376
+  type: 'test'
+  ...
+# Subtest: batch account before confirmation retains rows and sends nothing
+ok 363 - batch account before confirmation retains rows and sends nothing
+  ---
+  duration_ms: 16.1088
+  type: 'test'
+  ...
+# Subtest: batch zone before confirmation retains rows and sends nothing
+ok 364 - batch zone before confirmation retains rows and sends nothing
+  ---
+  duration_ms: 16.3195
+  type: 'test'
+  ...
+# Subtest: batch environment before confirmation retains rows and sends nothing
+ok 365 - batch environment before confirmation retains rows and sends nothing
+  ---
+  duration_ms: 12.9607
+  type: 'test'
+  ...
+# Subtest: per-row selection rejects DST ambiguity and supports all/none/individual/range without moving absolute instants
+ok 366 - per-row selection rejects DST ambiguity and supports all/none/individual/range without moving absolute instants
+  ---
+  duration_ms: 15.8025
+  type: 'test'
+  ...
+# Subtest: BPW6 serial history uploader shows all 10 pending readings before posting and preserves per-row success marks
+ok 367 - BPW6 serial history uploader shows all 10 pending readings before posting and preserves per-row success marks
+  ---
+  duration_ms: 253.7426
+  type: 'test'
+  ...
+# Subtest: BPW1 serial HR history lists only missing records and applies the chosen range before upload
+ok 368 - BPW1 serial HR history lists only missing records and applies the chosen range before upload
+  ---
+  duration_ms: 297.8359
+  type: 'test'
+  ...
+# Subtest: an already-uploaded reading discovered while the dialog is open is not sent again
+ok 369 - an already-uploaded reading discovered while the dialog is open is not sent again
+  ---
+  duration_ms: 10.2231
+  type: 'test'
+  ...
+# Subtest: batch persistence failure at listing sends no record
+ok 370 - batch persistence failure at listing sends no record
+  ---
+  duration_ms: 8.6712
+  type: 'test'
+  ...
+# Subtest: batch persistence failure at confirmation sends no record
+ok 371 - batch persistence failure at confirmation sends no record
+  ---
+  duration_ms: 5.3383
+  type: 'test'
+  ...
+# Subtest: an explicitly revalidated HR with an old empty-zone receipt can still select its zone and repair the server
+ok 372 - an explicitly revalidated HR with an old empty-zone receipt can still select its zone and repair the server
+  ---
+  duration_ms: 5.6119
+  type: 'test'
+  ...
+# Subtest: Cancel assigns every listed history row to the current phone zone, once: Asia/Shanghai
+ok 373 - Cancel assigns every listed history row to the current phone zone, once: Asia/Shanghai
+  ---
+  duration_ms: 39.5757
+  type: 'test'
+  ...
+# Subtest: Cancel assigns every listed history row to the current phone zone, once: America/Los_Angeles
+ok 374 - Cancel assigns every listed history row to the current phone zone, once: America/Los_Angeles
+  ---
+  duration_ms: 32.3676
+  type: 'test'
+  ...
+# Subtest: Cancel only assigns the shown batch; failed sends retain their exact time and zone after travel
+ok 375 - Cancel only assigns the shown batch; failed sends retain their exact time and zone after travel
+  ---
+  duration_ms: 12.6613
+  type: 'test'
+  ...
+# Subtest: a server success in the other candidate zone while the dialog is open is not reposted: confirm
+ok 376 - a server success in the other candidate zone while the dialog is open is not reposted: confirm
+  ---
+  duration_ms: 5.4298
+  type: 'test'
+  ...
+# Subtest: a server success in the other candidate zone while the dialog is open is not reposted: cancel
+ok 377 - a server success in the other candidate zone while the dialog is open is not reposted: cancel
+  ---
+  duration_ms: 3.3224
+  type: 'test'
+  ...
+# Subtest: Cancel does not post from a stale or hidden dialog: account
+ok 378 - Cancel does not post from a stale or hidden dialog: account
+  ---
+  duration_ms: 4.339
+  type: 'test'
+  ...
+# Subtest: Cancel does not post from a stale or hidden dialog: token
+ok 379 - Cancel does not post from a stale or hidden dialog: token
+  ---
+  duration_ms: 2.7225
+  type: 'test'
+  ...
+# Subtest: Cancel does not post from a stale or hidden dialog: environment
+ok 380 - Cancel does not post from a stale or hidden dialog: environment
+  ---
+  duration_ms: 2.9057
+  type: 'test'
+  ...
+# Subtest: Cancel does not post from a stale or hidden dialog: zone
+ok 381 - Cancel does not post from a stale or hidden dialog: zone
+  ---
+  duration_ms: 2.7873
+  type: 'test'
+  ...
+# Subtest: Cancel does not post from a stale or hidden dialog: inactive
+ok 382 - Cancel does not post from a stale or hidden dialog: inactive
+  ---
+  duration_ms: 2.4614
+  type: 'test'
+  ...
+# Subtest: Cancel preserves absolute instants and retains a device clock that is ambiguous in the current zone
+ok 383 - Cancel preserves absolute instants and retains a device clock that is ambiguous in the current zone
+  ---
+  duration_ms: 4.3128
+  type: 'test'
+  ...
+# Subtest: zone card labels include offsets and the new cancellation explanation is localized
+ok 384 - zone card labels include offsets and the new cancellation explanation is localized
+  ---
+  duration_ms: 14.6328
+  type: 'test'
+  ...
+# Subtest: BPW1: history wait expires after 20s + 12s and queues one watch PPG command
+ok 385 - BPW1: history wait expires after 20s + 12s and queues one watch PPG command
+  ---
+  duration_ms: 81.1839
+  type: 'test'
+  ...
+# Subtest: BPW1: normal delay and early history completion retain their original timing
+ok 386 - BPW1: normal delay and early history completion retain their original timing
+  ---
+  duration_ms: 84.3134
+  type: 'test'
+  ...
+# Subtest: BPW1: pressure switched off during the delay restores buttons without a false start
+ok 387 - BPW1: pressure switched off during the delay restores buttons without a false start
+  ---
+  duration_ms: 78.8316
+  type: 'test'
+  ...
+# Subtest: BPW1: timed-out history does not bypass an active immediate/transfer/scheduled measurement
+ok 388 - BPW1: timed-out history does not bypass an active immediate/transfer/scheduled measurement
+  ---
+  duration_ms: 139.1471
+  type: 'test'
+  ...
+# Subtest: BPW1: direct after-BP requests still wait for history; immediate and scheduled starts still work
+ok 389 - BPW1: direct after-BP requests still wait for history; immediate and scheduled starts still work
+  ---
+  duration_ms: 132.1563
+  type: 'test'
+  ...
+# Subtest: BPW1: foreground recovery and its delayed retry preserve the original after-BP deadline
+ok 390 - BPW1: foreground recovery and its delayed retry preserve the original after-BP deadline
+  ---
+  duration_ms: 40.5996
+  type: 'test'
+  ...
+# Subtest: BPW1: direct foreground reconnect does not close while waiting, collecting, or transferring
+ok 391 - BPW1: direct foreground reconnect does not close while waiting, collecting, or transferring
+  ---
+  duration_ms: 143.0488
+  type: 'test'
+  ...
+# Subtest: BPW1: cloud-only, expired, and disconnected sessions still allow pending recovery
+ok 392 - BPW1: cloud-only, expired, and disconnected sessions still allow pending recovery
+  ---
+  duration_ms: 195.6768
+  type: 'test'
+  ...
+# Subtest: BPW1: completing or timing out the protected measurement releases the queued recovery
+ok 393 - BPW1: completing or timing out the protected measurement releases the queued recovery
+  ---
+  duration_ms: 52.1115
+  type: 'test'
+  ...
+# Subtest: BPW1: stalled transfer retains its existing recovery timeout
+ok 394 - BPW1: stalled transfer retains its existing recovery timeout
+  ---
+  duration_ms: 29.0309
+  type: 'test'
+  ...
+# Subtest: BPW1: failed after-BP upload retries the same payload and polls once on success
+ok 395 - BPW1: failed after-BP upload retries the same payload and polls once on success
+  ---
+  duration_ms: 55.8952
+  type: 'test'
+  ...
+# Subtest: BPW1: three failed after-BP requests stop retrying and restore buttons
+ok 396 - BPW1: three failed after-BP requests stop retrying and restore buttons
+  ---
+  duration_ms: 18.5331
+  type: 'test'
+  ...
+# Subtest: BPW1: normal upload and business/aborted failures do not retry
+ok 397 - BPW1: normal upload and business/aborted failures do not retry
+  ---
+  duration_ms: 112.1013
+  type: 'test'
+  ...
+# Subtest: BPW1: retries stop if account changes or page is destroyed
+ok 398 - BPW1: retries stop if account changes or page is destroyed
+  ---
+  duration_ms: 59.2473
+  type: 'test'
+  ...
+# Subtest: BPW1: immediate and scheduled uploads retain single-request behavior
+ok 399 - BPW1: immediate and scheduled uploads retain single-request behavior
+  ---
+  duration_ms: 102.2121
+  type: 'test'
+  ...
+# Subtest: BPW6: failed after-BP upload retries the same payload and polls once on success
+ok 400 - BPW6: failed after-BP upload retries the same payload and polls once on success
+  ---
+  duration_ms: 33.7091
+  type: 'test'
+  ...
+# Subtest: BPW6: three failed after-BP requests stop retrying and restore buttons
+ok 401 - BPW6: three failed after-BP requests stop retrying and restore buttons
+  ---
+  duration_ms: 31.764
+  type: 'test'
+  ...
+# Subtest: BPW6: normal upload and business/aborted failures do not retry
+ok 402 - BPW6: normal upload and business/aborted failures do not retry
+  ---
+  duration_ms: 116.5572
+  type: 'test'
+  ...
+# Subtest: BPW6: retries stop if account changes or page is destroyed
+ok 403 - BPW6: retries stop if account changes or page is destroyed
+  ---
+  duration_ms: 73.1429
+  type: 'test'
+  ...
+# Subtest: BPW6: immediate and scheduled uploads retain single-request behavior
+ok 404 - BPW6: immediate and scheduled uploads retain single-request behavior
+  ---
+  duration_ms: 104.5136
+  type: 'test'
+  ...
+# Subtest: BPW6: muted after-BP UI still retries based on the measurement marker
+ok 405 - BPW6: muted after-BP UI still retries based on the measurement marker
+  ---
+  duration_ms: 27.6224
+  type: 'test'
+  ...
+# Subtest: BPW1: after-BP query retries network failure and restores buttons after analysis
+ok 406 - BPW1: after-BP query retries network failure and restores buttons after analysis
+  ---
+  duration_ms: 34.0314
+  type: 'test'
+  ...
+# Subtest: BPW1: repeated network failures restore after the existing 45-query limit
+ok 407 - BPW1: repeated network failures restore after the existing 45-query limit
+  ---
+  duration_ms: 13.6417
+  type: 'test'
+  ...
+# Subtest: BPW1: a failed query past the existing 90-second limit restores without retrying
+ok 408 - BPW1: a failed query past the existing 90-second limit restores without retrying
+  ---
+  duration_ms: 15.9971
+  type: 'test'
+  ...
+# Subtest: BPW1: normal pending, successful and quality-result paths retain their behavior
+ok 409 - BPW1: normal pending, successful and quality-result paths retain their behavior
+  ---
+  duration_ms: 39.2267
+  type: 'test'
+  ...
+# Subtest: BPW1: immediate measurement retains its existing 1.5-second network retry
+ok 410 - BPW1: immediate measurement retains its existing 1.5-second network retry
+  ---
+  duration_ms: 11.2882
+  type: 'test'
+  ...
+# Subtest: BPW6: after-BP query retries network failure and restores buttons after analysis
+ok 411 - BPW6: after-BP query retries network failure and restores buttons after analysis
+  ---
+  duration_ms: 7.3696
+  type: 'test'
+  ...
+# Subtest: BPW6: repeated network failures restore after the existing 45-query limit
+ok 412 - BPW6: repeated network failures restore after the existing 45-query limit
+  ---
+  duration_ms: 11.9258
+  type: 'test'
+  ...
+# Subtest: BPW6: a failed query past the existing 90-second limit restores without retrying
+ok 413 - BPW6: a failed query past the existing 90-second limit restores without retrying
+  ---
+  duration_ms: 7.0562
+  type: 'test'
+  ...
+# Subtest: BPW6: normal pending, successful and quality-result paths retain their behavior
+ok 414 - BPW6: normal pending, successful and quality-result paths retain their behavior
+  ---
+  duration_ms: 36.1197
+  type: 'test'
+  ...
+# Subtest: BPW6: immediate measurement retains its existing 1.5-second network retry
+ok 415 - BPW6: immediate measurement retains its existing 1.5-second network retry
+  ---
+  duration_ms: 11.3496
+  type: 'test'
+  ...
+# Subtest: the real history upload uses original wall time and defers records with no provenance
+ok 416 - the real history upload uses original wall time and defers records with no provenance
+  ---
+  duration_ms: 108.2792
+  type: 'test'
+  ...
+# Subtest: PPG polling accepts the submitted timestamp and rejects another measurement
+ok 417 - PPG polling accepts the submitted timestamp and rejects another measurement
+  ---
+  duration_ms: 83.5094
+  type: 'test'
+  ...
+# Subtest: home calendar and instant labels use the phone zone without shifting daily labels
+ok 418 - home calendar and instant labels use the phone zone without shifting daily labels
+  ---
+  duration_ms: 20.7377
+  type: 'test'
+  ...
+# Subtest: a trend response from the old timezone cannot overwrite the refreshed view
+ok 419 - a trend response from the old timezone cannot overwrite the refreshed view
+  ---
+  duration_ms: 15.7434
+  type: 'test'
+  ...
+# Subtest: a reading keeps its original zone across travel and an app restart
+ok 420 - a reading keeps its original zone across travel and an app restart
+  ---
+  duration_ms: 15.8959
+  type: 'test'
+  ...
+# Subtest: offline wall clocks use the device calibration interval before travel, including DST
+ok 421 - offline wall clocks use the device calibration interval before travel, including DST
+  ---
+  duration_ms: 15.9904
+  type: 'test'
+  ...
+# Subtest: unknown old wall clocks are retained by account without inventing upload time
+ok 422 - unknown old wall clocks are retained by account without inventing upload time
+  ---
+  duration_ms: 8.7877
+  type: 'test'
+  ...
+# Subtest: generic watch upload uses the measurement calibration zone after travel: America/Los_Angeles -> Asia/Shanghai
+ok 423 - generic watch upload uses the measurement calibration zone after travel: America/Los_Angeles -> Asia/Shanghai
+  ---
+  duration_ms: 160.5059
+  type: 'test'
+  ...
+# Subtest: generic watch upload uses the measurement calibration zone after travel: Asia/Shanghai -> America/Los_Angeles
+ok 424 - generic watch upload uses the measurement calibration zone after travel: Asia/Shanghai -> America/Los_Angeles
+  ---
+  duration_ms: 124.8101
+  type: 'test'
+  ...
+# Subtest: generic watch upload retains saved per-reading provenance without calibration history
+ok 425 - generic watch upload retains saved per-reading provenance without calibration history
+  ---
+  duration_ms: 51.2721
+  type: 'test'
+  ...
+# Subtest: generic watch upload retains a known instant pending confirmation of an unknown original zone
+ok 426 - generic watch upload retains a known instant pending confirmation of an unknown original zone
+  ---
+  duration_ms: 79.4224
+  type: 'test'
+  ...
+# Subtest: BPW1 uploads at send time in the current phone zone after travel: America/Los_Angeles -> Asia/Shanghai
+ok 427 - BPW1 uploads at send time in the current phone zone after travel: America/Los_Angeles -> Asia/Shanghai
+  ---
+  duration_ms: 53.0383
+  type: 'test'
+  ...
+# Subtest: BPW1 uploads at send time in the current phone zone after travel: Asia/Shanghai -> America/Los_Angeles
+ok 428 - BPW1 uploads at send time in the current phone zone after travel: Asia/Shanghai -> America/Los_Angeles
+  ---
+  duration_ms: 34.6452
+  type: 'test'
+  ...
+# Subtest: BPW6 uploads at send time in the current phone zone after travel: America/Los_Angeles -> Asia/Shanghai
+ok 429 - BPW6 uploads at send time in the current phone zone after travel: America/Los_Angeles -> Asia/Shanghai
+  ---
+  duration_ms: 15.9829
+  type: 'test'
+  ...
+# Subtest: BPW6 uploads at send time in the current phone zone after travel: Asia/Shanghai -> America/Los_Angeles
+ok 430 - BPW6 uploads at send time in the current phone zone after travel: Asia/Shanghai -> America/Los_Angeles
+  ---
+  duration_ms: 13.4882
+  type: 'test'
+  ...
+# Subtest: ECG uploads at send time in the current phone zone after travel: America/Los_Angeles -> Asia/Shanghai
+ok 431 - ECG uploads at send time in the current phone zone after travel: America/Los_Angeles -> Asia/Shanghai
+  ---
+  duration_ms: 17.4085
+  type: 'test'
+  ...
+# Subtest: ECG uploads at send time in the current phone zone after travel: Asia/Shanghai -> America/Los_Angeles
+ok 432 - ECG uploads at send time in the current phone zone after travel: Asia/Shanghai -> America/Los_Angeles
+  ---
+  duration_ms: 17.411
+  type: 'test'
+  ...
+# Subtest: waveform upload keeps the absolute instant and local clock consistent: Asia/Shanghai 2026-11-28T01:05:02Z
+ok 433 - waveform upload keeps the absolute instant and local clock consistent: Asia/Shanghai 2026-11-28T01:05:02Z
+  ---
+  duration_ms: 5.5535
+  type: 'test'
+  ...
+# Subtest: waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-11-28T01:05:02Z
+ok 434 - waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-11-28T01:05:02Z
+  ---
+  duration_ms: 4.6579
+  type: 'test'
+  ...
+# Subtest: waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-07-28T01:05:02Z
+ok 435 - waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-07-28T01:05:02Z
+  ---
+  duration_ms: 5.2085
+  type: 'test'
+  ...
+# Subtest: waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-11-01T08:30:00Z
+ok 436 - waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-11-01T08:30:00Z
+  ---
+  duration_ms: 5.38
+  type: 'test'
+  ...
+# Subtest: waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-11-01T09:30:00Z
+ok 437 - waveform upload keeps the absolute instant and local clock consistent: America/Los_Angeles 2026-11-01T09:30:00Z
+  ---
+  duration_ms: 6.6159
+  type: 'test'
+  ...
+# Subtest: waveform upload keeps the absolute instant and local clock consistent: Asia/Kathmandu 2026-11-28T01:05:02Z
+ok 438 - waveform upload keeps the absolute instant and local clock consistent: Asia/Kathmandu 2026-11-28T01:05:02Z
+  ---
+  duration_ms: 5.4902
+  type: 'test'
+  ...
+# Subtest: waveform upload reads the current native Android zone despite a stale WebView zone
+ok 439 - waveform upload reads the current native Android zone despite a stale WebView zone
+  ---
+  duration_ms: 4.9645
+  type: 'test'
+  ...
+# Subtest: waveform upload reads the current native iOS zone despite a stale WebView zone
+ok 440 - waveform upload reads the current native iOS zone despite a stale WebView zone
+  ---
+  duration_ms: 4.5679
+  type: 'test'
+  ...
+# Subtest: already-localized report strings are preserved while absolute values are converted
+ok 441 - already-localized report strings are preserved while absolute values are converted
+  ---
+  duration_ms: 7.4906
+  type: 'test'
+  ...
+# Subtest: share history calendar range stays 14 local days: Asia/Shanghai
+ok 442 - share history calendar range stays 14 local days: Asia/Shanghai
+  ---
+  duration_ms: 8.8149
+  type: 'test'
+  ...
+# Subtest: share history calendar range stays 14 local days: America/Los_Angeles
+ok 443 - share history calendar range stays 14 local days: America/Los_Angeles
+  ---
+  duration_ms: 6.1555
+  type: 'test'
+  ...
+# Subtest: share history calendar range stays 14 local days: Pacific/Kiritimati
+ok 444 - share history calendar range stays 14 local days: Pacific/Kiritimati
+  ---
+  duration_ms: 5.3929
+  type: 'test'
+  ...
+# Subtest: native timezone broadcasts refresh immediately once, including old Android registration (legacy=false)
+ok 445 - native timezone broadcasts refresh immediately once, including old Android registration (legacy=false)
+  ---
+  duration_ms: 9.1133
+  type: 'test'
+  ...
+# Subtest: native timezone broadcasts refresh immediately once, including old Android registration (legacy=true)
+ok 446 - native timezone broadcasts refresh immediately once, including old Android registration (legacy=true)
+  ---
+  duration_ms: 7.4529
+  type: 'test'
+  ...
+# Subtest: leaving the home page keeps app-wide reporting listeners alive
+ok 447 - leaving the home page keeps app-wide reporting listeners alive
+  ---
+  duration_ms: 6.5572
+  type: 'test'
+  ...
+# Subtest: another signature check cannot consume the native change before visible pages receive it
+ok 448 - another signature check cannot consume the native change before visible pages receive it
+  ---
+  duration_ms: 4.662
+  type: 'test'
+  ...
+# Subtest: foreground catches a missed broadcast immediately and reattaches a bridge unavailable at launch
+ok 449 - foreground catches a missed broadcast immediately and reattaches a bridge unavailable at launch
+  ---
+  duration_ms: 4.9265
+  type: 'test'
+  ...
+# Subtest: polling remains available when native broadcast registration is unsupported
+ok 450 - polling remains available when native broadcast registration is unsupported
+  ---
+  duration_ms: 4.0984
+  type: 'test'
+  ...
+# Subtest: each signature uses one fresh native timezone object and keeps fractional offsets
+ok 451 - each signature uses one fresh native timezone object and keeps fractional offsets
+  ---
+  duration_ms: 4.2192
+  type: 'test'
+  ...
+1..451
+# tests 451
+# suites 0
+# pass 451
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8622.7829

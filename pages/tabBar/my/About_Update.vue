@@ -44,7 +44,7 @@
 				</view>
 			</view>
 			<view class="section">
-				<text class="section-title">{{ isZhLocale ? '更新' : 'Updates' }}</text>
+				<text class="section-title">{{ $localeText('更新', isZhLocale ? '更新' : 'Updates') }}</text>
 				<view class="card">
 					<view class="menu-row" @click="Text_content9()">
 						<view class="menu-icon-box menu-icon-blue">
@@ -53,7 +53,7 @@
 						<view class="menu-text">
 							<text class="menu-title">{{ $t('软件更新') }}</text>
 							<text
-								class="menu-desc">{{ isZhLocale ? '检查最新 APP 版本' : 'Check for the latest app version' }}</text>
+								class="menu-desc">{{ $localeText('检查最新 APP 版本', isZhLocale ? '检查最新 APP 版本' : 'Check for the latest app version') }}</text>
 						</view>
 						<uni-icons type="right" size="16" color="#C5CED9" />
 					</view>
@@ -65,7 +65,7 @@
 						<view class="menu-text">
 							<text class="menu-title">{{ $t('手表升级') }}</text>
 							<text
-								class="menu-desc">{{ isZhLocale ? '检查并更新手表固件' : 'Check and update watch firmware' }}</text>
+								class="menu-desc">{{ $localeText('检查并更新手表固件', isZhLocale ? '检查并更新手表固件' : 'Check and update watch firmware') }}</text>
 						</view>
 						<uni-icons type="right" size="16" color="#C5CED9" />
 					</view>
@@ -76,7 +76,7 @@
 						</view>
 						<view class="menu-text">
 							<text class="menu-title">{{ $t('APP历史版本') }}</text>
-							<text class="menu-desc">{{ isZhLocale ? '查看版本更新说明' : 'View release notes' }}</text>
+							<text class="menu-desc">{{ $localeText('查看版本更新说明', isZhLocale ? '查看版本更新说明' : 'View release notes') }}</text>
 						</view>
 						<uni-icons type="right" size="16" color="#C5CED9" />
 					</view>
@@ -84,7 +84,7 @@
 			</view>
 
 			<view class="section">
-				<text class="section-title">{{ isZhLocale ? '法律信息' : 'Legal' }}</text>
+				<text class="section-title">{{ $localeText('法律信息', isZhLocale ? '法律信息' : 'Legal') }}</text>
 				<view class="card">
 					<view class="menu-row menu-row-compact" @click="Text_content2()">
 						<view class="menu-icon-box menu-icon-blue">
@@ -111,11 +111,12 @@
 		<view class="page-footer">
 			<text class="footer-icp" @click="beiandianji()">{{ Record_number }}</text>
 			<text
-				class="footer-copy">{{ isZhLocale ? '© 2026 Jakoblife。保留所有权利。' : '© 2026 Jakoblife. All rights reserved.' }}</text>
+				class="footer-copy">{{ $localeText('版权说明', isZhLocale ? '© 2026 Jakoblife。保留所有权利。' : '© 2026 Jakoblife. All rights reserved.') }}</text>
 		</view>
 		<uni-popup ref="examplePopup" type="center" :mask-click="true">
 			<view class="example-popup">
 				<view class="example-popup-title">{{ $t('定时测量操作示例') }}</view>
+				<view v-if="$isAddedLocale" class="localized-guide-caption">{{ $t('系统示例图说明') }}</view>
 				<scroll-view scroll-y class="example-scroll">
 					<view v-for="(group, groupIndex) in exampleGroups" :key="groupIndex" class="example-group">
 						<view class="example-group-title">{{ $t(group.titleKey) }}</view>
@@ -422,7 +423,7 @@
 			},
 			versionBadgeText() {
 				if (this.hasNewVersion) {
-					return this.isZhLocale ? '有新版本可以更新' : 'New version available'
+					return this.$localeText('有新版本可以更新', this.isZhLocale ? '有新版本可以更新' : 'New version available')
 				}
 				return this.$t('已经是最新版本2')
 			}

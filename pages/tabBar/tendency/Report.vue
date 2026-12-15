@@ -15,143 +15,144 @@
 			</view>
 			<view v-else style="border: 1px solid black;margin-top: 20px;">
 				<template v-if="!showWeightBpAnalysis">
-				<view style="padding:10px;font-size: 14px;font-weight: 600;color: #3298F7;">{{$t("分析")}}</view>
-				<view style="padding-left: 10px;padding-right: 10px; font-size: 10px; color: #040000;">
-					<view class="analysis-container">
-						<view v-show="fenxi!==''"
-							style="color: #040000;display: flex;flex-direction: row;align-items: center;">
-							{{fenxi}}
-							<view class="toggle-button1" @click="toggleExpand2()">
-								{{isExpanded2 ? $t("收起") : $t("展开更多")}}
+					<view style="padding:10px;font-size: 14px;font-weight: 600;color: #3298F7;">{{$t("分析")}}</view>
+					<view style="padding-left: 10px;padding-right: 10px; font-size: 10px; color: #040000;">
+						<view class="analysis-container">
+							<view v-show="fenxi!==''"
+								style="color: #040000;display: flex;flex-direction: row;align-items: center;">
+								{{fenxi}}
+								<view class="toggle-button1" @click="toggleExpand2()">
+									{{isExpanded2 ? $t("收起") : $t("展开更多")}}
+								</view>
 							</view>
-						</view>
-						<text class="text-content" :class="{'expanded': isExpanded2}" space="pre-wrap"
-							selectable="true">
-							{{isExpanded2 ?  $t("用药建议2"): ""}}
-						</text>
-						<view v-show="fenxi1!==''"
-							style="color: #040000;display: flex;flex-direction: row;align-items: center;">
-							{{fenxi1}}
-							<view class="toggle-button1" @click="toggleExpand3()">
-								{{isExpanded3 ? $t("收起") : $t("展开更多")}}
+							<text class="text-content" :class="{'expanded': isExpanded2}" space="pre-wrap"
+								selectable="true">
+								{{isExpanded2 ?  $t("用药建议2"): ""}}
+							</text>
+							<view v-show="fenxi1!==''"
+								style="color: #040000;display: flex;flex-direction: row;align-items: center;">
+								{{fenxi1}}
+								<view class="toggle-button1" @click="toggleExpand3()">
+									{{isExpanded3 ? $t("收起") : $t("展开更多")}}
+								</view>
 							</view>
-						</view>
-						<text class="text-content" :class="{'expanded': isExpanded3}" space="pre-wrap"
-							selectable="true">
-							{{isExpanded3 ?  $t("用药建议2"): ""}}
-						</text>
-						<text>{{fenxi2}}</text>
-						<text>{{fenxi3}}</text>
-						<view v-show="fenxi4!==''"
-							style="color: #040000;display: flex;flex-direction: row;align-items: center;">
-							{{fenxi4}}
-							<view class="toggle-button" @click="toggleExpand()">
-								{{isExpanded ? $t("收起") : $t("展开更多")}}
+							<text class="text-content" :class="{'expanded': isExpanded3}" space="pre-wrap"
+								selectable="true">
+								{{isExpanded3 ?  $t("用药建议2"): ""}}
+							</text>
+							<text>{{fenxi2}}</text>
+							<text>{{fenxi3}}</text>
+							<view v-show="fenxi4!==''"
+								style="color: #040000;display: flex;flex-direction: row;align-items: center;">
+								{{fenxi4}}
+								<view class="toggle-button" @click="toggleExpand()">
+									{{isExpanded ? $t("收起") : $t("展开更多")}}
+								</view>
 							</view>
+							<text class="text-content" :class="{'expanded': isExpanded}" space="pre-wrap"
+								selectable="true">
+								{{isExpanded ?  $t("分析777"): ""}}
+							</text>
+							<text>{{fenxi5}}</text>
+							<text>{{fenxi6}}</text>
+							<text>{{fenxi7}}</text>
+							<text>{{fenxi8}}</text>
+							<text>{{fenxi9}}</text>
+							<text>{{fenxi10}}</text>
+							<text>{{fenxi11}}</text>
+							<text>{{fenxi12}}</text>
+							<text>{{fenxi13}}</text>
+							<text>{{fenxi14}}</text>
+							<text>{{fenxi15}}</text>
 						</view>
-						<text class="text-content" :class="{'expanded': isExpanded}" space="pre-wrap" selectable="true">
-							{{isExpanded ?  $t("分析777"): ""}}
-						</text>
-						<text>{{fenxi5}}</text>
-						<text>{{fenxi6}}</text>
-						<text>{{fenxi7}}</text>
-						<text>{{fenxi8}}</text>
-						<text>{{fenxi9}}</text>
-						<text>{{fenxi10}}</text>
-						<text>{{fenxi11}}</text>
-						<text>{{fenxi12}}</text>
-						<text>{{fenxi13}}</text>
-						<text>{{fenxi14}}</text>
-						<text>{{fenxi15}}</text>
 					</view>
-				</view>
-				<view style="padding:10px;font-size: 14px;font-weight: 600;color: #3298F7;">{{$t("建议")}}</view>
-				<view style="padding:0 10px 10px 10px; font-size: 10px; color: #040000;">
-					<view v-if="jianyi === jianyi1">
-						<text>{{jianyi}}</text>
-						<view v-show="jianyi2!==''" style="color: #040000;font-weight: 600;">{{$t("血压负荷")}}:</view>
-						<text>{{jianyi2}}</text>
-						<view v-show="jianyi3!==''" style="color: #040000;font-weight: 600;">{{$t("血压负荷")}}:</view>
-						<text>{{jianyi3}}</text>
-						<view v-show="jianyi4!==''" style="color: #040000;font-weight: 600;">{{$t("动脉硬化指数")}}:
-						</view>
-						<text>{{jianyi4}}</text>
-						<view v-show="jianyi5!==''" style="color: #040000;font-weight: 600;">{{$t("均值")}}:</view>
-						<text>{{jianyi5}}</text>
-						<view v-show="jianyi6!==''" style="color: #040000;font-weight: 600;">24h:{{$t("有效测量次数")}}:
-						</view>
-						<text>{{jianyi6}}</text>
-						<view v-show="jianyi7!==''" style="color: #040000;font-weight: 600;">
-							{{$t("白天清醒时段")}}{{$t("有效测量次数")}}:
-						</view>
-						<text>{{jianyi7}}</text>
-						<view v-show="jianyi8!==''" style="color: #040000;font-weight: 600;">
-							{{$t("夜间睡眠时段")}}{{$t("有效测量次数")}}:
-						</view>
-						<text>{{jianyi8}}</text>
-					</view>
-					<view v-else>
-						<view v-show="jianyi!==''" style="color: #040000;font-weight: 600;">
-							{{$t("收缩压")}}{{$t("夜间血压下降率")}}:
-						</view>
-						<text>{{jianyi}}</text>
-						<view v-show="jianyi1!==''" style="color: #040000;font-weight: 600;">
-							{{$t("舒张压")}}{{$t("夜间血压下降率")}}:
-						</view>
-						<text>{{jianyi1}}</text>
-						<view v-show="jianyi2!==''" style="color: #040000;font-weight: 600;">{{$t("血压负荷")}}:</view>
-						<text>{{jianyi2}}</text>
-						<view v-show="jianyi3!==''" style="color: #040000;font-weight: 600;">{{$t("血压晨峰")}}:</view>
-						<text>{{jianyi3}}</text>
-						<view v-show="jianyi4!==''" style="color: #040000;font-weight: 600;">{{$t("动脉硬化指数")}}:
-						</view>
-						<text>{{jianyi4}}</text>
-						<view v-show="jianyi5!==''" style="color: #040000;font-weight: 600;">{{$t("均值")}}:</view>
-						<text>{{jianyi5}}</text>
-						<view v-show="jianyi6!==''" style="color: #040000;font-weight: 600;">24h:{{$t("有效测量次数")}}:
-						</view>
-						<text>{{jianyi6}}</text>
-						<view v-show="jianyi7!==''" style="color: #040000;font-weight: 600;">
-							{{$t("白天清醒时段")}}{{$t("有效测量次数")}}:
-						</view>
-						<text>{{jianyi7}}</text>
-						<view v-show="jianyi8!==''" style="color: #040000;font-weight: 600;">
-							{{$t("夜间睡眠时段")}}{{$t("有效测量次数")}}:
-						</view>
-						<text>{{jianyi8}}</text>
-					</view>
-				</view>
-				<view v-if="idsss !== '1'&&idsss !== '2'&& shebei===0&&gaoya===0"
-					style="padding:0 10px;font-size: 14px;font-weight: 600;color: #3298F7;">
-					{{$t("用药提示")}}：
-				</view>
-				<view v-else-if="idsss !== '1'&&idsss !== '2'&& shebei===1&&gaoya===0"
-					style="padding:0 10px;font-size: 14px;font-weight: 600;color: #3298F7;">
-					{{$t("用药提示")}}：
-				</view>
-				<view style="padding: 10px;color: #040000;font-weight: 600;font-size: 10px;margin-bottom: 20px;"
-					v-if="idsss !== '1'&&idsss !== '2'&& shebei===0&&gaoya===0">
-					{{$t("提示检测到血压偏高")}}
-				</view>
-				<view style="padding: 0 10px;color: #040000;font-weight: 600;font-size: 10px;margin-bottom: 20px;"
-					v-else-if="idsss !== '1'&&idsss !== '2'&&shebei===1&&gaoya===0">
-					{{$t("提示检测到血压偏高1")}}
-				</view>
-				<view v-show="fenxi4!==''" style="padding:10px;font-size: 14px;font-weight: 600;color: #3298F7;">
-					{{$t("用药建议")}}:
-					<view style="color: #040000;font-weight: 600;font-size: 10px;margin-bottom: 20px;">
-						<view style="display: flex; flex-direction: row;align-items: center;">
-							<view>{{$t("降压药用药指南")}}:</view>
-							<view class="toggle-button1" @click="toggleExpand1()">
-								{{isExpanded1 ? $t("收起") : $t("展开更多")}}
+					<view style="padding:10px;font-size: 14px;font-weight: 600;color: #3298F7;">{{$t("建议")}}</view>
+					<view style="padding:0 10px 10px 10px; font-size: 10px; color: #040000;">
+						<view v-if="jianyi === jianyi1">
+							<text>{{jianyi}}</text>
+							<view v-show="jianyi2!==''" style="color: #040000;font-weight: 600;">{{$t("血压负荷")}}:</view>
+							<text>{{jianyi2}}</text>
+							<view v-show="jianyi3!==''" style="color: #040000;font-weight: 600;">{{$t("血压负荷")}}:</view>
+							<text>{{jianyi3}}</text>
+							<view v-show="jianyi4!==''" style="color: #040000;font-weight: 600;">{{$t("动脉硬化指数")}}:
 							</view>
+							<text>{{jianyi4}}</text>
+							<view v-show="jianyi5!==''" style="color: #040000;font-weight: 600;">{{$t("均值")}}:</view>
+							<text>{{jianyi5}}</text>
+							<view v-show="jianyi6!==''" style="color: #040000;font-weight: 600;">24h:{{$t("有效测量次数")}}:
+							</view>
+							<text>{{jianyi6}}</text>
+							<view v-show="jianyi7!==''" style="color: #040000;font-weight: 600;">
+								{{$t("白天清醒时段")}}{{$t("有效测量次数")}}:
+							</view>
+							<text>{{jianyi7}}</text>
+							<view v-show="jianyi8!==''" style="color: #040000;font-weight: 600;">
+								{{$t("夜间睡眠时段")}}{{$t("有效测量次数")}}:
+							</view>
+							<text>{{jianyi8}}</text>
 						</view>
-						<text class="text-content" :class="{'expanded': isExpanded1}" space="pre-wrap"
-							selectable="true">
-							{{isExpanded1 ?  $t("用药建议1"): ""}}
-						</text>
+						<view v-else>
+							<view v-show="jianyi!==''" style="color: #040000;font-weight: 600;">
+								{{$t("收缩压")}}{{$t("夜间血压下降率")}}:
+							</view>
+							<text>{{jianyi}}</text>
+							<view v-show="jianyi1!==''" style="color: #040000;font-weight: 600;">
+								{{$t("舒张压")}}{{$t("夜间血压下降率")}}:
+							</view>
+							<text>{{jianyi1}}</text>
+							<view v-show="jianyi2!==''" style="color: #040000;font-weight: 600;">{{$t("血压负荷")}}:</view>
+							<text>{{jianyi2}}</text>
+							<view v-show="jianyi3!==''" style="color: #040000;font-weight: 600;">{{$t("血压晨峰")}}:</view>
+							<text>{{jianyi3}}</text>
+							<view v-show="jianyi4!==''" style="color: #040000;font-weight: 600;">{{$t("动脉硬化指数")}}:
+							</view>
+							<text>{{jianyi4}}</text>
+							<view v-show="jianyi5!==''" style="color: #040000;font-weight: 600;">{{$t("均值")}}:</view>
+							<text>{{jianyi5}}</text>
+							<view v-show="jianyi6!==''" style="color: #040000;font-weight: 600;">24h:{{$t("有效测量次数")}}:
+							</view>
+							<text>{{jianyi6}}</text>
+							<view v-show="jianyi7!==''" style="color: #040000;font-weight: 600;">
+								{{$t("白天清醒时段")}}{{$t("有效测量次数")}}:
+							</view>
+							<text>{{jianyi7}}</text>
+							<view v-show="jianyi8!==''" style="color: #040000;font-weight: 600;">
+								{{$t("夜间睡眠时段")}}{{$t("有效测量次数")}}:
+							</view>
+							<text>{{jianyi8}}</text>
+						</view>
 					</view>
-				</view>
+					<view v-if="idsss !== '1'&&idsss !== '2'&& shebei===0&&gaoya===0"
+						style="padding:0 10px;font-size: 14px;font-weight: 600;color: #3298F7;">
+						{{$t("用药提示")}}：
+					</view>
+					<view v-else-if="idsss !== '1'&&idsss !== '2'&& shebei===1&&gaoya===0"
+						style="padding:0 10px;font-size: 14px;font-weight: 600;color: #3298F7;">
+						{{$t("用药提示")}}：
+					</view>
+					<view style="padding: 10px;color: #040000;font-weight: 600;font-size: 10px;margin-bottom: 20px;"
+						v-if="idsss !== '1'&&idsss !== '2'&& shebei===0&&gaoya===0">
+						{{$t("提示检测到血压偏高")}}
+					</view>
+					<view style="padding: 0 10px;color: #040000;font-weight: 600;font-size: 10px;margin-bottom: 20px;"
+						v-else-if="idsss !== '1'&&idsss !== '2'&&shebei===1&&gaoya===0">
+						{{$t("提示检测到血压偏高1")}}
+					</view>
+					<view v-show="fenxi4!==''" style="padding:10px;font-size: 14px;font-weight: 600;color: #3298F7;">
+						{{$t("用药建议")}}:
+						<view style="color: #040000;font-weight: 600;font-size: 10px;margin-bottom: 20px;">
+							<view style="display: flex; flex-direction: row;align-items: center;">
+								<view>{{$t("降压药用药指南")}}:</view>
+								<view class="toggle-button1" @click="toggleExpand1()">
+									{{isExpanded1 ? $t("收起") : $t("展开更多")}}
+								</view>
+							</view>
+							<text class="text-content" :class="{'expanded': isExpanded1}" space="pre-wrap"
+								selectable="true">
+								{{isExpanded1 ?  $t("用药建议1"): ""}}
+							</text>
+						</view>
+					</view>
 				</template>
 				<view v-show="hasWeightBpAnalysis"
 					style="padding:10px;font-size: 14px;font-weight: 600;color: #3298F7;margin-bottom: 20px;">
@@ -708,8 +709,9 @@
 									:src="item.type=='0'?'/static/icons/soudong.png':'/static/icons/wuxiao.png'">
 								</image>{{index}}
 							</view> -->
-							<view class="cell" :style="item.rowBlue ? 'color: #FFFFFF;' : ''">{{item.date}}</view>
-							<view class="cell" :style="item.rowBlue ? 'color: #FFFFFF;' : ''">{{item.time}}</view>
+							<view class="cell" :style="item.rowBlue ? 'color: #FFFFFF;' : ''">{{item.detailDate}}</view>
+							<view class="cell" :style="item.rowBlue ? 'color: #FFFFFF;' : ''">{{item.detailClock}}
+							</view>
 							<view class="cell" :style="item.rowBlue ? 'color: #FFFFFF;' : ''">
 								{{item.highPressure||'-/-'}}
 							</view>
@@ -751,7 +753,9 @@
 </template>
 
 <script>
-	import { excludeBPReaderDevices } from '@/pages/api/bpReaderDevice.js';
+	import {
+		excludeBPReaderDevices
+	} from '@/pages/api/bpReaderDevice.js';
 	import {
 		base64ToPath
 	} from '../../../common/imageTool.js';
@@ -760,8 +764,23 @@
 		mapMutations
 	} from 'vuex'; //全局挂载
 	import {
-		getChinaTimeAllJSON
+		invalidateReportRequests,
+		reportRequestGuard
+	} from '@/pages/api/unitls/reportTimezone.js'
+	import {
+		isChinaTimezone,
+		getLocalTimeAllJSON,
+		resolveFinalReportProfYmd
 	} from '@/pages/api/unitls/timezone.js'
+	import {
+		parseMonitorReportRows
+	} from '@/pages/api/unitls/monitorReport.js'
+	import {
+		continuousReportRange,
+		syncContinuousReportDate,
+		resetContinuousReport,
+		loadContinuousReport
+	} from '@/pages/api/unitls/continuousReport.js'
 	export default {
 		computed: {
 			...mapState(['BloodPressureLevel']),
@@ -786,8 +805,9 @@
 				isExpanded1: false, // 控制是否展开
 				isExpanded2: false, // 控制是否展开
 				isExpanded3: false, // 控制是否展开
-				pacitime: getChinaTimeAllJSON().YMD,
-				pacidata: '2025-03-17',
+				pacitime: '',
+				pacidata: '',
+				selectedYmd: '',
 				name: "yang",
 				sex: '男',
 				age: '38',
@@ -1031,8 +1051,7 @@
 		},
 
 		onLoad(res) {
-			this.pacidata = res.profDate
-			this.pacitime = res.profDate + " 00:00:00"
+			syncContinuousReportDate(this, res)
 			this.Whether_to_take = res.select //是否午休
 			if (res.index == "1") {
 				this.Lunch_break = this.$t('分钟30')
@@ -1126,10 +1145,26 @@
 			}
 		},
 		onShow() {
-			this.getUserInfo()
-			this.queryDevices()
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			uni.$on('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			this.refreshReportTimezone()
+		},
+		onHide() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			invalidateReportRequests(this);
+		},
+		onUnload() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			invalidateReportRequests(this);
 		},
 		methods: {
+			refreshReportTimezone() {
+				invalidateReportRequests(this)
+				syncContinuousReportDate(this)
+				resetContinuousReport(this)
+				this.getUserInfo()
+				this.queryDevices()
+			},
 			...mapMutations(['setBloodPressureLevel']),
 			toggleWeightBpAnalysis() {
 				if (!this.hasWeightBpAnalysis) return;
@@ -1153,7 +1188,7 @@
 			},
 			getblackgroud(data) {
 				return {
-					background: data === "0" ? "#FFFFFF" : "#FF0000"
+					background: data === "1" ? "#FF0000" : "#FFFFFF"
 				}
 			},
 			/** 夜间下降率分型：与舒张压等字段一样走 $t 中英文切换 */
@@ -1202,7 +1237,8 @@
 				this.$refs.popup.close()
 				uni.setStorageSync("pdfreport", true)
 				uni.navigateTo({
-					url: "../../tabBar/tendency/dtyulanya?profDate=" + this.pacitime + "&time=" + this
+					url: "../../tabBar/tendency/dtyulanya?profDate=" + this.pacitime + '&selectedYmd=' + this
+						.selectedYmd + "&time=" + this
 						.Wake_up_time +
 						"&time1=" + this.bedtime + "&select=" + this.Whether_to_take + "&index=" + this
 						.Lunch_break + "&select2=" + this.medication + "&select4=" + this.Whether_the_work +
@@ -1215,10 +1251,12 @@
 			},
 
 			getUserInfo() {
+				const isCurrent = reportRequestGuard(this)
 				this.$get(this.$url_APP_IP + this.$url_getInfo, {}, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
 				}).then(res => {
+					if (!isCurrent()) return
 					if (res.code == 200) {
 						this.age = res.data.birthTime === null ? res.data.birthTime : res.data.birthTime
 						this.name = res.data.nickName === null ? res.data.userName : res.data.nickName
@@ -1232,6 +1270,7 @@
 			},
 
 			queryDevices() {
+				const isCurrent = reportRequestGuard(this)
 				let that = this
 				uni.request({
 					url: that.$url_APP_IP + that.$url_queryDevices,
@@ -1241,6 +1280,7 @@
 						'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
 					},
 					success(res) {
+						if (!isCurrent()) return
 						if (res.data.code == 200) {
 							res.data.rows = excludeBPReaderDevices(res.data.rows);
 							let deviceSnlist = []
@@ -1251,6 +1291,7 @@
 									that.Testing_equipment = res.data.rows[i].name
 								}
 								setTimeout(() => {
+									if (!isCurrent()) return
 									that.query_log_v22(deviceSnlist)
 								}, 1000)
 								that.get_retVarList(deviceSnlist)
@@ -1263,6 +1304,7 @@
 									that.Testing_equipment = res.data.rows[i].name || "NA"
 								}
 								setTimeout(() => {
+									if (!isCurrent()) return
 									that.query_log_v22(deviceSnlist)
 								}, 1000)
 								that.get_retVarList(deviceSnlist)
@@ -1286,100 +1328,35 @@
 			},
 
 			get_retVarList(deviceSn) {
-				let that = this
-				const reportDay = String(that.pacitime || '').slice(0, 10)
-				let data = {
-					userId: uni.getStorageSync("userid"),
-					profDate: reportDay + " 00:00:00",
-					filterVarList: that.filterVarList,
-					retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
-				}
-				that.$post(that.$url_APP_IP + "/prod-api/device_app/get_retVarList", data, {
-					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
-					'content-type': 'application/x-www-form-urlencoded'
-				}).then((get_retVarList) => {
-					if (get_retVarList.code === 200) {
-						const retVarListStr = get_retVarList.data?.retVarList || '';
-						let resultArray = retVarListStr ? retVarListStr.split(";").filter(Boolean) : [];
-						// 获取第一个和最后一个时间点
-						let startDate = '';
-						let endDate = '';
-						if (resultArray.length > 0) {
-							let firstTime = resultArray[0].split(",")[0].trim();
-							let lastTime = resultArray[resultArray.length - 1].split(",")[0].trim();
-							startDate = firstTime.split(" ")[0];
-							endDate = lastTime.split(" ")[0];
-						}
-						// 清空categories和series数据
-						that.chartData.categories = [];
-						that.chartData.series[0].data = [];
-						that.chartData.series[1].data = [];
-						that.chartData.series[2].data = [];
-
-						const seen = new Set();
-						const chartRows = [];
-						for (let i = 0; i < resultArray.length; i++) {
-							let resultArray1 = resultArray[i].split(",");
-							const fullTime = resultArray1[0].trim();
-							if (seen.has(fullTime)) continue;
-							seen.add(fullTime);
-							chartRows.push(resultArray1);
-						}
-						for (let i = 0; i < chartRows.length; i++) {
-							let resultArray1 = chartRows[i];
-							const fullTime = resultArray1[0].trim();
-
-							// X轴标签：只在第一个和最后一个位置显示日期，其他位置显示空字符串
-							if (i === 0) {
-								if (that.idsss === "1") {
-									// 小时模式显示具体时间
-									that.chartData.categories.push(fullTime.slice(10, 16) + that.$t(
-										"时"));
-								} else {
-									// 日期模式显示开始日期
-									that.chartData.categories.push(startDate);
-								}
-							} else if (i === chartRows.length - 1) {
-								// 最后一个显示结束日期
-								that.chartData.categories.push(endDate);
-							} else {
-								// 中间的点显示空字符串
-								that.chartData.categories.push("");
-							}
-
-							// 添加数据点（所有数据都保留）
-							that.chartData.series[0].data.push(parseFloat(resultArray1[1]));
-							that.chartData.series[1].data.push(parseFloat(resultArray1[2]));
-							that.chartData.series[2].data.push(parseFloat(resultArray1[3]));
-						}
-						that.buildListallFromRetVarList(retVarListStr);
-
-					} else {
-						that.chartData.categories = [];
-						that.chartData.series[0].data = [];
-						that.chartData.series[1].data = [];
-						that.chartData.series[2].data = [];
-						that.buildListallFromRetVarList('');
-					}
-				})
+				return loadContinuousReport(this)
 			},
-
 
 			//血压指标最终表查询
 			get_finalRetVarList(deviceSn) {
+				const currentContext = reportRequestGuard(this)
+				const selectedDate = this.pacitime,
+					selectedPeriod = this.period
+				const detailRequestId = this._detailRequestId
+				const isCurrent = () => currentContext() && this._detailRequestId === detailRequestId &&
+					this.pacitime === selectedDate && this.period === selectedPeriod
 				let that = this
 				let data = {
 					userId: uni.getStorageSync("userid"),
-					profDate: that.pacitime,
+					profDate: resolveFinalReportProfYmd(that.pacitime) + ' 00:00:00',
 					period: that.period,
 					retVarList: that.finlretVarList1
 				}
-				that.$post(that.$url_APP_IP + "/prod-api/device_app/get_finalRetVarList", data, {
-					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
-					'content-type': 'application/x-www-form-urlencoded'
-				}).then((get_finalRetVarList) => {
+				console.log("连续报告参数", data)
+				return this._continuousSummaryRequest = that.$post(that.$url_APP_IP +
+					"/prod-api/device_app/get_finalRetVarList", data, {
+						'Authorization': 'Bearer ' + uni.getStorageSync("token"),
+						'content-type': 'application/x-www-form-urlencoded'
+					}).then((get_finalRetVarList) => {
+					console.log("连续报告数据", get_finalRetVarList)
+					if (!isCurrent()) return
 					if (get_finalRetVarList.code === 200) {
 						if (get_finalRetVarList.data.retVarList !== "") {
+							that._continuousSummaryReady = true
 							let resultArray = get_finalRetVarList.data.retVarList.split(";");
 							const checkAndAssign = (value) => {
 								const n = Number(value)
@@ -1672,6 +1649,8 @@
 							}
 						}
 					}
+				}).catch(error => {
+					if (isCurrent()) console.warn('[continuous report] get_finalRetVarList', error)
 				})
 			},
 			isTimeAfterSeven(timeStr) {
@@ -1722,19 +1701,15 @@
 				const ss = String(parseInt(tp[2], 10) || 0).padStart(2, '0')
 				return `${ymd}${hh}${mm}${ss}`
 			},
-			buildListallFromRetVarList(retVarListStr) {
+			buildListallFromRetVarList(retVarListStr, records) {
 				let that = this
-				const reportDay = that.pacitime.slice(0, 10)
+				// 仅手机当地今天 07:00 起的测量标蓝，与所选报告日、接口批次日无关。
+				const localToday = getLocalTimeAllJSON().YMD
 				that.listall = []
-				if (!retVarListStr) {
+				const measurements = records || parseMonitorReportRows(retVarListStr)
+				if (!measurements.length) {
 					that.checkDateRange()
 					return
-				}
-				const isInvalid = (value) => {
-					const v = String(value == null ? '' : value).trim()
-					if (!v || v === 'NA') return true
-					const n = Number(v)
-					return !Number.isFinite(n) || n >= 999999990
 				}
 				const isHighBpHit = (lp, hp) => {
 					return (lp >= 81 && lp <= 90) || (hp >= 121 && hp <= 140) ||
@@ -1752,32 +1727,29 @@
 						that.setBloodPressureLevel(4)
 					}
 				}
-				const seen = new Set()
 				const dailyMap = new Map()
-				const rows = retVarListStr.split(';').filter(Boolean)
-				for (const row of rows) {
-					const parts = row.split(',').map(item => item.trim())
-					if (parts.length < 4) continue
-					const fullTime = parts[0]
-					if (seen.has(fullTime)) continue
-					if (isInvalid(parts[1]) || isInvalid(parts[2])) continue
-					seen.add(fullTime)
-					const parsed = that.parseMeasureDateTime(fullTime)
-					const date = parsed.date
-					const time = parsed.time
-					const hp = parseFloat(parts[1])
-					const lp = parseFloat(parts[2])
-					const item = {
+				for (const row of measurements) {
+					const {
 						date,
 						time,
-						sortKey: parsed.sortKey,
+						timestamp
+					} = row
+					const hp = row.systolic,
+						lp = row.diastolic
+					const item = {
+						detailDate: row.detailDate,
+						detailClock: row.detailClock,
+						date,
+						time,
+						timestamp,
+						sortKey: that.buildBpSortKey(date, time),
 						highPressure: hp,
 						lowPressure: lp,
-						heartrate: isInvalid(parts[3]) ? '-/-' : parts[3],
+						heartrate: row.heartRate == null ? '-/-' : row.heartRate,
 						modelName: that.Testing_equipment || '-/-',
 						type: '0'
 					}
-					if (date === reportDay && that.isTimeAfterSeven(time)) {
+					if (date === localToday && that.isTimeAfterSeven(time)) {
 						item.rowBlue = true
 					}
 					that.listall.push(item)
@@ -1799,6 +1771,7 @@
 				}
 				// 按 YYYYMMDDHHmmss 正序（纯字符串比较，避免真机 Date 解析失败）
 				that.listall = that.listall.slice().sort((a, b) => {
+					if (a.timestamp !== b.timestamp) return a.timestamp - b.timestamp
 					const ka = a.sortKey || that.buildBpSortKey(a.date, a.time)
 					const kb = b.sortKey || that.buildBpSortKey(b.date, b.time)
 					return ka < kb ? -1 : ka > kb ? 1 : 0
@@ -1829,67 +1802,76 @@
 				}
 			},
 			query_log_v22(deviceSn) {
+				const isCurrent = reportRequestGuard(this)
 				this.showWeightBpAnalysis = false
 				this.tizhongBMI = ''
 				this.tizhongBMIa = ''
 				this.tizhongBMIjianyi = ''
 				let endTime = this.pacitime.slice(0, 10) + " 23:59:59"
-				const initialDate = new Date(endTime);
+				// UTC is used only for calendar arithmetic, not to reinterpret measurement times.
+				const initialDate = new Date(endTime.replace(' ', 'T') + 'Z');
 				let startTime = ""
 				if (this.period === "1D") {
 					// 减去一天
 					const minusOneDay = new Date(initialDate);
-					minusOneDay.setDate(minusOneDay.getDate()); // setDate 方法会自动处理日期的增减
+					minusOneDay.setUTCDate(minusOneDay.getUTCDate()); // setDate 方法会自动处理日期的增减
 					startTime = minusOneDay.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "2D") {
 					const minusOneDay = new Date(initialDate);
-					minusOneDay.setDate(minusOneDay.getDate() - 1); // setDate 方法会自动处理日期的增减
+					minusOneDay.setUTCDate(minusOneDay.getUTCDate() - 1); // setDate 方法会自动处理日期的增减
 					startTime = minusOneDay.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "3D") {
 					const minusOneDay = new Date(initialDate);
-					minusOneDay.setDate(minusOneDay.getDate() - 2); // setDate 方法会自动处理日期的增减
+					minusOneDay.setUTCDate(minusOneDay.getUTCDate() - 2); // setDate 方法会自动处理日期的增减
 					startTime = minusOneDay.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "4D") {
 					const minusOneDay = new Date(initialDate);
-					minusOneDay.setDate(minusOneDay.getDate() - 3); // setDate 方法会自动处理日期的增减
+					minusOneDay.setUTCDate(minusOneDay.getUTCDate() - 3); // setDate 方法会自动处理日期的增减
 					startTime = minusOneDay.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "5D") {
 					const minusOneDay = new Date(initialDate);
-					minusOneDay.setDate(minusOneDay.getDate() - 4); // setDate 方法会自动处理日期的增减
+					minusOneDay.setUTCDate(minusOneDay.getUTCDate() - 4); // setDate 方法会自动处理日期的增减
 					startTime = minusOneDay.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "6D") {
 					const minusOneDay = new Date(initialDate);
-					minusOneDay.setDate(minusOneDay.getDate() - 5); // setDate 方法会自动处理日期的增减
+					minusOneDay.setUTCDate(minusOneDay.getUTCDate() - 5); // setDate 方法会自动处理日期的增减
 					startTime = minusOneDay.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "1W") {
 					// 减去一周（7天）
 					const minusOneWeek = new Date(initialDate);
-					minusOneWeek.setDate(minusOneWeek.getDate() - 6); // 减去一周
+					minusOneWeek.setUTCDate(minusOneWeek.getUTCDate() - 6); // 减去一周
 					startTime = minusOneWeek.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "2W") {
 					// 减去一周（7天）
 					const minusOneWeek = new Date(initialDate);
-					minusOneWeek.setDate(minusOneWeek.getDate() - 13); // 减去一周
+					minusOneWeek.setUTCDate(minusOneWeek.getUTCDate() - 13); // 减去一周
 					startTime = minusOneWeek.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "3W") {
 					// 减去一周（7天）
 					const minusOneWeek = new Date(initialDate);
-					minusOneWeek.setDate(minusOneWeek.getDate() - 20); // 减去一周
+					minusOneWeek.setUTCDate(minusOneWeek.getUTCDate() - 20); // 减去一周
 					startTime = minusOneWeek.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "1M") {
 					// 减去一个月
 					const minusOneMonth = new Date(initialDate);
-					minusOneMonth.setMonth(minusOneMonth.getMonth() - 1); // 减去一个月
+					minusOneMonth.setUTCMonth(minusOneMonth.getUTCMonth() - 1); // 减去一个月
 					startTime = minusOneMonth.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "2M") {
 					const minusOneMonth = new Date(initialDate);
-					minusOneMonth.setMonth(minusOneMonth.getMonth() - 2); // 减去一个月
+					minusOneMonth.setUTCMonth(minusOneMonth.getUTCMonth() - 2); // 减去一个月
 					startTime = minusOneMonth.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				} else if (this.period === "3M") {
 					const minusOneMonth = new Date(initialDate);
-					minusOneMonth.setMonth(minusOneMonth.getMonth() - 3); // 减去一个月
+					minusOneMonth.setUTCMonth(minusOneMonth.getUTCMonth() - 3); // 减去一个月
 					startTime = minusOneMonth.toISOString().replace('T', ' ').substring(0, 10) + " 00:00:00"
 				}
+				if (!isChinaTimezone()) {
+					const range = continuousReportRange(this.selectedYmd || this.pacitime, this.period, true)
+					if (!range) return
+					startTime = range.startTime
+					endTime = range.endTime
+				}
+				// Keep report query bounds and returned summaries in the API calendar.
 				let data = {
 					deviceSn: deviceSn,
 					dataType: "weight",
@@ -1903,11 +1885,15 @@
 				this.$post(this.$url_APP_IP + this.$url_query_log_v2, data, {
 					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
 					'content-type': 'application/json'
+				}, {
+					preserveServerTime: true
 				}).then(res => {
+					if (!isCurrent()) return
 					if (res.code === 200) {
 						const last = Array.isArray(res.data) && res.data[res.data.length - 1]
 						const summary = last && last.object && last.object.summary
-						if (!summary || !Number.isFinite(Number(summary.bmiAvg)) || Number(summary.bmiAvg) <= 0) return
+						if (!summary || !Number.isFinite(Number(summary.bmiAvg)) || Number(summary.bmiAvg) <= 0)
+							return
 						if (last.object.summary.bmiAvg <= 24.00 && this.BloodPressureLevel === 0) {
 							this.tizhongBMIa = "BMI:" + last.object.summary.bmiAvg + "<=24.00"
 							this.tizhongBMI = this.$t("正常体重") + ":" + this.$t("高血压风险增幅1")

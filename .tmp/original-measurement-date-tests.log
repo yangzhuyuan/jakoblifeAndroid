@@ -1,0 +1,29 @@
+✔ Monday-to-Sunday calendar follows local dates in Asia/Shanghai (52.8719ms)
+✔ Monday-to-Sunday calendar follows local dates in America/Los_Angeles (48.876ms)
+✔ Monday-to-Sunday calendar follows local dates in Europe/Madrid (49.5314ms)
+✔ Monday-to-Sunday calendar follows local dates in America/New_York (81.2391ms)
+✔ Monday-to-Sunday calendar follows local dates in Asia/Riyadh (75.4414ms)
+✔ readings retain their recorded UTC dates while the calendar and future-instant checks follow the phone (84.2775ms)
+✔ calendar mode changes only the seven-day range; one and three days retain their date windows (5.6374ms)
+✔ China November 27 readings keep the same date and instant in every report range: Asia/Shanghai (67.6884ms)
+✔ China November 27 readings keep the same date and instant in every report range: America/Los_Angeles (59.0868ms)
+✔ China November 27 readings keep the same date and instant in every report range: America/New_York (80.702ms)
+✔ China November 27 readings keep the same date and instant in every report range: Europe/Berlin (95.3251ms)
+✔ China November 27 readings keep the same date and instant in every report range: Asia/Kathmandu (83.4333ms)
+✔ confirmed BP and medication stay on the original day with offsets, saved zones, and legacy occurrence timestamps (75.8671ms)
+✔ already-measured November 27 stays assessed when the viewing phone is still on November 26 (197.3968ms)
+✔ original phone clock survives travel, with seasonal offsets: Asia/Shanghai (61.2675ms)
+✔ original phone clock survives travel, with seasonal offsets: America/New_York (54.0282ms)
+✔ original phone clock survives travel, with seasonal offsets: Europe/Berlin (70.2986ms)
+✔ original phone clock survives travel, with seasonal offsets: Asia/Kathmandu (90.4167ms)
+✔ original phone clock survives travel, with seasonal offsets: Australia/Adelaide (69.2801ms)
+✔ DST repeated clock hour pairs by elapsed time from confirmation, not clock text (85.0142ms)
+✔ saved history UI formats the original clock with the active display locale (2.018ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 741.2525

@@ -8,7 +8,7 @@
 			<ReminderIcon :kind="item.kind==='bp'?'bp':'pill'" />
 			<view class="history-copy"><text
 					class="history-action">{{ actionLabel(item) }}</text><text>{{ hrt(item.kind==='bp'?'measure':'take') }}</text><text
-					class="history-date">{{ timestamp(item.at) }}</text><text v-if="item.snoozeAt"
+					class="history-date">{{ timestamp(item) }}</text><text v-if="item.snoozeAt"
 					class="history-date">{{ healthTime(item.snoozeAt) }}</text></view>
 		</view>
 	</view>
@@ -18,7 +18,7 @@
 	import {
 		createHealthReminderStore,
 		HEALTH_REMINDERS_CHANGED,
-		localReminderDate
+		reminderEventClock
 	} from '@/pages/tabBar/main/Reminders/api/healthReminders.js'
 	import {
 		healthReminderText,
@@ -56,8 +56,9 @@
 				return reminderDisplayTime(this, String(date.getHours()).padStart(2, '0') + ':' + String(date.getMinutes())
 					.padStart(2, '0'))
 			},
-			timestamp(at) {
-				return localReminderDate(new Date(at)) + ' ' + this.healthTime(at)
+			timestamp(event) {
+				const clock = reminderEventClock(event)
+				return clock.date + ' ' + reminderDisplayTime(this, clock.time)
 			},
 			async load() {
 				const generation = this._generation = (this._generation || 0) + 1,

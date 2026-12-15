@@ -1,0 +1,66 @@
+[
+  {
+    "environment": "production",
+    "id": 1174,
+    "exists": true,
+    "title": "Política de privacidad de JakobLife",
+    "bodyLength": 15885,
+    "bodySha256": "5655bbe6046964133d5310181ba14defd98404b9233e5117917160ed42c2d88d"
+  },
+  {
+    "environment": "production",
+    "id": 1175,
+    "exists": true,
+    "title": "سياسة خصوصية JakobLife",
+    "bodyLength": 17001,
+    "bodySha256": "c4ad8d13fc3b41dc06442055446475ea1013f3cb1fcdc84bb50c40834c79b8f5"
+  },
+  {
+    "environment": "production",
+    "id": 1176,
+    "exists": true,
+    "title": "Acuerdo de usuario de JakobLife",
+    "bodyLength": 13459,
+    "bodySha256": "1e9271be572fb1b7f0d3161ab2667c007f350b2e73988e1b867846fb21211bc2"
+  },
+  {
+    "environment": "production",
+    "id": 1177,
+    "exists": true,
+    "title": "اتفاقية مستخدم JakobLife",
+    "bodyLength": 13261,
+    "bodySha256": "b94a8e42fa5665d40dfe6d1560d100c6f01eaf2d18a09a8a684a277c10618b8b"
+  },
+  {
+    "environment": "qa",
+    "id": 1174,
+    "exists": true,
+    "title": "Política de privacidad de JakobLife",
+    "bodyLength": 15885,
+    "bodySha256": "5655bbe6046964133d5310181ba14defd98404b9233e5117917160ed42c2d88d"
+  },
+  {
+    "environment": "qa",
+    "id": 1175,
+    "exists": true,
+    "title": "سياسة خصوصية JakobLife",
+    "bodyLength": 17001,
+    "bodySha256": "c4ad8d13fc3b41dc06442055446475ea1013f3cb1fcdc84bb50c40834c79b8f5"
+  },
+  {
+    "environment": "qa",
+    "id": 1176,
+    "exists": true,
+    "title": "Acuerdo de usuario de JakobLife",
+    "bodyLength": 13459,
+    "bodySha256": "1e9271be572fb1b7f0d3161ab2667c007f350b2e73988e1b867846fb21211bc2"
+  },
+  {
+    "environment": "qa",
+    "id": 1177,
+    "exists": true,
+    "title": "اتفاقية مستخدم JakobLife",
+    "bodyLength": 13261,
+    "bodySha256": "b94a8e42fa5665d40dfe6d1560d100c6f01eaf2d18a09a8a684a277c10618b8b"
+  }
+]

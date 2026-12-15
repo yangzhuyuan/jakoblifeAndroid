@@ -17,6 +17,7 @@ const { setup: setupBle, extract } = harness.module.exports;
 
 function setup() {
   const h = setupBle();
+  h.context.getDeviceTimeZone = () => 'Asia/Shanghai';
   let now = 1792548000000;
   h.context.Date = class extends Date { static now() { return now; } };
   h.advance = ms => { now += ms; };

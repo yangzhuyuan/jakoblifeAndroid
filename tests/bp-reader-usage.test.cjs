@@ -32,6 +32,8 @@ function setup({ count = 0, devices = [], storage = new Map(), restoreUsageLimit
       io: { convertLocalFileSystemURL: value => value }
     }
   });
+  context.getDeviceTimeZone = () => 'Asia/Shanghai';
+  vm.runInContext(read('pages/api/unitls/measurementTime.js').replace(/^import .*$/gm, '').replace(/export /g, ''), context);
   vm.runInContext(read('pages/api/bpReaderExpiry.js').replace(/export /g, ''), context);
   vm.runInContext(read('pages/api/bpReaderDevice.js').replace(/export /g, ''), context);
   vm.runInContext(read('pages/tabBar/main/bp-reader.js').replace(/export /g, ''), context);

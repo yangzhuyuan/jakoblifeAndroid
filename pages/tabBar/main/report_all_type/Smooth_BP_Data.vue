@@ -27,8 +27,8 @@
 			<view v-for="(item, index) in filteredList" :key="index"
 				:class="['table-row', item.period === 'night' ? 'night-row' : '']">
 				<view class="col-time">
-					<text class="time-date">{{item.datePart}}</text>
-					<text class="time-clock">{{item.clockPart}}</text>
+					<text class="time-date">{{item.detailDate}}</text>
+					<text class="time-clock">{{item.detailClock}}</text>
 				</view>
 				<text class="col-period">
 					<text :class="['period-tag', item.period]">{{item.periodText}}</text>
@@ -47,14 +47,16 @@
 
 <script>
 	import {
-		isChinaTimezone,
+		getLocalTimeAllJSON,
 		resolveAbroadMonitorEndYmd,
 		resolveReportProfYmd,
 		resolveChinaMonitorReportRange,
 		shiftCalendarDay,
-		canFallbackAbroadProfDate,
-		hasRetVarListPayload
+		isChinaTimezone
 	} from '@/pages/api/unitls/timezone.js'
+	import { invalidateReportRequests, reportRequestGuard } from '@/pages/api/unitls/reportTimezone.js'
+	import { measurementClock } from '@/pages/api/unitls/measurementTime.js'
+	import { reportMeasurementTime, fetchMonitorReportBatches } from '@/pages/api/unitls/monitorReport.js'
 	export default {
 		data() {
 			return {
@@ -64,6 +66,8 @@
 				bloodUnit: uni.getStorageSync('Blood') === 0 || uni.getStorageSync('Blood') === '' ? 'mmHg' : 'kPa',
 				pacitime: '',
 				chinaMonitorRange: null,
+				reportLocalYmd: '',
+				reportFallbackEndYmd: '',
 				filterVarList: "JLvFLGvJL01v1W",
 				period: "1W",
 			}
@@ -79,18 +83,17 @@
 			nightCount() {
 				return this.dataList.filter(item => item.period === 'night').length
 			},
-			// 国内提示日期与本次查询范围一致；国外保留本地「昨天」规则。
+			// 提示日期与本次已就绪批次的查询范围一致。
 			dataTipText() {
-				const yesterday = new Date()
-				yesterday.setDate(yesterday.getDate() - 1)
-				let month = yesterday.getMonth() + 1
-				let day = yesterday.getDate()
+				const yesterday = shiftCalendarDay(this.reportLocalYmd || getLocalTimeAllJSON().YMD, -1).split('-')
+				let month = Number(yesterday[1])
+				let day = Number(yesterday[2])
 				if (this.chinaMonitorRange) {
 					const parts = this.chinaMonitorRange.endTime.slice(0, 10).split('-')
 					month = parseInt(parts[1], 10)
 					day = parseInt(parts[2], 10)
-				} else if (!isChinaTimezone() && canFallbackAbroadProfDate()) {
-					const tipYmd = shiftCalendarDay(resolveAbroadMonitorEndYmd(), -1)
+				} else if (this.reportFallbackEndYmd) {
+					const tipYmd = this.reportFallbackEndYmd
 					const parts = String(tipYmd).split('-')
 					if (parts.length >= 3) {
 						month = parseInt(parts[1], 10)
@@ -102,44 +105,56 @@
 					`${month}月${day}日` :
 					`${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][month - 1]} ${day}`
 				return this.$t('当天数据云端计算中需明天查询', {
-					date: dateStr
+					date: this.$isAddedLocale ? this.$t('报告提示月日', { month, day }) : dateStr
 				})
 			}
 		},
 		onShow() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			uni.$on('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+
 			uni.setNavigationBarTitle({
 				title: this.$t('无感血压报告')
 			})
-			this.calculateTimeRange()
-			this.get_retVarList()
+			this.refreshReportTimezone()
+		},
+		onHide() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			invalidateReportRequests(this);
+		},
+		onUnload() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			invalidateReportRequests(this);
 		},
 		methods: {
+			refreshReportTimezone() {
+				this.calculateTimeRange()
+				this.get_retVarList()
+			},
 			switchTab(tab) {
 				this.currentTab = tab
 			},
 			calculateTimeRange() {
-				this.chinaMonitorRange = resolveChinaMonitorReportRange(1)
-				this.pacitime = this.chinaMonitorRange ? this.chinaMonitorRange.profYmd : resolveReportProfYmd()
+				this._reportClock = measurementClock()
+				const now = new Date()
+				this._reportOverseas = !isChinaTimezone(now)
+				this.reportLocalYmd = getLocalTimeAllJSON(now).YMD
+				this.reportFallbackEndYmd = resolveAbroadMonitorEndYmd(now)
+				this.chinaMonitorRange = resolveChinaMonitorReportRange(1, now)
+				this.pacitime = resolveReportProfYmd(now)
 			},
 			// 国内：保留两个自然日，07:00 前再向前一天（23 号 → 20、21 号；07:00 起 → 21、22 号）。
-			// 国外：仅中国 00:00–00:59 按监测结束日往前一天（3–4）；过了 01:00 恢复本地昨天+前天
+			// 国外：使用当地 07:00 已就绪批次之前的两个完整自然日。
 			getTargetDateSet() {
 				if (this.chinaMonitorRange) {
 					return new Set([this.chinaMonitorRange.startTime.slice(0, 10), this.chinaMonitorRange.endTime.slice(0, 10)])
 				}
-				if (!isChinaTimezone() && canFallbackAbroadProfDate()) {
-					const endYmd = resolveAbroadMonitorEndYmd()
+				if (this.reportFallbackEndYmd) {
+					const endYmd = this.reportFallbackEndYmd
 					return new Set([shiftCalendarDay(endYmd, -1), endYmd])
 				}
-				const pad = (n) => String(n).padStart(2, '0')
-				const formatYMD = (d) =>
-					`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
-				const today = new Date()
-				const yesterday = new Date(today)
-				yesterday.setDate(today.getDate() - 1)
-				const dayBefore = new Date(today)
-				dayBefore.setDate(today.getDate() - 2)
-				return new Set([formatYMD(yesterday), formatYMD(dayBefore)])
+				const today = this.reportLocalYmd || getLocalTimeAllJSON().YMD
+				return new Set([shiftCalendarDay(today, -1), shiftCalendarDay(today, -2)])
 			},
 			isInvalidValue(value) {
 				const v = String(value == null ? '' : value).trim()
@@ -218,17 +233,21 @@
 				for (const row of rows) {
 					const parts = row.split(',').map(item => item.trim())
 					if (parts.length < 4) continue
-					const fullTime = parts[0]
+					const reportTime = reportMeasurementTime(parts[0])
+					const timestamp = reportTime.timestamp
+					if (!Number.isFinite(timestamp)) continue
+					const fullTime = reportTime.fullTime
 					if (this.isInvalidValue(parts[1]) || this.isInvalidValue(parts[2])) continue
 					const timeSegments = fullTime.split(' ')
 					const datePart = timeSegments[0] || fullTime
 					if (!targetDates.has(datePart)) continue
 					const timePart = timeSegments[1] || fullTime
 					const periodInfo = this.getPeriod(timePart)
-					const timestamp = new Date(fullTime.replace(/-/g, '/')).getTime()
 					const status = this.getStatus(parts[1], parts[2])
 					const clockPart = timeSegments[1] ? timeSegments[1].substring(0, 5) : ''
 					list.push({
+						...reportTime,
+						measurementKey: JSON.stringify([timestamp, Number(parts[1]), Number(parts[2]), parts[3]]),
 						time: fullTime.length >= 16 ? fullTime.substring(0, 16) : fullTime,
 						datePart,
 						clockPart,
@@ -245,16 +264,19 @@
 				const sorted = list.sort((a, b) => b.timestamp - a.timestamp)
 				const seen = new Set()
 				return sorted.filter(item => {
-					const key = `${item.time}_${item.systolic}_${item.diastolic}_${item.heartRate}`
+					const key = item.measurementKey
 					if (seen.has(key)) return false
 					seen.add(key)
 					return true
 				})
 			},
 			get_retVarList() {
-				this.fetchRetVarList(this.pacitime || resolveReportProfYmd(), true)
+				invalidateReportRequests(this)
+				this.dataList = []
+				return this.fetchRetVarList(this.pacitime || resolveReportProfYmd())
 			},
-			fetchRetVarList(profYmd, allowFallback) {
+			fetchRetVarList(profYmd) {
+				const isCurrent = reportRequestGuard(this)
 				const that = this
 				const token = uni.getStorageSync('token')
 				if (!token) {
@@ -264,27 +286,17 @@
 				}
 				that.loading = true
 				that.pacitime = String(profYmd || '').slice(0, 10)
-				const data = {
-					userId: uni.getStorageSync("userid"),
-					profDate: that.pacitime,
-					filterVarList: that.filterVarList,
-					retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
-				}
-				that.$post(that.$url_APP_IP + '/prod-api/device_app/get_retVarList', data, {
-					'Authorization': 'Bearer ' + token,
-					'content-type': 'application/x-www-form-urlencoded'
-				}).then((res) => {
-					const list = hasRetVarListPayload(res) ? that.processRetVarList(res.data.retVarList) : []
-					if (!list.length && allowFallback && canFallbackAbroadProfDate()) {
-						that.fetchRetVarList(shiftCalendarDay(that.pacitime, -1), false)
-						return
-					}
-					that.dataList = list
+				const dates = [that.pacitime]
+				return fetchMonitorReportBatches(this, dates).then(raw => {
+					if (!isCurrent()) return
+					that.dataList = that.processRetVarList(raw)
 					that.loading = false
 				}).catch((e) => {
+					if (!isCurrent()) return
 					console.warn('[Smooth_BP_Data] get_retVarList failed', e)
 					that.dataList = []
 					that.loading = false
+					uni.showToast({ title: this.$t('请求失败'), icon: 'none' })
 				})
 			}
 		}

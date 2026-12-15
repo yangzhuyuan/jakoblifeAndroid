@@ -256,6 +256,34 @@ test('native Android/iOS notification taps enqueue only an open request and reta
 
 const medicationEvent = extra => event({kind:'medication',itemIds:['med8'],label:'Medicine · 1 tablet',...extra});
 
+test('ordinary medication notification taps reopen an old same-day delivery once without completing it on open',async()=>{
+  const h=setup(),delivery=medicationEvent(),tap=medicationEvent({id:'ordinary-tap',action:'openMedication'});
+  h.clock(now+3600000);
+  tap.at=now+3600000;
+  h.callbacks.modal=()=>{};
+  await h.prompts.receive([delivery]);assert.equal(h.modals.length,0);
+  const opened=h.prompts.receive([delivery,tap]);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(h.modals.length,1);assert.equal(h.completed.length,0);assert.equal(h.followups.length,0);
+  h.modals[0].success({confirm:true});await opened;
+  assert.equal(h.completed.length,1);assert.equal(h.completed[0].scheduledAt,now);
+  assert.equal(h.followups.length,0);assert.equal(h.writes.length,0);
+  await h.prompts.receive([delivery,tap]);assert.equal(h.modals.length,1);
+});
+
+test('ordinary medication notification taps keep completed, disabled, deleted and previous-day reminders closed',async()=>{
+  for(const mode of ['completed','disabled','deleted','previous-day']){
+    const h=setup(),tap=medicationEvent({id:'ordinary-tap',action:'openMedication',at:now+3600000});
+    h.clock(now+3600000);
+    if(mode==='completed')h.dashboard.checks.medication['2026-11-11|08:00|med8']={completed:true};
+    if(mode==='disabled')h.dashboard.medication[0].enabled=false;
+    if(mode==='deleted')h.dashboard.medication=[];
+    if(mode==='previous-day')h.clock(now+86400000);
+    await h.prompts.receive([tap]);
+    assert.equal(h.modals.length,0,mode);assert.equal(h.completed.length,0,mode);
+  }
+});
+
 for(const locale of ['zh-CN','en-US'])test('medication due prompt confirms this occurrence without querying devices: '+locale,async()=>{
   const h=setup([one],locale),input=medicationEvent();
   await h.prompts.receive([input]);
@@ -268,13 +296,14 @@ for(const locale of ['zh-CN','en-US'])test('medication due prompt confirms this 
 });
 
 test('popup title, body and buttons follow language switches even when native events contain old-language labels',async()=>{
-  const h=setup();h.callbacks.modal=args=>args.success({cancel:true});
+  const h=setup();h.callbacks.modal=args=>args.success(args.content===h.page.$t('健康提醒未确认用药不评估')?{confirm:true}:{cancel:true});
   for(const [index,locale] of ['en-US','zh-CN','en-US'].entries()){
     h.locale(locale);
     // 已投递的通知仍保留生成时的语言；应用弹窗应使用打开时的语言。
     const oldLocale=locale==='en-US'?'zh-CN':'en-US';
     await h.prompts.receive([medicationEvent({id:'switch-'+index,itemIds:['med8','extra-'+index],label:messages[oldLocale].健康提醒服用药物})]);
-    const dialog=h.modals.at(-1),expected=messages[locale];
+    const dialog=h.modals.at(-2),expected=messages[locale];
+    assert.equal(h.modals.at(-1).content,expected.健康提醒未确认用药不评估);
     assert.equal(dialog.title,expected.健康提醒用药标题);
     assert.equal(dialog.content,expected.健康提醒服用药物+'\n'+expected.健康提醒用药确认);
     assert.equal(dialog.confirmText,messages[locale].确定);
@@ -285,7 +314,7 @@ test('popup title, body and buttons follow language switches even when native ev
 
 test('ignore dismisses no-device, cuff and medication alerts without checking them',async()=>{
   for(const [rows,input] of [[[],event()],[[cuff],event()],[[one],medicationEvent()]]){
-    const h=setup(rows);h.callbacks.modal=args=>args.success({cancel:true});await h.prompts.receive([input]);
+    const h=setup(rows);h.callbacks.modal=args=>args.success(args.content===h.page.$t('健康提醒未确认用药不评估')?{confirm:true}:{cancel:true});await h.prompts.receive([input]);
     assert.deepEqual(h.dismissed,[input]);assert.equal(h.completed.length,0);assert.equal(h.writes.length,0);
     assert.deepEqual(h.dashboard.checks,{bp:{},medication:{}});
   }
@@ -404,7 +433,7 @@ test('settling while eligibility is reading the dashboard cannot lose the deferr
 
 test('only ignoring an original medication prompt schedules a follow-up, without completing it',async()=>{
   for(const [input,cancel,expected] of [[medicationEvent(),true,1],[event(),true,0],[medicationEvent(),false,0]]){
-    const h=setup();h.callbacks.modal=args=>args.success(cancel?{cancel:true}:{confirm:true});
+    const h=setup();h.callbacks.modal=args=>args.success(args.content===h.page.$t('健康提醒未确认用药不评估')?{confirm:true}:cancel?{cancel:true}:{confirm:true});
     await h.prompts.receive([input]);
     assert.equal(h.followups.filter(x=>x.operation==='start').length,expected);
     assert.equal(h.completed.length,cancel?0:1);
@@ -412,7 +441,7 @@ test('only ignoring an original medication prompt schedules a follow-up, without
   }
 });
 
-for(const locale of ['zh-CN','en-US'])test('follow-up confirmation and both dismissal choices use the current language: '+locale,async()=>{
+for(const locale of ['zh-CN','en-US','ar','es'])test('follow-up confirmation and both dismissal choices use the current language: '+locale,async()=>{
   for(const choice of ['taken','once','stop']){
     const h=setup([],locale),input=followupEvent();
     h.callbacks.modal=args=>{
@@ -421,7 +450,7 @@ for(const locale of ['zh-CN','en-US'])test('follow-up confirmation and both dism
         assert.equal(args.confirmText,messages[locale].确定);assert.equal(args.cancelText,messages[locale].健康提醒暂不提示);
         args.success(choice==='taken'?{confirm:true}:{cancel:true});
       }else{
-        assert.equal(args.content,messages[locale].健康提醒停止用药提示确认);
+        assert.equal(args.content,messages[locale].健康提醒未确认用药不评估+'\n'+messages[locale].健康提醒停止用药提示确认);
         assert.equal(args.confirmText,messages[locale].健康提醒仅本次);assert.equal(args.cancelText,messages[locale].健康提醒永不提示);
         args.success(choice==='once'?{confirm:true}:{cancel:true});
       }
@@ -471,7 +500,40 @@ test('switching accounts during the second dialog cannot stop another account fo
 });
 
 test('follow-up scheduling failures are visible and never turn ignore into a completed check',async()=>{
-  const h=setup();h.callbacks.modal=args=>args.success({cancel:true});h.callbacks.followup=async()=>{throw new Error('Old native module');};
+  const h=setup();h.callbacks.modal=args=>args.success(h.modals.length===1?{cancel:true}:{confirm:true});h.callbacks.followup=async()=>{throw new Error('Old native module');};
   await h.prompts.receive([medicationEvent()]);assert.equal(h.completed.length,0);
   assert.equal(h.toasts[0].title,messages['zh-CN'].健康提醒追加提醒失败);
+  assert.equal(h.modals.at(-1).content,messages['zh-CN'].健康提醒未确认用药不评估);
+});
+
+for(const [locale,expected] of [
+  ['zh-CN','由于您未确认本次用药，暂不进行用药效果评估。'],
+  ['en-US','Medication effectiveness will not be evaluated this time because you have not confirmed taking your medication.'],
+  ['ar','لن يتم تقييم فعالية الدواء هذه المرة لأنك لم تؤكد تناول دوائك.'],
+  ['es','No se evaluará la eficacia del medicamento en esta ocasión porque no ha confirmado que lo haya tomado.']
+])for(const choice of ['ignore','cancel-ignore'])test('ignore explanation applies the explicit second choice: '+locale+' '+choice,async()=>{
+  const h=setup([],locale);let acknowledge;
+  h.callbacks.modal=args=>{if(h.modals.length===1)args.success({cancel:true});else acknowledge=args.success;};
+  const pending=h.prompts.receive([medicationEvent()]);await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(h.modals.length,2);assert.equal(h.modals[1].content,expected);assert.equal(h.modals[1].showCancel,true);
+  assert.equal(h.modals[1].confirmText,messages[locale].健康提醒确认忽略);
+  assert.equal(h.modals[1].cancelText,messages[locale].健康提醒取消忽略);assert.equal(h.completed.length,0);
+  assert.equal(h.followups.filter(value=>value.operation==='start').length,0,'do not schedule follow-ups before the second choice');
+  acknowledge(choice==='ignore'?{confirm:true}:{cancel:true});await pending;
+  assert.equal(h.completed.length,choice==='ignore'?0:1);
+  assert.equal(h.followups.filter(value=>value.operation==='start').length,choice==='ignore'?1:0);
+  if(choice==='cancel-ignore')assert.equal(h.dashboard.checks.medication['2026-11-11|08:00|med8'].completed,true);
+});
+
+for(const cause of ['account','background','disabled','completed','failed-dialog'])test('ignore second choice cannot save a stale confirmation: '+cause,async()=>{
+  const h=setup();h.callbacks.modal=args=>{
+    if(h.modals.length===1){args.success({cancel:true});return;}
+    if(cause==='account')h.logout();
+    if(cause==='background')h.background();
+    if(cause==='disabled')h.dashboard.medication[0].enabled=false;
+    if(cause==='completed')h.dashboard.checks.medication['2026-11-11|08:00|med8']={completed:true};
+    if(cause==='failed-dialog')args.fail(new Error('Dialog unavailable'));else args.success({cancel:true});
+  };
+  await h.prompts.receive([medicationEvent()]);
+  assert.equal(h.completed.length,0);assert.equal(h.followups.filter(value=>value.operation==='start').length,0);
 });

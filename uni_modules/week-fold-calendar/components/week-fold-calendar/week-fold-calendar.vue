@@ -95,10 +95,16 @@
 		lunarFestival
 	} from './festival.js'
 
-	const today = currentDate()
-
 	export default {
 		props: {
+			value: {
+				type: String,
+				default: ''
+			},
+			today: {
+				type: String,
+				default: () => currentDate()
+			},
 			dots: {
 				type: Array,
 				default: () => []
@@ -150,7 +156,7 @@
 					"周六")],
 				virtually_data: [],
 				days: [],
-				current: currentDate(),
+				current: this.value || this.today,
 				changeType: '',
 				prevDisabled: false,
 				nextDisabled: true,
@@ -164,6 +170,12 @@
 			}
 		},
 		watch: {
+			value(value) {
+				if (value && value !== this.current) this.init(value)
+			},
+			today() {
+				this.init(this.value || this.current)
+			},
 			dots: {
 				immediate: true,
 				deep: true,
@@ -173,12 +185,12 @@
 			},
 			current(n) {
 				const __data = this.days.find(item => item.date == n)
-				this.$emit('change', __data)
+				if (__data) this.$emit('change', __data)
 			}
 		},
 		computed: {
 			showTodayBtn() {
-				return this.current != today
+				return this.current != this.today
 			},
 			dateLabel() {
 				const parts = parseBeijingDate(this.current)
@@ -203,8 +215,7 @@
 			 */
 			backToday() {
 				this.nextDisabled = !this.allowFuture
-				this.current = today
-				this.init()
+				this.init(this.today)
 			},
 
 			/**
@@ -224,14 +235,16 @@
 			/**
 			 * 初始化日历
 			 */
-			init() {
+			init(value = this.value || this.current || this.today) {
 				this.virtually_data = []
-				this.current = today
+				this.current = value
+				this.prevDisabled = false
+				this.nextDisabled = !this.allowFuture && reduMonths(this.today, value) <= 0
 
 				if (this.viewType === 'week') {
-					this.initWeekCalender()
+					this.initWeekCalender(value)
 				} else {
-					this.initMonthCalender()
+					this.initMonthCalender(value)
 				}
 			},
 
@@ -248,10 +261,10 @@
 
 				let _default = date
 				if (!this.allowFuture) {
-					const monthDiff = reduMonths(today, date)
+					const monthDiff = reduMonths(this.today, date)
 					this.nextDisabled = monthDiff <= 0
-					if (getDaysDifference(today, _default) < 0) {
-						_default = today
+					if (getDaysDifference(this.today, _default) < 0) {
+						_default = this.today
 					}
 				}
 				if (this.minDate) {
@@ -319,7 +332,7 @@
 			 * 初始化月份日历
 			 */
 			initMonthCalender(value) {
-				const dateStr = value || today
+				const dateStr = value || this.today
 				const bounds = getMonthBounds(dateStr)
 				const {
 					year,
@@ -420,10 +433,10 @@
 
 				if (!this.allowFuture) {
 					const lastDayOfWeek = weekDays[6].date
-					this.nextDisabled = getDaysDifference(today, lastDayOfWeek) < 0
+					this.nextDisabled = getDaysDifference(this.today, lastDayOfWeek) < 0
 
-					if (getDaysDifference(today, selectDate) < 0) {
-						selectDate = today
+					if (getDaysDifference(this.today, selectDate) < 0) {
+						selectDate = this.today
 					}
 				}
 
@@ -504,9 +517,9 @@
 			 * 获取日期详情
 			 */
 			getDateDetail(date, day) {
-				const dayDiff = getDaysDifference(today, date)
+				const dayDiff = getDaysDifference(this.today, date)
 				const minDayDiff = this.minDate ? getDaysDifference(date, this.minDate) : 0
-				const isToday = date === today
+				const isToday = date === this.today
 				const obj = {
 					date,
 					day: isToday ? this.$t("今") : day,

@@ -97,6 +97,7 @@
 </template>
 
 <script>
+	import { scheduleTabRefresh, cancelTabRefresh } from '@/pages/api/unitls/tabRefresh.js';
 	import { isBPReaderDeviceSn } from '@/pages/api/bpReaderDevice.js';
 	import { getDeviceBindingContext, recordBoundDevices, recordDeviceUnbound } from '@/pages/api/deviceBindingState.js';
 	import {
@@ -130,9 +131,11 @@
 		},
 		onShow() {
 			this.act = -1
-			this.queryDevices();
-			this.refreshBleConnectionState();
 			this.registerBleConnectionListener();
+			scheduleTabRefresh(this, () => {
+				this.queryDevices();
+				this.refreshBleConnectionState();
+			});
 			uni.setNavigationBarTitle({
 				title: this.$t('设备管理')
 			});
@@ -140,9 +143,11 @@
 
 		},
 		onHide() {
+			cancelTabRefresh(this);
 			this.unregisterBleConnectionListener();
 		},
 		onUnload() {
+			cancelTabRefresh(this);
 			this.unregisterBleConnectionListener();
 		},
 		methods: {
@@ -185,6 +190,7 @@
 				return set;
 			},
 			setConnectedBleMacSet(set) {
+				if (JSON.stringify(Object.keys(this.connectedBleMacSet || {}).sort()) === JSON.stringify(Object.keys(set).sort())) return;
 				this.connectedBleMacSet = set;
 			},
 			applyBleConnectionChange(change) {
@@ -236,6 +242,7 @@
 			},
 			unregisterBleConnectionListener() {
 				this.bleListenPageActive = false;
+				this._bleStateRequest = null;
 				this.stopBleStatusPoll();
 				if (!this.bleConnectionStateHandler) return;
 				if (typeof uni.offBLEConnectionStateChange === 'function') {
@@ -248,13 +255,26 @@
 				}
 			},
 			refreshBleConnectionState() {
+				if (!this.bleListenPageActive) return;
+				const now = Date.now(), age = this._bleStateRequest ? now - this._bleStateRequest.startedAt : 0;
+				// 原生回调丢失时允许后续轮询重试，不让查询锁永久卡住。
+				if (this._bleStateRequest && age >= 0 && age < 5000) return;
+				const request = { startedAt: now };
+				this._bleStateRequest = request;
+				const isCurrent = () => this.bleListenPageActive && this._bleStateRequest === request;
 				const queryConnected = () => {
+					if (!isCurrent()) return;
 					uni.getConnectedBluetoothDevices({
 						success: (res) => {
+							if (!isCurrent()) return;
 							this.setConnectedBleMacSet(this.buildConnectedBleMacSet(res.devices));
 						},
 						fail: () => {
+							if (!isCurrent()) return;
 							this.setConnectedBleMacSet({});
+						},
+						complete: () => {
+							if (this._bleStateRequest === request) this._bleStateRequest = null;
 						}
 					});
 				};
@@ -488,6 +508,7 @@
 			handleQueryDevicesSuccess(res, bindingContext) {
 				if (res.data.code === 200) {
 					recordBoundDevices(res.data.rows, bindingContext);
+					if (this.bleListenPageActive === false) return;
 					this.list = this.formatDeviceList(res.data.rows);
 					this.removeDuplicateDeviceNames();
 					this.refreshBleConnectionState();

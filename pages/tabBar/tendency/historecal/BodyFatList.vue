@@ -40,8 +40,7 @@
 									<view class="data-display">
 										<view class="data-item">
 											<text class="data-label">{{$t('体重')}}/{{newweightKG}}</text>
-											<text
-												class="data-value">{{(newweightKG==="KG"||newweightKG==="千克")? item.object.summary.weightAvg :WeightConverter.kgToLb(item.object.summary.weightAvg)}}</text>
+											<text class="data-value">{{ formatWeight(item.object.summary.weightAvg) }}</text>
 										</view>
 
 										<view class="data-item">
@@ -108,8 +107,7 @@
 											<view class="data-display">
 												<view class="data-item">
 													<text class="data-label">{{$t('体重')}}/{{newweightKG}}</text>
-													<text
-														class="data-value">{{(newweightKG==="KG"||newweightKG==="千克")? detail.weight :WeightConverter.kgToLb(detail.weight)}}</text>
+													<text class="data-value">{{ formatWeight(detail.weight) }}</text>
 												</view>
 
 												<view class="data-item">
@@ -175,8 +173,7 @@
 									<view class="list-data-display">
 										<view class="list-data-item">
 											<text class="list-data-label">{{$t('体重')}}/{{newweightKG}}</text>
-											<text
-												class="list-data-value">{{(newweightKG==="KG"||newweightKG==="千克")? item.object.summary.weightAvg:WeightConverter.kgToLb(item.object.summary.weightAvg)}}</text>
+											<text class="list-data-value">{{ formatWeight(item.object.summary.weightAvg) }}</text>
 										</view>
 
 										<view class="list-data-item">
@@ -205,8 +202,7 @@
 					<view v-for="(detail, detailIndex) in item.object.details" :key="`table-detail-${detailIndex}`"
 						class="table-row">
 						<text class="table-cell time-cell">{{ detail.time }}</text>
-						<text
-							class="table-cell">{{(newweightKG==="KG"||newweightKG==="千克")? detail.weight :WeightConverter.kgToLb(detail.weight )}}</text>
+						<text class="table-cell">{{ formatWeight(detail.weight) }}</text>
 						<text class="table-cell">{{ detail.bmi }}</text>
 						<text class="table-cell">{{ item.dateTime }}</text>
 					</view>
@@ -240,8 +236,13 @@
 				isSwiping: false,
 				lastSwipeId: null,
 				startX: 0,
-				newweightKG: uni.getStorageSync("danwei2") === 1 ? this.$t("英镑") : this.$t("千克"),
-				WeightConverter: WeightConverter,
+				usePounds: Number(uni.getStorageSync("danwei2")) === 1,
+			}
+		},
+
+		computed: {
+			newweightKG() {
+				return this.usePounds ? this.$t("英镑") : this.$t("千克");
 			}
 		},
 
@@ -269,6 +270,9 @@
 		},
 
 		methods: {
+			formatWeight(kg) {
+				return this.usePounds ? WeightConverter.formatLbFromKg(kg) : kg;
+			},
 			// 列表视图日期格式化
 			formatListDate(dateString) {
 				return dateString.slice(5, 10);

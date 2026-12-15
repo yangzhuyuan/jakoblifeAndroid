@@ -1,0 +1,1129 @@
+{
+  "verifiedDate": "2026-11-25",
+  "records": [
+    {
+      "id": 1168,
+      "originalArticleId": 1160,
+      "locale": "es",
+      "title": "Preguntas frecuentes sobre la báscula de composición corporal",
+      "description": "Español (es) · Original: 1160 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "905929b5bca2b5323e7cc4937a2ec941f6c496b53a0128a7db0fce65f65c399d",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "fad403326d29d24bc01bf3a7f2fa3ac46f7cb00f2ce0566ca1398c2cbcadbb85",
+        "qa": "fad403326d29d24bc01bf3a7f2fa3ac46f7cb00f2ce0566ca1398c2cbcadbb85"
+      },
+      "normalizedContentSha256": "583eac6492723828ecd52a6543247b781661c495d2134b0631ce49fa54176aca",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1169,
+      "originalArticleId": 1160,
+      "locale": "ar",
+      "title": "أسئلة وأجوبة حول ميزان تركيب الجسم",
+      "description": "العربية (ar) · Original: 1160 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "905929b5bca2b5323e7cc4937a2ec941f6c496b53a0128a7db0fce65f65c399d",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "7f2f81e21e430dd4e45321d5f09404b55c07b41078fb8c3a9b070f1882db6eb1",
+        "qa": "aea048824bb8688f7e7ac913a354ed8427e667b5744248e8570969b4574645b3"
+      },
+      "normalizedContentSha256": "1f7ac92d26059e7be26b4bfdd9d4791dd7b60a3afef49c6f51733c721633e67f",
+      "images": 0,
+      "rawHTMLIdentical": false,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1170,
+      "originalArticleId": 1158,
+      "locale": "es",
+      "title": "Preguntas frecuentes sobre el tensiómetro de brazo",
+      "description": "Español (es) · Original: 1158 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "fc2f2201bfb0ffb19231a875836720663a0561c6d1bdc805c2a6a0b605d2d86b",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "168261a2490c9e958b48c088b5faa77769214fbc2509425ff40a3be86d0a565d",
+        "qa": "168261a2490c9e958b48c088b5faa77769214fbc2509425ff40a3be86d0a565d"
+      },
+      "normalizedContentSha256": "08d3352190c8f014bacae779ea540819becb51490bed33ceaf9b80e38cdfb5cc",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1171,
+      "originalArticleId": 1158,
+      "locale": "ar",
+      "title": "أسئلة وأجوبة حول جهاز قياس ضغط الدم للذراع",
+      "description": "العربية (ar) · Original: 1158 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "fc2f2201bfb0ffb19231a875836720663a0561c6d1bdc805c2a6a0b605d2d86b",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "0e37e732f3e8cf1b4800ffb0e89948ffbd4a97b39038987aae1276ef0a56e96a",
+        "qa": "de47419ceb8e2a8031bc0f7e4ec0111eae8d44586ccab21bf8144ce855c445c4"
+      },
+      "normalizedContentSha256": "44488d6ee211acf1ca149c68f991e3f8451bb61623027732fe834ba2514a7256",
+      "images": 0,
+      "rawHTMLIdentical": false,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1172,
+      "originalArticleId": 1156,
+      "locale": "es",
+      "title": "Preguntas frecuentes sobre el reloj de presión arterial",
+      "description": "Español (es) · Original: 1156 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "7173d0618d450a59bd5585e0911716a7061ae84426682f7e312f9dbbc01fd4c8",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "27a6db9e82c4f2caa3eba9d9bec32d7ab5fe50403a543c83b6125e26f01bdec6",
+        "qa": "af9db6d906eb83f4f2bf0a5d3f341b02c8112505677b84315596f236e4902f85"
+      },
+      "normalizedContentSha256": "cdfe64372cefcd8d42a37ee8465a0e81e992a96c52ca8fb3cbbde36678c90096",
+      "images": 3,
+      "rawHTMLIdentical": false,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1173,
+      "originalArticleId": 1156,
+      "locale": "ar",
+      "title": "أسئلة وأجوبة حول ساعة قياس ضغط الدم",
+      "description": "العربية (ar) · Original: 1156 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "7173d0618d450a59bd5585e0911716a7061ae84426682f7e312f9dbbc01fd4c8",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "7fd88229d1050b5ff050e7ae0196cec13203f4225fcea21139175c4f47b8aa73",
+        "qa": "4862f162a6dc501fb0516c1a793669146e1bdc2f2f6f8d67942d42128eb550cf"
+      },
+      "normalizedContentSha256": "06a8dd0108c792e3d90a24bb11308be2444f2b22783505375b7dff3b5fbc029c",
+      "images": 3,
+      "rawHTMLIdentical": false,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1174,
+      "originalArticleId": 1150,
+      "locale": "es",
+      "title": "Política de privacidad de JakobLife",
+      "description": "Español (es) · Original: 1150 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "70e42385ab13f75fccce2f0b9ca01c4d138873dbe28163bac2901842198c2861",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "5655bbe6046964133d5310181ba14defd98404b9233e5117917160ed42c2d88d",
+        "qa": "5655bbe6046964133d5310181ba14defd98404b9233e5117917160ed42c2d88d"
+      },
+      "normalizedContentSha256": "c9004de3eb28d1fe69047ab9cea0da40e4f622d8e0096dea73456e64b9e4f534",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1175,
+      "originalArticleId": 1150,
+      "locale": "ar",
+      "title": "سياسة خصوصية JakobLife",
+      "description": "العربية (ar) · Original: 1150 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "70e42385ab13f75fccce2f0b9ca01c4d138873dbe28163bac2901842198c2861",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "c4ad8d13fc3b41dc06442055446475ea1013f3cb1fcdc84bb50c40834c79b8f5",
+        "qa": "c4ad8d13fc3b41dc06442055446475ea1013f3cb1fcdc84bb50c40834c79b8f5"
+      },
+      "normalizedContentSha256": "244074baf5126f7f78ce3a8726dbb4775ce6798899d0e439ac50fd17edf3cc18",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1176,
+      "originalArticleId": 1149,
+      "locale": "es",
+      "title": "Acuerdo de usuario de JakobLife",
+      "description": "Español (es) · Original: 1149 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "b755becc684089c9e874ae937212266938393e22245d35a87818ce9643af2c3c",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "1e9271be572fb1b7f0d3161ab2667c007f350b2e73988e1b867846fb21211bc2",
+        "qa": "1e9271be572fb1b7f0d3161ab2667c007f350b2e73988e1b867846fb21211bc2"
+      },
+      "normalizedContentSha256": "f0d651b6a3c06284f6cc2fd56f37d510cd418935238f59b17ddff20ae9131354",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1177,
+      "originalArticleId": 1149,
+      "locale": "ar",
+      "title": "اتفاقية مستخدم JakobLife",
+      "description": "العربية (ar) · Original: 1149 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "b755becc684089c9e874ae937212266938393e22245d35a87818ce9643af2c3c",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "b94a8e42fa5665d40dfe6d1560d100c6f01eaf2d18a09a8a684a277c10618b8b",
+        "qa": "b94a8e42fa5665d40dfe6d1560d100c6f01eaf2d18a09a8a684a277c10618b8b"
+      },
+      "normalizedContentSha256": "8a77155095daf43d1b56591a603ad5d2ab2ca3ddff7bd04554c6a55ebd42f819",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1178,
+      "originalArticleId": 1166,
+      "locale": "es",
+      "title": "Historial de versiones de la aplicación",
+      "description": "Español (es) · Original: 1166 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "eed36b5cfc9071480129d3aa55aea06a33eb702276d73484995d049a1d0ce4f7",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "8e1a868e845301cdb4f591e401e19dd8ed357a2b71f4c1a0e3d932fadf19073c",
+        "qa": "4d209efcc01a8aef90229e5174e7617a69100f5be58864ebba4ebb536c4e1995"
+      },
+      "normalizedContentSha256": "b5cd04fa592ed6fce383e1a1ac363bab0b98cda0d5687d4a1e8b902fb40fe1e6",
+      "images": 0,
+      "rawHTMLIdentical": false,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1179,
+      "originalArticleId": 1166,
+      "locale": "ar",
+      "title": "سجل إصدارات التطبيق",
+      "description": "العربية (ar) · Original: 1166 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "eed36b5cfc9071480129d3aa55aea06a33eb702276d73484995d049a1d0ce4f7",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e60c6c52bd8e96ea2e661dab57a307e0f9bbf2ef232dbc3a715e24ba68c84032",
+        "qa": "e0c7914815a111fe71e4cfc1ef4ed5fa1bd425988ad2029b55dcadd572010923"
+      },
+      "normalizedContentSha256": "2f0da9a66af34d9f04eddad231c93d70758de2d17444853f54a26043a166b9f3",
+      "images": 0,
+      "rawHTMLIdentical": false,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1180,
+      "originalArticleId": 1111,
+      "locale": "es",
+      "title": "Información sobre la comunicación de datos personales a terceros",
+      "description": "Español (es) · Original: 1111 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "5a03a32d228a0c081174df3b82a09ed2cf1762a556f266643685c1970d21df5d",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1181,
+      "originalArticleId": 1111,
+      "locale": "ar",
+      "title": "بيان تقديم المعلومات الشخصية إلى جهات خارجية",
+      "description": "العربية (ar) · Original: 1111 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "5a03a32d228a0c081174df3b82a09ed2cf1762a556f266643685c1970d21df5d",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1182,
+      "originalArticleId": 1131,
+      "locale": "es",
+      "title": "Normas de uso del cliente móvil de JakobLife",
+      "description": "Español (es) · Original: 1131 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "7167d1ab51d86dc2016197dd89ee9934cfae6fccd6422dfbc6da4bf7e98f6eee",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1183,
+      "originalArticleId": 1131,
+      "locale": "ar",
+      "title": "قواعد استخدام تطبيق JakobLife للهاتف المحمول",
+      "description": "العربية (ar) · Original: 1131 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "7167d1ab51d86dc2016197dd89ee9934cfae6fccd6422dfbc6da4bf7e98f6eee",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1184,
+      "originalArticleId": 1134,
+      "locale": "es",
+      "title": "Valorar JakobLife",
+      "description": "Español (es) · Original: 1134 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1185,
+      "originalArticleId": 1134,
+      "locale": "ar",
+      "title": "تقييم JakobLife",
+      "description": "العربية (ar) · Original: 1134 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1186,
+      "originalArticleId": 1135,
+      "locale": "es",
+      "title": "Información sobre el tratamiento de datos personales sensibles",
+      "description": "Español (es) · Original: 1135 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "5edb10e6fdd9ae40976e4b4d59aa6f8f7402cdfe5c420b3abf00dde4cb2205e0",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1187,
+      "originalArticleId": 1135,
+      "locale": "ar",
+      "title": "بيان معالجة المعلومات الشخصية الحساسة",
+      "description": "العربية (ar) · Original: 1135 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "5edb10e6fdd9ae40976e4b4d59aa6f8f7402cdfe5c420b3abf00dde4cb2205e0",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1188,
+      "originalArticleId": 1136,
+      "locale": "es",
+      "title": "Lista de datos personales recopilados",
+      "description": "Español (es) · Original: 1136 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1189,
+      "originalArticleId": 1136,
+      "locale": "ar",
+      "title": "قائمة المعلومات الشخصية التي جُمعت",
+      "description": "العربية (ar) · Original: 1136 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1190,
+      "originalArticleId": 1137,
+      "locale": "es",
+      "title": "Lista de datos personales compartidos con terceros",
+      "description": "Español (es) · Original: 1137 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1191,
+      "originalArticleId": 1137,
+      "locale": "ar",
+      "title": "قائمة المعلومات الشخصية المشتركة مع جهات خارجية",
+      "description": "العربية (ar) · Original: 1137 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1192,
+      "originalArticleId": 1138,
+      "locale": "es",
+      "title": "Avisos de seguridad para el uso de dispositivos médicos",
+      "description": "Español (es) · Original: 1138 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1193,
+      "originalArticleId": 1138,
+      "locale": "ar",
+      "title": "تنبيهات الاستخدام الآمن للأجهزة الطبية",
+      "description": "العربية (ar) · Original: 1138 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1194,
+      "originalArticleId": 1151,
+      "locale": "es",
+      "title": "Ayuda para vincular el reloj de presión arterial",
+      "description": "Español (es) · Original: 1151 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "8d29c3e4cfac48fde23a528a2bc030fd3719908617a565a4b8ca59d4fddbd7f5",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "15cdd3ed20078ae02fecad1775c59c9178509cc7b6d1e857b1b1ca08980dd974",
+        "qa": "15cdd3ed20078ae02fecad1775c59c9178509cc7b6d1e857b1b1ca08980dd974"
+      },
+      "normalizedContentSha256": "3a760dfbd3450866ff708536f80699d3d07126d9325dd772a9e31cccd24e62b8",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1195,
+      "originalArticleId": 1151,
+      "locale": "ar",
+      "title": "المساعدة في اقتران ساعة قياس ضغط الدم",
+      "description": "العربية (ar) · Original: 1151 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "8d29c3e4cfac48fde23a528a2bc030fd3719908617a565a4b8ca59d4fddbd7f5",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "77b92ee478f8730e49814817527a17ab5d7a7fe5d04f4e09995f7bffd52298bf",
+        "qa": "77b92ee478f8730e49814817527a17ab5d7a7fe5d04f4e09995f7bffd52298bf"
+      },
+      "normalizedContentSha256": "f0155a4aa6428e574268ea44c30e821ff8ae86f8f8f0beb33ccb2e98ee541fc6",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1196,
+      "originalArticleId": 1153,
+      "locale": "es",
+      "title": "Ayuda",
+      "description": "Español (es) · Original: 1153 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1197,
+      "originalArticleId": 1153,
+      "locale": "ar",
+      "title": "المساعدة",
+      "description": "العربية (ar) · Original: 1153 · JakobLife",
+      "contentStatus": "reserved-chinese-empty-or-test-only",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "normalizedContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1198,
+      "originalArticleId": 1151,
+      "locale": "es",
+      "title": "Guía de uso del reloj de presión arterial",
+      "description": "Español (es) · Original: 1151 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "8d29c3e4cfac48fde23a528a2bc030fd3719908617a565a4b8ca59d4fddbd7f5",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "15cdd3ed20078ae02fecad1775c59c9178509cc7b6d1e857b1b1ca08980dd974",
+        "qa": "15cdd3ed20078ae02fecad1775c59c9178509cc7b6d1e857b1b1ca08980dd974"
+      },
+      "normalizedContentSha256": "3a760dfbd3450866ff708536f80699d3d07126d9325dd772a9e31cccd24e62b8",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    },
+    {
+      "id": 1199,
+      "originalArticleId": 1151,
+      "locale": "ar",
+      "title": "دليل استخدام ساعة قياس ضغط الدم",
+      "description": "العربية (ar) · Original: 1151 · JakobLife",
+      "contentStatus": "translated-from-chinese",
+      "sourceSha256": "8d29c3e4cfac48fde23a528a2bc030fd3719908617a565a4b8ca59d4fddbd7f5",
+      "sourceEnvironment": "production",
+      "contentSha256ByEnvironment": {
+        "production": "77b92ee478f8730e49814817527a17ab5d7a7fe5d04f4e09995f7bffd52298bf",
+        "qa": "77b92ee478f8730e49814817527a17ab5d7a7fe5d04f4e09995f7bffd52298bf"
+      },
+      "normalizedContentSha256": "f0155a4aa6428e574268ea44c30e821ff8ae86f8f8f0beb33ccb2e98ee541fc6",
+      "images": 0,
+      "rawHTMLIdentical": true,
+      "checks": {
+        "idsMatch": true,
+        "titlesMatchDraft": true,
+        "descriptionsMatchDraft": true,
+        "bodyTextMatchesDraft": true,
+        "imagesMatchDraft": true,
+        "linksMatchDraft": true,
+        "normalizedHTMLMatchesBetweenEnvironments": true
+      }
+    }
+  ],
+  "originalArticles": [
+    {
+      "environment": "production",
+      "id": 1,
+      "unchanged": true,
+      "contentSha256": "933c15193a5b24f56d3596601567a0b7f77459d9e8b8fca5cd2c7d7826665bc2"
+    },
+    {
+      "environment": "production",
+      "id": 1111,
+      "unchanged": true,
+      "contentSha256": "5a03a32d228a0c081174df3b82a09ed2cf1762a556f266643685c1970d21df5d"
+    },
+    {
+      "environment": "production",
+      "id": 1130,
+      "unchanged": true,
+      "contentSha256": "36bc14958f8c7a4d3346ee982281b240d3468acfc49a268a6bc7d69e839b79e2"
+    },
+    {
+      "environment": "production",
+      "id": 1131,
+      "unchanged": true,
+      "contentSha256": "7167d1ab51d86dc2016197dd89ee9934cfae6fccd6422dfbc6da4bf7e98f6eee"
+    },
+    {
+      "environment": "production",
+      "id": 1134,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "production",
+      "id": 1135,
+      "unchanged": true,
+      "contentSha256": "5edb10e6fdd9ae40976e4b4d59aa6f8f7402cdfe5c420b3abf00dde4cb2205e0"
+    },
+    {
+      "environment": "production",
+      "id": 1136,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "production",
+      "id": 1137,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "production",
+      "id": 1138,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "production",
+      "id": 1149,
+      "unchanged": true,
+      "contentSha256": "b755becc684089c9e874ae937212266938393e22245d35a87818ce9643af2c3c"
+    },
+    {
+      "environment": "production",
+      "id": 1150,
+      "unchanged": true,
+      "contentSha256": "70e42385ab13f75fccce2f0b9ca01c4d138873dbe28163bac2901842198c2861"
+    },
+    {
+      "environment": "production",
+      "id": 1151,
+      "unchanged": true,
+      "contentSha256": "8d29c3e4cfac48fde23a528a2bc030fd3719908617a565a4b8ca59d4fddbd7f5"
+    },
+    {
+      "environment": "production",
+      "id": 1152,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "production",
+      "id": 1153,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "production",
+      "id": 1154,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "production",
+      "id": 1155,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "production",
+      "id": 1156,
+      "unchanged": true,
+      "contentSha256": "7173d0618d450a59bd5585e0911716a7061ae84426682f7e312f9dbbc01fd4c8"
+    },
+    {
+      "environment": "production",
+      "id": 1157,
+      "unchanged": true,
+      "contentSha256": "bc47aa7b35c9c5d269f36a8d7dd7998a4d4abe21ed3239a0278af622812c75f5"
+    },
+    {
+      "environment": "production",
+      "id": 1158,
+      "unchanged": true,
+      "contentSha256": "fc2f2201bfb0ffb19231a875836720663a0561c6d1bdc805c2a6a0b605d2d86b"
+    },
+    {
+      "environment": "production",
+      "id": 1159,
+      "unchanged": true,
+      "contentSha256": "462bde73ee8fe87a604dd77de705594a00d1108572e5cee8b56a230b29984b3a"
+    },
+    {
+      "environment": "production",
+      "id": 1160,
+      "unchanged": true,
+      "contentSha256": "905929b5bca2b5323e7cc4937a2ec941f6c496b53a0128a7db0fce65f65c399d"
+    },
+    {
+      "environment": "production",
+      "id": 1161,
+      "unchanged": true,
+      "contentSha256": "9c609a5c4e66c894ce4b48572996cfc8ceaea3c3d15faa4e41463b5c72f6dfc4"
+    },
+    {
+      "environment": "production",
+      "id": 1166,
+      "unchanged": true,
+      "contentSha256": "eed36b5cfc9071480129d3aa55aea06a33eb702276d73484995d049a1d0ce4f7"
+    },
+    {
+      "environment": "production",
+      "id": 1167,
+      "unchanged": true,
+      "contentSha256": "ccb1055a59521e8ed57d07ed7d7c2f632bbffb6dd3f609ce5c181d609805c0f9"
+    },
+    {
+      "environment": "qa",
+      "id": 1,
+      "unchanged": true,
+      "contentSha256": "1d6fe71f3e334521405fffa728e8e6afe86a83fa1de62b590fe2cf52ef8ee2ed"
+    },
+    {
+      "environment": "qa",
+      "id": 1111,
+      "unchanged": true,
+      "contentSha256": "5a03a32d228a0c081174df3b82a09ed2cf1762a556f266643685c1970d21df5d"
+    },
+    {
+      "environment": "qa",
+      "id": 1130,
+      "unchanged": true,
+      "contentSha256": "36bc14958f8c7a4d3346ee982281b240d3468acfc49a268a6bc7d69e839b79e2"
+    },
+    {
+      "environment": "qa",
+      "id": 1131,
+      "unchanged": true,
+      "contentSha256": "7167d1ab51d86dc2016197dd89ee9934cfae6fccd6422dfbc6da4bf7e98f6eee"
+    },
+    {
+      "environment": "qa",
+      "id": 1134,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "qa",
+      "id": 1135,
+      "unchanged": true,
+      "contentSha256": "5edb10e6fdd9ae40976e4b4d59aa6f8f7402cdfe5c420b3abf00dde4cb2205e0"
+    },
+    {
+      "environment": "qa",
+      "id": 1136,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "qa",
+      "id": 1137,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "qa",
+      "id": 1138,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "qa",
+      "id": 1149,
+      "unchanged": true,
+      "contentSha256": "b755becc684089c9e874ae937212266938393e22245d35a87818ce9643af2c3c"
+    },
+    {
+      "environment": "qa",
+      "id": 1150,
+      "unchanged": true,
+      "contentSha256": "f8a74f6995380e1788b73f12dcf1f96b258d975382627fb3ddb8610fb995b501"
+    },
+    {
+      "environment": "qa",
+      "id": 1151,
+      "unchanged": true,
+      "contentSha256": "8d29c3e4cfac48fde23a528a2bc030fd3719908617a565a4b8ca59d4fddbd7f5"
+    },
+    {
+      "environment": "qa",
+      "id": 1152,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "qa",
+      "id": 1153,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "qa",
+      "id": 1154,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "qa",
+      "id": 1155,
+      "unchanged": true,
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "environment": "qa",
+      "id": 1156,
+      "unchanged": true,
+      "contentSha256": "14f937cbc1993e0b26e6bf130c594f4d07a38c79f90774649855f0e6f6b076d4"
+    },
+    {
+      "environment": "qa",
+      "id": 1157,
+      "unchanged": true,
+      "contentSha256": "6636f02a2831cbe5f73ba63607804a606c048c8028b28447fbb4450b30f18084"
+    },
+    {
+      "environment": "qa",
+      "id": 1158,
+      "unchanged": true,
+      "contentSha256": "fc2f2201bfb0ffb19231a875836720663a0561c6d1bdc805c2a6a0b605d2d86b"
+    },
+    {
+      "environment": "qa",
+      "id": 1159,
+      "unchanged": true,
+      "contentSha256": "462bde73ee8fe87a604dd77de705594a00d1108572e5cee8b56a230b29984b3a"
+    },
+    {
+      "environment": "qa",
+      "id": 1160,
+      "unchanged": true,
+      "contentSha256": "905929b5bca2b5323e7cc4937a2ec941f6c496b53a0128a7db0fce65f65c399d"
+    },
+    {
+      "environment": "qa",
+      "id": 1161,
+      "unchanged": true,
+      "contentSha256": "9c609a5c4e66c894ce4b48572996cfc8ceaea3c3d15faa4e41463b5c72f6dfc4"
+    },
+    {
+      "environment": "qa",
+      "id": 1166,
+      "unchanged": true,
+      "contentSha256": "499c6b45ad8940ce9ffe1ede1bd7ffb3018fe6097c9841c9a1290787dd03e9d2"
+    },
+    {
+      "environment": "qa",
+      "id": 1167,
+      "unchanged": true,
+      "contentSha256": "72ec11365dbbac53737e8e21937c64e0e02cbacfaa87a163a9f4802c55ce475a"
+    }
+  ],
+  "normalization": "Compare HTML structure, attributes, text, image and link URLs; ignore class order, whitespace and empty Quill paragraphs/headings.",
+  "errors": []
+}

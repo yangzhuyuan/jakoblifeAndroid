@@ -96,6 +96,7 @@
 </template>
 
 <script>
+	import { captureWaveformUploadTime } from '@/pages/api/unitls/measurementProvenance.js';
 	import EcgSwiperItem from '../EcgSwiperItem.vue';
 	import {
 		getLocalTimeAllJSON
@@ -1970,12 +1971,13 @@
 					this.fullDataCount = dataLength;
 					const tag = (result && result.raw_format === 'customer_ble_raw') ? 'BLE上报' :
 						((result && result.raw_format === 'customer_ble_mock') ? '模拟上报' : 'TXT上报');
+					const measurement = captureWaveformUploadTime();
 					const ecgdata = {
 						patientId: uni.getStorageSync('userid'),
 						deviceSn: '11111111111',
 						deviceModel: '客户测试ECG',
 						samplingRate: fs,
-						startTime: this.getTimeAllJSON().YMDHMS,
+						startTime: measurement.startTime,
 						dataFormat: 'INT16',
 						voltageRange: FORCE_VR,
 						rawData: rawHex,
@@ -1984,8 +1986,8 @@
 						derivedFeaturesExtracted: '',
 						qualityScore: '',
 						modelScore: '',
-						measurementTs: this.UTCdatatime().timestampSec,
-						measurementTimezone: this.getTimeAllJSON().YMDHMS
+						measurementTs: measurement.measurementTs,
+						measurementTimezone: measurement.measurementTimezone
 					};
 					console.log('ecgdata(upload-DISPLAY)', {
 						upload_mode: 'DISPLAY_PREVIEW_FULL',

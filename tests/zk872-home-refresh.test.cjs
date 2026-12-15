@@ -36,13 +36,16 @@ function setup() {
   const storage = new Map(Object.entries({ parseBloodDatatime: T, highPressure: 120, lowPressure: 80,
     pulse: 70, userid: 'test-user', token: 'test-token', lixianlist: [{ deviceModelId: '10005', deviceSn: 'zk-sn' }] }));
   const requests = [];
-  const context = { module: { exports: {} }, console: { log() {}, error() {}, warn() {} },
+  const context = { module: { exports: {} }, HealthReminderCard: {}, console: { log() {}, error() {}, warn() {} },
     Date: class extends Date { static now() { return (T + 120) * 1000; } },
     Healthparser: { parseProtocolData: () => ({ data: { records: [] } }) }, uni: {
     getStorageSync: key => storage.get(key) ?? '',
     setStorageSync: (key, value) => storage.set(key, value),
     getNetworkType: options => options.success({ networkType: 'none' })
   } };
+  for (const file of ['pages/api/unitls/timezone.js', 'pages/api/unitls/measurementTime.js', 'pages/api/unitls/measurementProvenance.js', 'pages/api/unitls/bpw6MeasurementTime.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8').replace(/^\s*import[\s\S]*?from\s+['"][^'"]+['"];?/gm, '').replace(/\bexport /g, ''), context);
+  }
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../pages/api/bpReaderDevice.js'), 'utf8').replace(/export /g, ''), context);
   const request = (url, data) => new Promise(resolve => requests.push({ url, data, resolve }));
   const main = Object.assign({ highPressure: 120, lowPressure: 80, pulse: 70, Blood: 'mmHg', list: [],
@@ -75,6 +78,7 @@ function setup() {
     Object.assign(main, {
       bpw6BpBuffer: [], bpw6BpSyncing: !live, isBpw6LiveBpUploadWindow: () => live,
       confirmBpw6AfterBpMeasureOk: noop, persistBpw6LocalMac: noop,
+      uploadBpw6LiveBloodPressure: noop, uploadBPW6BpHistoryWithDeduplication: noop,
       normalizeUnixTimestamp: value => Number(value), formatTimestampKey: value => String(value),
       dataBuffer: [], bpResult: [], hrResult: [], isBpw1HistorySyncing: () => !live,
       formatData: () => '00'.repeat(32), normalizeDateTimeKey: value => value,
@@ -85,7 +89,7 @@ function setup() {
       isLikelyBpw1BpPacketPulse: () => true, tryFlushBpw1LiveBpHrUpload: noop,
       scheduleBpw1LiveBpHrRetry: noop, sendack2: noop, resetDataState: noop
     });
-    if (model === 'BPW6') main.BPW6paredata({ type: 'BPdata', timestamp: time,
+    if (model === 'BPW6') main.BPW6paredata({ type: 'BPdata', bpw6TimeNormalized: true, timestamp: time,
       systolic: high, diastolic: low, pulse }, 'WATCH-6', 'WATCH-SN-6');
     else if (model === 'BPW1-19') main.handleXinlvBufferData('WATCH-1', 'SERVICE-1', 'WRITE-1');
     else main.handleXueyaBufferData('WATCH-1', 'SERVICE-1', 'WRITE-1');

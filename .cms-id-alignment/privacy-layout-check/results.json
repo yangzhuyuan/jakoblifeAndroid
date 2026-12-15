@@ -1,0 +1,404 @@
+{
+  "before": {
+    "clientWidth": 980,
+    "scrollWidth": 1055,
+    "visualWidth": 360,
+    "scale": 1,
+    "scrollX": -75,
+    "title": {
+      "left": 83,
+      "right": 1047,
+      "top": 21.4375
+    },
+    "content": {
+      "left": 83,
+      "right": 1047,
+      "top": 88.875
+    },
+    "textLeft": -0.421875,
+    "textRight": 1047,
+    "direction": "rtl",
+    "characters": 10426
+  },
+  "checks": [
+    {
+      "file": "androidPrivacy_ar.html",
+      "width": 320,
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "visualWidth": 320,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 304,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 304,
+        "top": 150.875
+      },
+      "textLeft": 16,
+      "textRight": 304,
+      "direction": "rtl",
+      "characters": 10426
+    },
+    {
+      "file": "androidPrivacy_ar.html",
+      "width": 360,
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "visualWidth": 360,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 344,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 344,
+        "top": 150.875
+      },
+      "textLeft": 16.140625,
+      "textRight": 344,
+      "direction": "rtl",
+      "characters": 10426
+    },
+    {
+      "file": "androidPrivacy_ar.html",
+      "width": 393,
+      "clientWidth": 393,
+      "scrollWidth": 393,
+      "visualWidth": 393,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 377,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 377,
+        "top": 150.875
+      },
+      "textLeft": 16.765625,
+      "textRight": 377,
+      "direction": "rtl",
+      "characters": 10426
+    },
+    {
+      "file": "androidPrivacy_ar.html",
+      "width": 430,
+      "clientWidth": 430,
+      "scrollWidth": 430,
+      "visualWidth": 430,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 414,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 414,
+        "top": 150.875
+      },
+      "textLeft": 16.59375,
+      "textRight": 414,
+      "direction": "rtl",
+      "characters": 10426
+    },
+    {
+      "file": "androidPrivacy_es.html",
+      "width": 320,
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "visualWidth": 320,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 304,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 304,
+        "top": 196.875
+      },
+      "textLeft": 16,
+      "textRight": 303.890625,
+      "direction": "ltr",
+      "characters": 13921
+    },
+    {
+      "file": "androidPrivacy_es.html",
+      "width": 360,
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "visualWidth": 360,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 344,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 344,
+        "top": 196.875
+      },
+      "textLeft": 16,
+      "textRight": 344.015625,
+      "direction": "ltr",
+      "characters": 13921
+    },
+    {
+      "file": "androidPrivacy_es.html",
+      "width": 393,
+      "clientWidth": 393,
+      "scrollWidth": 393,
+      "visualWidth": 393,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 377,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 377,
+        "top": 150.875
+      },
+      "textLeft": 16,
+      "textRight": 376.453125,
+      "direction": "ltr",
+      "characters": 13921
+    },
+    {
+      "file": "androidPrivacy_es.html",
+      "width": 430,
+      "clientWidth": 430,
+      "scrollWidth": 430,
+      "visualWidth": 430,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 414,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 414,
+        "top": 150.875
+      },
+      "textLeft": 16,
+      "textRight": 413.90625,
+      "direction": "ltr",
+      "characters": 13921
+    },
+    {
+      "file": "androidPrivacy1_ar.html",
+      "width": 320,
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "visualWidth": 320,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 304,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 304,
+        "top": 150.875
+      },
+      "textLeft": 16.03125,
+      "textRight": 304,
+      "direction": "rtl",
+      "characters": 9812
+    },
+    {
+      "file": "androidPrivacy1_ar.html",
+      "width": 360,
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "visualWidth": 360,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 344,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 344,
+        "top": 150.875
+      },
+      "textLeft": 16.03125,
+      "textRight": 344,
+      "direction": "rtl",
+      "characters": 9812
+    },
+    {
+      "file": "androidPrivacy1_ar.html",
+      "width": 393,
+      "clientWidth": 393,
+      "scrollWidth": 393,
+      "visualWidth": 393,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 377,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 377,
+        "top": 150.875
+      },
+      "textLeft": 16.34375,
+      "textRight": 377,
+      "direction": "rtl",
+      "characters": 9812
+    },
+    {
+      "file": "androidPrivacy1_ar.html",
+      "width": 430,
+      "clientWidth": 430,
+      "scrollWidth": 430,
+      "visualWidth": 430,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 414,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 414,
+        "top": 150.875
+      },
+      "textLeft": 16.140625,
+      "textRight": 414,
+      "direction": "rtl",
+      "characters": 9812
+    },
+    {
+      "file": "androidPrivacy1_es.html",
+      "width": 320,
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "visualWidth": 320,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 304,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 304,
+        "top": 196.875
+      },
+      "textLeft": 16,
+      "textRight": 303.953125,
+      "direction": "ltr",
+      "characters": 12741
+    },
+    {
+      "file": "androidPrivacy1_es.html",
+      "width": 360,
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "visualWidth": 360,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 344,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 344,
+        "top": 150.875
+      },
+      "textLeft": 16,
+      "textRight": 343.671875,
+      "direction": "ltr",
+      "characters": 12741
+    },
+    {
+      "file": "androidPrivacy1_es.html",
+      "width": 393,
+      "clientWidth": 393,
+      "scrollWidth": 393,
+      "visualWidth": 393,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 377,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 377,
+        "top": 150.875
+      },
+      "textLeft": 16,
+      "textRight": 376.984375,
+      "direction": "ltr",
+      "characters": 12741
+    },
+    {
+      "file": "androidPrivacy1_es.html",
+      "width": 430,
+      "clientWidth": 430,
+      "scrollWidth": 430,
+      "visualWidth": 430,
+      "scale": 1,
+      "scrollX": 0,
+      "title": {
+        "left": 16,
+        "right": 414,
+        "top": 37.4375
+      },
+      "content": {
+        "left": 16,
+        "right": 414,
+        "top": 150.875
+      },
+      "textLeft": 16,
+      "textRight": 413.953125,
+      "direction": "ltr",
+      "characters": 12741
+    }
+  ],
+  "protectedFilesUnchanged": [
+    "static/htmls/androidPrivacy.html",
+    "static/htmls/androidPrivacy_zh.html",
+    "static/htmls/androidPrivacy1.html",
+    "static/htmls/androidPrivacy1_zh.html",
+    "androidPrivacy.json",
+    "pages/api/articleLocale.js",
+    "pages/service/Usage_agreement.vue",
+    "pages/service/Service_Agreement.vue",
+    "pages/tabBar/my/Text_content.vue"
+  ]
+}

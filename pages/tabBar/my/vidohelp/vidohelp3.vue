@@ -1,11 +1,11 @@
 <template>
 	<view class="page">
-		<view class="group-title">
+		<!-- <view class="group-title">
 			<view>{{$t("说明书")}}</view>
 			<view style="margin-top: 20px; " @click="openUrl(shuomingurl)" hover-class="hover">
 				<text class="link-text-1">{{shuomingurl}}</text>
 			</view>
-		</view>
+		</view> -->
 		<view v-for="(group, idx) in videoGroups" :key="idx" class="group">
 			<view class="group-title">{{ group.title }}</view>
 			<view v-for="item in group.list" :key="item.url" class="link-row" hover-class="hover"

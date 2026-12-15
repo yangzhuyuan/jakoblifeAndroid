@@ -1,0 +1,4 @@
+framework module DCTestUniPlugin {
+  header "DCTestUniPlugin-Swift.h"
+  requires objc
+}

@@ -1,5 +1,8 @@
 <template>
 	<view class="container">
+		<view v-if="reportIncomplete" class="report-load-status" @click="refreshReportTimezone">
+			{{ $t('监测报告数据未完整') }}
+		</view>
 		<!-- 头部信息 -->
 		<view class="header">
 			<view class="title">{{ $t('天监测报告7') }}</view>
@@ -89,7 +92,7 @@
 			<!-- 监测时间 -->
 			<view class="monitor-time">
 				<text class="time-icon">🕐</text>
-				<text>{{ $t('监测时间')}}：{{ monitorInfo.startTime }} {{ $t('至')}} {{ monitorInfo.endTime }}</text>
+				<text>{{ $t('监测时间')}}：{{ monitorInfo.startTime }} {{ $t('至')}} {{ monitorEndTimeText }}</text>
 			</view>
 		</view>
 
@@ -268,7 +271,7 @@
 					<view class="list-body">
 						<view v-for="(item, idx) in group" :key="idx"
 							:class="['data-row', item.period === 'night' ? 'night-row' : '']">
-							<text class="row-item time">{{ item.time.split(' ')[1] }}</text>
+							<text class="row-item time">{{ item.detailClock }}</text>
 							<text class="row-item type">
 								<text :class="['period-tag', item.period]">{{ item.periodText }}</text>
 							</text>
@@ -289,7 +292,8 @@
 
 		<!-- 底部按钮 -->
 		<view class="footer-btns">
-			<button class="btn print" @click="printPDF">{{ $t('分享报告')}}</button>
+			<button class="btn print" :disabled="reportLoading || reportIncomplete"
+				@click="printPDF">{{ $t('分享报告')}}</button>
 			<button class="btn back" @click="goBack">{{ $t('返回')}}</button>
 		</view>
 
@@ -353,7 +357,7 @@
 								</view>
 								<view class="print-time">
 									<text>{{ $t('监测时间')}}：{{ monitorInfo.startTime }} {{ $t('至')}}
-										{{ monitorInfo.endTime }}</text>
+										{{ monitorEndTimeText }}</text>
 								</view>
 							</view>
 							<view class="print-section"
@@ -504,7 +508,7 @@
 										<text class="print-th">{{ $t('状态')}}</text>
 									</view>
 									<view v-for="(item, index) in printDataList" :key="index" class="print-table-row">
-										<text class="print-td">{{ item.time }}</text>
+										<text class="print-td">{{ item.detailTime }}</text>
 										<text class="print-td">{{ item.periodText }}</text>
 										<text class="print-td">{{ formatRecordValue(item) }}</text>
 										<text class="print-td"
@@ -546,14 +550,26 @@
 	} from '../../../api/unitls/imageToPdf.js';
 	import {
 		getChinaTimeAllJSON,
-		isChinaTimezone,
+		getLocalTimeAllJSON,
 		resolveAbroadHour24EndYmd,
 		resolveReportProfYmd,
 		resolveChinaMonitorReportRange,
 		shiftCalendarDay,
-		canFallbackAbroadProfDate,
-		hasRetVarListPayload
+		isChinaTimezone
 	} from '@/pages/api/unitls/timezone.js'
+	import {
+		measurementClock
+	} from '@/pages/api/unitls/measurementTime.js'
+	import {
+		reportMeasurementTime,
+		fetchMonitorReportBatches,
+		fetchWeeklyMonitorReportBatches,
+		logMonitorReportSelection
+	} from '@/pages/api/unitls/monitorReport.js'
+	import {
+		invalidateReportRequests,
+		reportRequestGuard
+	} from '@/pages/api/unitls/reportTimezone.js'
 	export default {
 		data() {
 			return {
@@ -619,10 +635,14 @@
 				},
 				dailyStats: [],
 				monitorData: [],
+				reportLoading: false,
+				reportIncomplete: false,
+				reportFailedDates: [],
 				dayCount: 0,
 				nightCount: 0,
 				pacitime: getChinaTimeAllJSON().YMD + ' 07:00:00',
 				chinaMonitorRange: null,
+				reportProfYmd: '',
 				filterVarList: 'JLvFLGvJL01v1W',
 				period: '1W',
 				finlretVarList1: 'BPvSBPvCNTv7DvCNTv0002,BPvSBPvCNTv7DvCNTv0003,BPvSBPvCNTv7DvCNTv0004,BPvSBPvCNTv7DvCNTv0001,JLvRULEv7DvDATACHECKv0001,JLvRULEv7DvDATACHECKv0002,JLvRULEv7DvDATACHECKv0003,BPvSBPvAVGv7DvAVGv0002,BPvDBPvAVGv7DvAVGv0002,BPvHRvAVGv7DvAVGv0002,BPvSBPvAVGv7DvAVGv0003,BPvDBPvAVGv7DvAVGv0003,BPvHRvAVGv7DvAVGv0003,BPvSBPvAVGv7DvAVGv0004,BPvDBPvAVGv7DvAVGv0004,BPvHRvAVGv7DvAVGv0004,BPvSBPvAVGv7DvAVGv0001,BPvDBPvAVGv7DvAVGv0001,BPvHRvAVGv7DvAVGv0001,JLvRULEv7DvBPCHECKv0004,JLvRULEv7DvBPCHECKv0005,JLvRULEv7DvBPCHECKv0007,JLvRULEv7DvBPCHECKv0008,JLvRULEv7DvBPCHECKv0010,JLvRULEv7DvBPCHECKv0011,JLvRULEv7DvBPCHECKv0001,JLvRULEv7DvBPCHECKv0002,BPvSBPvSTDv7DvSTDv0002,BPvDBPvSTDv7DvSTDv0002,BPvHRvSTDv7DvSTDv0002,BPvSBPvSTDv7DvSTDv0003,BPvDBPvSTDv7DvSTDv0003,BPvHRvSTDv7DvSTDv0003,BPvSBPvSTDv7DvSTDv0004,BPvDBPvSTDv7DvSTDv0004,BPvHRvSTDv7DvSTDv0004,BPvSBPvSTDv7DvSTDv0001,BPvDBPvSTDv7DvSTDv0001,BPvHRvSTDv7DvSTDv0001,BPvSBPvMAXv7DvMAXv0002,BPvDBPvMAXv7DvMAXv0002,BPvHRvMAXv7DvMAXv0002,BPvSBPvMAXv7DvMAXv0003,BPvDBPvMAXv7DvMAXv0003,BPvHRvMAXv7DvMAXv0003,BPvSBPvMAXv7DvMAXv0004,BPvDBPvMAXv7DvMAXv0004,BPvHRvMAXv7DvMAXv0004,BPvSBPvMAXv7DvMAXv0001,BPvDBPvMAXv7DvMAXv0001,BPvHRvMAXv7DvMAXv0001,BPvSBPvMEDv7DvMEDv0002,BPvDBPvMEDv7DvMEDv0002,BPvHRvMEDv7DvMEDv0002,BPvSBPvMEDv7DvMEDv0003,BPvDBPvMEDv7DvMEDv0003,BPvHRvMEDv7DvMEDv0003,BPvSBPvMEDv7DvMEDv0004,BPvDBPvMEDv7DvMEDv0004,BPvHRvMEDv7DvMEDv0004,BPvSBPvMEDv7DvMEDv0001,BPvDBPvMEDv7DvMEDv0001,BPvHRvMEDv7DvMEDv0001,BPvSBPvMINv7DvMINv0002,BPvDBPvMINv7DvMINv0002,BPvHRvMINv7DvMINv0002,BPvSBPvMINv7DvMINv0003,BPvDBPvMINv7DvMINv0003,BPvHRvMINv7DvMINv0003,BPvSBPvMINv7DvMINv0004,BPvDBPvMINv7DvMINv0004,BPvHRvMINv7DvMINv0004,BPvSBPvMINv7DvMINv0001,BPvDBPvMINv7DvMINv0001,BPvHRvMINv7DvMINv0001,BPvSBPvLOADv7DvRATIOv0002,BPvDBPvLOADv7DvRATIOv0002,BPvSBPvLOADv7DvRATIOv0003,BPvDBPvLOADv7DvRATIOv0003,BPvSBPvLOADv7DvRATIOv0004,BPvDBPvLOADv7DvRATIOv0004,BPvSBPvLOADv7DvRATIOv0001,BPvDBPvLOADv7DvRATIOv0001,JLvRULEv7DvBPCHECKv0022,JLvRULEv7DvBPCHECKv0027,JLvRULEv7DvBPCHECKv0023,JLvRULEv7DvBPCHECKv0028,JLvRULEv7DvBPCHECKv0024,JLvRULEv7DvBPCHECKv0029,JLvRULEv7DvBPCHECKv0021,JLvRULEv7DvBPCHECKv0026,BPvSBPvNBRv7DvRATIOv0001,BPvDBPvNBRv7DvRATIOv0001,JLvRULEv7DvBPCHECKv0013,JLvRULEv7DvBPCHECKv0014,JLvRULEv7DvBPCHECKv0015,JLvRULEv7DvBPCHECKv0016,JLvRULEv7DvBPCHECKv0017,JLvRULEv7DvBPCHECKv0018, JLvRULEv7DvBPCHECKv0019, JLvRULEv7DvBPCHECKv0020,BPvSBPvMBSv7DvMINUSv0001,BPvDBPvMBSv7DvMINUSv0001,JLvRULEv7DvBPCHECKv0031,BPvSBPvCVv7DvRATIO2v0002,BPvDBPvCVv7DvRATIO2v0002,BPvHRvCVv7DvRATIO2v0002,BPvSBPvCVv7DvRATIO2v0003,BPvDBPvCVv7DvRATIO2v0003,BPvHRvCVv7DvRATIO2v0003,BPvSBPvCVv7DvRATIO2v0004,BPvDBPvCVv7DvRATIO2v0004,BPvHRvCVv7DvRATIO2v0004,BPvSBPvCVv7DvRATIO2v0001,BPvDBPvCVv7DvRATIO2v0001,BPvHRvCVv7DvRATIO2v0001,BPvAASIv7D,JLvRULEv7DvBPCHECKv0032',
@@ -699,6 +719,10 @@
 			};
 		},
 		computed: {
+			monitorEndTimeText() {
+				// 仅调整报告展示文案，接口查询和数据筛选仍使用原始截止时间。
+				return this.monitorInfo.endTime.replace(/ 21:05:00$/, ' 21:00:00');
+			},
 			hasSleepData() {
 				const sleepTime = this.userInfo && this.userInfo.sleepTime
 				if (!sleepTime) return false
@@ -713,15 +737,15 @@
 			groupedData() {
 				const groups = {};
 				this.filteredData.forEach(item => {
-					const date = item.time.split(' ')[0];
+					const date = item.detailDate;
 					if (!groups[date]) groups[date] = [];
 					groups[date].push(item);
 				});
 				const itemTimeMs = (item) => {
 					const ts = Number(item && item.timestamp);
 					if (ts && !Number.isNaN(ts)) return ts;
-					const raw = String((item && (item.fullTime || item.time)) || '').replace(/-/g, '/');
-					const parsed = new Date(raw).getTime();
+					const raw = String((item && (item.fullTime || item.time)) || '');
+					const parsed = reportMeasurementTime(raw).timestamp;
 					return Number.isNaN(parsed) ? 0 : parsed;
 				};
 				// 按日期倒序排列；同日内按测量时间正序
@@ -750,17 +774,47 @@
 			}
 		},
 		onShow() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			uni.$on('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
 			let that = this
 			uni.setNavigationBarTitle({
 				title: that.$t("天监测报告7")
 			})
-			that.calculateTimeRange();
-			that.get_retVarList();
-			that.queryMonthAvg();
-			that.get_trend_data();
-			that.updateCurrentDateTime();
+			that.refreshReportTimezone();
+		},
+		onHide() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			invalidateReportRequests(this);
+		},
+		onUnload() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshReportTimezone);
+			invalidateReportRequests(this);
 		},
 		methods: {
+			refreshReportTimezone() {
+				invalidateReportRequests(this);
+				this.calculateTimeRange();
+				this.monitorData = [];
+				for (const key of ['avg7d', 'dayAvg', 'nightAvg']) this.stats[key] = {
+					systolic: '-',
+					diastolic: '-'
+				};
+				for (const key of ['maxDayAvg', 'minDayAvg']) this.stats[key] = {
+					systolic: '-',
+					diastolic: '-',
+					date: ''
+				};
+				this.dayRatio = this.nightRatio = 0;
+				this.updateStatistics([]);
+				this.calculateExtremesFromData([]);
+				this.calculateDailyStats([]);
+				this.chartData.categories = [];
+				for (const series of this.chartData.series) series.data = [];
+				this.get_retVarList();
+				this.queryMonthAvg();
+				this.get_trend_data();
+				this.updateCurrentDateTime();
+			},
 			// ==================== 工具方法 ====================
 			getsex(sex) {
 				if (sex === "男" || sex === "Male") {
@@ -770,40 +824,26 @@
 				}
 			},
 			updateCurrentDateTime() {
-				const now = new Date();
-				this.currentDateTime = now.toLocaleString('zh-CN');
+				this.currentDateTime = getLocalTimeAllJSON().YMDHMS;
 			},
 			getCurrentTime() {
-				const now = new Date();
-				const year = now.getFullYear();
-				const month = String(now.getMonth() + 1).padStart(2, '0');
-				const day = String(now.getDate()).padStart(2, '0');
-				return `${year}-${month}-${day}`;
+				return getLocalTimeAllJSON().YMD;
 			},
 			dundatetime() {
-				const now = new Date();
-				const year = now.getFullYear();
-				const month = String(now.getMonth() + 1).padStart(2, "0");
-				const day = String(now.getDate()).padStart(2, "0");
-				const hours = String(now.getHours()).padStart(2, "0");
-				const minutes = String(now.getMinutes()).padStart(2, "0");
-				const seconds = String(now.getSeconds()).padStart(2, "0");
-				const timesssaa = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`
-				return timesssaa
+				return getLocalTimeAllJSON().YMDHMS;
 			},
 			calculateTimeRange() {
-				this.chinaMonitorRange = resolveChinaMonitorReportRange(7, new Date(), true);
+				this._reportClock = measurementClock();
+				const now = new Date();
+				this._reportOverseas = !isChinaTimezone(now);
+				this.chinaMonitorRange = resolveChinaMonitorReportRange(7, now, true);
+				this.reportProfYmd = resolveReportProfYmd(now);
 				if (this.chinaMonitorRange) {
 					this.monitorInfo.startTime = this.chinaMonitorRange.startTime;
 					this.monitorInfo.endTime = this.chinaMonitorRange.endTime;
 					return;
 				}
-				const pad = (n) => String(n).padStart(2, '0');
-				const now = new Date();
-				let endYmd = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-				if (!isChinaTimezone()) {
-					endYmd = resolveAbroadHour24EndYmd();
-				}
+				const endYmd = resolveAbroadHour24EndYmd(now);
 				const startYmd = shiftCalendarDay(endYmd, -6);
 				this.monitorInfo.startTime = `${startYmd} 08:00:00`;
 				this.monitorInfo.endTime = `${endYmd} 21:05:00`;
@@ -923,8 +963,12 @@
 				for (const row of rows) {
 					const parts = row.split(',').map(item => item.trim());
 					if (parts.length < 4) continue;
-					const fullTime = parts[0];
-					if (seen.has(fullTime)) continue;
+					const reportTime = reportMeasurementTime(parts[0]);
+					const timestamp = reportTime.timestamp;
+					if (!Number.isFinite(timestamp)) continue;
+					const fullTime = reportTime.fullTime;
+					const key = JSON.stringify([timestamp, Number(parts[1]), Number(parts[2]), parts[3]]);
+					if (seen.has(key)) continue;
 					const hasBp = !isInvalid(parts[1]) && !isInvalid(parts[2]);
 					const hasHr = !isInvalid(parts[3]);
 					if (!hasBp && !hasHr) continue;
@@ -932,11 +976,11 @@
 					const date = timeSegments[0] || fullTime;
 					const timeStr = timeSegments[1] || '';
 					if (!hasBp && hasHr) continue;
-					seen.add(fullTime);
+					seen.add(key);
 					const periodInfo = this.getPeriod(timeStr);
-					const timestamp = new Date(fullTime.replace(/-/g, '/')).getTime();
 					const status = this.getStatus(parts[1], parts[2]);
 					processedData.push({
+						...reportTime,
 						fullTime: `${date} ${timeStr}`,
 						time: `${date} ${timeStr.substring(0, 5)}`,
 						period: periodInfo.period,
@@ -954,14 +998,13 @@
 			},
 			filterByMonitorDateRange(data) {
 				if (!data || !data.length) return [];
-				const startYmd = String(this.monitorInfo.startTime || '').slice(0, 10);
-				const endYmd = String(this.monitorInfo.endTime || '').slice(0, 10);
-				if (!/^\d{4}-\d{2}-\d{2}$/.test(startYmd) || !/^\d{4}-\d{2}-\d{2}$/.test(endYmd)) {
-					return data;
-				}
-				return data.filter((item) => {
-					const date = String((item && (item.fullTime || item.time)) || '').slice(0, 10);
-					return date >= startYmd && date <= endYmd;
+				const start = reportMeasurementTime(this.monitorInfo.startTime).fullTime;
+				const end = reportMeasurementTime(this.monitorInfo.endTime).fullTime;
+				if (!start || !end || end < start) return [];
+				return data.filter(item => {
+					const reportTime = item.fullTime || item.time;
+					const time = reportMeasurementTime(reportTime || item.timestamp).fullTime;
+					return time && time >= start && time <= end;
 				});
 			},
 			calculateExtremesFromData(data) {
@@ -1011,6 +1054,7 @@
 					this.stats.totalCount = 0;
 					this.dayCount = 0;
 					this.nightCount = 0;
+					this.dayRatio = this.nightRatio = 0;
 					return;
 				}
 
@@ -1047,11 +1091,9 @@
 					this.stats.nightAvg = calcAvg(bpNightData);
 				}
 
-				if (!this.dayRatio && this.dayRatio !== 0) {
-					this.dayRatio = this.stats.totalCount ? Math.round((this.dayCount / this.stats.totalCount) * 100) : 0;
-					this.nightRatio = this.stats.totalCount ? Math.round((this.nightCount / this.stats.totalCount) * 100) :
-						0;
-				}
+				// 国内外都按当前明细重新计算，避免把初始化的 0 当成已计算结果。
+				this.dayRatio = Math.round((this.dayCount / this.stats.totalCount) * 100);
+				this.nightRatio = Math.round((this.nightCount / this.stats.totalCount) * 100);
 
 				this.calculateExtremesFromData(bpData);
 			},
@@ -1134,40 +1176,113 @@
 
 			// ==================== API 请求 ====================
 			get_retVarList() {
-				this.fetchRetVarList(this.chinaMonitorRange ? this.chinaMonitorRange.profYmd : resolveReportProfYmd(), true)
-			},
-			fetchRetVarList(profYmd, allowFallback) {
-				const data = {
-					userId: uni.getStorageSync("userid"),
-					profDate: profYmd + ' 00:00:00',
-					filterVarList: this.filterVarList,
-					retVarList: 'TIME_MEASURE,JLvOPRvJL01vSBP,JLvOPRvJL01vDBP,JLvOPRvJL01vHR'
+				const id = this._reportDetailId = (this._reportDetailId || 0) + 1;
+				this.reportLoading = true;
+				this.reportIncomplete = false;
+				this.reportFailedDates = [];
+				this.showSharePopup = this.showPrintPreview = this.showPDFPreview = false;
+				this.monitorData = [];
+				for (const key of ['avg7d', 'dayAvg', 'nightAvg']) this.stats[key] = {
+					systolic: '-',
+					diastolic: '-'
 				};
-				this.$post(this.$url_APP_IP + '/prod-api/device_app/get_retVarList', data, {
-					'Authorization': 'Bearer ' + uni.getStorageSync('token'),
-					'content-type': 'application/x-www-form-urlencoded'
-				}).then((res) => {
-					let processedData = hasRetVarListPayload(res) ?
-						this.processRetVarList(res.data.retVarList) : [];
-					if (this.chinaMonitorRange || !isChinaTimezone()) {
-						processedData = this.filterByMonitorDateRange(processedData);
-					}
-					if (!processedData.length && allowFallback && canFallbackAbroadProfDate()) {
-						this.fetchRetVarList(shiftCalendarDay(profYmd, -1), false)
-						return
-					}
+				for (const key of ['maxDayAvg', 'minDayAvg']) this.stats[key] = {
+					systolic: '-',
+					diastolic: '-',
+					date: ''
+				};
+				this.dayRatio = this.nightRatio = 0;
+				this.updateStatistics([]);
+				this.calculateExtremesFromData([]);
+				this.calculateDailyStats([]);
+				return this.fetchRetVarList(this.reportProfYmd || resolveReportProfYmd(), id)
+			},
+			fetchRetVarList(profYmd, id = this._reportDetailId) {
+				const currentContext = reportRequestGuard(this);
+				const isCurrent = () => id === this._reportDetailId && currentContext();
+				// One generated 1W batch supplies the week; keep the local 07:00 batch date.
+				const dates = [profYmd];
+				const failures = [];
+				const fetchBatches = this._reportOverseas ? fetchWeeklyMonitorReportBatches : fetchMonitorReportBatches;
+				return fetchBatches(this, dates, {
+					concurrency: 2,
+					isCurrent,
+					onBatchFailure: failure => failures.push(failure)
+				}).then(raw => {
+					if (!isCurrent()) return;
+					this.reportLoading = false;
+					this.reportFailedDates = failures.map(failure => failure.profDate);
+					this.reportIncomplete = failures.length > 0;
+					const parsedData = this.processRetVarList(raw);
+					const processedData = this.filterByMonitorDateRange(parsedData);
+					logMonitorReportSelection('day7', this.monitorInfo, parsedData, processedData);
 					this.monitorData = processedData;
+					if (this.reportIncomplete) {
+						console.warn('[day7] incomplete report batches', JSON.stringify(failures));
+						// Counts describe the visible rows; full-period statistics stay blank.
+						for (const key of ['avg7d', 'dayAvg', 'nightAvg']) this.stats[key] = {
+							systolic: '-',
+							diastolic: '-'
+						};
+						this.stats.totalCount = processedData.length;
+						this.dayCount = processedData.filter(row => row.period === 'day').length;
+						this.nightCount = processedData.length - this.dayCount;
+						this.chartData.categories = [];
+						for (const series of this.chartData.series) series.data = [];
+						return;
+					}
 					this.updateStatistics(this.monitorData);
 					this.calculateDailyStats(this.monitorData);
-					if (!this.monitorData.length) {
-						console.warn('[day7] get_retVarList 无明细', this.monitorInfo.startTime,
-							this.monitorInfo.endTime, res);
-					}
 				}).catch((err) => {
+					if (!isCurrent()) return;
+					this.reportLoading = false;
+					this.reportIncomplete = true;
+					this.reportFailedDates = [err.batch ? err.batch.profDate : profYmd];
+					for (const key of ['avg7d', 'dayAvg', 'nightAvg']) this.stats[key] = {
+						systolic: '-',
+						diastolic: '-'
+					};
+					this.chartData.categories = [];
+					for (const series of this.chartData.series) series.data = [];
 					console.warn('[day7] get_retVarList', err);
+					uni.showToast({
+						title: this.$t('请求失败'),
+						icon: 'none'
+					});
+				});
+			},
+			hasWeeklyPressureValue(value) {
+				return (typeof value === 'number' || typeof value === 'string') &&
+					Number.isFinite(Number(value)) && Number(value) > 0;
+			},
+			setDefaultData() {
+				this.chartData.categories = [];
+				for (const series of this.chartData.series) series.data = [];
+			},
+			requestWeeklyPressureSource(url, data, hasPressure, isCurrent) {
+				const headers = {
+					'Authorization': 'Bearer ' + uni.getStorageSync('token'),
+					'content-type': 'application/json;charset=UTF-8'
+				};
+				return this.$post(url, data, headers).then(watch => {
+					if (!isCurrent() || this.reportIncomplete ||
+						![200, 500].includes(Number(watch && watch.code)) ||
+						Number(watch.code) === 200 && hasPressure(watch)) return watch;
+					// Only an empty watch result triggers a cuff query. Keep the original
+					// watch response as the default when neither source has BP data.
+					const cuffData = {...data, slaveList: data.slaveList.map(item => ({...item,
+						slaveSn: item.slaveSn === '3' ? '2' : item.slaveSn}))};
+					return this.$post(url, cuffData, headers).then(cuff =>
+						isCurrent() && !this.reportIncomplete && Number(cuff && cuff.code) === 200 && hasPressure(cuff) ?
+							cuff : watch, () => watch);
 				});
 			},
 			get_trend_data() {
+				const isCurrent = reportRequestGuard(this);
+				const range = {
+					start: this.monitorInfo.startTime,
+					end: this.monitorInfo.endTime
+				};
 				let data = {
 					deviceSn: uni.getStorageSync("userid"),
 					timeLevel: 0,
@@ -1184,25 +1299,22 @@
 							register: "weight"
 						}
 					],
-					startTime: this.monitorInfo.startTime,
-					endTime: this.monitorInfo.endTime,
+					startTime: range.start,
+					endTime: range.end,
 					aggregateType: "average"
 				}
-				this.$post(this.$url_APP_IP + this.$url_get_trend_data, data, {
-					'Authorization': 'Bearer ' + uni.getStorageSync("token"),
-					'content-type': 'application/json;charset=UTF-8'
-				}).then(res => {
-					if (res.code == 200) {
+				const hasPressure = res => ['highPressure', 'lowPressure'].some(key =>
+					Array.isArray(res.data && res.data[key]) && res.data[key].some(item =>
+						Array.isArray(item) && this.hasWeeklyPressureValue(item[0])));
+				return this.requestWeeklyPressureSource(this.$url_APP_IP + this.$url_get_trend_data,
+					data, hasPressure, isCurrent).then(res => {
+					if (!isCurrent() || this.reportIncomplete) return;
+					if (res.code == 200 && res.data) {
 						this.chartData.categories = []
 						this.chartData.series[0].data = []
 						this.chartData.series[1].data = []
-						const timestampToDateStr = (timestamp) => {
-							let date = new Date(parseInt(timestamp))
-							let year = date.getFullYear()
-							let month = (date.getMonth() + 1).toString().padStart(2, '0')
-							let day = date.getDate().toString().padStart(2, '0')
-							return `${year}-${month}-${day}`
-						}
+						const timestampToDateStr = (timestamp) => reportMeasurementTime(timestamp).fullTime.slice(
+							0, 10)
 
 						let dataMap = new Map()
 						if (res.data.highPressure) {
@@ -1230,14 +1342,14 @@
 							})
 						}
 
-						let startDate = new Date(this.monitorInfo.startTime)
-						let endDate = new Date(this.monitorInfo.endTime)
+						let startDate = new Date(this.monitorInfo.startTime.slice(0, 10) + 'T00:00:00Z')
+						let endDate = new Date(this.monitorInfo.endTime.slice(0, 10) + 'T00:00:00Z')
 						let dateList = []
 						let currentDate = new Date(startDate)
 						while (currentDate <= endDate) {
-							let year = currentDate.getFullYear()
-							let month = currentDate.getMonth() + 1
-							let day = currentDate.getDate()
+							let year = currentDate.getUTCFullYear()
+							let month = currentDate.getUTCMonth() + 1
+							let day = currentDate.getUTCDate()
 							let dateStr =
 								`${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`
 							dateList.push({
@@ -1247,7 +1359,7 @@
 								day: day,
 								fullDate: new Date(currentDate)
 							})
-							currentDate.setDate(currentDate.getDate() + 1)
+							currentDate.setUTCDate(currentDate.getUTCDate() + 1)
 						}
 
 						dateList.forEach((item, index) => {
@@ -1270,7 +1382,7 @@
 								this.chartData.categories.push('')
 							}
 						})
-					} else if (res.code == 500) {
+					} else if (res.code == 500 || res.code == 200) {
 						this.setDefaultData()
 						return
 					} else {
@@ -1287,10 +1399,7 @@
 			},
 
 			processTrendData(res) {
-				const timestampToDateStr = (timestamp) => {
-					const date = new Date(parseInt(timestamp));
-					return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-				};
+				const timestampToDateStr = (timestamp) => reportMeasurementTime(timestamp).fullTime.slice(0, 10);
 
 				const dataMap = new Map();
 				if (res.data.highPressure) {
@@ -1314,18 +1423,18 @@
 					});
 				}
 
-				const startDate = new Date(this.monitorInfo.startTime);
-				const endDate = new Date(this.monitorInfo.endTime);
+				const startDate = new Date(this.monitorInfo.startTime.slice(0, 10) + 'T00:00:00Z');
+				const endDate = new Date(this.monitorInfo.endTime.slice(0, 10) + 'T00:00:00Z');
 				const dateList = [];
 				let currentDate = new Date(startDate);
 				while (currentDate <= endDate) {
 					const dateStr =
-						`${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}-${String(currentDate.getDate()).padStart(2, '0')}`;
+						`${currentDate.getUTCFullYear()}-${String(currentDate.getUTCMonth() + 1).padStart(2, '0')}-${String(currentDate.getUTCDate()).padStart(2, '0')}`;
 					dateList.push({
 						dateStr,
 						fullDate: new Date(currentDate)
 					});
-					currentDate.setDate(currentDate.getDate() + 1);
+					currentDate.setUTCDate(currentDate.getUTCDate() + 1);
 				}
 
 				this.chartData.categories = [];
@@ -1334,15 +1443,15 @@
 
 				dateList.forEach((item, index) => {
 					const dayData = dataMap.get(item.dateStr);
-					this.chartData.series[0].data.push(dayData?.high !== null ? dayData.high : null);
-					this.chartData.series[1].data.push(dayData?.low !== null ? dayData.low : null);
+					this.chartData.series[0].data.push(dayData && dayData.high != null ? dayData.high : null);
+					this.chartData.series[1].data.push(dayData && dayData.low != null ? dayData.low : null);
 
 					if (index === 0) {
 						this.chartData.categories.push(
-							`${dateList[0].fullDate.getMonth() + 1}/${dateList[0].fullDate.getDate()}`);
+							`${dateList[0].fullDate.getUTCMonth() + 1}/${dateList[0].fullDate.getUTCDate()}`);
 					} else if (index === dateList.length - 1) {
 						this.chartData.categories.push(
-							`${dateList[dateList.length - 1].fullDate.getMonth() + 1}/${dateList[dateList.length - 1].fullDate.getDate()}`
+							`${dateList[dateList.length - 1].fullDate.getUTCMonth() + 1}/${dateList[dateList.length - 1].fullDate.getUTCDate()}`
 						);
 					} else {
 						this.chartData.categories.push('');
@@ -1350,6 +1459,7 @@
 				});
 			},
 			queryMonthAvg() {
+				const isCurrent = reportRequestGuard(this);
 				const data = {
 					deviceSn: uni.getStorageSync('userid'),
 					slaveList: [{
@@ -1360,14 +1470,18 @@
 					endTime: this.monitorInfo.endTime
 				};
 
-				this.$post(this.$url_APP_IP + this.$url_query_month_avg, data, {
-					'Authorization': 'Bearer ' + uni.getStorageSync('token'),
-					'content-type': 'application/json;charset=UTF-8'
-				}).then(res => {
-					if (res.code === 200) {
+				const hasPressure = res => {
+					const avg = res.data && res.data.avg;
+					return !!avg && (this.hasWeeklyPressureValue(avg.highPressure) ||
+						this.hasWeeklyPressureValue(avg.lowPressure));
+				};
+				return this.requestWeeklyPressureSource(this.$url_APP_IP + this.$url_query_month_avg,
+					data, hasPressure, isCurrent).then(res => {
+					if (!isCurrent() || this.reportIncomplete) return;
+					if (res.code === 200 && hasPressure(res)) {
 						this.stats.avg7d.systolic = this.convertPressure(res.data.avg.highPressure);
 						this.stats.avg7d.diastolic = this.convertPressure(res.data.avg.lowPressure);
-					} else if (res.code === 500) {
+					} else if (res.code === 500 || res.code === 200) {
 						this.stats.avg7d.systolic = '--';
 						this.stats.avg7d.diastolic = '--';
 					} else {
@@ -1380,10 +1494,19 @@
 			},
 
 			// ==================== 分享和PDF功能 ====================
+			canExportReport() {
+				if (!this.reportLoading && !this.reportIncomplete) return true;
+				uni.showToast({
+					title: this.$t(this.reportLoading ? '加载中' : '监测报告数据未完整'),
+					icon: 'none'
+				});
+				return false;
+			},
 			exportReport() {
 				this.generateShareImage();
 			},
 			generateShareImage() {
+				if (!this.canExportReport()) return;
 				uni.showLoading({
 					title: '生成报告中...'
 				});
@@ -1432,7 +1555,7 @@
 				ctx.fillText(`${this.$t('最低')}：${this.stats.min.systolic}/${this.stats.min.diastolic}`, 20, 250);
 				ctx.fillStyle = '#999';
 				ctx.font = '12px sans-serif';
-				ctx.fillText(this.$t('生成时间') + '：' + new Date().toLocaleString('zh-CN'), 20, 580);
+				ctx.fillText(this.$t('生成时间') + '：' + getLocalTimeAllJSON().YMDHMS, 20, 580);
 
 				ctx.draw(false, () => {
 					uni.canvasToTempFilePath({
@@ -1458,6 +1581,7 @@
 
 			// PDF生成 - 核心功能：将图片转为PDF
 			async generatePDF() {
+				if (!this.canExportReport()) return;
 				this.closeSharePopup();
 				uni.showLoading({
 					title: '生成PDF中...',
@@ -1626,7 +1750,10 @@
 						formData: {
 							userInfo: JSON.stringify(this.userInfo),
 							stats: JSON.stringify(this.stats),
-							monitorInfo: JSON.stringify(this.monitorInfo)
+							monitorInfo: JSON.stringify({
+								...this.monitorInfo,
+								endTime: this.monitorEndTimeText
+							})
 						},
 						header: {
 							'Authorization': 'Bearer ' + uni.getStorageSync('token')
@@ -1689,7 +1816,7 @@
 					y += 50;
 					ctx.fillText(`${this.$t('监测时间')}：${this.monitorInfo.startTime} ${this.$t('至')}`, 40, y);
 					y += 40;
-					ctx.fillText(`${this.monitorInfo.endTime}`, 40, y);
+					ctx.fillText(`${this.monitorEndTimeText}`, 40, y);
 					y += 70;
 
 					// ========== 新增：身体指标 ==========
@@ -1864,7 +1991,7 @@
 
 							ctx.fillStyle = statusColor;
 							ctx.fillText(
-								`${item.time}  ${item.periodText}  ${this.formatRecordValue(item)}  ${item.statusText}`,
+								`${item.detailTime}  ${item.periodText}  ${this.formatRecordValue(item)}  ${item.statusText}`,
 								40, y);
 							y += 45;
 						});
@@ -1874,7 +2001,7 @@
 					y += 40;
 					ctx.fillStyle = '#999';
 					ctx.font = '24px sans-serif';
-					ctx.fillText(`${this.$t("报告生成时间")}：${new Date().toLocaleString('zh-CN')}`, 40, y);
+					ctx.fillText(`${this.$t("报告生成时间")}：${getLocalTimeAllJSON().YMDHMS}`, 40, y);
 					y += 40;
 					ctx.fillText(this.$t("本报告仅供参考不作为医疗诊断依据"), 40, y);
 
@@ -1985,6 +2112,7 @@
 
 			// 修改 printPDF 方法
 			printPDF() {
+				if (!this.canExportReport()) return;
 				this.closeSharePopup();
 				this.printDataList = this.monitorData;
 
@@ -1996,6 +2124,7 @@
 			},
 			// 执行打印（H5使用window.print，App使用原生打印）
 			executePrint() {
+				if (!this.canExportReport()) return;
 				// #ifdef APP-PLUS
 				this.printApp();
 				// #endif
@@ -2162,7 +2291,7 @@
 					ctx.setFontSize(10);
 					ctx.setFillStyle('#666666');
 					ctx.fillText(
-						`${this.$t("监测时间")}：${this.monitorInfo.startTime} ${this.$t("至")} ${this.monitorInfo.endTime}`,
+						`${this.$t("监测时间")}：${this.monitorInfo.startTime} ${this.$t("至")} ${this.monitorEndTimeText}`,
 						width / 2, y);
 					y += 30;
 
@@ -2455,7 +2584,7 @@
 
 							let cellX = 45;
 							const cells = [
-								item.time.split(' ')[1] || item.time,
+								item.detailClock || item.detailTime,
 								item.periodText,
 								this.formatRecordValue(item),
 								item.statusText
@@ -2565,6 +2694,15 @@
 </script>
 
 <style lang="scss">
+	.report-load-status {
+		padding: 12px;
+		margin-bottom: 12px;
+		background: #fff3df;
+		color: #704600;
+		border-radius: 8px;
+		font-size: 14px;
+	}
+
 	.container {
 		min-height: 100vh;
 		background-color: #f5f7fa;
@@ -2873,9 +3011,11 @@
 	}
 
 	.extreme-item {
-		flex: 1;
+		flex: 1 1 0;
+		min-width: 0;
+		box-sizing: border-box;
 		border-radius: 12rpx;
-		padding: 25rpx;
+		padding: 20rpx;
 
 		&.high {
 			background: #fff5f5;
@@ -2912,9 +3052,12 @@
 		}
 
 		.extreme-value {
+			overflow-wrap: break-word;
+			word-break: break-word;
+
 			.bp-value {
 				display: block;
-				font-size: 44rpx;
+				font-size: 36rpx;
 				font-weight: bold;
 
 				.high & {

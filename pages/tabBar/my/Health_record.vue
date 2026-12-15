@@ -57,7 +57,7 @@
 			<view class="bt_BG">
 				<view class="text">{{$t('体重')}}</view>
 				<view class="row_right value_edit">
-					<input class="value_input" type="number" :placeholder="$t('请输入')" v-model="width" maxlength="5" />
+					<input class="value_input" type="digit" :placeholder="$t('请输入')" v-model="width" maxlength="5" />
 					<view class="unit_picker">
 						<picker @change="bindPickerChange_Width" :value="Width_index" :range="Width_array">
 							<view class="uni-input unit_text">
@@ -82,6 +82,8 @@
 
 <script>
 	import WeightConverter from '../../api/unitls/weightConverter.js';
+	let latestSave = 0
+	let latestUnitSave = 0
 	export default {
 		data() {
 			return {
@@ -93,9 +95,9 @@
 				date: this.$t('请选择'),
 				phone: '',
 				Height_array: [this.$t("英寸"), this.$t("厘米")],
-				Height_index: uni.getStorageSync("danwei1") !== "" ? uni.getStorageSync("danwei1") : 0,
+				Height_index: Number(uni.getStorageSync("danwei1")) === 1 ? 1 : 0,
 				Width_array: [this.$t("千克"), this.$t("英镑")],
-				Width_index: uni.getStorageSync("danwei2") !== "" ? uni.getStorageSync("danwei2") : 0,
+				Width_index: Number(uni.getStorageSync("danwei2")) === 1 ? 1 : 0,
 			}
 		},
 
@@ -114,12 +116,18 @@
 			uni.$once('uploadFileRes', function(data) {
 				that.avatar = data
 			})
-			that.$get(that.$url_APP_IP + that.$url_getInfo, {}, {
-				'Authorization': 'Bearer ' + uni.getStorageSync("token"),
+			const token = uni.getStorageSync('token')
+			const base = this.$url_APP_IP
+			const isCurrent = () => token === uni.getStorageSync('token') && base === this.$url_APP_IP
+			return that.$get(base + that.$url_getInfo, {}, {
+				'Authorization': 'Bearer ' + token,
 				'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
 			}).then(getInfo => {
-				// console.log("getInfo：", getInfo)
+				console.log('getInfo', getInfo)
+				if (!isCurrent()) return
 				if (getInfo.code === 200) {
+					that._weightKg = getInfo.data.weight
+					that._heightCm = getInfo.data.height
 					if (getInfo.data.avatar === "" || getInfo.data.avatar === undefined) {
 						that.avatar = "../../../static/icons/40x40.png"
 					} else {
@@ -130,9 +138,15 @@
 					that.date = getInfo.data.birthTime
 					that.height = that.Height_index === 0 ? WeightConverter.cmToInch(getInfo.data
 						.height) : getInfo.data.height
-					that.width = that.Width_index === 0 ? getInfo.data.weight : WeightConverter
-						.kgToLb(getInfo.data.weight)
+					that.width = that.Width_index === 0 ? that._weightKg : WeightConverter.formatLbFromKg(that
+						._weightKg)
 					that.phone = getInfo.data.phonenumber
+					that._profile = {
+						isCurrent,
+						data: that.profileData(),
+						heightIndex: that.Height_index,
+						weightIndex: that.Width_index
+					}
 				} else {
 					uni.showToast({
 						title: getInfo.msg,
@@ -144,148 +158,118 @@
 
 		methods: {
 
-			bindPickerChange_Height: function(e) {
-				let that = this
-				that.Height_index = e.detail.value
-				uni.request({
-					url: that.$url_APP_IP + that.$url_getInfo,
-					method: 'GET',
-					header: {
-						'Authorization': 'Bearer ' + uni.getStorageSync("token"),
-						'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
-					},
-					success: function(res) {
-						if (res.statusCode == 200) {
-							if (res.data.code == 200) {
-								if (res.data.data.avatar === "" || res.data.data.avatar === undefined) {
-									that.avatar = "../../../static/icons/40x40.png"
-								} else {
-									that.avatar = res.data.data.avatar
-								}
-								that.username = res.data.data.nickName === null ? res.data.data.userName :
-									res.data
-									.data.nickName
-								that.select = res.data.data.sex === '0' ? that.$t('男') : that.$t('女')
-								that.date = res.data.data.birthTime
-								that.height = that.Height_index === 0 ? WeightConverter.cmToInch(res.data
-									.data.height) : res.data.data.height
-								that.width = that.Width_index === 0 ? res.data.data.weight :
-									WeightConverter.kgToLb(res.data.data.weight)
-								that.phone = res.data.data.phonenumber
-							} else {
-								uni.showToast({
-									title: res.data.msg,
-									icon: 'none'
-								})
-							}
-						} else {
-							console.log("获取数据错误")
-						}
-					},
-					fail(err) {
-						console.log(err)
-					}
-				})
+			// 保留换算前的原始值，切换单位时不重新请求整份档案。
+			weightKg() {
+				if (this.Width_index === 0 || this.width === '' || this.width == null) return this.width
+				const displayedLb = WeightConverter.formatLbFromKg(this._weightKg)
+				return displayedLb && Number(this.width) === Number(displayedLb) ?
+					this._weightKg : WeightConverter.lbToKg(this.width)
 			},
-			bindPickerChange_Width: function(e) {
-				let that = this
-				that.Width_index = e.detail.value
-				uni.request({
-					url: that.$url_APP_IP + that.$url_getInfo,
-					method: 'GET',
-					header: {
-						'Authorization': 'Bearer ' + uni.getStorageSync("token"),
-						'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
-					},
-					success: function(res) {
-						if (res.statusCode == 200) {
-							if (res.data.code == 200) {
-								if (res.data.data.avatar === "" || res.data.data.avatar === undefined) {
-									that.avatar = "../../../static/icons/40x40.png"
-								} else {
-									that.avatar = res.data.data.avatar
-								}
-								that.username = res.data.data.nickName === null ? res.data.data.userName :
-									res.data
-									.data.nickName
-								that.select = res.data.data.sex === '0' ? that.$t('男') : that.$t('女')
-								that.date = res.data.data.birthTime
-								that.height = that.Height_index === 0 ? WeightConverter.cmToInch(res.data
-									.data.height) : res.data.data.height
-								that.width = that.Width_index === 0 ? res.data.data.weight :
-									WeightConverter
-									.kgToLb(res.data.data.weight)
-								that.phone = res.data.data.phonenumber
-							} else {
-								uni.showToast({
-									title: res.data.msg,
-									icon: 'none'
-								})
-							}
-						} else {
-							console.log("获取数据错误")
-						}
-					},
-					fail(err) {
-						console.log(err)
-					}
-				})
+			heightCm() {
+				if (this.Height_index === 1 || this.height === '' || this.height == null) return this.height
+				return Number(this.height) === WeightConverter.cmToInch(this._heightCm) ?
+					this._heightCm : WeightConverter.inchToCm(this.height)
+			},
+			bindPickerChange_Height(e) {
+				this._heightCm = this.heightCm()
+				this.Height_index = Number(e.detail.value)
+				if (this.height !== '' && this.height != null) {
+					this.height = this.Height_index === 0 ? WeightConverter.cmToInch(this._heightCm) : this._heightCm
+				}
+			},
+			bindPickerChange_Width(e) {
+				this._weightKg = this.weightKg()
+				this.Width_index = Number(e.detail.value)
+				if (this.width !== '' && this.width != null) {
+					this.width = this.Width_index === 1 ? WeightConverter.formatLbFromKg(this._weightKg) : this._weightKg
+				}
 			},
 
-			//更新个人信息
-			update_info() {
-				let that = this
-				uni.request({
-					url: that.$url_APP_IP + that.$url_update_info,
-					method: 'POST',
-					data: {
-						nickName: that.username,
-						sex: that.select === that.$t('男') ? "0" : "1",
-						birthTime: that.date,
-						height: that.Height_index === 0 ? WeightConverter.inchToCm(that.height) : that.height,
-						weight: that.Width_index === 0 ? that.width : WeightConverter.lbToKg(that.width)
-					},
-					header: {
-						'Authorization': 'Bearer ' + uni.getStorageSync("token"),
-						'content-type': 'application/json;charset=UTF-8' //自定义请求头信息
-					},
-					success(res) {
-						if (res.data.code == 200) {
-							that.saveUnit(that.Height_index, that.Width_index)
-						} else {
-							uni.showToast({
-								title: res.data.msg,
-								icon: 'none'
-							})
-						}
-					},
-					fail(err) {
-						console.log(err)
-					}
+			profileData() {
+				return {
+					nickName: this.username,
+					sex: this.select === this.$t('男') ? "0" : "1",
+					birthTime: this.date,
+					height: this.heightCm(),
+					weight: this.weightKg()
+				}
+			},
+			async update_info() {
+				const profile = this._profile
+				if (!profile || !profile.isCurrent()) return
+				const data = this.profileData()
+				const {
+					Height_index,
+					Width_index
+				} = this
+				const unitsChanged = Height_index !== profile.heightIndex || Width_index !== profile.weightIndex
+				const unitId = unitsChanged ? ++latestUnitSave : 0
+				// 未编辑时不提交旧档案。只切换单位时直接保存单位。
+				if (Object.keys(data).some(key => String(data[key]) !== String(profile.data[key]))) {
+					if (!await this.saveProfile(data, profile)) return
+				}
+				const isCurrent = () => unitId === latestUnitSave && profile.isCurrent()
+				if (unitsChanged && isCurrent()) return this.saveUnit(Height_index, Width_index, isCurrent)
+			},
+
+			// 返回键不等待网络。先通知首页预览，失败时恢复读取到的原值。
+			async saveProfile(data, profile) {
+				const saveId = ++latestSave
+				const isCurrent = () => saveId === latestSave && profile.isCurrent()
+				const notify = (weightKg, pending) => uni.$emit('PROFILE_WEIGHT_CHANGED', {
+					weightKg,
+					pending
 				})
+				notify(data.weight, true)
+				try {
+					const res = await this.$post(this.$url_APP_IP + this.$url_update_info, data, {
+						'Authorization': 'Bearer ' + uni.getStorageSync('token'),
+						'content-type': 'application/json;charset=UTF-8'
+					}, {
+						timeout: 60000
+					})
+					if (!isCurrent()) return
+					if (!res || res.code != 200) throw new Error(res && res.msg)
+				} catch (err) {
+					if (!isCurrent()) return
+					notify(profile.data.weight, false)
+					uni.showToast({
+						title: this.$t('健康档案保存失败'),
+						icon: 'none'
+					})
+					return
+				}
+				notify(data.weight, false)
+				return true
 			},
 
 			// 保存单位
-			saveUnit(Height_index, Width_index) {
+			saveUnit(Height_index, Width_index, isCurrent) {
 				const postData = {
 					bloodUnit: uni.getStorageSync("Blood") === 0 || uni.getStorageSync("Blood") === "" ? "mmHg" :
 						"kPa",
 					heightUnit: Height_index === 0 || Height_index === "" ? this.$t("英寸") : this.$t("厘米"),
 					weightUnit: Width_index === 0 || Width_index === "" ? this.$t("千克") : this.$t("英镑"),
-					switchHER: uni.getStorageSync("yaliswitchHER") || true,
+					switchHER: uni.getStorageSync("yaliswitchHER") !== false,
 				}
 				const editData = {
 					dataType: 'Unitdata',
 					data: this.formatDatacard([postData])
 				}
-				this.$post(this.$url_APP_IP + '/prod-api/device/data/editData', editData, {
+				return this.$post(this.$url_APP_IP + '/prod-api/device/data/editData', editData, {
 					'Authorization': 'Bearer ' + uni.getStorageSync('token'),
 					'content-type': 'application/json'
 				}).then(res => {
-					if (res.code === 200) {
-						uni.setStorageSync("danwei1", Height_index)
-						uni.setStorageSync("danwei2", Width_index)
-					}
+					if (!isCurrent()) return
+					if (!res || res.code != 200) throw new Error(res && res.msg)
+					uni.setStorageSync("danwei1", Height_index)
+					uni.setStorageSync("danwei2", Width_index)
+					uni.$emit('UNIT_SETTINGS_CHANGED')
+				}).catch(() => {
+					if (isCurrent()) uni.showToast({
+						title: this.$t('保存失败'),
+						icon: 'none'
+					})
 				})
 			},
 			// 格式化数据为接口格式

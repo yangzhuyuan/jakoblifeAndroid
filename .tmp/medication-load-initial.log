@@ -1,0 +1,503 @@
+✔ Monday-to-Sunday calendar follows local dates in Asia/Shanghai (92.54ms)
+✔ Monday-to-Sunday calendar follows local dates in America/Los_Angeles (89.7668ms)
+✔ Monday-to-Sunday calendar follows local dates in Europe/Madrid (96.1617ms)
+✔ Monday-to-Sunday calendar follows local dates in America/New_York (92.6275ms)
+✔ Monday-to-Sunday calendar follows local dates in Asia/Riyadh (85.6097ms)
+✔ readings retain their recorded UTC dates while the calendar and future-instant checks follow the phone (69.4185ms)
+✔ calendar mode changes only the seven-day range; one and three days retain their date windows (15.6032ms)
+✔ selected single-day report preserves its date across month, year and DST boundaries in Asia/Shanghai 2026-12-02 (67.0788ms)
+✔ selected single-day report preserves its date across month, year and DST boundaries in America/Los_Angeles 2026-12-01 (62.9719ms)
+✔ selected single-day report preserves its date across month, year and DST boundaries in America/New_York 2026-11-01 (61.5676ms)
+✔ selected single-day report preserves its date across month, year and DST boundaries in America/New_York 2026-03-08 (59.8263ms)
+✔ selected single-day report preserves its date across month, year and DST boundaries in Europe/Madrid 2025-12-31 (66.4248ms)
+✔ invalid or future report dates fall back to today and cannot change other report ranges (1.9819ms)
+✔ 1-day report accepts the confirmed 11:20 dose saved at 12:48 (28.3017ms)
+✔ 3-day report accepts the confirmed 11:20 dose saved at 12:48 (2.4434ms)
+✔ 7-day report accepts the confirmed 11:20 dose saved at 12:48 (1.7366ms)
+✔ server history and saved checks deduplicate while preserving the original scheduled time (1.6182ms)
+✔ unconfirmed cannot create a retrospective pair (0.9287ms)
+✔ wrong-id cannot create a retrospective pair (0.8045ms)
+✔ wrong-time cannot create a retrospective pair (0.8555ms)
+✔ wrong-date cannot create a retrospective pair (2.0756ms)
+✔ before-save cannot create a retrospective pair (0.752ms)
+✔ undone cannot create a retrospective pair (0.6866ms)
+✔ future cannot create a retrospective pair (0.7418ms)
+✔ disabled cannot create a retrospective pair (0.3067ms)
+✔ all medication items in a retrospective time slot must be confirmed (1.9217ms)
+✔ an originally effective snapshot wins over the later snapshot without duplicate or ambiguous pairs (0.9366ms)
+✔ change-time retains the confirmed backfill with its saved time (1.7727ms)
+✔ disable retains the confirmed backfill with its saved time (2.1031ms)
+✔ remove retains the confirmed backfill with its saved time (1.5425ms)
+✔ retrospective confirmation can use an earlier report date while preserving the measurement clocks (1.0298ms)
+✔ seven-day summary uses the restored daily assessment and retains its five-day minimum (5.9643ms)
+✔ other report modes retain the original effective-time restriction (1.0829ms)
+✔ backfill explanation is conditional and resolves in all supported languages (15.5568ms)
+✔ personal targets save through the existing button, refresh reports, reload and clear without changing the medication schedule (25.2281ms)
+✔ an unconfirmed target blocks saving with a specific message and leaves the draft available (3.56ms)
+✔ a failed target save keeps the previous persisted target and the unsaved edit separate (2.5952ms)
+✔ returning to medication settings retains the selected report range and still refreshes the report (1.9635ms)
+✔ new settings use the scan endpoints and headers with only their own dataType (2.3451ms)
+✔ Android without Intl: saving a new or changed medication plan still posts and schedules (5.1476ms)
+✔ iOS without DateTimeFormat: saving a new or changed medication plan still posts and schedules (5.1443ms)
+✔ no native timezone or Intl: saving a new or changed medication plan still posts and schedules (4.2538ms)
+✔ broken timezone APIs: saving a new or changed medication plan still posts and schedules (4.0984ms)
+✔ partial Intl implementation: saving a new or changed medication plan still posts and schedules (4.4437ms)
+✔ saving then leaving still persists the independently stored analysis choice (2.8408ms)
+✔ zh-CN: saving enabled medication without BP shows the translated suggestion after both independent saves (3.8595ms)
+✔ en-US: saving enabled medication without BP shows the translated suggestion after both independent saves (4.2267ms)
+✔ BP suggestion checks effective settings and does not mistake failed reads for an unset reminder (13.3148ms)
+✔ BP advice cannot appear after account while its read is pending (1.7119ms)
+✔ BP advice cannot appear after server while its read is pending (2.4846ms)
+✔ BP advice cannot appear after leave while its read is pending (1.7745ms)
+✔ iOS capacity and sound permission warnings preserve server saves and explain the required action (9.4658ms)
+✔ zh-CN: auto BP reminders select cuff/no-device versus watch copy, with watch taking priority (14.7481ms)
+✔ en-US: auto BP reminders select cuff/no-device versus watch copy, with watch taking priority (11.5465ms)
+✔ saving 08:00 to 08:03 moves automatic BP, preserves manual rows and refreshes scheduling once (3.7707ms)
+✔ existing BP 08:20 directly fills only missing windows without confirmation or navigation (2.7669ms)
+✔ existing BP 09:00 directly fills only missing windows without confirmation or navigation (2.9335ms)
+✔ existing BP 08:20/09:00 directly fills only missing windows without confirmation or navigation (2.8388ms)
+✔ existing BP 07:59/10:31 directly fills only missing windows without confirmation or navigation (3.0723ms)
+✔ existing manual 08:00 BP and 08:30 medication add automatic 10:30 without duplicate pre-dose or modal (4.9831ms)
+✔ matching manual pre-dose and post-dose reminders remain entirely manual without BP writes (2.5558ms)
+✔ disable medication restores reused unchecked BP rows and master=true (4.1272ms)
+✔ delete medication restores reused unchecked BP rows and master=true (3.0475ms)
+✔ disable medication restores reused unchecked BP rows and master=false (4.1637ms)
+✔ delete medication restores reused unchecked BP rows and master=false (6.8649ms)
+✔ saving medication replaces an old automatic 08:30 duplicate with the original unchecked row (3.4445ms)
+✔ saving medication replaces an old automatic 11:00 duplicate with the original unchecked row (3.4642ms)
+✔ matching pre-dose reminder fills only missing post-dose weekdays and preserves manual post-dose ownership (4.21ms)
+✔ matching pre-dose reminder fills the next-day post-dose slot across midnight (3.3833ms)
+✔ failed post-dose backfill keeps manual settings and saved medication and reports the failure (2.5153ms)
+✔ failure retry rereads manual BP edits before building missing medication times (4.0703ms)
+✔ direct BP backfill waits for save and prevents duplicate medication saves without navigation (23.6379ms)
+✔ direct BP backfill guards account during BP save (2.9039ms)
+✔ direct BP backfill guards server during BP save (2.346ms)
+✔ direct BP backfill guards leave during BP save (2.2378ms)
+✔ failed medication or analysis saves never create BP reminders or show a success advice (4.9276ms)
+✔ BP save/sync/capacity failures preserve medication save and direct to BP settings without claiming scheduled success (10.7651ms)
+✔ late device query after account cannot show stale advice (5.1965ms)
+✔ late device query after server cannot show stale advice (3.2123ms)
+✔ late device query after leave cannot show stale advice (4.0758ms)
+✔ late device query after binding cannot show stale advice (2.5349ms)
+✔ leaving during successful BP save still synchronizes saved reminders, without a modal (2.4902ms)
+✔ an old failure dialog cannot navigate after account/server/page changes or a later save (9.5303ms)
+✔ device query failure uses the general measurement reminder after BP scheduling succeeds (2.9729ms)
+✔ unsupported native module or blocked BP permissions cannot claim successful watch scheduling (9.1169ms)
+✔ rapid save taps during BP synchronization cannot duplicate either saved plan (4.2729ms)
+✔ account/server changes during BP save cannot sync the old plan or show advice (4.788ms)
+✔ disable medication saves and cancels its auto BP reminders, without querying devices or showing advice (3.2316ms)
+✔ delete medication saves and cancels its auto BP reminders, without querying devices or showing advice (2.4264ms)
+✔ disabling medication never rewrites manually enabled BP reminders (2.8382ms)
+✔ analysis save failure or page exit does not leave previously generated BP reminders running (4.8309ms)
+✔ failed automatic BP cancellation is reported without undoing medication disable or inventing success (2.3736ms)
+✔ superseded iOS sync does not mark the newer notification schedule as failed (3.1422ms)
+✔ audible Android reminders with silent channels or zero volume show a warning and open the affected settings (3.1557ms)
+✔ notification and alarm permissions retain priority over sound warnings, while iOS opens app settings (1.7502ms)
+✔ saving edits, disabled schedules and an empty list replaces only the medication configuration (2.0476ms)
+✔ invalid fields never reach the save endpoint (2.6215ms)
+✔ existing medication reminders and times survive loading and saving without truncation (2.0803ms)
+✔ multi-reminder handlers support the medication editor controls (2.2847ms)
+✔ an empty account retry creates one disabled draft without arming or saving it (1.7413ms)
+✔ failed, malformed or unrelated server reads cannot become an editable empty configuration (11.9746ms)
+✔ a failed initial load can be retried without dropping server records (2.7237ms)
+✔ page creates schedules, edits times/days, saves and reloads the server result (3.1892ms)
+✔ time selection keeps both columns and rejects the reported hour-only value (2.051ms)
+✔ confirming midnight replaces 08:00 and survives save, notification sync and reopening (2.6113ms)
+✔ invalid forms and server failures retain unsaved edits and do not claim success (8.5015ms)
+✔ rapid save taps send once and editing is locked until completion (5.9211ms)
+✔ account changes reject stale loads and prevent writes with previous credentials (2.4136ms)
+✔ a late save after leaving, account switching or server switching cannot update the page (9.3655ms)
+✔ a changed server cannot receive a save and logged-out visits issue no requests (2.585ms)
+✔ 1 day report preserves a pair from Asia/Shanghai 2026-11-27 in America/Los_Angeles (40.4047ms)
+✔ 3 day report preserves a pair from Asia/Shanghai 2026-11-27 in America/Los_Angeles (14.9549ms)
+✔ 7 day report preserves a pair from Asia/Shanghai 2026-11-27 in America/Los_Angeles (15.1923ms)
+✔ 1 day report preserves a pair from America/Los_Angeles 2026-11-27 in Asia/Shanghai (14.2557ms)
+✔ 3 day report preserves a pair from America/Los_Angeles 2026-11-27 in Asia/Shanghai (13.6352ms)
+✔ 7 day report preserves a pair from America/Los_Angeles 2026-11-27 in Asia/Shanghai (14.6547ms)
+✔ 1 day report preserves a pair from America/Los_Angeles 2026-07-27 in Asia/Shanghai (11.1117ms)
+✔ 3 day report preserves a pair from America/Los_Angeles 2026-07-27 in Asia/Shanghai (10.8421ms)
+✔ 7 day report preserves a pair from America/Los_Angeles 2026-07-27 in Asia/Shanghai (13.0757ms)
+✔ 1 day report preserves a pair from Asia/Shanghai 2026-11-23 in America/Los_Angeles (11.145ms)
+✔ 3 day report preserves a pair from Asia/Shanghai 2026-11-23 in America/Los_Angeles (15.1224ms)
+✔ 7 day report preserves a pair from Asia/Shanghai 2026-11-23 in America/Los_Angeles (14.5877ms)
+✔ 1 day report preserves a pair from Asia/Kathmandu 2026-11-27 in Asia/Shanghai (17.8848ms)
+✔ 3 day report preserves a pair from Asia/Kathmandu 2026-11-27 in Asia/Shanghai (11.5994ms)
+✔ 7 day report preserves a pair from Asia/Kathmandu 2026-11-27 in Asia/Shanghai (20.7783ms)
+✔ unconfirmed pairs remain excluded in both timezone directions (17.5642ms)
+✔ saved measurement timezone wins over a plan saved in a different country (9.4585ms)
+✔ new overseas reminder timezone wins over an older China plan without moving the dose to confirmation time (8.7869ms)
+✔ offset-only and legacy scheduled occurrence evidence still support cross-border matching (17.1188ms)
+✔ unknown historical timezone does not invent a pair in the viewing timezone (6.8328ms)
+✔ current time edits, missing phases and out-of-window measurements remain unpaired after travel (39.429ms)
+✔ a dose near midnight retains its pre-dose reading across the report date boundary (7.7322ms)
+✔ DST transition matching uses elapsed minutes and the saved zone on both sides of the clock change (17.2046ms)
+✔ each historical day keeps its own timezone after travelling and saving a later plan (11.9674ms)
+✔ time-only version edits preserve both daily pairs when viewing from another timezone (18.4414ms)
+✔ a WebView retaining its old timezone still pairs and displays according to the native phone zone (17.7268ms)
+✔ target and risk colors are unchanged after a cross-border switch (27.0347ms)
+✖ the report component opts into the display clock for initial, BP-confirmation and exported input (3.8668ms)
+✔ disabled tracking keeps an explicit read-only history entry without re-enabling reminders (29.2623ms)
+✔ deleting a reminder automatically shows its previous result and allows selecting the current empty plan (4.3985ms)
+✔ 1-day page combines a completed morning and a later-added afternoon reminder in one assessment (7.5012ms)
+✔ 3-day page combines a completed morning and a later-added afternoon reminder in one assessment (7.68ms)
+✔ 7-day page combines a completed morning and a later-added afternoon reminder in one assessment (10.5749ms)
+✔ historical reports receive BP confirmation completion status (3.0884ms)
+✔ historical reports receive BP confirmation failure status (3.1549ms)
+✔ late historical results are rejected after the account changes (10.5254ms)
+✔ historical report controls have labels in every supported locale (0.2028ms)
+✔ a saved measurement confirmation refreshes an open report and detaches on leaving (5.769ms)
+✔ timezone notifications reload the open report without resetting the range and detach on destroy (5.4556ms)
+✔ a report request from before a timezone refresh cannot overwrite the newer result (2.3622ms)
+✔ after a timezone notification BP queries use the native current date rather than the cached JavaScript date (3.0042ms)
+✔ matrix report exposes 1/3/7-day tabs and queries existing pressure API without writes (3.6944ms)
+✔ BP confirmation history updates the existing report independently, including a day with no numeric readings (2.6308ms)
+✔ BP confirmation failure leaves pressure data visible and reports a retryable status (4.2511ms)
+✔ late BP confirmations cannot overwrite the account report (2.4902ms)
+✔ late BP confirmations cannot overwrite the range report (3.5802ms)
+✔ disabled analysis issues no request and stale range results cannot replace the current report (2.3791ms)
+✔ account changes suppress pending report results (1.2295ms)
+✔ server changes suppress pending report results (1.0538ms)
+✔ destroy changes suppress pending report results (1.6218ms)
+✔ pressure failure clears an old report and cannot export stale data (3.5017ms)
+✔ today excludes earlier readings and the range tabs can select their date range (4.8087ms)
+✔ legacy readings retain their chart and explain missing analysis information in zh-CN (2.2082ms)
+✔ legacy readings retain their chart and explain missing analysis information in en-US (2.4345ms)
+✔ a genuinely empty response clears the latest-reading hint and exposes no history shortcut (3.3578ms)
+✔ legacy measurements populate the assessment summary and daily cards without inventing medication pairs (11.9222ms)
+✔ measurement summaries reset on range changes and disappear for an empty response (6.1298ms)
+✔ history shortcut for 2026-11-18 selects only an available range (3.1696ms)
+✔ history shortcut for 2026-11-14 selects only an available range (2.3129ms)
+✔ history shortcut for 2026-11-05 selects only an available range (1.8021ms)
+✔ history shortcut for 2026-10-01 selects only an available range (2.1906ms)
+✔ history shortcut for 2026-11-19 selects only an available range (1.8096ms)
+✔ qualified paired readings keep their means and omit the incomplete-means message (3.0213ms)
+✔ V5 taking report displays record coverage and exports a descriptive report using only existing endpoints (11.0618ms)
+✔ report displays and exports reminder observations without altering clinical means, plan or checks (4.1592ms)
+✔ the assessment is displayed and exported without new writes or changes to raw readings (6.0806ms)
+✔ manual upload API rows show an assessment and attainment in every locale, and export the same pair (4.3248ms)
+✔ account pressure buckets reach the page assessment after BP confirmations load and preserve export query context (15.8538ms)
+✔ slow or failed BP-settings reads do not delay or remove the original BP report (8.1802ms)
+✔ account changes suppress pending reminder observation results (8.2949ms)
+✔ token changes suppress pending reminder observation results (3.9506ms)
+✔ server changes suppress pending reminder observation results (2.5895ms)
+✔ destroy changes suppress pending reminder observation results (2.9988ms)
+✔ range changes suppress pending reminder observation results (6.0619ms)
+✔ disabled changes suppress pending reminder observation results (1.9445ms)
+✔ drug text/search debounce keeps free text and product choice never fills dose or frequency (1.6539ms)
+✔ new profile, drug and report labels resolve in both languages and class labels follow live $t changes (2.3469ms)
+✔ start date columns handle month lengths and leap years without saving until confirmation (4.0982ms)
+✔ start date picker retains saved dates on cancel or external changes and respects disabled state (1.1451ms)
+✔ empty start date defaults to current phone date each opening without auto-filling the form (1.6096ms)
+✔ confirmed-window details, assessment and export stay consistent after asynchronous confirmation history loads (8.4043ms)
+✔ seven-day summary reuses daily results across weeks and refreshes when dose confirmations change (118.6313ms)
+✔ seven-day summary retains daily results after reminder removal (15.8837ms)
+✔ Monday-to-Sunday navigation opens independent daily reports below the trend (339.422ms)
+✔ revised near-target conclusions use only the selected day and preserve independent daily trends (660.0045ms)
+✔ a missing or incomplete past day opens its own empty detail without borrowing another day (69.2505ms)
+✔ calendar weeks remain Monday to Sunday at week, month and year boundaries (29.5373ms)
+✔ daily reports retain historical results after disabling a reminder and stay empty on unrelated dates (25.2245ms)
+✔ daily date selection survives asynchronous BP confirmation completion (120.757ms)
+✔ daily date selection survives asynchronous BP confirmation failure (106.9842ms)
+✔ daily navigation and seven-day summary pool sources without mixing report dates (135.3945ms)
+✔ all four locales show daily trend labels and complete single-day conclusions without target suffixes (176.77ms)
+✔ temporarily hidden controls and blue pending colors remain commented; trend clicks select complete daily reports (2.055ms)
+✔ viewing a past date keeps the real clock so later confirmation and post-midnight measurements remain eligible (1.7646ms)
+ℹ tests 204
+ℹ suites 0
+ℹ pass 203
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2210.7904
+
+✖ failing tests:
+
+test at tests\medication-travel-pairing.test.cjs:189:1
+✖ the report component opts into the display clock for initial, BP-confirmation and exported input (3.8668ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /input: \{[\s\S]*?history,\s*displayTimezone/. Input:
+  
+  '<template>\r\n' +
+    '\t<view class="v3-report">\r\n' +
+    '\t\t<!-- 范围切换暂不开放，当前入口通过本周趋势查看各自的单日报告。\r\n' +
+    '\t\t<view class="matrix-tabs">\r\n' +
+    '\t\t\t<view v-for="range in ranges" :key="range" class="matrix-tab" :class="{active:selectedDays===range}"\r\n' +
+    `\t\t\t\t@click="$emit('days-change',range)">{{ $t('矩阵周期'+range) }}</view>\r\n` +
+    '\t\t</view>\r\n' +
+    '\t\t-->\r\n' +
+    '\t\t<view v-if="!enabled" class="v3-empty">\r\n' +
+    "\t\t\t<text>{{ $t('用药报告关闭保留说明') }}</text>\r\n" +
+    `\t\t\t<button v-if="!historyVisible" class="history-button" @click="showHistory">{{ $t('查看历史用药报告') }}</button>\r\n` +
+    '\t\t</view>\r\n' +
+    '\t\t<template v-if="enabled || historyVisible">\r\n' +
+    '\t\t\t<view v-if="loading||failed" class="v3-empty" @click="failed && loadReport()">\r\n' +
+    "\t\t\t\t{{ $t(loading?'健康提醒加载中':'健康提醒加载失败') }}\r\n" +
+    '\t\t\t</view>\r\n' +
+    '\t\t\t<template v-else-if="report">\r\n' +
+    '\t\t\t\t<!-- 方案时段选择和分方案说明暂不显示。\r\n' +
+    '\t\t\t\t<view v-if="assessmentOptions.length > 1" class="history-selector">\r\n' +
+    '\t\t\t\t\t<picker :range="assessmentOptions" range-key="label" :value="assessmentIndex" @change="selectAssessment">\r\n' +
+    '\t\t\t\t\t\t<view>{{ assessmentOptions[assessmentIndex].label }} ▾</view>\r\n' +
+    '\t\t\t\t\t</picker>\r\n' +
+    "\t\t\t\t\t<text>{{ $t('用药报告分方案说明') }}</text>\r\n" +
+    '\t\t\t\t</view>\r\n' +
+    '\t\t\t\t-->\r\n' +
+    '\t\t\t\t<MedicationObservationAssessment v-if="displayAssessment" :assessment="displayAssessment"\r\n' +
+    '\t\t\t\t\t:trend-assessments="dailyAssessments" :active-report-date="displayDate"\r\n' +
+    '\t\t\t\t\t@select-date="selectReportDate" @retry-confirmations="loadReport" />\r\n' +
+    '\t\t\t\t<MedicationSevenDayReport v-if="dailyNavigation" :assessments="sevenDayAssessments" />\r\n' +
+    '\t\t\t</template>\r\n' +
+    '\t\t</template>\r\n' +
+    '\t</view>\r\n' +
+    '</template>\r\n' +
+    '<script>\r\n' +
+    '\timport {\r\n' +
+    '\t\tnormalizeAnalysisReadings\r\n' +
+    "\t} from '../api/medicationAnalysisV3.js'\r\n" +
+    "\timport MedicationObservationAssessment from './MedicationObservationAssessment.vue'\r\n" +
+    "\timport MedicationSevenDayReport from './MedicationSevenDayReport.vue'\r\n" +
+    "\timport { buildMedicationSevenDayAssessments } from '../api/medicationSevenDayReport.js'\r\n" +
+    "\timport { buildMedicationObservationAssessment } from '../api/medicationObservationAssessment.js'\r\n" +
+    "\timport { getDeviceTimeZone } from '@/pages/api/unitls/timezone.js'\r\n" +
+    '\timport {\r\n' +
+    '\t\tbuildMedicationReportV5\r\n' +
+    "\t} from '../api/medicationReportV5.js'\r\n" +
+    '\timport {\r\n' +
+    '\t\tbuildReminderObservation\r\n' +
+    "\t} from '../api/medicationReminderObservation.js'\r\n" +
+    '\timport {\r\n' +
+    '\t\tcreateMedicationReminderStore\r\n' +
+    "\t} from '../api/medicationReminder.js'\r\n" +
+    '\timport {\r\n' +
+    '\t\tcreateHealthReminderStore,\r\n' +
+    '\t\tHEALTH_REMINDERS_CHANGED,\r\n' +
+    '\t\tHEALTH_REMINDER_TIMEZONE_CHANGED,\r\n' +
+    '\t\treminderPhoneDate,\r\n' +
+    '\t\tlocalReminderDate\r\n' +
+    "\t} from '../api/healthReminders.js'\r\n" +
+    '\texport default {\r\n' +
+    '\t\tcomponents: {\r\n' +
+    '\t\t\tMedicationObservationAssessment,\r\n' +
+    '\t\t\tMedicationSevenDayReport\r\n' +
+    '\t\t},\r\n' +
+    '\t\tprops: {\r\n' +
+    '\t\t\tenabled: Boolean,\r\n' +
+    '\t\t\ttakeSavedPlan: Function,\r\n' +
+    '\t\t\tdailyNavigation: Boolean,\r\n' +
+    '\t\t\tdays: {\r\n' +
+    '\t\t\t\ttype: Number,\r\n' +
+    '\t\t\t\tdefault: 1\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\trefreshKey: {\r\n' +
+    '\t\t\t\ttype: Number,\r\n' +
+    '\t\t\t\tdefault: 0\r\n' +
+    '\t\t\t}\r\n' +
+    '\t\t},\r\n' +
+    '\t\tdata() {\r\n' +
+    '\t\t\treturn {\r\n' +
+    '\t\t\t\tranges: [1, 3, 7],\r\n' +
+    '\t\t\t\tloading: false,\r\n' +
+    '\t\t\t\tfailed: false,\r\n' +
+    '\t\t\t\thistoryVisible: false,\r\n' +
+    "\t\t\t\tselectedAssessmentId: '',\r\n" +
+    "\t\t\t\tselectedReportDate: '',\r\n" +
+    '\t\t\t\tdailyReportInput: null,\r\n' +
+    '\t\t\t\treport: null,\r\n' +
+    '\t\t\t\tlatestReading: null,\r\n' +
+    '\t\t\t\tvisibleCount: 20,\r\n' +
+    '\t\t\t\tobservationLoading: false,\r\n' +
+    '\t\t\t\tobservationFailed: false\r\n' +
+    '\t\t\t}\r\n' +
+    '\t\t},\r\n' +
+    '\t\tcomputed: {\r\n' +
+    '\t\t\tdailyAssessments() {\r\n' +
+    '\t\t\t\tif (!this.dailyNavigation || !this.dailyReportInput || !this.report) return []\r\n' +
+    "\t\t\t\tconst monday = new Date(this.report.window.end + 'T12:00:00')\r\n" +
+    '\t\t\t\tmonday.setDate(monday.getDate() - (monday.getDay() + 6) % 7)\r\n' +
+    '\t\t\t\treturn Array.from({length: 7}, (_, index) => {\r\n' +
+    '\t\t\t\t\tconst day = new Date(monday)\r\n' +
+    '\t\t\t\t\tday.setDate(day.getDate() + index)\r\n' +
+    '\t\t\t\t\tconst date = localReminderDate(day)\r\n' +
+    "\t\t\t\t\t// Future weekdays are empty placeholders, never a fallback to today's report.\r\n" +
+    '\t\t\t\t\tif (date > this.report.window.end) {\r\n' +
+    '\t\t\t\t\t\tconst current = this.report.observation_assessment\r\n' +
+    '\t\t\t\t\t\treturn {date, assessment: buildMedicationObservationAssessment({days: 1,\r\n' +
+    '\t\t\t\t\t\t\tnow: this.dailyReportInput.now, window: {end: date}, schedule: [],\r\n' +
+    '\t\t\t\t\t\t\ttarget: current.target, medicationStatus: current.medicationStatus,\r\n' +
+    '\t\t\t\t\t\t\tbpHistoryStatus: this.dailyReportInput.bpHistoryStatus})}\r\n' +
+    '\t\t\t\t\t}\r\n' +
+    '\t\t\t\t\tconst report = buildMedicationReportV5({...this.dailyReportInput, days: 1, reportDate: date})\r\n' +
+    '\t\t\t\t\tconst assessments = [report.observation_assessment,\r\n' +
+    '\t\t\t\t\t\t...(report.historical_observation_assessments || []).map(entry => entry.assessment)].filter(Boolean)\r\n' +
+    '\t\t\t\t\t// Retain the saved historical result after a reminder was disabled or removed.\r\n' +
+    '\t\t\t\t\tconst assessment = assessments.find(value => value.groups.some(group => group.pairedDays > 0)) ||\r\n' +
+    '\t\t\t\t\t\tassessments.find(value => value.groups.some(group => group.measurementCount > 0)) || assessments[0]\r\n' +
+    '\t\t\t\t\treturn {date, assessment}\r\n' +
+    '\t\t\t\t})\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\tsevenDayAssessments() {\r\n' +
+    '\t\t\t\tif (!this.dailyNavigation || !this.dailyReportInput || !this.report) return []\r\n' +
+    '\t\t\t\treturn buildMedicationSevenDayAssessments(this.dailyReportInput, this.report.window.end, this.dailyAssessments)\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\tdisplayDate() {\r\n' +
+    '\t\t\t\treturn this.dailyAssessments.some(entry => entry.date === this.selectedReportDate) ? this.selectedReportDate :\r\n' +
+    "\t\t\t\t\tthis.report && this.report.window.end || ''\r\n" +
+    '\t\t\t},\r\n' +
+    '\t\t\tdisplayAssessment() {\r\n' +
+    '\t\t\t\tif (!this.dailyNavigation) return this.selectedAssessment\r\n' +
+    '\t\t\t\tconst entry = this.dailyAssessments.find(value => value.date === this.displayDate)\r\n' +
+    '\t\t\t\treturn entry && entry.assessment\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\tassessmentOptions() {\r\n' +
+    '\t\t\t\tif (!this.report) return []\r\n' +
+    '\t\t\t\tconst assessment = this.report.observation_assessment\r\n' +
+    "\t\t\t\treturn [{id: 'current', label: this.$t(assessment && assessment.scheduleChanges && assessment.scheduleChanges.length ?\r\n" +
+    "\t\t\t\t\t'用药报告合并汇总' : '用药报告当前方案'), assessment},\r\n" +
+    '\t\t\t\t\t...(this.report.historical_observation_assessments || []).map(entry => ({\r\n' +
+    "\t\t\t\t\t\tid: entry.id, label: entry.startLabel + ' ~ ' + entry.endLabel, assessment: entry.assessment\r\n" +
+    '\t\t\t\t\t}))]\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\tassessmentIndex() {\r\n' +
+    '\t\t\t\tconst chosen = this.assessmentOptions.findIndex(entry => entry.id === this.selectedAssessmentId)\r\n' +
+    '\t\t\t\tif (chosen >= 0) return chosen\r\n' +
+    '\t\t\t\t// After a removal, show the latest available result rather than a blank\r\n' +
+    '\t\t\t\t// current regimen. The selector still permits inspecting the new plan.\r\n' +
+    '\t\t\t\tconst available = this.assessmentOptions.findIndex(entry => entry.assessment &&\r\n' +
+    '\t\t\t\t\tentry.assessment.groups.some(group => group.pairedDays > 0))\r\n' +
+    '\t\t\t\treturn Math.max(0, available)\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\tselectedAssessment() {\r\n' +
+    '\t\t\t\tconst entry = this.assessmentOptions[this.assessmentIndex]\r\n' +
+    '\t\t\t\treturn entry && entry.assessment\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\tselectedDays() {\r\n' +
+    '\t\t\t\tif (this.dailyNavigation) return 7\r\n' +
+    '\t\t\t\treturn this.ranges.includes(this.days) ? this.days : 1\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\trecordedSymptoms() {\r\n' +
+    '\t\t\t\treturn this.report && this.report.regimen ? this.report.readings.filter(reading => reading.symptoms) : []\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\treminderObservation() {\r\n' +
+    '\t\t\t\treturn this.report && this.report.reminder_observation\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\tobservationChartData() {\r\n' +
+    '\t\t\t\tconst points = this.reminderObservation ? this.reminderObservation.points : [];\r\n' +
+    '\t\t\t\treturn {\r\n' +
+    "\t\t\t\t\tcategories: points.map(r => (this.days === 1 ? '' : r.date.slice(5) + ' ') + r.time),\r\n" +
+    '\t\t\t\t\tseries: [{\r\n' +
+    "\t\t\t\t\t\tname: this.$t('健康提醒收缩压') + ' (mmHg)',\r\n" +
+    '\t\t\t\t\t\tdata: points.map(r => r.sbp)\r\n' +
+    '\t\t\t\t\t}, {\r\n' +
+    "\t\t\t\t\t\tname: this.$t('健康提醒舒张压') + ' (mmHg)',\r\n" +
+    '\t\t\t\t\t\tdata: points.map(r => r.dbp)\r\n' +
+    '\t\t\t\t\t}]\r\n' +
+    '\t\t\t\t}\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\thistoryRange() {\r\n' +
+    '\t\t\t\tif (!this.report || this.report.readings.length || !this.latestReading) return 0\r\n' +
+    '\t\t\t\treturn this.ranges.find(days => {\r\n' +
+    "\t\t\t\t\tconst start = new Date(this.report.window.end + 'T12:00:00');\r\n" +
+    '\t\t\t\t\tstart.setDate(start.getDate() - days + 1);\r\n' +
+    '\t\t\t\t\treturn this.latestReading.date >= localReminderDate(start) && this.latestReading.date <= this\r\n' +
+    '\t\t\t\t\t\t.report.window.end\r\n' +
+    '\t\t\t\t}) || 0\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\treportReasons() {\r\n' +
+    '\t\t\t\tif (!this.report) return []\r\n' +
+    "\t\t\t\tconst messages = this.report.reason_codes.filter(reason => reason !== 'NO_BP' && !(reason ===\r\n" +
+    "\t\t\t\t\t'CLINICAL_REPORT_PENDING' && this.report.observation_assessment)).map(reason => this.$t('报告原因' +\r\n" +
+    '\t\t\t\t\treason))\r\n' +
+    '\t\t\t\tif (this.report.readings.length && !this.report.metrics.morning && !this.report.metrics.evening) messages\r\n' +
+    "\t\t\t\t\t.unshift(this.$t('报告暂无分析数据'))\r\n" +
+    '\t\t\t\treturn messages\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\tchartData() {\r\n' +
+    '\t\t\t\tconst rows = this.report ? this.report.readings : [];\r\n' +
+    '\t\t\t\treturn {\r\n' +
+    "\t\t\t\t\tcategories: rows.map(r => (this.days === 1 ? '' : r.date.slice(5) + ' ') + r.time.slice(0, 5)),\r\n" +
+    '\t\t\t\t\tseries: [{\r\n' +
+    "\t\t\t\t\t\tname: this.$t('健康提醒收缩压') + ' (mmHg)',\r\n" +
+    '\t\t\t\t\t\tdata: rows.map(r => r.sbp)\r\n' +
+    '\t\t\t\t\t}, {\r\n' +
+    "\t\t\t\t\t\tname: this.$t('健康提醒舒张压') + ' (mmHg)',\r\n" +
+    '\t\t\t\t\t\tdata: rows.map(r => r.dbp)\r\n' +
+    '\t\t\t\t\t}]\r\n' +
+    '\t\t\t\t}\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\tchartOptions() {\r\n' +
+    '\t\t\t\treturn {\r\n' +
+    "\t\t\t\t\tcolor: ['#008cff', '#24b436'],\r\n" +
+    '\t\t\t\t\tpadding: [15, 8, 0, 0],\r\n' +
+    '\t\t\t\t\tdataLabel: false,\r\n' +
+    '\t\t\t\t\tlegend: {\r\n' +
+    '\t\t\t\t\t\tfontSize: 10\r\n' +
+    '\t\t\t\t\t},\r\n' +
+    '\t\t\t\t\txAxis: {\r\n' +
+    '\t\t\t\t\t\tdisableGrid: true,\r\n' +
+    '\t\t\t\t\t\tlabelCount: 4\r\n' +
+    '\t\t\t\t\t},\r\n' +
+    '\t\t\t\t\tyAxis: {\r\n' +
+    '\t\t\t\t\t\tdata: [{\r\n' +
+    "\t\t\t\t\t\t\ttitle: 'mmHg'\r\n" +
+    '\t\t\t\t\t\t}]\r\n' +
+    '\t\t\t\t\t},\r\n' +
+    '\t\t\t\t\textra: {\r\n' +
+    '\t\t\t\t\t\tline: {\r\n' +
+    "\t\t\t\t\t\t\ttype: 'straight',\r\n" +
+    '\t\t\t\t\t\t\twidth: 2\r\n' +
+    '\t\t\t\t\t\t}\r\n' +
+    '\t\t\t\t\t}\r\n' +
+    '\t\t\t\t}\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\tsources() {\r\n' +
+    '\t\t\t\tconst values = new Map();\r\n' +
+    '\t\t\t\tfor (const r of this.report ? this.report.readings : []) {\r\n' +
+    "\t\t\t\t\tconst id = r.device + '|' + r.source;\r\n" +
+    '\t\t\t\t\tif (!values.has(id)) values.set(id, {\r\n' +
+    '\t\t\t\t\t\tid,\r\n' +
+    "\t\t\t\t\t\tlabel: (r.device || this.$t('报告设备未知')) + ' / ' + (r.source === 'unknown' ? this.$t(\r\n" +
+    "\t\t\t\t\t\t\t'报告来源未知') : r.source),\r\n" +
+    '\t\t\t\t\t\tcount: 0\r\n' +
+    '\t\t\t\t\t});\r\n' +
+    '\t\t\t\t\tvalues.get(id).count++\r\n' +
+    '\t\t\t\t}\r\n' +
+    '\t\t\t\treturn [...values.values()]\r\n' +
+    '\t\t\t}\r\n' +
+    '\t\t},\r\n' +
+    '\t\tmounted() {\r\n' +
+    '\t\t\tthis._confirmationsChanged = () => this.loadReport()\r\n' +
+    '\t\t\tuni.$on(HEALTH_REMINDERS_CHANGED, this._confirmationsChanged)\r\n' +
+    '\t\t\tuni.$on(HEALTH_REMINDER_TIMEZONE_CHANGED, this._confirmationsChanged)\r\n' +
+    '\t\t\tthis.loadReport()\r\n' +
+    '\t\t},\r\n' +
+    '\t\tbeforeDestroy() {\r\n' +
+    '\t\t\tthis._disposed = true\r\n' +
+    '\t\t\tif (this._confirmationsChanged) uni.$off(HEALTH_REMINDERS_CHANGED, this._confirmationsChanged)\r\n' +
+    '\t\t\tif (this._confirmationsChanged) uni.$off(HEALTH_REMINDER_TIMEZONE_CHANGED, this._confirmationsChanged)\r\n' +
+    '\t\t},\r\n' +
+    '\t\twatch: {\r\n' +
+    '\t\t\tenabled() {\r\n' +
+    '\t\t\t\tthis.historyVisible = false\r\n' +
+    '\t\t\t\tthis.loadReport()\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\tdays() {\r\n' +
+    '\t\t\t\tthis.loadReport()\r\n' +
+    '\t\t\t},\r\n' +
+    '\t\t\trefreshKey() {\r\n' +
+    '\t\t\t\tthis.loadReport()\r\n' +
+    '\t\t\t}\r'... 11718 more characters
+  
+      at TestContext.<anonymous> (D:\workdemo\jianbo3\jakoblifeandroidn\tests\medication-travel-pairing.test.cjs:193:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `<template>\r\n\t<view class="v3-report">\r\n\t\t<!-- 范围切换暂不开放，当前入口通过本周趋势查看各自的单日报告。\r\n\t\t<view class="matrix-tabs">\r\n\t\t\t<view v-for="range in ranges" :key="range" class="matrix-tab" :class="{active:selectedDays===range}"\r\n\t\t\t\t@click="$emit('days-change',range)">{{ $t('矩阵周期'+range) }}</view>\r\n\t\t</view>\r\n\t\t-->\r\n\t\t<view v-if="!enabled" class="v3-empty">\r\n\t\t\t<text>{{ $t('用药报告关闭保留说明') }}</text>\r\n\t\t\t<button v-if="!historyVisible" class="history-button" @click="showHistory">{{ $t('查看历史用药报告') }}</button>\r\n\t\t</view>\r\n\t\t<template v-if="enabled || historyVisible">\r\n\t\t\t<view v-if="loading||failed" class="v3-empty" @click="failed && loadReport()">\r\n\t\t\t\t{{ $t(loading?'健康提醒加载中':'健康提醒加载失败') }}\r\n\t\t\t</view>\r\n\t\t\t<template v-else-if="report">\r\n\t\t\t\t<!-- 方案时段选择和分方案说明暂不显示。\r\n\t\t\t\t<view v-if="assessmentOptions.length > 1" class="history-selector">\r\n\t\t\t\t\t<picker :range="assessmentOptions" range-key="label" :value="assessmentIndex" @change="selectAssessment">\r\n\t\t\t\t\t\t<view>{{ assessmentOptions[assessmentIndex].label }} ▾</view>\r\n\t\t\t\t\t</picker>\r\n\t\t\t\t\t<text>{{ $t('用药报告分方案说明') }}</text>\r\n\t\t\t\t</view>\r\n\t\t\t\t-->\r\n\t\t\t\t<MedicationObservationAssessment v-if="displayAssessment" :assessment="displayAssessment"\r\n\t\t\t\t\t:trend-assessments="dailyAssessments" :active-report-date="displayDate"\r\n\t\t\t\t\t@select-date="selectReportDate" @retry-confirmations="loadReport" />\r\n\t\t\t\t<MedicationSevenDayReport v-if="dailyNavigation" :assessments="sevenDayAssessments" />\r\n\t\t\t</template>\r\n\t\t</template>\r\n\t</view>\r\n</template>\r\n<script>\r\n\timport {\r\n\t\tnormalizeAnalysisReadings\r\n\t} from '../api/medicationAnalysisV3.js'\r\n\timport MedicationObservationAssessment from './MedicationObservationAssessment.vue'\r\n\timport MedicationSevenDayReport from './MedicationSevenDayReport.vue'\r\n\timport { buildMedicationSevenDayAssessments } from '../api/medicationSevenDayReport.js'\r\n\timport { buildMedicationObservationAssessment } from '../api/medicationObservationAssessment.js'\r\n\timport { getDeviceTimeZone } from '@/pages/api/unitls/timezone.js'\r\n\timport {\r\n\t\tbuildMedicationReportV5\r\n\t} from '../api/medicationReportV5.js'\r\n\timport {\r\n\t\tbuildReminderObservation\r\n\t} from '../api/medicationReminderObservation.js'\r\n\timport {\r\n\t\tcreateMedicationReminderStore\r\n\t} from '../api/medicationReminder.js'\r\n\timport {\r\n\t\tcreateHealthReminderStore,\r\n\t\tHEALTH_REMINDERS_CHANGED,\r\n\t\tHEALTH_REMINDER_TIMEZONE_CHANGED,\r\n\t\treminderPhoneDate,\r\n\t\tlocalReminderDate\r\n\t} from '../api/healthReminders.js'\r\n\texport default {\r\n\t\tcomponents: {\r\n\t\t\tMedicationObservationAssessment,\r\n\t\t\tMedicationSevenDayReport\r\n\t\t},\r\n\t\tprops: {\r\n\t\t\tenabled: Boolean,\r\n\t\t\ttakeSavedPlan: Function,\r\n\t\t\tdailyNavigation: Boolean,\r\n\t\t\tdays: {\r\n\t\t\t\ttype: Number,\r\n\t\t\t\tdefault: 1\r\n\t\t\t},\r\n\t\t\trefreshKey: {\r\n\t\t\t\ttype: Number,\r\n\t\t\t\tdefault: 0\r\n\t\t\t}\r\n\t\t},\r\n\t\tdata() {\r\n\t\t\treturn {\r\n\t\t\t\tranges: [1, 3, 7],\r\n\t\t\t\tloading: false,\r\n\t\t\t\tfailed: false,\r\n\t\t\t\thistoryVisible: false,\r\n\t\t\t\tselectedAssessmentId: '',\r\n\t\t\t\tselectedReportDate: '',\r\n\t\t\t\tdailyReportInput: null,\r\n\t\t\t\treport: null,\r\n\t\t\t\tlatestReading: null,\r\n\t\t\t\tvisibleCount: 20,\r\n\t\t\t\tobservationLoading: false,\r\n\t\t\t\tobservationFailed: false\r\n\t\t\t}\r\n\t\t},\r\n\t\tcomputed: {\r\n\t\t\tdailyAssessments() {\r\n\t\t\t\tif (!this.dailyNavigation || !this.dailyReportInput || !this.report) return []\r\n\t\t\t\tconst monday = new Date(this.report.window.end + 'T12:00:00')\r\n\t\t\t\tmonday.setDate(monday.getDate() - (monday.getDay() + 6) % 7)\r\n\t\t\t\treturn Array.from({length: 7}, (_, index) => {\r\n\t\t\t\t\tconst day = new Date(monday)\r\n\t\t\t\t\tday.setDate(day.getDate() + index)\r\n\t\t\t\t\tconst date = localReminderDate(day)\r\n\t\t\t\t\t// Future weekdays are empty placeholders, never a fallback to today's report.\r\n\t\t\t\t\tif (date > this.report.window.end) {\r\n\t\t\t\t\t\tconst current = this.report.observation_assessment\r\n\t\t\t\t\t\treturn {date, assessment: buildMedicationObservationAssessment({days: 1,\r\n\t\t\t\t\t\t\tnow: this.dailyReportInput.now, window: {end: date}, schedule: [],\r\n\t\t\t\t\t\t\ttarget: current.target, medicationStatus: current.medicationStatus,\r\n\t\t\t\t\t\t\tbpHistoryStatus: this.dailyReportInput.bpHistoryStatus})}\r\n\t\t\t\t\t}\r\n\t\t\t\t\tconst report = buildMedicationReportV5({...this.dailyReportInput, days: 1, reportDate: date})\r\n\t\t\t\t\tconst assessments = [report.observation_assessment,\r\n\t\t\t\t\t\t...(report.historical_observation_assessments || []).map(entry => entry.assessment)].filter(Boolean)\r\n\t\t\t\t\t// Retain the saved historical result after a reminder was disabled or removed.\r\n\t\t\t\t\tconst assessment = assessments.find(value => value.groups.some(group => group.pairedDays > 0)) ||\r\n\t\t\t\t\t\tassessments.find(value => value.groups.some(group => group.measurementCount > 0)) || assessments[0]\r\n\t\t\t\t\treturn {date, assessment}\r\n\t\t\t\t})\r\n\t\t\t},\r\n\t\t\tsevenDayAssessments() {\r\n\t\t\t\tif (!this.dailyNavigation || !this.dailyReportInput || !this.report) return []\r\n\t\t\t\treturn buildMedicationSevenDayAssessments(this.dailyReportInput, this.report.window.end, this.dailyAssessments)\r\n\t\t\t},\r\n\t\t\tdisplayDate() {\r\n\t\t\t\treturn this.dailyAssessments.some(entry => entry.date === this.selectedReportDate) ? this.selectedReportDate :\r\n\t\t\t\t\tthis.report && this.report.window.end || ''\r\n\t\t\t},\r\n\t\t\tdisplayAssessment() {\r\n\t\t\t\tif (!this.dailyNavigation) return this.selectedAssessment\r\n\t\t\t\tconst entry = this.dailyAssessments.find(value => value.date === this.displayDate)\r\n\t\t\t\treturn entry && entry.assessment\r\n\t\t\t},\r\n\t\t\tassessmentOptions() {\r\n\t\t\t\tif (!this.report) return []\r\n\t\t\t\tconst assessment = this.report.observation_assessment\r\n\t\t\t\treturn [{id: 'current', label: this.$t(assessment && assessment.scheduleChanges && assessment.scheduleChanges.length ?\r\n\t\t\t\t\t'用药报告合并汇总' : '用药报告当前方案'), assessment},\r\n\t\t\t\t\t...(this.report.historical_observation_assessments || []).map(entry => ({\r\n\t\t\t\t\t\tid: entry.id, label: entry.startLabel + ' ~ ' + entry.endLabel, assessment: entry.assessment\r\n\t\t\t\t\t}))]\r\n\t\t\t},\r\n\t\t\tassessmentIndex() {\r\n\t\t\t\tconst chosen = this.assessmentOptions.findIndex(entry => entry.id === this.selectedAssessmentId)\r\n\t\t\t\tif (chosen >= 0) return chosen\r\n\t\t\t\t// After a removal, show the latest available result rather than a blank\r\n\t\t\t\t// current regimen. The selector still permits inspecting the new plan.\r\n\t\t\t\tconst available = this.assessmentOptions.findIndex(entry => entry.assessment &&\r\n\t\t\t\t\tentry.assessment.groups.some(group => group.pairedDays > 0))\r\n\t\t\t\treturn Math.max(0, available)\r\n\t\t\t},\r\n\t\t\tselectedAssessment() {\r\n\t\t\t\tconst entry = this.assessmentOptions[this.assessmentIndex]\r\n\t\t\t\treturn entry && entry.assessment\r\n\t\t\t},\r\n\t\t\tselectedDays() {\r\n\t\t\t\tif (this.dailyNavigation) return 7\r\n\t\t\t\treturn this.ranges.includes(this.days) ? this.days : 1\r\n\t\t\t},\r\n\t\t\trecordedSymptoms() {\r\n\t\t\t\treturn this.report && this.report.regimen ? this.report.readings.filter(reading => reading.symptoms) : []\r\n\t\t\t},\r\n\t\t\treminderObservation() {\r\n\t\t\t\treturn this.report && this.report.reminder_observation\r\n\t\t\t},\r\n\t\t\tobservationChartData() {\r\n\t\t\t\tconst points = this.reminderObservation ? this.reminderObservation.points : [];\r\n\t\t\t\treturn {\r\n\t\t\t\t\tcategories: points.map(r => (this.days === 1 ? '' : r.date.slice(5) + ' ') + r.time),\r\n\t\t\t\t\tseries: [{\r\n\t\t\t\t\t\tname: this.$t('健康提醒收缩压') + ' (mmHg)',\r\n\t\t\t\t\t\tdata: points.map(r => r.sbp)\r\n\t\t\t\t\t}, {\r\n\t\t\t\t\t\tname: this.$t('健康提醒舒张压') + ' (mmHg)',\r\n\t\t\t\t\t\tdata: points.map(r => r.dbp)\r\n\t\t\t\t\t}]\r\n\t\t\t\t}\r\n\t\t\t},\r\n\t\t\thistoryRange() {\r\n\t\t\t\tif (!this.report || this.report.readings.length || !this.latestReading) return 0\r\n\t\t\t\treturn this.ranges.find(days => {\r\n\t\t\t\t\tconst start = new Date(this.report.window.end + 'T12:00:00');\r\n\t\t\t\t\tstart.setDate(start.getDate() - days + 1);\r\n\t\t\t\t\treturn this.latestReading.date >= localReminderDate(start) && this.latestReading.date <= this\r\n\t\t\t\t\t\t.report.window.end\r\n\t\t\t\t}) || 0\r\n\t\t\t},\r\n\t\t\treportReasons() {\r\n\t\t\t\tif (!this.report) return []\r\n\t\t\t\tconst messages = this.report.reason_codes.filter(reason => reason !== 'NO_BP' && !(reason ===\r\n\t\t\t\t\t'CLINICAL_REPORT_PENDING' && this.report.observation_assessment)).map(reason => this.$t('报告原因' +\r\n\t\t\t\t\treason))\r\n\t\t\t\tif (this.report.readings.length && !this.report.metrics.morning && !this.report.metrics.evening) messages\r\n\t\t\t\t\t.unshift(this.$t('报告暂无分析数据'))\r\n\t\t\t\treturn messages\r\n\t\t\t},\r\n\t\t\tchartData() {\r\n\t\t\t\tconst rows = this.report ? this.report.readings : [];\r\n\t\t\t\treturn {\r\n\t\t\t\t\tcategories: rows.map(r => (this.days === 1 ? '' : r.date.slice(5) + ' ') + r.time.slice(0, 5)),\r\n\t\t\t\t\tseries: [{\r\n\t\t\t\t\t\tname: this.$t('健康提醒收缩压') + ' (mmHg)',\r\n\t\t\t\t\t\tdata: rows.map(r => r.sbp)\r\n\t\t\t\t\t}, {\r\n\t\t\t\t\t\tname: this.$t('健康提醒舒张压') + ' (mmHg)',\r\n\t\t\t\t\t\tdata: rows.map(r => r.dbp)\r\n\t\t\t\t\t}]\r\n\t\t\t\t}\r\n\t\t\t},\r\n\t\t\tchartOptions() {\r\n\t\t\t\treturn {\r\n\t\t\t\t\tcolor: ['#008cff', '#24b436'],\r\n\t\t\t\t\tpadding: [15, 8, 0, 0],\r\n\t\t\t\t\tdataLabel: false,\r\n\t\t\t\t\tlegend: {\r\n\t\t\t\t\t\tfontSize: 10\r\n\t\t\t\t\t},\r\n\t\t\t\t\txAxis: {\r\n\t\t\t\t\t\tdisableGrid: true,\r\n\t\t\t\t\t\tlabelCount: 4\r\n\t\t\t\t\t},\r\n\t\t\t\t\tyAxis: {\r\n\t\t\t\t\t\tdata: [{\r\n\t\t\t\t\t\t\ttitle: 'mmHg'\r\n\t\t\t\t\t\t}]\r\n\t\t\t\t\t},\r\n\t\t\t\t\textra: {\r\n\t\t\t\t\t\tline: {\r\n\t\t\t\t\t\t\ttype: 'straight',\r\n\t\t\t\t\t\t\twidth: 2\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t},\r\n\t\t\tsources() {\r\n\t\t\t\tconst values = new Map();\r\n\t\t\t\tfor (const r of this.report ? this.report.readings : []) {\r\n\t\t\t\t\tconst id = r.device + '|' + r.source;\r\n\t\t\t\t\tif (!values.has(id)) values.set(id, {\r\n\t\t\t\t\t\tid,\r\n\t\t\t\t\t\tlabel: (r.device || this.$t('报告设备未知')) + ' / ' + (r.source === 'unknown' ? this.$t(\r\n\t\t\t\t\t\t\t'报告来源未知') : r.source),\r\n\t\t\t\t\t\tcount: 0\r\n\t\t\t\t\t});\r\n\t\t\t\t\tvalues.get(id).count++\r\n\t\t\t\t}\r\n\t\t\t\treturn [...values.values()]\r\n\t\t\t}\r\n\t\t},\r\n\t\tmounted() {\r\n\t\t\tthis._confirmationsChanged = () => this.loadReport()\r\n\t\t\tuni.$on(HEALTH_REMINDERS_CHANGED, this._confirmationsChanged)\r\n\t\t\tuni.$on(HEALTH_REMINDER_TIMEZONE_CHANGED, this._confirmationsChanged)\r\n\t\t\tthis.loadReport()\r\n\t\t},\r\n\t\tbeforeDestroy() {\r\n\t\t\tthis._disposed = true\r\n\t\t\tif (this._confirmationsChanged) uni.$off(HEALTH_REMINDERS_CHANGED, this._confirmationsChanged)\r\n\t\t\tif (this._confirmationsChanged) uni.$off(HEALTH_REMINDER_TIMEZONE_CHANGED, this._confirmationsChanged)\r\n\t\t},\r\n\t\twatch: {\r\n\t\t\tenabled() {\r\n\t\t\t\tthis.historyVisible = false\r\n\t\t\t\tthis.loadReport()\r\n\t\t\t},\r\n\t\t\tdays() {\r\n\t\t\t\tthis.loadReport()\r\n\t\t\t},\r\n\t\t\trefreshKey() {\r\n\t\t\t\tthis.loadReport()\r\n\t\t\t}\r`... 11718 more characters,
+    expected: /input: \{[\s\S]*?history,\s*displayTimezone/,
+    operator: 'match',
+    diff: 'simple'
+  }

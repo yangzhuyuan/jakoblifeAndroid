@@ -2,7 +2,8 @@ import {
 	createHealthReminderStore,
 	reminderOccurrences,
 	currentReminderOccurrence,
-	HEALTH_REMINDERS_CHANGED
+	HEALTH_REMINDERS_CHANGED,
+	HEALTH_REMINDER_TIMEZONE_CHANGED
 } from './healthReminders.js'
 import {
 	healthReminderText,
@@ -118,6 +119,7 @@ export default {
 			this.healthCheckOverlay = readReminderCheckOverlay(this)
 			if (!this._healthChanged) {
 				this._healthChanged = () => this.loadHealthDashboard()
+				this._healthTimezoneChanged = () => this.tickHealthClock()
 				this._healthChecksUpdated = () => { this.healthCheckOverlay = readReminderCheckOverlay(this); this.healthNow = Date.now() }
 				this._healthAwake = awake => {
 					if (awake) {
@@ -126,6 +128,7 @@ export default {
 					} else clearTimeout(this._healthClock)
 				}
 				uni.$on(HEALTH_REMINDERS_CHANGED, this._healthChanged)
+				uni.$on(HEALTH_REMINDER_TIMEZONE_CHANGED, this._healthTimezoneChanged)
 				uni.$on(HEALTH_REMINDER_CHECKS_UPDATED, this._healthChecksUpdated)
 				uni.$on('APP_SCREEN_AWAKE', this._healthAwake)
 			}
@@ -136,9 +139,10 @@ export default {
 			this._healthDisposed = true
 			clearTimeout(this._healthClock)
 			if (this._healthChanged) uni.$off(HEALTH_REMINDERS_CHANGED, this._healthChanged)
+			if (this._healthTimezoneChanged) uni.$off(HEALTH_REMINDER_TIMEZONE_CHANGED, this._healthTimezoneChanged)
 			if (this._healthChecksUpdated) uni.$off(HEALTH_REMINDER_CHECKS_UPDATED, this._healthChecksUpdated)
 			if (this._healthAwake) uni.$off('APP_SCREEN_AWAKE', this._healthAwake)
-			this._healthChanged = this._healthAwake = this._healthChecksUpdated = null
+			this._healthChanged = this._healthAwake = this._healthChecksUpdated = this._healthTimezoneChanged = null
 		},
 		tickHealthClock() {
 			clearTimeout(this._healthClock)

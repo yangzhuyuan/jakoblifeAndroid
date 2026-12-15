@@ -12,6 +12,8 @@
 </template>
 
 <script>
+	import { reportClockTime } from '@/pages/api/unitls/reportClock.js';
+	import { getTimezoneSignature } from '@/pages/api/unitls/timezone.js';
 	export default {
 		data() {
 			return {
@@ -78,7 +80,8 @@
 					// console.log(arr)
 				});
 				channel.once('startTime', str => {
-					this.currentDate = str;
+					this._reportStartTime = str;
+					this.currentDate = reportClockTime(str);
 				});
 				channel.once('createTime', str => {
 					this.createTime = str;
@@ -92,13 +95,24 @@
 				}
 			}, 300);
 		},
+		onUnload() {
+			uni.$off('HEALTH_REMINDER_TIMEZONE_CHANGED', this.refreshEcgTimezone);
+		},
 		onShow() {
+			this.refreshEcgTimezone();
 			if (!this.dataList.length) {
 				const cache = uni.getStorageSync('sendData');
 				if (cache && cache.length) this.processData(cache);
 			}
 		},
 		methods: {
+			refreshEcgTimezone() {
+				const signature = getTimezoneSignature();
+				if (signature === this._ecgTimezone) return;
+				this._ecgTimezone = signature;
+				this.currentDate = reportClockTime(this._reportStartTime);
+				if (this.ctx && this.dataList.length) this.drawVisibleRows();
+			},
 			processData(arr) {
 				if (!arr || !arr.length) return;
 				this.rawList = arr;
@@ -511,16 +525,7 @@
 					const sec = this.rowTimeOffsets[row] != null ?
 						this.rowTimeOffsets[row] :
 						row * this.secondsPerRow;
-					const timeBase = this.createTime ?
-						new Date(this.createTime.replace(' ', 'T')) :
-						new Date();
-					const startDate = Number.isNaN(timeBase.getTime()) ? new Date() : timeBase;
-					const t = startDate.getTime() + sec * 1000;
-					const dt = new Date(t);
-					const h = String(dt.getHours()).padStart(2, '0');
-					const m = String(dt.getMinutes()).padStart(2, '0');
-					const s = String(dt.getSeconds()).padStart(2, '0');
-					const timeStr = `${h}:${m}:${s}`;
+					const timeStr = reportClockTime(this._reportStartTime || this.createTime, sec).slice(11, 19);
 
 					// 绘制时间标签
 					this.ctx.fillStyle = '#000000';

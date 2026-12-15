@@ -64,6 +64,12 @@ class WeightConverter {
 		return Number(result.toFixed(decimalPlaces));
 	}
 
+	// 展示时从原始千克值直接四舍五入到一位，保留整磅末尾的 .0。
+	static formatLbFromKg(kg) {
+		if (kg == null || String(kg).trim() === '' || !Number.isFinite(Number(kg))) return kg;
+		return (Number(kg) * this.KG_TO_LB).toFixed(1);
+	}
+
 	// lb 转 kg
 	static lbToKg(lb, decimalPlaces = 2) {
 		if (lb === null || lb === undefined || isNaN(lb)) {

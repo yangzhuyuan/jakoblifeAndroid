@@ -202,23 +202,37 @@ export function createBPReminderPrompts(vm, { account, store, isActive, dismiss,
 			try { await dismiss(event) }
 			catch (error) { console.warn('[health-reminder] Failed to dismiss delivered alert', error) }
 		}
+		let confirmed = answer.confirm === true
 		if (answer.cancel && medication && current()) {
-			try {
-				if (!extra) await followup(event, 'start')
-				else {
+			if (!extra) {
+				const choice = await new Promise(resolve => uni.showModal({
+					title: vm.$t('健康提醒用药标题'), content: vm.$t('健康提醒未确认用药不评估'),
+					showCancel: true, confirmText: vm.$t('健康提醒确认忽略'), cancelText: vm.$t('健康提醒取消忽略'),
+					success: resolve, fail: () => resolve({}) }))
+				if (!current()) return
+				// Cancelling ignore is an explicit dose confirmation; reuse the normal
+				// eligibility check and save path below, including native follow-up cleanup.
+				confirmed = choice.cancel === true
+				if (!confirmed) {
+					if (choice.confirm) try { await followup(event, 'start') }
+					catch (error) { if (current()) uni.showToast({ title: vm.$t('健康提醒追加提醒失败'), icon: 'none' }) }
+					return
+				}
+			} else {
+				try {
 					const choice = await new Promise(resolve => uni.showModal({
-						title: vm.$t('健康提醒用药标题'), content: vm.$t('健康提醒停止用药提示确认'),
+						title: vm.$t('健康提醒用药标题'), content: vm.$t('健康提醒未确认用药不评估') + '\n' + vm.$t('健康提醒停止用药提示确认'),
 						showCancel: true, confirmText: vm.$t('健康提醒仅本次'), cancelText: vm.$t('健康提醒永不提示'),
 						success: resolve, fail: () => resolve({}) }))
 					// 三次追加通知已交由系统安排；仅本次不改变后续时间，也不重新计数。
 					if (choice.cancel && current()) await followup(event, 'stop')
+				} catch (error) {
+					if (current()) uni.showToast({ title: vm.$t('健康提醒追加提醒失败'), icon: 'none' })
 				}
-			} catch (error) {
-				if (current()) uni.showToast({ title: vm.$t('健康提醒追加提醒失败'), icon: 'none' })
+				return
 			}
-			return
 		}
-		if (!answer.confirm || !current()) return
+		if (!confirmed || !current()) return
 		// 弹窗期间计划可能已取消或已勾选；确认后先核对，再独立保存勾选和执行手表测量。
 		try { canPrompt = await eligible(event, saved) } catch (error) {
 			if (extra) return

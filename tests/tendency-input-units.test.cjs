@@ -14,7 +14,7 @@ function setup(weightUnit = 0, heightUnit = 1) {
   const requests = [], listeners = new Map();
   const context = vm.createContext({
     module: { exports: {} }, console: { log() {} },
-    mapState: () => ({}), mapMutations: () => ({}),
+    mapState: () => ({}), mapMutations: () => ({}), MeasurementTimezoneConfirm: {},
     setTimeout: () => 1, clearTimeout() {},
     uni: {
       getStorageSync: key => storage.has(key) ? storage.get(key) : '',
@@ -23,7 +23,10 @@ function setup(weightUnit = 0, heightUnit = 1) {
       request: options => requests.push(options), showToast() {}
     }
   });
+  for (const file of ['timezone', 'measurementTime', 'reportTimezone', 'monitorReport'])
+    vm.runInContext(read('pages/api/unitls/' + file + '.js').replace(/^\s*import[\s\S]*?from\s+['"][^'"]+['"];?/gm, '').replace(/\bexport /g, ''), context);
   vm.runInContext(read('pages/api/unitls/weightConverter.js').replace('export default WeightConverter;', ''), context);
+  vm.runInContext(read('pages/api/unitls/circumferenceInput.js').replace(/^import .*$/m, '').replace(/\bexport /g, ''), context);
   const script = read('pages/tabBar/tendency/Tendency.vue').split('<script>')[1].split('</script>')[0]
     .replace(/^\s*import[\s\S]*?from\s+['"][^'"]+['"];?/gm, '')
     .replace('export default', 'module.exports =');
@@ -47,12 +50,13 @@ function setup(weightUnit = 0, heightUnit = 1) {
 }
 
 test('metric input keeps the original kg/cm payloads and chosen dates', () => {
-  const { page, requests } = setup();
+  const { page, requests, context } = setup();
   page.tizhong = '70.5';
   page.birthday2 = '2026-10-20';
   page.jitizhong_tc();
   assert.equal(requests[0].data.slaveData.weight, '70.5');
-  assert.equal(requests[0].data.time, Date.parse('2026-10-20') / 1000);
+  assert.equal(requests[0].data.time, requests[0].data.measurementTs);
+  assert.equal(context.formatMeasurementTime(requests[0].data.time).slice(0, 10), '2026-10-20');
   assert.equal(page.newweightKG, '千克');
   assert.equal(page.circumferenceUnit, 'cm');
   for (const fields of [manualFields, rulerFields]) {
@@ -148,4 +152,29 @@ test('the ruler emits the displayed inches and submission converts them to cm', 
   page.onTihziPopupHdChange({ show: false });
   page.onTihziPopupHdChange({ show: true });
   assert.equal(page.circumferenceRulerValue(page.xw_value), 400);
+});
+
+test('trend preserves original cm across repeated inch saves and clears manual originals on success', () => {
+  const { page, requests, storage, changeUnits } = setup();
+  page.onTihziPopupHdChange({ show: true });
+  for (const key of manualFields) page[key] = '100';
+  page.yw_value = '100.1';
+  page.select_ruler();
+  requests[0].success({ data: { code: 200 } });
+  storage.set('danwei1', '0');
+  changeUnits();
+  page.onTihziPopupHdChange({ show: true });
+  page.select_ruler();
+  page.popup_sd();
+  assert.equal(requests[1].data.slaveData.chest_circumference, 100);
+  assert.equal(requests[1].data.slaveData.waistline, 100.1);
+  assert.equal(requests[2].data.slaveData.chest_circumference, 100);
+  requests[2].success({ data: { code: 200 } });
+  for (const key of manualFields) page[key] = '39.4';
+  page.popup_sd();
+  assert.equal(requests[3].data.slaveData.chest_circumference, 100.1);
+  storage.set('danwei1', 1);
+  changeUnits();
+  assert.equal(page.xw_value, 100);
+  assert.equal(page.yw_value, 100.1);
 });

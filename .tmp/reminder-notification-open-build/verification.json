@@ -1,0 +1,15 @@
+{
+  "changedClasses": [
+    "com/jakob/medication/MedicationFollowupOpenActivity.class",
+    "com/jakob/medication/MedicationScheduler.class"
+  ],
+  "otherClassesUnchanged": true,
+  "nonClassAarEntriesUnchanged": true,
+  "packagedTestsPassed": [
+    "WeeklyScheduleTest",
+    "ReminderSoundPolicyTest",
+    "MedicationFollowupPolicyTest",
+    "ReminderTextTest"
+  ],
+  "sha256": "47c14b6cd9bc32535c2be05d858897e86ca1c0ffd2e42666a2ddd791a6322953"
+}

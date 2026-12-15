@@ -1,0 +1,238 @@
+// Jakoblife V2.0 无评分矩阵。保留 V1 的异常血压阈值；达标必须使用医生确认的个人目标。
+const assessmentMean = rows => rows.length ? {
+	sbp: rows.reduce((sum, row) => sum + row.sbp, 0) / rows.length,
+	dbp: rows.reduce((sum, row) => sum + row.dbp, 0) / rows.length
+} : null
+const assessmentDate = value => [value.getFullYear(), String(value.getMonth() + 1).padStart(2, '0'), String(value.getDate()).padStart(2, '0')].join('-')
+const observationTarget = target => target && target.source === 'doctor' && target.confirmed === true &&
+	Number.isFinite(Number(target.sbp)) && Number.isFinite(Number(target.dbp)) && Number(target.sbp) > Number(target.dbp) && Number(target.dbp) > 0 ?
+	{ source: 'doctor', confirmed: true, sbp: Number(target.sbp), dbp: Number(target.dbp) } : null
+
+export function observationBPState(reading, target) {
+	const { sbp, dbp } = reading, personal = observationTarget(target)
+	const low = sbp < 90 || dbp < 60, severe = sbp >= 180 || dbp >= 120
+	const nearLow = !low && (sbp < 100 || dbp < 65)
+	const controlled = personal ? !low && !nearLow && !severe && sbp < personal.sbp && dbp < personal.dbp : null
+	const high = personal ? !low && !nearLow && !controlled : null
+	return { low, severe, nearLow, controlled, high, highAbnormal: sbp >= 135 || dbp >= 85,
+		state: low ? 'LOW' : severe ? 'SEVERE_HIGH' : nearLow ? 'NEAR_LOW' : !personal ? 'PENDING' : controlled ? 'TARGET' : 'HIGH' }
+}
+
+// V2 的正值表示下降：药前 − 药后。方向相反且均已超出稳定档时不强行归类。
+export function observationBPChange(before, after) {
+	const sbp = before.sbp - after.sbp, dbp = before.dbp - after.dbp
+	const down = sbp >= 5 || dbp >= 3, up = sbp <= -5 || dbp <= -3
+	const state = down && up ? 'INCONSISTENT' : down ? (sbp >= 10 || dbp >= 5 ? 'CLEAR_DROP' : 'MILD_DROP') :
+		up ? (sbp <= -10 || dbp <= -5 ? 'CLEAR_RISE' : 'MILD_RISE') : 'STABLE'
+	return { sbp, dbp, state }
+}
+
+// Descriptive record changes are separate from the medication matrix. They never
+// establish intake, source eligibility, medication response or target attainment.
+function observationRecordedTrend(rows, byDay = false) {
+	if (rows.length < 2) return null
+	const sorted = rows.slice().sort((a, b) => a.at - b.at), first = sorted[0], last = sorted[sorted.length - 1]
+	if (first.at === last.at) return null
+	const daily = byDay && first.date !== last.date
+	const before = assessmentMean(sorted.filter(row => daily ? row.date === first.date : row.at === first.at))
+	const after = assessmentMean(sorted.filter(row => daily ? row.date === last.date : row.at === last.at))
+	const sbp = Math.round((before.sbp - after.sbp) * 10) / 10, dbp = Math.round((before.dbp - after.dbp) * 10) / 10
+	const direction = sbp === 0 && dbp === 0 ? 'STABLE' : sbp >= 0 && dbp >= 0 ? 'DOWN' : sbp <= 0 && dbp <= 0 ? 'UP' : 'MIXED'
+	return { basis: daily ? 'DAILY_MEANS' : 'MEASUREMENTS', before, after, change: { sbp, dbp }, direction,
+		from: { date: first.date, time: first.time }, to: { date: last.date, time: last.time } }
+}
+
+export function observationPair(before, after, target) {
+	const pre = observationBPState(before, target), post = observationBPState(after, target), change = observationBPChange(before, after)
+	let conclusion = 'UNCLASSIFIED'
+	if (pre.severe || post.severe) conclusion = 'SEVERE_HIGH'
+	else if (post.low) conclusion = pre.low ? 'PERSISTENT_LOW' : 'LOW_RISK'
+	else if (pre.low) conclusion = 'LOW_RISK'
+	else if (post.nearLow && change.state === 'CLEAR_DROP') conclusion = 'EXCESSIVE_DROP'
+	else if (change.state === 'INCONSISTENT') conclusion = 'INCONSISTENT'
+	else if (!observationTarget(target)) conclusion = 'TARGET_UNKNOWN'
+	else if (pre.high && post.controlled && change.state === 'CLEAR_DROP') conclusion = 'GOOD_RESPONSE'
+	else if (pre.high && post.high && change.state === 'CLEAR_DROP') conclusion = 'INSUFFICIENT_CONTROL'
+	else if (pre.high && post.high && change.state === 'STABLE') conclusion = 'NO_CLEAR_RESPONSE'
+	else if (pre.high && post.high && change.state === 'CLEAR_RISE') conclusion = 'POOR_CONTROL'
+	else if (pre.controlled && post.controlled && change.state === 'STABLE') conclusion = 'MAINTAINED'
+	else if (pre.controlled && post.controlled && ['CLEAR_DROP', 'MILD_DROP'].includes(change.state)) conclusion = 'CONTROLLED'
+	else if (pre.controlled && post.high && change.state === 'CLEAR_RISE') conclusion = 'ABNORMAL_RISE'
+	return { before, after, pre, post, change, conclusion }
+}
+
+export function observationMultiDay(daily) {
+	const count = daily.length, countWhere = predicate => daily.filter(predicate).length
+	const targetDays = countWhere(day => day.post.controlled === true)
+	const dropDays = countWhere(day => day.change.state === 'CLEAR_DROP')
+	const riseDays = countWhere(day => day.change.state === 'CLEAR_RISE')
+	const lowDays = countWhere(day => day.low), excessDays = countWhere(day => day.excessive)
+	const majority = value => count > 0 && value * 5 >= count * 3
+	let conclusion = 'UNCLASSIFIED'
+	if (daily.some(day => day.severe)) conclusion = 'SEVERE_HIGH'
+	else if (lowDays >= 2) conclusion = 'RECURRENT_LOW'
+	else if (lowDays) conclusion = 'LOW_RISK'
+	else if (excessDays) conclusion = 'EXCESSIVE_DROP'
+	else if (count < 2) conclusion = 'INSUFFICIENT_DATA'
+	else if (daily.some(day => day.post.controlled === null)) conclusion = 'TARGET_UNKNOWN'
+	// 仅明确下降/上升交替或同日方向相反才判断不一致，不补造波动阈值。
+	else if (dropDays && riseDays || daily.some(day => day.change.state === 'INCONSISTENT')) conclusion = 'UNSTABLE'
+	else if (targetDays * 5 >= count * 4 && dropDays === count) conclusion = 'GOOD_RESPONSE_CONTROL'
+	else if (targetDays * 5 >= count * 4 && daily.every(day => day.pre.controlled && day.post.controlled)) conclusion = 'SUSTAINED_CONTROL'
+	else if (targetDays * 2 >= count && targetDays * 5 < count * 4 && majority(dropDays)) conclusion = 'PARTIAL_CONTROL'
+	else if (targetDays * 2 < count && majority(dropDays)) conclusion = 'INSUFFICIENT_CONTROL'
+	else if (targetDays * 2 < count && majority(riseDays)) conclusion = 'SUSTAINED_POOR'
+	else if (targetDays * 2 < count && majority(countWhere(day => day.post.high && ['STABLE', 'MILD_DROP', 'MILD_RISE'].includes(day.change.state)))) conclusion = 'NO_CLEAR_RESPONSE'
+	return { conclusion, targetDays, dropDays, riseDays, lowDays,
+		postTargetRate: count && daily.every(day => day.post.controlled !== null) ? targetDays / count : null,
+		responseRate: count ? dropDays / count : null, lowRate: count ? lowDays / count : null, riseRate: count ? riseDays / count : null }
+}
+
+function observationSource(row) {
+	const text = [row.source, row.mode].join(' ').toLowerCase()
+	if (/\bai\b|ppg|estimat/.test(text)) return 'AI'
+	if (/cuff|upper.?arm|oscillometric|airbag/.test(text)) return 'CUFF'
+	return 'UNKNOWN'
+}
+
+function observationConfirmations(history, dates, now) {
+	const latest = new Map(), confirmations = new Map()
+	for (const event of history) {
+		if (event.kind !== 'medication' || !['completed', 'undone', 'snoozed', 'explicitly_missed'].includes(event.action) ||
+			!Number.isFinite(event.at) || event.at <= 0 || event.at > now) continue
+		for (const id of event.itemIds || []) {
+			const key = [event.date, event.time, id].join('|'), previous = latest.get(key)
+			if (!previous || previous.at < event.at) latest.set(key, event)
+		}
+	}
+	for (const event of latest.values()) {
+		const at = event.confirmedAt === undefined ? event.at : event.confirmedAt
+		if (event.action !== 'completed' || !Number.isFinite(at) || at <= 0 || at > now) continue
+		const date = assessmentDate(new Date(at))
+		const actual = typeof event.actualAt === 'number' ? event.actualAt : Date.parse(event.actualAt)
+		if (dates.includes(date)) confirmations.set([event.date, event.time, at].join('|'), { at, date,
+			confirmationBased: !(Number.isFinite(actual) && actual > 0 && actual <= now) })
+	}
+	return [...confirmations.values()]
+}
+
+export function buildMedicationObservationAssessment({ readings = [], doses = [], history = [], target, days = 1, startedAt = null,
+	now = Date.now(), window, medicationStatus = 'taking' } = {}) {
+	if (![1, 3, 7].includes(days)) return null
+	const last = window && window.end || assessmentDate(new Date(now)), first = new Date(last + 'T12:00:00')
+	first.setDate(first.getDate() - days + 1)
+	const dates = Array.from({ length: days }, (_, index) => { const date = new Date(first); date.setDate(date.getDate() + index); return assessmentDate(date) })
+	const valid = readings.filter(row => row.observationEligible && row.reason !== 'CONFLICTING_DUPLICATE' &&
+		Number.isFinite(row.at) && row.at <= now && dates.includes(row.date) && Number.isFinite(row.sbp) && Number.isFinite(row.dbp) && row.sbp > row.dbp && row.dbp > 0)
+	const today = assessmentDate(new Date(now))
+	const confirmations = observationConfirmations(history, dates, now)
+	const result = { version: 'V2.0-matrix-2026-11-26', days, dates, today, target: observationTarget(target), medicationStatus,
+		confirmedCount: confirmations.length,
+		confirmationTimeCount: confirmations.filter(item => item.confirmationBased).length,
+		groups: [], risks: [], matchingWindowMinutes: 30 }
+	// 未配对、旧方案的原始异常也不能因均值或配对缺失而消失。
+	for (const row of valid) {
+		const state = observationBPState(row, target), codes = []
+		if (state.severe) codes.push('SEVERE_HIGH')
+		if (state.low) codes.push('LOW')
+		if (state.low && state.highAbnormal) codes.push('MIXED')
+		if (codes.length) result.risks.push({ id: row.id, date: row.date, time: row.time, sbp: row.sbp, dbp: row.dbp, kind: observationSource(row), codes })
+	}
+	const episodes = new Map()
+	for (const dose of doses) {
+		if (dose.state === 'explicitly_missed' || !dates.includes(dose.date)) continue
+		const actual = typeof dose.actualAt === 'number' ? dose.actualAt : Date.parse(dose.actualAt)
+		const actualKnown = dose.state === 'confirmed' && Number.isFinite(actual) && actual > 0 && actual <= now
+		const confirmationKnown = dose.state === 'confirmed' && Number.isFinite(dose.confirmedAt) && dose.confirmedAt > 0 && dose.confirmedAt <= now
+		const confirmed = actualKnown || confirmationKnown
+		const at = actualKnown ? actual : confirmationKnown ? dose.confirmedAt : new Date(dose.date + 'T' + dose.time + ':00').getTime()
+		if (!Number.isFinite(at) || at > now || startedAt && at < startedAt) continue
+		const key = dose.date + '|' + at
+		if (!episodes.has(key)) episodes.set(key, { id: key, date: dose.date, at, actual: true, confirmed: true, itemIds: [] })
+		const episode = episodes.get(key)
+		episode.actual = episode.actual && actualKnown
+		episode.confirmed = episode.confirmed && confirmed
+		episode.itemIds.push(dose.id)
+	}
+	const sources = new Map()
+	// Measurement summaries cover the selected dates, including readings from an older regimen.
+	// The medication-pair calculation below still respects the regimen start.
+	for (const row of valid) {
+		const kind = observationSource(row), key = [row.device, row.source, kind].join('|')
+		if (!sources.has(key)) sources.set(key, { id: key, device: row.device, kind, rows: [] })
+		sources.get(key).rows.push(row)
+	}
+	for (const group of sources.values()) {
+		const regimenRows = group.rows.filter(row => !startedAt || row.at >= startedAt)
+		const slots = [...episodes.values()].map(episode => ({ ...episode, before: [], after: [] }))
+		for (const row of regimenRows) {
+			const candidates = []
+			for (const slot of slots) for (const phase of ['before', 'after']) {
+				if (phase === 'before' ? row.at >= slot.at : row.at <= slot.at) continue
+				const distance = Math.abs(row.at - (slot.at + (phase === 'before' ? -30 : 120) * 60000))
+				if (distance <= 30 * 60000) candidates.push({ slot, phase, distance })
+			}
+			candidates.sort((a, b) => a.distance - b.distance)
+			if (candidates.length && (candidates.length === 1 || candidates[0].distance < candidates[1].distance)) {
+				const { slot, phase } = candidates[0]; slot[phase].push(row)
+			}
+		}
+		const pairs = slots.filter(slot => slot.before.length && slot.after.length).map(slot => ({
+			id: slot.id, date: slot.date, actual: slot.actual, confirmed: slot.confirmed,
+			timeBasis: slot.actual ? 'actual' : slot.confirmed ? 'confirmation' : 'scheduled', itemIds: slot.itemIds,
+			readingIds: [...slot.before, ...slot.after].map(row => row.id),
+			low: slot.after.some(row => observationBPState(row, target).low),
+			severe: [...slot.before, ...slot.after].some(row => observationBPState(row, target).severe),
+			...observationPair(assessmentMean(slot.before), assessmentMean(slot.after), target)
+		}))
+		const eligible = !!startedAt && medicationStatus === 'taking' && !!group.device && group.kind === 'CUFF'
+		const verified = eligible ? pairs.filter(pair => pair.confirmed) : []
+		const daily = dates.map((date, index) => {
+			const measurements = group.rows.filter(row => row.date === date)
+			const recorded = { confirmedCount: confirmations.filter(item => item.date === date).length,
+				confirmationTimeCount: confirmations.filter(item => item.date === date && item.confirmationBased).length,
+				measurementCount: measurements.length, measurementMean: assessmentMean(measurements),
+				recordedTrend: observationRecordedTrend(measurements) }
+			const rows = verified.filter(pair => pair.date === date)
+			if (!rows.length) return { date, index: index + 1, ...recorded, valid: false,
+				status: date > today ? 'UPCOMING' : pairs.some(pair => pair.date === date) ? 'UNCONFIRMED' : measurements.length ? 'MEASURED' : 'MISSING' }
+			const day = observationPair(assessmentMean(rows.map(row => row.before)), assessmentMean(rows.map(row => row.after)), target)
+			const low = rows.some(row => row.low), severe = rows.some(row => row.severe), excessive = rows.some(row => row.conclusion === 'EXCESSIVE_DROP')
+			if (low || severe || excessive) day.post.controlled = false
+			if (severe) day.conclusion = 'SEVERE_HIGH'
+			else if (low) day.conclusion = 'LOW_RISK'
+			else if (excessive) day.conclusion = 'EXCESSIVE_DROP'
+			return { ...day, date, index: index + 1, ...recorded, valid: true, low, severe, excessive,
+				confirmationBased: rows.some(row => row.timeBasis === 'confirmation'),
+				status: severe ? 'SEVERE_HIGH' : low ? 'LOW' : excessive ? 'NEAR_LOW' : day.post.state }
+		})
+		const included = daily.filter(day => day.valid), summary = observationMultiDay(included), reasons = []
+		if (!result.target) reasons.push('TARGET_UNKNOWN')
+		if (medicationStatus !== 'taking') reasons.push('MEDICATION_UNKNOWN')
+		if (!startedAt) reasons.push('REGIMEN_UNKNOWN')
+		if (!group.device || group.kind !== 'CUFF') reasons.push('SOURCE_UNKNOWN')
+		if (pairs.some(pair => !pair.confirmed)) reasons.push('ACTUAL_DOSE_UNKNOWN')
+		if (included.length < dates.filter(date => date <= today).length) reasons.push('MISSING_PAIRS')
+		const before = assessmentMean(included.map(day => day.before)), after = assessmentMean(included.map(day => day.after))
+		let conclusion = days === 1 ? (included[0] && included[0].conclusion || 'INSUFFICIENT_DATA') : summary.conclusion
+		const sourceRisks = result.risks.filter(risk => group.rows.some(row => row.id === risk.id))
+		if (sourceRisks.some(risk => risk.codes.includes('SEVERE_HIGH'))) conclusion = 'SEVERE_HIGH'
+		else if (summary.lowDays >= 2) conclusion = 'RECURRENT_LOW'
+		else if (sourceRisks.some(risk => risk.codes.includes('LOW'))) conclusion = summary.lowDays ? 'LOW_RISK' : 'RECORDED_LOW'
+		else if (!eligible) conclusion = medicationStatus !== 'taking' ? 'MEDICATION_UNKNOWN' : group.kind !== 'CUFF' || !group.device ? 'SOURCE_UNKNOWN' : 'REGIMEN_UNKNOWN'
+		else if (!included.length && pairs.some(pair => !pair.confirmed)) conclusion = 'ACTUAL_DOSE_UNKNOWN'
+		result.groups.push({ id: group.id, device: group.device, kind: group.kind, pairs, daily, before, after,
+			confirmationBased: verified.some(pair => pair.timeBasis === 'confirmation'),
+			missingBefore: slots.filter(slot => slot.confirmed && !slot.before.length).length,
+			missingAfter: slots.filter(slot => slot.confirmed && !slot.after.length).length,
+			measurementCount: group.rows.length, measuredDays: daily.filter(day => day.measurementCount > 0).length,
+			measurementMean: assessmentMean(group.rows),
+			recordedTrend: observationRecordedTrend(group.rows, true),
+			change: before && after ? observationBPChange(before, after) : null,
+			...summary, conclusion, pairedDays: included.length, validReadings: regimenRows.length,
+			overallTargetRate: result.target && group.kind === 'CUFF' && regimenRows.length ? regimenRows.filter(row => observationBPState(row, target).controlled).length / regimenRows.length : null,
+			reasons })
+	}
+	result.groups.sort((a, b) => (a.kind === 'CUFF' ? 0 : 1) - (b.kind === 'CUFF' ? 0 : 1) || b.pairedDays - a.pairedDays || a.id.localeCompare(b.id))
+	return result
+}
