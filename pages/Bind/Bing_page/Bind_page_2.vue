@@ -173,7 +173,7 @@
 				BPW1deviceId: '',
 				BPW1model: '30000',
 				/** BPW1 绑定成功跳转：保留 BLE，避免进主页再关开适配器导致极慢 */
-				_bpw1BindKeepBle: false,
+				bpw1BindKeepBle: false,
 				// BPW6专用
 				BPW6deviceId: '',
 				BPW6model: '30001',
@@ -598,6 +598,13 @@
 			},
 
 			handleBPW6Code(barCode) {
+				// 新版二维码从 mac 参数取地址，转成原有的 BPW6 设备码后继续绑定。
+				const match = barCode && barCode.match(/(?:^|[?&])mac=([^&#]*)/i)
+				if (match) {
+					const mac = match[1].trim().replace(/%3A|[:：-]/gi, '').toUpperCase()
+					if (!/^[0-9A-F]{12}$/.test(mac)) return this.showDeviceMismatch()
+					barCode = '300001' + mac
+				}
 				if (barCode && !barCode.includes("300001")) {
 					this.BPW6deviceId = barCode
 					const cleanMac = barCode.replace(/:/g, '')
@@ -1340,7 +1347,7 @@
 						uni.setStorageSync('deviceSn', sn)
 						uni.setStorageSync('BPW1deviceSn', sn)
 						uni.setStorageSync('bpw1_need_classic_pair', '1')
-						this._bpw1BindKeepBle = true
+						this.bpw1BindKeepBle = true
 					}
 				} catch (e) {}
 				this.$refs.popup1?.open('center')
@@ -1605,7 +1612,7 @@
 				uni.hideLoading()
 				this.$refs.popup1?.close()
 				if (this.modelname === 'BPW6') {
-					this._bpw1BindKeepBle = false
+					this.bpw1BindKeepBle = false
 					this.setacktypes6(0)
 					uni.reLaunch({
 						url: `../../Bind/Bing_page/Bind_success?modelId=${this.BPW6model}`
@@ -1613,7 +1620,7 @@
 					return
 				}
 				// BPW1：成功路径保留 BLE，主页可直连已绑定 mac，避免关适配器后重开极慢
-				this._bpw1BindKeepBle = true
+				this.bpw1BindKeepBle = true
 				try {
 					if (this.BPW1deviceId) {
 						uni.setStorageSync('deviceIdwatch', String(this.BPW1deviceId).trim())
@@ -1636,7 +1643,7 @@
 					uni.stopBluetoothDevicesDiscovery()
 				} catch (e) {}
 				// BPW1 绑定成功跳转：只停扫描，不断开/关适配器（否则进主页重连很慢）
-				if (this._bpw1BindKeepBle || this.shouldPreserveWatchBle()) {
+				if (this.bpw1BindKeepBle || this.shouldPreserveWatchBle()) {
 					return
 				}
 				uni.closeBLEConnection()
